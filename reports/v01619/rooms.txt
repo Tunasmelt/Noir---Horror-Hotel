@@ -1,0 +1,17 @@
+
+> noir-hollow-hotel@0.16.19 test:rooms
+> node tests/smoke.js
+
+All clients received bounded aim pitch
+All six clients saw every torch switch, yaw and pitch across four patterns
+Shared sprint trail and vault impact reached all six clients
+All six clients received the same reception bell strike
+All six clients saw pickup, listening and replacement of the receiver
+All six clients synced the kitchen door, sliding cupboard and delayed alarm
+All six clients received the lift press, floor transfer and generator check
+Capture and assisting pose reached all six seats
+All six seats saw Room 102 open, a lit player hide and the light go out
+One shared record reached all six seats
+Return lift, rescue, prone light stow and standing relight synced across six seats
+All six seats recorded one battery transfer after a real drain
+Six clients synced roles, sprint, stamina, running vault, landing and disconnect

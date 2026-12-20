@@ -1,0 +1,751 @@
+{
+  "units": "metres",
+  "models": [
+    {
+      "name": "clock",
+      "file": "assets/props/clock.glb",
+      "triangles": 2016,
+      "lite": 624,
+      "bounds": [
+        [
+          -0.19750000536441803,
+          -2.0861626315316073e-10,
+          -0.09549999982118607
+        ],
+        [
+          0.19750000536441803,
+          0.3659999966621399,
+          0.10000000149011612
+        ]
+      ]
+    },
+    {
+      "name": "case",
+      "file": "assets/props/case.glb",
+      "triangles": 5976,
+      "lite": 1248,
+      "bounds": [
+        [
+          -0.41850000619888306,
+          -0.001499998732469976,
+          -0.21299999952316284
+        ],
+        [
+          0.41850000619888306,
+          0.45899999141693115,
+          0.2605000138282776
+        ]
+      ]
+    },
+    {
+      "name": "urn",
+      "file": "assets/props/urn.glb",
+      "triangles": 3024,
+      "lite": 1848,
+      "bounds": [
+        [
+          -0.3799999952316284,
+          0,
+          -0.3799999952316284
+        ],
+        [
+          0.3799999952316284,
+          1.2534555196762085,
+          0.3799999952316284
+        ]
+      ]
+    },
+    {
+      "name": "crate",
+      "file": "assets/props/crate.glb",
+      "triangles": 10236,
+      "lite": 1092,
+      "bounds": [
+        [
+          -0.5,
+          0.0010000037727877498,
+          -0.33000001311302185
+        ],
+        [
+          0.5,
+          0.6620000004768372,
+          0.3950088918209076
+        ]
+      ]
+    },
+    {
+      "name": "bell",
+      "file": "assets/props/bell.glb",
+      "triangles": 1248,
+      "lite": 480,
+      "bounds": [
+        [
+          -0.13699999451637268,
+          0,
+          -0.13699999451637268
+        ],
+        [
+          0.13699999451637268,
+          0.19699999690055847,
+          0.13699999451637268
+        ]
+      ]
+    },
+    {
+      "name": "telephone",
+      "file": "assets/props/telephone.glb",
+      "triangles": 6120,
+      "lite": 1896,
+      "bounds": [
+        [
+          -0.29642850160598755,
+          0.0005000006640329957,
+          -0.1550000011920929
+        ],
+        [
+          0.25099998712539673,
+          0.2880144417285919,
+          0.1550000011920929
+        ]
+      ]
+    },
+    {
+      "name": "key",
+      "file": "assets/props/key.glb",
+      "triangles": 732,
+      "lite": 204,
+      "bounds": [
+        [
+          -0.18800000846385956,
+          0.000999999581836164,
+          -0.041999999433755875
+        ],
+        [
+          0.08699999749660492,
+          0.020500000566244125,
+          0.041999999433755875
+        ]
+      ]
+    },
+    {
+      "name": "books",
+      "file": "assets/props/books.glb",
+      "triangles": 768,
+      "lite": 192,
+      "bounds": [
+        [
+          -0.22853456437587738,
+          -0.002500000176951289,
+          -0.2007414996623993
+        ],
+        [
+          0.22853456437587738,
+          0.23350000381469727,
+          0.20200297236442566
+        ]
+      ]
+    },
+    {
+      "name": "bottle",
+      "file": "assets/props/bottle.glb",
+      "triangles": 1200,
+      "lite": 360,
+      "bounds": [
+        [
+          -0.06949999928474426,
+          0,
+          -0.06949999928474426
+        ],
+        [
+          0.06949999928474426,
+          0.40149998664855957,
+          0.07373204827308655
+        ]
+      ]
+    },
+    {
+      "name": "cup",
+      "file": "assets/props/cup.glb",
+      "triangles": 1392,
+      "lite": 552,
+      "bounds": [
+        [
+          -0.10199999809265137,
+          0.003000000026077032,
+          -0.10199999809265137
+        ],
+        [
+          0.10199999809265137,
+          0.10759807378053665,
+          0.10199999809265137
+        ]
+      ]
+    },
+    {
+      "name": "recorder",
+      "file": "assets/props/recorder.glb",
+      "triangles": 1752,
+      "lite": 648,
+      "bounds": [
+        [
+          -0.26600000262260437,
+          -3.0994415922691587e-9,
+          -0.12250000238418579
+        ],
+        [
+          0.26600000262260437,
+          0.35600000619888306,
+          0.1809999942779541
+        ]
+      ]
+    },
+    {
+      "name": "cloche",
+      "file": "assets/props/cloche.glb",
+      "triangles": 1152,
+      "lite": 432,
+      "bounds": [
+        [
+          -0.23499999940395355,
+          0,
+          -0.23499999940395355
+        ],
+        [
+          0.23499999940395355,
+          0.24950000643730164,
+          0.23499999940395355
+        ]
+      ]
+    },
+    {
+      "name": "gauge",
+      "file": "assets/props/gauge.glb",
+      "triangles": 1884,
+      "lite": 588,
+      "bounds": [
+        [
+          -0.18000000715255737,
+          0.0059999930672347546,
+          -0.06750000268220901
+        ],
+        [
+          0.18000000715255737,
+          0.3659999966621399,
+          0.10000000149011612
+        ]
+      ]
+    },
+    {
+      "name": "cell",
+      "file": "assets/props/cell.glb",
+      "triangles": 2124,
+      "lite": 180,
+      "bounds": [
+        [
+          -0.09549999982118607,
+          -2.80141820852009e-9,
+          -0.05700000002980232
+        ],
+        [
+          0.09549999982118607,
+          0.2405499964952469,
+          0.06199999898672104
+        ]
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "north-arcade-clock-0--10.48",
+      "room": "North Arcade",
+      "model": "clock",
+      "x": 0,
+      "y": 1.17,
+      "z": -10.48,
+      "yaw": 3.141592653589793,
+      "scale": 1.32,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-103-case--12.8--20.78",
+      "room": "Room 103",
+      "model": "case",
+      "x": -12.8,
+      "y": 0,
+      "z": -20.78,
+      "yaw": 0.25,
+      "scale": 1.15,
+      "footprint": [
+        1.12,
+        0.75
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-104-case--1.15--20.93",
+      "room": "Room 104",
+      "model": "case",
+      "x": -1.15,
+      "y": 0,
+      "z": -20.93,
+      "yaw": -0.25,
+      "scale": 1,
+      "footprint": [
+        1,
+        0.66
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "winter-salon-urn-1.08--20.91",
+      "room": "Winter Salon",
+      "model": "urn",
+      "x": 1.08,
+      "y": 0,
+      "z": -20.91,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        0.77,
+        0.77
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "winter-salon-urn-7--20.91",
+      "room": "Winter Salon",
+      "model": "urn",
+      "x": 7,
+      "y": 0,
+      "z": -20.91,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        0.77,
+        0.77
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "laundry-crate-12.84--20.67",
+      "room": "Laundry",
+      "model": "crate",
+      "x": 12.84,
+      "y": 0,
+      "z": -20.67,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        1,
+        0.66
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "reception-case--1.311--5.761",
+      "room": "Reception",
+      "model": "case",
+      "x": -1.311,
+      "y": 0,
+      "z": -5.761,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        0.817,
+        0.405
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "reception-bell-0.606--6.28",
+      "room": "Reception",
+      "model": "bell",
+      "x": 0.606,
+      "y": 1.177,
+      "z": -6.28,
+      "yaw": 0,
+      "scale": 0.87,
+      "layer": "main",
+      "interaction": "ring"
+    },
+    {
+      "id": "reception-telephone-1.285--6.46",
+      "room": "Reception",
+      "model": "telephone",
+      "x": 1.285,
+      "y": 1.177,
+      "z": -6.46,
+      "yaw": -0.18,
+      "scale": 0.86,
+      "layer": "main",
+      "interaction": "message"
+    },
+    {
+      "id": "reception-key--0.54--6.26",
+      "room": "Reception",
+      "model": "key",
+      "x": -0.54,
+      "y": 1.177,
+      "z": -6.26,
+      "yaw": 0.36,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "gallery-corridor-case--3.09-1.721",
+      "room": "Gallery corridor",
+      "model": "case",
+      "x": -3.09,
+      "y": 0,
+      "z": 1.721,
+      "yaw": 0.02,
+      "scale": 1.12,
+      "footprint": [
+        0.95,
+        0.5
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "gallery-corridor-case--3.15-1.7",
+      "room": "Gallery corridor",
+      "model": "case",
+      "x": -3.15,
+      "y": 0.514,
+      "z": 1.7,
+      "yaw": -0.11,
+      "scale": 0.8,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "gallery-corridor-clock-3.643-0.343",
+      "room": "Gallery corridor",
+      "model": "clock",
+      "x": 3.643,
+      "y": 1.04,
+      "z": 0.343,
+      "yaw": -1.5707963267948966,
+      "scale": 0.87,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-101-clock--11.66--7.85",
+      "room": "Room 101",
+      "model": "clock",
+      "x": -11.66,
+      "y": 1.124,
+      "z": -7.85,
+      "yaw": 0.18,
+      "scale": 0.71,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-101-key--10.42--7.84",
+      "room": "Room 101",
+      "model": "key",
+      "x": -10.42,
+      "y": 0.96,
+      "z": -7.84,
+      "yaw": -0.25,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-101-books--11.66--7.85",
+      "room": "Room 101",
+      "model": "books",
+      "x": -11.66,
+      "y": 0.96,
+      "z": -7.85,
+      "yaw": -0.2,
+      "scale": 0.7,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-102-case--12.94-8.935",
+      "room": "Room 102",
+      "model": "case",
+      "x": -12.94,
+      "y": 0,
+      "z": 8.935,
+      "yaw": 0.08,
+      "scale": 1,
+      "footprint": [
+        0.91,
+        0.5
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-102-books--11.64-2.07",
+      "room": "Room 102",
+      "model": "books",
+      "x": -11.64,
+      "y": 0.96,
+      "z": 2.07,
+      "yaw": 0.15,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-102-bottle--10.38-2.14",
+      "room": "Room 102",
+      "model": "bottle",
+      "x": -10.38,
+      "y": 0.96,
+      "z": 2.14,
+      "yaw": 0.1,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "room-102-cup--10.61-2.24",
+      "room": "Room 102",
+      "model": "cup",
+      "x": -10.61,
+      "y": 0.96,
+      "z": 2.24,
+      "yaw": -0.3,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "security-recorder-9.56--7.884",
+      "room": "Security",
+      "model": "recorder",
+      "x": 9.56,
+      "y": 1.06,
+      "z": -7.884,
+      "yaw": 0.05,
+      "scale": 0.84,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "security-cup-12.39--7.85",
+      "room": "Security",
+      "model": "cup",
+      "x": 12.39,
+      "y": 1.06,
+      "z": -7.85,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "kitchen-bottle-10.03-1.21",
+      "room": "Kitchen",
+      "model": "bottle",
+      "x": 10.03,
+      "y": 0.985,
+      "z": 1.21,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "kitchen-bottle-10.23-1.32",
+      "room": "Kitchen",
+      "model": "bottle",
+      "x": 10.23,
+      "y": 0.985,
+      "z": 1.32,
+      "yaw": -0.45,
+      "scale": 0.87,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "kitchen-cup-11.46-1.48",
+      "room": "Kitchen",
+      "model": "cup",
+      "x": 11.46,
+      "y": 0.985,
+      "z": 1.48,
+      "yaw": 0.55,
+      "scale": 1.1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "kitchen-cloche-11.96-1.11",
+      "room": "Kitchen",
+      "model": "cloche",
+      "x": 11.96,
+      "y": 0.985,
+      "z": 1.11,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "basement-gauge--40.99--3.862",
+      "room": "Basement",
+      "model": "gauge",
+      "x": -40.99,
+      "y": 1.52,
+      "z": -3.862,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "basement",
+      "interaction": "scenery"
+    },
+    {
+      "id": "basement-gauge--39.01--3.862",
+      "room": "Basement",
+      "model": "gauge",
+      "x": -39.01,
+      "y": 1.52,
+      "z": -3.862,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "basement",
+      "interaction": "scenery"
+    },
+    {
+      "id": "basement-crate--42.57--4.56",
+      "room": "Basement",
+      "model": "crate",
+      "x": -42.57,
+      "y": 0,
+      "z": -4.56,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        1,
+        0.66
+      ],
+      "layer": "basement",
+      "interaction": "scenery"
+    },
+    {
+      "id": "rooftop-crate-42.6--4.55",
+      "room": "Rooftop",
+      "model": "crate",
+      "x": 42.6,
+      "y": 0,
+      "z": -4.55,
+      "yaw": 0,
+      "scale": 1,
+      "footprint": [
+        1,
+        0.66
+      ],
+      "layer": "roof",
+      "interaction": "scenery"
+    },
+    {
+      "id": "rooftop-recorder-41.17--4.9",
+      "room": "Rooftop",
+      "model": "recorder",
+      "x": 41.17,
+      "y": 1.26,
+      "z": -4.9,
+      "yaw": -0.35,
+      "scale": 0.8,
+      "layer": "roof",
+      "interaction": "scenery"
+    },
+    {
+      "id": "courtyard-urn--5.85-14.94",
+      "room": "Courtyard",
+      "model": "urn",
+      "x": -5.85,
+      "y": 0,
+      "z": 14.94,
+      "yaw": 0.2,
+      "scale": 1,
+      "footprint": [
+        0.77,
+        0.77
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "courtyard-urn-5.85-14.94",
+      "room": "Courtyard",
+      "model": "urn",
+      "x": 5.85,
+      "y": 0,
+      "z": 14.94,
+      "yaw": -0.2,
+      "scale": 1,
+      "footprint": [
+        0.77,
+        0.77
+      ],
+      "layer": "main",
+      "interaction": "scenery"
+    },
+    {
+      "id": "gallery-corridor-cell-3.55--0.04",
+      "room": "Gallery corridor",
+      "model": "cell",
+      "x": 3.55,
+      "y": 1.04,
+      "z": -0.04,
+      "yaw": -1.5707963267948966,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "collect"
+    },
+    {
+      "id": "kitchen-cell-12.09-1.54",
+      "room": "Kitchen",
+      "model": "cell",
+      "x": 12.09,
+      "y": 0.985,
+      "z": 1.54,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "main",
+      "interaction": "collect"
+    },
+    {
+      "id": "basement-cell--42.57--4.4",
+      "room": "Basement",
+      "model": "cell",
+      "x": -42.57,
+      "y": 0.656,
+      "z": -4.4,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "basement",
+      "interaction": "collect"
+    },
+    {
+      "id": "rooftop-cell-42.6--4.4",
+      "room": "Rooftop",
+      "model": "cell",
+      "x": 42.6,
+      "y": 0.656,
+      "z": -4.4,
+      "yaw": 0,
+      "scale": 1,
+      "layer": "roof",
+      "interaction": "collect"
+    }
+  ]
+}

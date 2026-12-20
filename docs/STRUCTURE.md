@@ -1,0 +1,103 @@
+# Project guide
+
+| Directory | Responsibility | Entry point |
+| --- | --- | --- |
+| src | React lobby, session, HUD, practice and gallery | main.jsx, useRoom.js, Play.jsx, Gallery.jsx |
+| src/engine | WebGL lifecycle and player presentation | runtime.js → scene.js → hotel.js, actors.js, hands.js |
+| shared | Serializable rules, movement, actions, collision, chase and prediction | match.js, movement.js, world.js, chase.js |
+| server | Static production server, Vite in development and private rooms | index.js, rooms.js |
+| public | Cast variants, local texture pairs and six security stills | models, lite, hands, hands-lite, finishes, feeds |
+| assets | Placement records, prop and bed exports | props, furniture, catalogue.json, scene-inventory.json |
+| motion | Input motion and redistribution notice | LICENSE |
+| tools | Model construction, retargeting, exports and staged renders | build.js, editable.js, export-props.js |
+| tests | Node unit tests, browser journeys and six socket peers | app.spec.js, smoke.js |
+| docs, reports, previews | Intent, design, limitations, recorded checks and review images | SPEC.md, REVIEW.md |
+| plugins, mcps | Build plugin and optional local context tools | README.md in each |
+| .agents/skills | Project workflows for rooms, grip, device checks and release | SKILL.md in each workflow |
+| dist | Generated browser client and mirrored public data | index.html |
+
+## Local inspection
+
+A key or pointer press in controls.js supplies a single use intent and a local held flag. The first goes through normal simulation. After the pickup is confirmed, inspection.js reads the current award and drives a copy of the gesture for the local view. runtime.js keeps authoritative state for the HUD, sound and network. In scene.js, only the hand render and the local object lookup receive the extended gesture. grip.js composes the turn with the object-space wrist pose. inserts.js creates the hidden memo or strip once per world pickup. The held clone shares its resources.
+
+## One interaction
+
+The browser collects key or touch intent. Online, useRoom receives snapshots and controls sends inputs every 40 ms through runtime. The server simulates movement, resolves actions and ticks gestures. The HUD reads authoritative inventory. Prediction replays pending movement on a copy. Remote poses interpolate with an 85 ms buffer. The two render passes share the interaction target and timing. Solo runs the same rules locally, with a separate state for the timed chase.
+
+Start at the symptom. A missing prompt belongs in match.js or interactions.js. A wrong target belongs in placement data. A floating hand belongs in grip.js or the rig. A missing room in production calls for a fresh build and a check of the server route.
+
+## Contact and timing
+
+The wrist and elbow targets live in the view camera. contact.js adapts the support fingers in the item's coordinate system. Each frame starts from the role's base pose. The interpolation clock in shared/snapshots.js supplies both boost and stride to the remote mixer. Local hand braking comes from shared/gait.js and never moves the player.
+
+shared/bell.js checks reach and builds a sound mix. shared/match.js records the strike sequence. The client consumes that sequence once for audio and uses the remaining timer to animate the plunger and display the caption. Only the render loop reads the local frame budget in quality.js.
+
+## Fixtures, sound and body animation
+
+- shared/props.js computes panel pose, moving contact points and lever travel. shared/fixtures.js owns reach checks, drawer and pantry timers and one alarm sequence per wind. shared/match.js advances them online and in practice.
+- src/engine/storage.js builds the fitted panels, handles, memo and timer for rooms.js and service.js. The fittings stay attached to the room. Their motion reads shared state.
+- shared/floor.js maps each shoe position to a material. src/engine/noises.js filters nearby sounds and suppresses duplicate cues from repeated snapshots. runtime.js publishes the caption separately.
+- src/engine/viewRig.js fits the two-hand inspection, while tailoring.js and face.js handle body and face motion on third-person characters. The editable exports carry the deformation shapes.
+
+## Player presence
+
+body.js builds a private cropped copy of the actor. The server never receives that geometry. steering.js derives pivot steps from Walk. tools/export-turns.js bakes the two explicit quarter turns. features.js fits the faces and hair before the animation controls are built. tools/pads.js sculpts the close-up hands during node tools/hands.js.
+
+World interactions use shared/traces.js for authoritative events and analytic poses. scatter.js draws them and noises.js consumes each new event once. fieldLamp.js positions the observer's copy of the torch after the remote actor pose. The local HUD and item inspection keep reading the immediate player state.
+
+## Hand fit and light in 0.9.6
+
+- src/engine/handling.js samples wall clearance and defines the approach and release curves. pressure.js sets the lamp mount and supplies the contact shader and its CPU reference. grip.js computes targets for the two views.
+- src/engine/handoff.js moves the awarded world mesh after the other actor has solved its hand pose. hotel.js restores it from the catalogue before each frame. fieldLamp.js solves the other hand, then observerLight.js assigns the eligible shadow maps according to the graphics tier.
+- lighting.js manages practice weather and close-range exposure. motes.js draws a single transparent particle batch in Full. Reference notes and clip links are in docs/REFERENCES.md.
+- tests/pressure.test.js, tests/handling.test.js, tests/observer.test.js and tests/assets.test.js cover the new checks. tools/handling-film.sh assembles both scripted camera studies.
+
+## Observer and service checks in 0.9.7
+
+- shared/stations.js owns control positions, permissions, timing and transitions. shared/props.js supplies moving contact points and the door return. shared/battery.js defines when the torch is available.
+- src/engine/telephone.js, panels.js and storage.js draw the receiver, buttons, generator and wardrobes. ik.js solves the step, spine, free hand and support arm. fieldLamp.js checks the other shoulder and places the torch. noises.js emits each shared service cue once per event.
+- tests/stations.test.js, reach.test.js and field.test.js exercise action timing, contact and light ownership. tools/witness-scene.js supplies repeatable observer samples. The optional renderer callback is used only by the review harness. tests/smoke.js runs six sockets through the real server.
+
+## Encounter flow
+
+The room server and solo practice use shared/match.js. The simulation checks partner eligibility in shared/partner.js, hiding paths in shared/cover.js and floor clearance in shared/spacing.js. The two practice states come from shared/drills.js. The renderer reads shared/snapshots.js for remote presentation, src/engine/grip.js for local hands and src/engine/actors.js for the visible skeleton. Person-to-person reaches follow the target as it moves. The GLBs remain unchanged.
+
+Run npm run test:latency for the delayed six-socket checks. For a reproducible camera sequence use tools/encounter-scene.js with the commands in VISUALS.md. ROADMAP.md lists proposed later map work.
+
+## North wing and navigation
+
+The authoritative geometry in shared/north.js supplies the wall cuts, pillars, bed rectangles, piano, machines and rug bounds. shared/world.js includes it in the hotel. shared/floor.js assigns the step material. The shell in src/engine/lobby.js renders the walls. src/engine/north.js builds the thresholds and fixed furnishings. The floor plan is generated by tools/plan.js, served from public/plan.svg and displayed in src/Plan.jsx. Run npm run plan before building after a layout change. The room test uses tests/itinerary.js for both fixed-step and real socket runs.
+
+## Reception and gallery
+
+shared/foyer.js defines the footprints, opening and switch positions. shared/house.js handles interaction checks, timers and power loss. shared/stations.js advances the hand contact. shared/world.js handles collision and sight, and shared/props.js defines the Security hinge. The same hinge selects the latch end for the rendered door, hand targets and tools/plan.js.
+
+src/engine/house.js builds the fixtures and animates the slats, buttons and lamps. hotel.js and rooms.js place them. lighting.js, shadow.js and noises.js handle the environment. src/views.js lists the practice starts. src/Play.jsx shows the nearby shutter state.
+
+## Guest rooms
+
+shared/guests.js holds room identities, drawer centres and clues. shared/world.js supplies the north bed exits and solid dressers. shared/fixtures.js and shared/props.js own the tray state and grip. shared/cover.js and shared/conceal.js orient the two viewpoints. src/engine/guests.js builds the personal objects, lighting and new cabinets. src/engine/storage.js animates all four trays. Source for review shots lives in tools/guest-scene.js.
+
+## Service wing
+
+shared/north.js defines both passage openings. shared/world.js and shared/floor.js name the zone and select footfalls. shared/serviceWing.js owns the equipment targets and timers. shared/stations.js validates contact and the generator transition. src/engine/serviceWing.js builds the equipment, pipes and lights. scene.js selects the camera. noises.js spatializes the motor samples from sound.js. runtime.js and Play.jsx provide the captions. tools/service-scene.js records the review shots.
+
+## Basement
+
+shared/plant.js holds wall runs, door centres, locker positions and furniture footprints. shared/world.js registers collision and room names. shared/spacing.js and shared/stations.js handle arrival positions. src/engine/plant.js builds the basement extension and advances locker panels. src/engine/lighting.js preserves emergency lamp output. tools/plant-scene.js supplies review views. tests/plant-room.js runs the group route through a local WebSocket server.
+
+## Rooftop and courtyard
+
+shared/sky.js defines exterior collision footprints and opening progress. shared/world.js adds the perimeter. shared/stations.js starts the grilles at radio contact. shared/match.js advances their common clock. src/engine/sky.js builds the mechanical and architectural details. src/engine/hotel.js updates the visible layer. Practice starts live in src/views.js with isolated state in src/engine/runtime.js.
+
+## Hotel review
+
+tools/survey.js samples walkable positions on each floor from one starting point. tests/survey.test.js checks rendered clearances using assets/scene-inventory.json. src/objective.js builds directions from public match state. shared/levels.js defines which floor can show an actor or emit sound. tools/tour-scene.js stages player-height views. tools/layer-probe.js instruments visibility assignments in Lite mode.
+
+## Startup
+
+src/engine/scene.js prepares local hands and the occupied remote cast. src/engine/runtime.js draws a hidden frame, acknowledges the round and waits to start input. src/Play.jsx displays the current phase. server/assembly.js owns the ready set and countdown. server/transfers.js shares compressed responses by built filename for the life of the process. tools/start-review.js and tools/room-review.js capture production startup from a browser.
+
+## Performance reports
+
+The profiler is optional. src/engine/runtime.js samples visible animation frames, src/useRoom.js reports socket acknowledgements, src/engine/profile.js holds fixed millisecond histograms and at most 100 outstanding inputs. src/main.jsx keeps the latest report in React state. src/Report.jsx exports a local JSON blob. The exported values omit URLs, room codes, seat identifiers and resume tokens. server/rotation.js separates gameplay slots from socket order. tests/stress.js starts a separate server process and drives local clients.

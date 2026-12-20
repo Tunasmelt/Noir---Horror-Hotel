@@ -1,0 +1,8 @@
+
+added 95 packages in 1s
+
+> test
+> node verify.js
+
+Scene inventory 5620 meshes
+MCP stdio verified 37 placements, 14 props, clear approach and solid desk

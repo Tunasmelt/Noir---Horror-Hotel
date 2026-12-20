@@ -1,0 +1,16 @@
+export const names = {
+  case: "Valise",
+  bell: "Desk bell",
+  telephone: "Rotary telephone",
+  key: "Room key",
+  clock: "Mantel clock",
+  books: "Guest ledgers",
+  bottle: "Pantry bottle",
+  cup: "Porcelain cup",
+  recorder: "Tape recorder",
+  cloche: "Service cloche",
+  gauge: "Pressure gauge",
+  crate: "Utility chest",
+  urn: "Courtyard urn",
+  cell: "Torch battery",
+};

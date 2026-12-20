@@ -1,0 +1,395 @@
+import { crawlView } from "./crawl.js";
+import { assistView, assistPoints, incomingGrip } from "./firstAssist.js";
+import { vaultView, vaultHands } from "./firstVault.js";
+import { closeLight } from "./closeLight.js";
+import { gpuTimer } from "./gpuTimer.js";
+import { actorBounds } from "./actorBounds.js";
+import { sameLevel } from "../../shared/levels.js";
+import { coverPose } from "../../shared/cover.js";
+import { collapse } from "../../shared/partner.js";
+import { handoff } from "./handoff.js";
+import { observerLight } from "./observerLight.js";
+import { handling } from "./handling.js";
+import { fieldLamp } from "./fieldLamp.js";
+import { localBody } from "./body.js";
+import { setContact } from "./grip.js";
+import { rehearsal } from "./rehearsal.js";
+import { aimPoint } from "../../shared/props.js";
+import { liteMode, frameBudget } from "./quality.js";
+import { attention } from "./face.js";
+import { footShadows } from "./shadow.js";
+import { flashlight } from "./flashlight.js";
+import { disposeScene } from "./dispose.js";
+import { floorBrace, searchContact, searchView } from "./firstCover.js";
+import { conceal } from "../../shared/conceal.js";
+import { arc, vaultPose } from "../../shared/vault.js";
+import { lean } from "../../shared/lean.js";
+import { gait } from "../../shared/gait.js";
+import { hands } from "./hands.js";
+import { actor } from "./actors.js";
+import * as T from "three";
+import { hotel } from "./hotel.js";
+export function createScene(
+  canvas,
+  online,
+  fail,
+  inspect,
+  record = false,
+  fixed = false,
+) {
+  let disposed = false,
+    tilt = 0;
+  const lite = liteMode();
+  const tuck = handling(),
+    aim = flashlight(),
+    step = gait(),
+    shelter = conceal(),
+    search = searchView(),
+    helping = assistView(),
+    crawlingHands = crawlView(),
+    reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(75, 1, 0.05, 55),
+    renderer = new T.WebGLRenderer({ canvas, antialias: !lite });
+
+  // Count shadow, hotel and view-model passes as one submitted frame.
+  if (record) renderer.info.autoReset = false;
+  let gpu = record ? gpuTimer(renderer.getContext()) : null;
+  const budget = frameBudget(lite);
+  const diagnostics =
+    record || new URLSearchParams(location.search).get("stats") === "1";
+  function resize() {
+    if (lite)
+      renderer.setPixelRatio(
+        Math.min(1, 1000 / Math.max(innerWidth, innerHeight)) * budget.scale,
+      );
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  const resetSize = () => {
+    budget.reset();
+    resize();
+  };
+  if (!fixed) window.addEventListener("resize", resetSize);
+  document.addEventListener("visibilitychange", budget.reset);
+  const update = hotel(scene, camera, renderer, lite);
+  const drawHands = hands(renderer, fail, lite);
+  const localRig = localBody(scene, lite, fail);
+  const cast = new Map();
+  // Only tighten shadow passes. Leave camera silhouettes unchanged.
+  const lightVolumes = new WeakSet();
+  function trackShadow(light) {
+    if (light.castShadow && light.shadow)
+      lightVolumes.add(light.shadow.getFrustum());
+  }
+  scene.traverse(trackShadow);
+
+  scene.onBeforeRender = () => {
+    for (const a of cast.values()) if (a.scene.visible) a.bounds();
+  };
+  const carry = handoff();
+  let spill;
+  const pending = new Map();
+  function requestActor(role) {
+    if (pending.has(role)) return pending.get(role);
+    const task = actor(role)
+      .then((a) => {
+        if (disposed) return disposeScene(a.scene);
+        a.scene.visible = false;
+        closeLight(a.scene);
+        a.showLamp = fieldLamp(a.scene);
+        a.bounds = actorBounds(a.scene, lightVolumes);
+        a.feet = footShadows(a.scene);
+        a.shadow = a.feet.group;
+        a.shadow.visible = false;
+        scene.add(a.scene, a.shadow);
+        cast.set(role, a);
+        return true;
+      })
+      .catch((err) => {
+        if (!disposed) fail(err);
+      });
+    pending.set(role, task);
+    return task;
+  }
+  async function prepare(s, p) {
+    const jobs = [drawHands.ready(p.appearance || p.role)];
+    if (online)
+      for (const other of s.players)
+        if (other.id !== p.id) jobs.push(requestActor(other.role));
+    const ready = await Promise.all(jobs);
+    if (disposed || !ready.every(Boolean)) return false;
+    budget.reset();
+    last = performance.now();
+    return true;
+  }
+  let rehearsalTime = 0,
+    last = performance.now();
+  function render(s, p, yaw, pitch, item, measure = false) {
+    if ((online || s.drill) && !spill) {
+      spill = observerLight(
+        scene,
+        lite ? 1 : Math.max(1, s.players.length - 1),
+        lite,
+      );
+      scene.traverse(trackShadow);
+    }
+    const t = performance.now(),
+      dt = Math.min(0.1, (t - last) / 1000);
+    if (
+      !fixed &&
+      (lite || diagnostics) &&
+      !document.hidden &&
+      budget.sample(t - last)
+    )
+      resize();
+    last = t;
+    const pose = step(p, dt, reduced.matches);
+    const jump = vaultPose(p, reduced.matches);
+    pose.arc = jump.lift;
+    pose.brace = jump.brace;
+    pose.land = reduced.matches ? 0 : jump.land;
+    const fov = 75 + pose.run * 4;
+    if (Math.abs(camera.fov - fov) > 0.005) {
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
+    }
+    const crossing = vaultView(p, jump, pitch, reduced.matches);
+    pose.height += crossing.rise;
+    const downed = reduced.matches ? Number(!!p.caught) : collapse(p);
+    pose.height += (0.91 - pose.height) * downed;
+    camera.position.set(p?.x ?? 0, pose.height, p?.z ?? 8);
+    tilt +=
+      ((p?.lean || 0) - tilt) * (reduced.matches ? 1 : 1 - Math.exp(-dt * 15));
+    const offset = lean(s, p, yaw, tilt);
+    camera.position.x += offset.x;
+    camera.position.z += offset.z;
+    pose.roll += offset.roll;
+    camera.rotation.set(crossing.pitch, yaw, pose.roll, "YXZ");
+    if (p?.camera === "linen") {
+      camera.position.set(15.5, 2.47, -10.55);
+      camera.rotation.set(-0.28, 0.045, 0, "YXZ");
+    } else if (p?.camera) {
+      camera.position.set(2.47, 2.86, 9.24);
+      camera.rotation.set(-0.267, 0.235, 0);
+    }
+    const cover = shelter(p, yaw, pitch, dt, reduced.matches);
+    document.body.style.setProperty("--shade", cover?.mix || 0);
+    document.body.classList.toggle("slats", !!cover && !cover.bed);
+    document.body.classList.toggle("under", !!cover && cover.bed);
+    pose.cover = cover?.mix || 0;
+    if (cover) {
+      camera.position.x += (cover.x - camera.position.x) * cover.slide;
+      camera.position.z += (cover.z - camera.position.z) * cover.slide;
+      camera.position.y += (cover.height - camera.position.y) * cover.lower;
+      camera.rotation.set(cover.pitch, cover.yaw, 0, "YXZ");
+    }
+    const peek = search(p, dt, reduced.matches);
+    pose.search = peek;
+    if (peek) {
+      camera.position.y += (0.202 - camera.position.y) * peek;
+      camera.rotation.x += (-0.065 - camera.rotation.x) * peek;
+    }
+    pose.help = helping(p, dt, reduced.matches);
+    camera.position.y -= pose.help.drop;
+    camera.rotation.x += pose.help.pitch;
+    pose.light = aim(p, yaw, pitch, dt, pose, reduced.matches);
+    if (!reduced.matches) pose.light.power *= 1 - pose.help.returning;
+    pose.reduced = reduced.matches;
+    pose.tuck = tuck(s, p, yaw, pitch, dt, reduced.matches);
+    pose.light.power *= 1 - 0.89 * pose.tuck;
+    pose.light.y -= 0.068 * pose.tuck;
+    const down = p.camera ? 0 : T.MathUtils.smoothstep(-pitch, 0.56, 1.34);
+    // Cap the hotspot as the beam hits nearby worktops, then the floor.
+    const worktop = T.MathUtils.smoothstep(-pitch, 0.23, 0.68);
+    pose.light.power *= (1 - 0.45 * worktop) * (1 - 0.933 * down);
+    pose.light.floorAim = 0.365 * down;
+    if (p?.gesture?.station) pose.light.power *= 0.36;
+    if (p?.gesture?.door != null || p?.gesture?.bell) pose.light.power *= 0.45;
+    const lift = p.gesture?.station?.startsWith("lift");
+    const u = lift ? 0.78 - p.gesture.remaining : 0;
+    const dim =
+      lift && !reduced.matches
+        ? T.MathUtils.smoothstep(u, 0.41, 0.54) *
+          (1 - T.MathUtils.smoothstep(u, 0.59, 0.78))
+        : 0;
+    canvas.style.filter = p.camera
+      ? "grayscale(.84) sepia(.21) hue-rotate(91deg) contrast(1.1)"
+      : dim
+        ? "brightness(" + (1 - dim) + ")"
+        : "";
+    const local = item ? { ...p, gesture: item.gesture } : p;
+    pose.inspection = item;
+    const { object, clues, pickups } = update(s, local, t / 1000, pose.light);
+    const others =
+      s?.players.filter(
+        (q) =>
+          q !== p && sameLevel(q, p) && !q.out && (q.hidden == null || q.cover),
+      ) || [];
+    if (!online && p.preview) {
+      requestActor("Silencer");
+      if (cast.has("Silencer")) rehearsalTime += dt;
+      others.push(rehearsal(rehearsalTime, reduced.matches));
+    } else rehearsalTime = 0;
+    // Multiplayer only requests the occupied remote roles.
+    if (online || s.trial || s.drill)
+      for (const q of s.players) if (q.id !== p.id) requestActor(q.role);
+    // Pose partners first, even if the assisting model loaded first.
+    const assisting = others
+      .filter((q) => q.gesture?.partner != null)
+      .map((q) => q.role);
+    const ordered = assisting.length
+      ? [...cast].sort(
+          ([a], [b]) =>
+            Number(assisting.includes(a)) - Number(assisting.includes(b)),
+        )
+      : cast;
+    for (const [role, a] of ordered) {
+      const q = others.find((o) => o.role === role);
+      a.scene.visible = !!q;
+      a.shadow.visible = !!q && !q.vault;
+      if (!q) {
+        a.litLamp = undefined;
+        continue;
+      }
+
+      const sheltering = coverPose(q);
+      const mode = sheltering
+        ? "Idle"
+        : q.caught
+          ? "Captured"
+          : q.motion || "Idle";
+      a.scene.position.set(
+        sheltering?.x ?? q.x,
+        1.29 * arc(q),
+        sheltering?.z ?? q.z,
+      );
+      a.scene.rotation.z = lean(s, q, q.yaw, q.lean).roll;
+      const bodyTurn = a.steer(q, dt, reduced.matches);
+      a.scene.rotation.y = sheltering
+        ? sheltering.yaw + Math.PI
+        : bodyTurn.angle;
+      const partner =
+        q.gesture?.partner == null
+          ? null
+          : others.find(
+              (b) =>
+                b.id === q.gesture.partner &&
+                !b.cover &&
+                b.gesture?.partner == null,
+            );
+      const point =
+        q.gesture?.partner === p.id && !p.cover
+          ? incomingGrip(p, q, camera.position.y)
+          : (partner && cast.get(partner.role)?.grip(q)) || aimPoint(s, q);
+      const acting = point
+        ? {
+            ...q,
+            gesture: { ...q.gesture, anchor: q.gesture.target, target: point },
+          }
+        : q;
+      a.play(
+        mode,
+        dt,
+        { ...acting, bodyTurn: sheltering ? null : bodyTurn, sheltering },
+        attention(s, q),
+        reduced.matches,
+      );
+      a.litLamp = a.showLamp(acting, dt, reduced.matches, s);
+      if (q.gesture?.collected && !reduced.matches) {
+        const g = q.gesture;
+        carry(
+          g.cell
+            ? pickups.find(([entry]) => entry.id === g.cell)?.[1]
+            : clues[g.record],
+          q,
+          a.scene,
+          !!g.cell,
+        );
+      }
+      a.feet.refresh(!q.vault && !(sheltering?.mix > 0.42));
+    }
+    spill?.(s, p, cast, p.camera ? camera.position : p, camera);
+    localRig.update(p, yaw, pitch, pose, dt);
+    if (record) renderer.info.reset();
+    const sample = measure && gpu?.begin?.();
+    try {
+      renderer.render(scene, camera);
+    } finally {
+      if (sample) gpu.endWorld();
+    }
+    inspect?.(scene, cast, camera);
+    pose.vaultHands =
+      vaultHands(local, camera) ||
+      floorBrace(local, camera, reduced.matches) ||
+      crawlingHands(local, camera, dt, reduced.matches);
+    if (local.gesture?.partner != null) {
+      const other = others.find(
+        (q) => q.id === local.gesture.partner && !q.cover,
+      );
+      if (other)
+        pose.assist = assistPoints(camera, cast.get(other.role)?.grip(local));
+    }
+    setContact(
+      local,
+      pose,
+      camera,
+      searchContact(local, aimPoint(s, local)),
+      object,
+      s,
+    );
+    if (sample) gpu.beginHands();
+    try {
+      drawHands(local, t / 1000, dt, s?.dark > 0, pose);
+    } finally {
+      if (sample) gpu.endHands();
+    }
+  }
+  return {
+    render,
+    prepare,
+    get gpu() {
+      return gpu;
+    },
+    get width() {
+      return canvas.width;
+    },
+    get height() {
+      return canvas.height;
+    },
+    resetGpu() {
+      if (record) {
+        gpu?.dispose?.();
+        gpu = gpuTimer(renderer.getContext());
+      }
+    },
+    workload: record ? renderer.info.render : undefined,
+    stats() {
+      if (!diagnostics) return;
+      const values = budget.stats;
+      return (
+        (values
+          ? values.fps + " fps · p90 " + values.p90 + " ms"
+          : "Measuring") +
+        " · " +
+        canvas.width +
+        "×" +
+        canvas.height
+      );
+    },
+    dispose() {
+      disposed = true;
+      window.removeEventListener("resize", resetSize);
+      document.removeEventListener("visibilitychange", budget.reset);
+      document.body.classList.remove("under", "slats");
+      document.body.style.removeProperty("--shade");
+      localRig.dispose();
+      disposeScene(scene);
+      drawHands.dispose();
+      gpu?.dispose?.();
+      renderer.dispose();
+    },
+  };
+}

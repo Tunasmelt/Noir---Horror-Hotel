@@ -1,0 +1,14 @@
+
+> noir-hollow-hotel@0.16.19 test:browser
+> playwright test -g injured crawl|isolated capture|look down in Lite|reject a missing room|chase trial, capture
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/app.spec.js:132:3 › touchscreen › reject a missing room, practice with touch controls and return (19.0s)
+  ✓  2 tests/app.spec.js:211:1 › chase trial, capture, retry and vault practice (14.4s)
+  ✓  3 tests/app.spec.js:439:1 › look down in Lite, crouch, switch the body and return to reception (6.2s)
+  ✓  4 tests/app.spec.js:501:1 › isolated capture and rescue practice, retry and return (13.5s)
+  ✓  5 tests/app.spec.js:734:1 › injured crawl stows the lamp and restores the selected switch state (7.4s)
+
+  5 passed (1.0m)

@@ -1,0 +1,56 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { profile } from "../src/engine/profile.js";
+test("profile excludes interruptions, retains stalls and bounds per-area metrics", () => {
+  const p = profile();
+  for (const t of [0, 16, 32, 82]) p.frame(t, "Reception", 400, 800);
+  p.interrupt();
+  p.frame(10000, "Kitchen", 400, 800);
+  p.frame(12000, "Kitchen", 400, 800);
+  p.frame(12012, "Kitchen", 800, 400);
+  const r = p.read();
+  assert.equal(r.frames.samples, 5);
+  assert.equal(r.frames.maxMs, 2000);
+  assert.equal(r.areas.Reception.p90Ms, 50);
+  assert.equal(r.areas.Kitchen.samples, 2);
+  assert.equal(r.frames.over50, 1);
+  assert.equal(r.minPixels, 320000);
+  assert.equal(r.frames.fps, 2.4);
+});
+test("network profile drops stale sequences and never includes player or lobby data", () => {
+  const p = profile();
+  p.send(2, 10);
+  p.send(3, 20);
+  p.ack(3, 52);
+  p.ack(2, 76);
+  p.ack(3, 84);
+  p.send(4, 100);
+  p.interrupt();
+  p.ack(4, 110);
+  const r = p.read();
+  assert.equal(r.inputAck.samples, 1);
+  assert.equal(r.inputAck.p90Ms, 32);
+  assert.ok(!JSON.stringify(r).includes("token"));
+});
+test("workload snapshots stay local to each frame, time band and area", () => {
+  const meter = profile(),
+    work = { calls: 100, triangles: 450 };
+  meter.frame(0, "Kitchen", 640, 400, work);
+  meter.frame(16, "Kitchen", 640, 400, work);
+  work.calls = 200;
+  work.triangles = 350;
+  meter.frame(300001, "Kitchen", 640, 400, work);
+  meter.interrupt();
+  meter.frame(500000, "Roof", 640, 400, work);
+  work.calls = 300;
+  meter.frame(500025, "Roof", 640, 400, work);
+  work.calls = 0;
+  const r = meter.read();
+  assert.equal(r.frames.work.samples, 3);
+  assert.equal(r.frames.work.peakTriangles, 450);
+  assert.equal(r.frames.work.meanCalls, 200);
+  assert.equal(r.areas.Kitchen.work.meanTriangles, 400);
+  assert.equal(r.activeMinutes["0-5"].work.meanCalls, 150);
+  assert.equal(r.activeMinutes["5-10"].work.meanCalls, 300);
+  assert.equal(r.activeMinutes["10+"].work, undefined);
+});

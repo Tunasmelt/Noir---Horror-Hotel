@@ -1,0 +1,15 @@
+body.watch:after {
+  background: repeating-linear-gradient(transparent 0 3px, #001f2177 4px);
+}
+body.slats:after {
+  opacity: var(--shade);
+  background: radial-gradient(
+    ellipse at center,
+    transparent 34%,
+    rgba(11, 6, 4, 0.71) 94%
+  );
+}
+body.under:after {
+  opacity: var(--shade);
+  background: linear-gradient(#060403 16%, transparent 34% 64%, #060403 82%);
+}

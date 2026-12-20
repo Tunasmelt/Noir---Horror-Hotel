@@ -1,0 +1,216 @@
+import { Report } from "./Report.jsx";
+import { Plan } from "./Plan.jsx";
+import { liteMode, setLite } from "./engine/quality.js";
+import { useCallback, lazy, Suspense, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { useRoom } from "./useRoom.js";
+import "./styles.css";
+import "./effects.css";
+const Benchmark = lazy(() => import("./Benchmark.jsx"));
+const Objects = lazy(() => import("./Objects.jsx"));
+const Play = lazy(() => import("./Play.jsx")),
+  Gallery = lazy(() => import("./Gallery.jsx"));
+const generate = () =>
+  Array.from(
+    crypto.getRandomValues(new Uint8Array(6)),
+    (x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32],
+  ).join("");
+function App() {
+  const { room, error, join, leave, start, session } = useRoom();
+  const [record, setRecord] = useState(false),
+    [report, setReport] = useState(null);
+  const [screen, setScreen] = useState("home");
+  const [code, setCode] = useState(() =>
+    location.hash
+      .slice(1)
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 6),
+  );
+  const [copy, setCopy] = useState("");
+  function back() {
+    if (room) leave();
+    setCopy("");
+    setScreen("home");
+  }
+  const finishTest = useCallback((result) => {
+    setReport(result);
+    setScreen("home");
+  }, []);
+  if (screen === "benchmark")
+    return (
+      <Suspense fallback={<p className="message">Loading the gallery…</p>}>
+        <Benchmark leave={back} finish={finishTest} />
+      </Suspense>
+    );
+  if (screen === "plan") return <Plan back={back} />;
+  if (screen !== "home" || room?.playing)
+    return (
+      <Suspense fallback={<p className="message">Loading the hotel…</p>}>
+        {screen === "objects" ? (
+          <Objects leave={back} />
+        ) : screen === "gallery" ? (
+          <Gallery leave={back} />
+        ) : (
+          <>
+            <Play
+              session={session}
+              leave={back}
+              saveReport={record ? setReport : null}
+            />
+            {(room?.disconnected || room?.paused) && (
+              <div role="status" className="message pause">
+                {room.disconnected
+                  ? "Reconnecting to hotel…"
+                  : "Round paused · Waiting for a player"}
+              </div>
+            )}
+          </>
+        )}
+      </Suspense>
+    );
+  async function invite() {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      setCopy("Invite link copied");
+    } catch {
+      setCopy("Share this address or the room code above.");
+    }
+  }
+  return (
+    <main className="lobby">
+      <header>
+        <span className="mark">◇</span> THE HOLLOW HOTEL
+      </header>
+      <section>
+        <h1>NOIR</h1>
+        {room ? (
+          <div className="waiting">
+            <small>
+              {room.connecting ? "Connecting…" : room.end || "Private room"}
+            </small>
+            <h2>{room.code}</h2>
+            {!room.connecting && (
+              <>
+                <p role="status">
+                  {room.count}/6 players ·{" "}
+                  {room.count < 2
+                    ? "Waiting for a friend"
+                    : room.host
+                      ? "Ready to start"
+                      : "Waiting for host"}
+                </p>
+                {room.host && (
+                  <button
+                    className="gold"
+                    disabled={room.count < 2}
+                    onClick={start}
+                  >
+                    Start round
+                  </button>
+                )}
+                <button onClick={invite}>Copy invite link</button>
+                {copy && <p role="status">{copy}</p>}
+              </>
+            )}
+            <button className="text" onClick={back}>
+              Leave room
+            </button>
+          </div>
+        ) : (
+          <>
+            <p className="tag">
+              One Silencer. Three missing files.
+              <br />
+              Get the evidence out before time runs out.
+            </p>
+            <button className="gold" onClick={() => join(generate(), true)}>
+              Create private room <span>2–6 players</span>
+            </button>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (code.length === 6) join(code);
+              }}
+            >
+              <input
+                aria-label="Room code"
+                autoCapitalize="characters"
+                autoComplete="off"
+                spellCheck="false"
+                value={code}
+                onChange={(e) =>
+                  setCode(
+                    e.target.value
+                      .toUpperCase()
+                      .replace(/[^A-Z0-9]/g, "")
+                      .slice(0, 6),
+                  )
+                }
+                placeholder="ROOM CODE"
+              />
+              <button disabled={code.length !== 6}>Join room</button>
+            </form>
+            {error && <p role="alert">{error}</p>}
+            <div className="extras">
+              <button onClick={() => setScreen("practice")}>
+                Solo practice
+              </button>
+              <button onClick={() => setScreen("gallery")}>View cast</button>
+              <button onClick={() => setScreen("objects")}>Objects</button>
+            </div>
+            <div className="planTools">
+              <label className="graphics">
+                Graphics{" "}
+                <select
+                  aria-label="Graphics"
+                  defaultValue={liteMode() ? "lite" : "full"}
+                  onChange={(e) => setLite(e.target.value === "lite")}
+                >
+                  <option value="lite">Lite</option>
+                  <option value="full">Full</option>
+                </select>
+              </label>
+              <button className="planLink" onClick={() => setScreen("plan")}>
+                Floor plan
+              </button>
+            </div>
+          </>
+        )}
+        <label className="recordRun">
+          <input
+            type="checkbox"
+            checked={record}
+            onChange={(e) => setRecord(e.target.checked)}
+          />
+          Record local performance
+        </label>
+        {record && !room && (
+          <button className="openReport" onClick={() => setScreen("benchmark")}>
+            Run 60-second gallery test
+          </button>
+        )}
+        <Report report={report} />
+      </section>
+      <details>
+        <summary>How to play</summary>
+        <p>
+          Investigators gather three gold files, take the right lift at
+          reception to the rooftop radio and transmit. Escape through the
+          courtyard. The Silencer wins by stopping the majority from escaping
+          within 15 minutes.
+        </p>
+        <p>
+          WASD move · Shift sprint · C crouch · Q/R lean · E use · Space vault ·
+          F light · Esc release mouse
+        </p>
+        <p>
+          Face a turquoise battery and use it to refill your flashlight. Drag to
+          look around. In multiplayer, click for mouse look. Enable reduced
+          motion on your device to disable brief lighting flashes.
+        </p>
+      </details>
+    </main>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
