@@ -1,13 +1,11 @@
-# NOIR 0.16.19 · Movement after rescue
+# NOIR 0.16.20 · Sprint and recovery
 
-[Comparison still](../previews/Injury-v01619.jpg) · [Video](../previews/Injury-v01619.mp4) · [Previous review](REVIEW-v01618.md)
+[Hand rig study](../previews/Sprint-v01620.mp4) · [Previous review](REVIEW-v01619.md)
 
-During the 20-second injury period, hold C or Low to go prone. Move to crawl at 0.82 m/s. The first-person arms now alternate with distance travelled. Stopping settles both hands on the floor. Reduced motion keeps the hands steady. The lamp stays stowed until the player rises. The switch setting survives the transition.
+In Solo practice switch on the flashlight with F. Hold Shift and W through a clear stretch. Turn to avoid obstacles. When the stamina meter empties, release movement and watch the light settle. Repeat with reduced motion enabled. Compare stopping early with running to exhaustion.
 
-For a teammate, the wrists follow alternating targets and the knees bend under the body. The head resumes following flashlight aim once the prone blend falls below 10%. The earlier exact-zero check could suppress this indefinitely. The included comparison was recorded before the final gaze correction.
+The arm cycle follows distance travelled. The flashlight hand moves less than the free hand. The wrist and beam use the same additional aiming offsets. Stamina loss increases breathing amplitude and rate, with a slower return to rest after the 30% sprint threshold. Vault, cover, capture, injury and object handling take priority. Reduced motion suppresses this layer. Server movement, stamina, battery rules, audio and camera settings are unchanged.
 
-## Reproduction and limits
+The clip is a software rendering of the Detective Lite hands and flashlight against a simplified beam background. It uses 220 simulated frames at 20 Hz. It does not show gameplay or measure browser frame rate.
 
-Run npm ci, npm test and npm run build. Use npm run test:browser with Playwright Chromium installed. For a scripted replay, start npm run dev and run SAMPLE=1 node tools/injury.js in another terminal. Set FRAMES to a fresh folder and use QUALITY=full, PORTRAIT=1 or REDUCED=1 for other views.
-
-The pose test checks 9,600 joint heights across five investigator rigs, two quality tiers, two sides and 60 time steps. The lowest joint was 11.5 mm above the floor. These samples do not measure skin penetration, exact fingertip contact or slipping during turns. See reports/v01619 for the release checks. Real-device performance and human multiplayer sessions remain unverified.
+The build and 290 unit tests passed using the installed dependencies from 0.16.19. Tests include arm response at 30, 60 and 120 Hz, interruption, reduced motion, exhaustion and player changes. Six local clients synchronized, simulated latency passed through 240 ms round trip, and 44 simulated clients passed across eight rooms. See reports/v01620. Chromium was unavailable and WebKit could not start a display. Browser rendering, grip clipping, real-device comfort and human play remain unverified.

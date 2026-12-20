@@ -1,0 +1,8 @@
+
+> noir-hollow-hotel@0.16.20 test:latency
+> node tests/latency.js
+
+PASS | injected RTT 0 ms | per-leg jitter 0 ms | all seats prepared | six-seat torch consensus 37 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 80 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 141 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 160 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 209 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 240 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 268 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow

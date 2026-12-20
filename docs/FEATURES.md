@@ -2,6 +2,7 @@
 
 | Feature | Owner | Verification |
 | --- | --- | --- |
+| Sprint and recovery | exertion.js, hands.js, scene.js, flashlight.js | exertion.test.js |
 | Injured crawl and recovery | injury.js, crawl.js, actors.js, flashlight.js | injuryView.test.js, app.spec.js, tools/injury.js |
 | First-person capture and rescue | firstAssist.js, assist.js, scene.js, hands.js, viewRig.js, flashlight.js | firstAssist.test.js, partner.test.js, tools/first-assist.js |
 | First-person hiding and searching | firstCover.js, conceal.js, scene.js, body.js, hands.js, flashlight.js | firstCover.test.js, tools/first-cover.js |

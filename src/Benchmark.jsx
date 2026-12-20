@@ -29,7 +29,7 @@ export default function Benchmark({ leave, finish }) {
             finish({
               ...run.report(),
               quality,
-              version: "0.16.19",
+              version: "0.16.20",
               preparedMs,
               width: world.width,
               height: world.height,

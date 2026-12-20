@@ -1,3 +1,4 @@
+import { armEffort } from "./exertion.js";
 import { assistFrame } from "./firstAssist.js";
 import { braceHands } from "./firstVault.js";
 import { reachArc } from "./handling.js";
@@ -263,6 +264,7 @@ export function hands(renderer, fail = console.error, lite = false) {
     right.rotation.z += 0.18 * tuck + 0.052 * sway;
     left.rotation.z -= 0.091 * sway;
     left.position.x += 0.022 * sway;
+    armEffort(left, right, pose);
     const frame = pose.assist
       ? assistFrame(p, pose.assist, poseHand.assist, camera.aspect)
       : p.cover && !p.cover.entering

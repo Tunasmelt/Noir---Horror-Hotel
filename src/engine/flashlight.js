@@ -43,11 +43,14 @@ export function flashlight() {
       on,
       press,
       raised,
-      x: lag + pose.sway * 0.012,
+      x: lag + pose.sway * 0.012 + 0.009 * (pose.pump || 0),
       y:
         -vertical -
         0.064 * (pose.brake || 0) +
-        pose.bob * 0.008 -
+        pose.bob * 0.008 +
+        0.015 * (pose.breath || 0) -
+        0.022 * (pose.fatigue || 0) -
+        0.012 * (pose.pump || 0) -
         press * 0.023,
       power: on
         ? (15 + 34 * raised) *

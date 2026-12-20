@@ -1,8 +1,8 @@
 # NOIR · The Hollow Hotel
 
-**0.16.19 · React 19, Vite, Three.js and Node.js**
+**0.16.20 · React 19, Vite, Three.js and Node.js**
 
-![Crawling after rescue](previews/Injury-v01619.jpg)
+![Sprint hand rig study](previews/Sprint-v01620.jpg)
 
 ## Start here
 
@@ -18,11 +18,15 @@ Open http://localhost:3000. The same Node process serves the React client and th
 - **Battery practice** starts at 12% with a fresh pack. Face it and press E or Use. A pack restores 60 points, up to 100. F toggles the lamp. A full charge lasts three minutes of continuous use. Keep an eye on the percentage when the beam dims.
 - **Chase trial** adds breathing, footsteps, proximity pulse and an original synthesized score. The pursuer responds to sight and sound, remembers a lost target briefly and can route around the desk. Try walking first, then retry at a sprint.
 
+## Playtest 0.16.20 · Sprint and recovery
+
+Switch on the flashlight with F, hold Shift and W, then stop when winded. Watch the free arm and flashlight settle as stamina returns. [Rig study](previews/Sprint-v01620.mp4) · [Verification](docs/REVIEW.md)
+
 ## Playtest 0.16.19 · Movement after rescue
 
 In Solo practice, press F to switch on the light and select Injury. Hold C and move forward with W. Look down to see both hands support your weight. Stop while holding C, then release C. The light returns if it was on before the crawl. Repeat with the light off. In a private room, try this during the 20 seconds after a rescue.
 
-[Compare the two views](previews/Injury-v01619.mp4) · [Review and test details](docs/REVIEW.md)
+[Compare the two views](previews/Injury-v01619.mp4) · [Review and test details](docs/REVIEW-v01619.md)
 
 ## Project references
 

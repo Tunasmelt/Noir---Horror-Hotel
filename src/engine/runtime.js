@@ -404,7 +404,7 @@ export function run(
         if (report.frames.samples)
           saveReport({
             ...report,
-            version: "0.16.19",
+            version: "0.16.20",
             gpu: world.gpu.read(),
             round: online ? outcome(session.data.s || s) : undefined,
             quality,

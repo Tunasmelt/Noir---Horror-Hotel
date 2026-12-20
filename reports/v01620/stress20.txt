@@ -1,0 +1,32 @@
+
+> noir-hollow-hotel@0.16.20 test:stress
+> node tests/stress.js
+
+{
+  "rooms": 8,
+  "clients": 44,
+  "seconds": 17.98,
+  "inputs": 19553,
+  "packets": 19733,
+  "bytes": 57689375,
+  "isolation": true,
+  "valid": true,
+  "rejoined": true,
+  "allMoved": true,
+  "lastInputsAcknowledged": true,
+  "unaffectedRoomHz": 24.97,
+  "snapshotGapMs": {
+    "samples": 19592,
+    "p50": 40.1,
+    "p95": 41.4,
+    "p99": 42.7,
+    "max": 48.1
+  },
+  "inputToAckMs": {
+    "samples": 18700,
+    "p50": 8.8,
+    "p95": 42.2,
+    "p99": 43.2,
+    "max": 46.3
+  }
+}

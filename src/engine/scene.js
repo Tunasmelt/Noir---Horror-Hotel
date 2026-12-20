@@ -1,3 +1,4 @@
+import { exertion } from "./exertion.js";
 import { crawlView } from "./crawl.js";
 import { assistView, assistPoints, incomingGrip } from "./firstAssist.js";
 import { vaultView, vaultHands } from "./firstVault.js";
@@ -43,6 +44,7 @@ export function createScene(
   const tuck = handling(),
     aim = flashlight(),
     step = gait(),
+    exert = exertion(),
     shelter = conceal(),
     search = searchView(),
     helping = assistView(),
@@ -147,6 +149,7 @@ export function createScene(
       resize();
     last = t;
     const pose = step(p, dt, reduced.matches);
+    exert(p, pose, dt, reduced.matches, item?.active || item?.mix > 0);
     const jump = vaultPose(p, reduced.matches);
     pose.arc = jump.lift;
     pose.brace = jump.brace;
