@@ -33,9 +33,9 @@ var __commonJS = (cb, mod) => function __require2() {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -176,8 +176,8 @@ var require_common = __commonJS({
       createDebug.enabled = enabled;
       createDebug.humanize = require_ms();
       createDebug.destroy = destroy;
-      Object.keys(env).forEach((key) => {
-        createDebug[key] = env[key];
+      Object.keys(env).forEach((key2) => {
+        createDebug[key2] = env[key2];
       });
       createDebug.names = [];
       createDebug.skips = [];
@@ -612,13 +612,13 @@ var require_node = __commonJS({
       }
     } catch (error) {
     }
-    exports.inspectOpts = Object.keys(process.env).filter((key) => {
-      return /^debug_/i.test(key);
-    }).reduce((obj, key) => {
-      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+    exports.inspectOpts = Object.keys(process.env).filter((key2) => {
+      return /^debug_/i.test(key2);
+    }).reduce((obj, key2) => {
+      const prop = key2.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
         return k.toUpperCase();
       });
-      let val = process.env[key];
+      let val = process.env[key2];
       if (/^(yes|on|true|enabled)$/i.test(val)) {
         val = true;
       } else if (/^(no|off|false|disabled)$/i.test(val)) {
@@ -817,11 +817,11 @@ var require_depd = __commonJS({
           break;
         }
       }
-      var key = caller ? depSite.join(":") + "__" + caller.join(":") : void 0;
-      if (key !== void 0 && key in this._warned) {
+      var key2 = caller ? depSite.join(":") + "__" + caller.join(":") : void 0;
+      if (key2 !== void 0 && key2 in this._warned) {
         return;
       }
-      this._warned[key] = true;
+      this._warned[key2] = true;
       var msg = message2;
       if (!msg) {
         msg = callSite === depSite || !callSite.name ? defaultMessage(depSite) : defaultMessage(callSite);
@@ -1275,9 +1275,9 @@ var require_http_errors = __commonJS({
         err.expose = status < 500;
         err.status = err.statusCode = status;
       }
-      for (var key in props) {
-        if (key !== "status" && key !== "statusCode") {
-          err[key] = props[key];
+      for (var key2 in props) {
+        if (key2 !== "status" && key2 !== "statusCode") {
+          err[key2] = props[key2];
         }
       }
       return err;
@@ -1483,17 +1483,17 @@ var require_safer = __commonJS({
     var buffer = __require("buffer");
     var Buffer2 = buffer.Buffer;
     var safer = {};
-    var key;
-    for (key in buffer) {
-      if (!buffer.hasOwnProperty(key)) continue;
-      if (key === "SlowBuffer" || key === "Buffer") continue;
-      safer[key] = buffer[key];
+    var key2;
+    for (key2 in buffer) {
+      if (!buffer.hasOwnProperty(key2)) continue;
+      if (key2 === "SlowBuffer" || key2 === "Buffer") continue;
+      safer[key2] = buffer[key2];
     }
     var Safer = safer.Buffer = {};
-    for (key in Buffer2) {
-      if (!Buffer2.hasOwnProperty(key)) continue;
-      if (key === "allocUnsafe" || key === "allocUnsafeSlow") continue;
-      Safer[key] = Buffer2[key];
+    for (key2 in Buffer2) {
+      if (!Buffer2.hasOwnProperty(key2)) continue;
+      if (key2 === "allocUnsafe" || key2 === "allocUnsafeSlow") continue;
+      Safer[key2] = Buffer2[key2];
     }
     safer.Buffer.prototype = Buffer2.prototype;
     if (!Safer.from || Safer.from === Uint8Array.from) {
@@ -1596,9 +1596,9 @@ var require_merge_exports = __commonJS({
     "use strict";
     var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
-      for (var key in module2) {
-        if (hasOwn(module2, key)) {
-          target[key] = module2[key];
+      for (var key2 in module2) {
+        if (hasOwn(module2, key2)) {
+          target[key2] = module2[key2];
         }
       }
     }
@@ -5192,8 +5192,8 @@ var require_lib = __commonJS({
             enc = codecDef;
             break;
           case "object":
-            for (var key in codecDef) {
-              codecOptions[key] = codecDef[key];
+            for (var key2 in codecDef) {
+              codecOptions[key2] = codecDef[key2];
             }
             if (!codecOptions.encodingName) {
               codecOptions.encodingName = enc;
@@ -5723,7 +5723,7 @@ var require_dist = __commonJS({
             continue parameter;
           if (code === EQ) {
             const keyEnd = trailingOWS(header, keyStart, index);
-            const key = header.slice(keyStart, keyEnd).toLowerCase();
+            const key2 = header.slice(keyStart, keyEnd).toLowerCase();
             index = skipOWS(header, index + 1, len);
             if (index < len && header.charCodeAt(index) === DQUOTE) {
               index++;
@@ -5732,8 +5732,8 @@ var require_dist = __commonJS({
                 const code2 = header.charCodeAt(index++);
                 if (code2 === DQUOTE) {
                   index = skipValue(header, index, len, stopChar);
-                  if (parameters[key] === void 0)
-                    parameters[key] = value;
+                  if (parameters[key2] === void 0)
+                    parameters[key2] = value;
                   break;
                 }
                 if (code2 === BSLASH && index < len) {
@@ -5746,9 +5746,9 @@ var require_dist = __commonJS({
             }
             const valueStart = index;
             index = skipValue(header, index, len, stopChar);
-            if (parameters[key] === void 0) {
+            if (parameters[key2] === void 0) {
               const valueEnd = trailingOWS(header, valueStart, index);
-              parameters[key] = header.slice(valueStart, valueEnd);
+              parameters[key2] = header.slice(valueStart, valueEnd);
             }
             continue parameter;
           }
@@ -15759,9 +15759,9 @@ var require_json = __commonJS({
     function normalizeJsonSyntaxError(error, obj) {
       const keys2 = Object.getOwnPropertyNames(error);
       for (let i = 0; i < keys2.length; i++) {
-        const key = keys2[i];
-        if (key !== "stack" && key !== "message") {
-          delete error[key];
+        const key2 = keys2[i];
+        if (key2 !== "stack" && key2 !== "message") {
+          delete error[key2];
         }
       }
       error.stack = obj.stack.replace(error.message, obj.message);
@@ -16216,9 +16216,9 @@ var require_object_inspect = __commonJS({
             mapParts.push(inspect(mapStep.value[0], obj, true) + " => " + inspect(mapStep.value[1], obj));
           }
         } else if (mapForEach) {
-          mapForEach.call(obj, function(value, key) {
+          mapForEach.call(obj, function(value, key2) {
             if (mapParts.length < maxCollectionLength) {
-              mapParts.push(inspect(key, obj, true) + " => " + inspect(value, obj));
+              mapParts.push(inspect(key2, obj, true) + " => " + inspect(value, obj));
             }
           });
         }
@@ -16367,11 +16367,11 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
-    var hasOwn = Object.prototype.hasOwnProperty || function(key) {
-      return key in this;
+    var hasOwn = Object.prototype.hasOwnProperty || function(key2) {
+      return key2 in this;
     };
-    function has(obj, key) {
-      return hasOwn.call(obj, key);
+    function has(obj, key2) {
+      return hasOwn.call(obj, key2);
     }
     function toStr(obj) {
       return objectToString.call(obj);
@@ -16389,8 +16389,8 @@ var require_object_inspect = __commonJS({
       var getter = typedArrayLengths[toStr(obj)];
       return getter ? getter.call(obj) : obj.length;
     }
-    function getterOf(obj, key) {
-      var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+    function getterOf(obj, key2) {
+      var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key2) : null;
       return descriptor && typeof descriptor.get === "function" ? descriptor.get : null;
     }
     function moreItems(count) {
@@ -16701,22 +16701,22 @@ var require_object_inspect = __commonJS({
           symMap["$" + syms[k]] = syms[k];
         }
       }
-      for (var key in obj) {
-        if (!has(obj, key)) {
+      for (var key2 in obj) {
+        if (!has(obj, key2)) {
           continue;
         }
-        if (isArr && String(Number(key)) === key && key < obj.length) {
+        if (isArr && String(Number(key2)) === key2 && key2 < obj.length) {
           continue;
         }
-        if (typedLength !== null && String(Number(key)) === key && key < typedLength) {
+        if (typedLength !== null && String(Number(key2)) === key2 && key2 < typedLength) {
           continue;
         }
-        if (hasShammedSymbols && symMap["$" + key] instanceof Symbol) {
+        if (hasShammedSymbols && symMap["$" + key2] instanceof Symbol) {
           continue;
-        } else if ($test.call(/[^\w$]/, key)) {
-          xs.push(inspect(key, obj) + ": " + inspect(obj[key], obj));
+        } else if ($test.call(/[^\w$]/, key2)) {
+          xs.push(inspect(key2, obj) + ": " + inspect(obj[key2], obj));
         } else {
-          xs.push(key + ": " + inspect(obj[key], obj));
+          xs.push(key2 + ": " + inspect(obj[key2], obj));
         }
       }
       if (typeof gOPS === "function") {
@@ -16737,11 +16737,11 @@ var require_side_channel_list = __commonJS({
     "use strict";
     var inspect = require_object_inspect();
     var $TypeError = require_type();
-    var listGetNode = function(list, key, isDelete) {
+    var listGetNode = function(list, key2, isDelete) {
       var prev = list;
       var curr;
       for (; (curr = prev.next) != null; prev = curr) {
-        if (curr.key === key) {
+        if (curr.key === key2) {
           prev.next = curr.next;
           if (!isDelete) {
             curr.next = /** @type {NonNullable<typeof list.next>} */
@@ -16752,60 +16752,60 @@ var require_side_channel_list = __commonJS({
         }
       }
     };
-    var listGet = function(objects, key) {
+    var listGet = function(objects, key2) {
       if (!objects) {
         return void 0;
       }
-      var node = listGetNode(objects, key);
+      var node = listGetNode(objects, key2);
       return node && node.value;
     };
-    var listSet = function(objects, key, value) {
-      var node = listGetNode(objects, key);
+    var listSet = function(objects, key2, value) {
+      var node = listGetNode(objects, key2);
       if (node) {
         node.value = value;
       } else {
         objects.next = /** @type {import('./list.d.ts').ListNode<typeof value, typeof key>} */
         {
           // eslint-disable-line no-param-reassign, no-extra-parens
-          key,
+          key: key2,
           next: objects.next,
           value
         };
       }
     };
-    var listHas = function(objects, key) {
+    var listHas = function(objects, key2) {
       if (!objects) {
         return false;
       }
-      return !!listGetNode(objects, key);
+      return !!listGetNode(objects, key2);
     };
-    var listDelete = function(objects, key) {
+    var listDelete = function(objects, key2) {
       if (objects) {
-        return listGetNode(objects, key, true);
+        return listGetNode(objects, key2, true);
       }
     };
     module.exports = function getSideChannelList() {
       var $o;
       var channel = {
-        assert: function(key) {
-          if (!channel.has(key)) {
-            throw new $TypeError("Side channel does not contain " + inspect(key));
+        assert: function(key2) {
+          if (!channel.has(key2)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key2));
           }
         },
-        "delete": function(key) {
-          var deletedNode = listDelete($o, key);
+        "delete": function(key2) {
+          var deletedNode = listDelete($o, key2);
           if (deletedNode && $o && !$o.next) {
             $o = void 0;
           }
           return !!deletedNode;
         },
-        get: function(key) {
-          return listGet($o, key);
+        get: function(key2) {
+          return listGet($o, key2);
         },
-        has: function(key) {
-          return listHas($o, key);
+        has: function(key2) {
+          return listHas($o, key2);
         },
-        set: function(key, value) {
+        set: function(key2, value) {
           if (!$o) {
             $o = {
               next: void 0
@@ -16814,7 +16814,7 @@ var require_side_channel_list = __commonJS({
           listSet(
             /** @type {NonNullable<typeof $o>} */
             $o,
-            key,
+            key2,
             value
           );
         }
@@ -17123,7 +17123,7 @@ var require_implementation = __commonJS({
       }
       return str;
     };
-    module.exports = function bind(that) {
+    module.exports = function bind2(that) {
       var target = this;
       if (typeof target !== "function" || toStr.apply(target) !== funcType) {
         throw new TypeError(ERROR_MESSAGE + target);
@@ -17201,11 +17201,11 @@ var require_reflectApply = __commonJS({
 var require_actualApply = __commonJS({
   "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
     "use strict";
-    var bind = require_function_bind();
+    var bind2 = require_function_bind();
     var $apply = require_functionApply();
     var $call = require_functionCall();
     var $reflectApply = require_reflectApply();
-    module.exports = $reflectApply || bind.call($call, $apply);
+    module.exports = $reflectApply || bind2.call($call, $apply);
   }
 });
 
@@ -17213,7 +17213,7 @@ var require_actualApply = __commonJS({
 var require_call_bind_apply_helpers = __commonJS({
   "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
     "use strict";
-    var bind = require_function_bind();
+    var bind2 = require_function_bind();
     var $TypeError = require_type();
     var $call = require_functionCall();
     var $actualApply = require_actualApply();
@@ -17221,7 +17221,7 @@ var require_call_bind_apply_helpers = __commonJS({
       if (args.length < 1 || typeof args[0] !== "function") {
         throw new $TypeError("a function is required");
       }
-      return $actualApply(bind, $call, args);
+      return $actualApply(bind2, $call, args);
     };
   }
 });
@@ -17283,8 +17283,8 @@ var require_hasown = __commonJS({
     "use strict";
     var call = Function.prototype.call;
     var $hasOwn = Object.prototype.hasOwnProperty;
-    var bind = require_function_bind();
-    module.exports = bind.call(call, $hasOwn);
+    var bind2 = require_function_bind();
+    module.exports = bind2.call(call, $hasOwn);
   }
 });
 
@@ -17509,13 +17509,13 @@ var require_get_intrinsic = __commonJS({
       "%WeakMapPrototype%": ["WeakMap", "prototype"],
       "%WeakSetPrototype%": ["WeakSet", "prototype"]
     };
-    var bind = require_function_bind();
+    var bind2 = require_function_bind();
     var hasOwn = require_hasown();
-    var $concat = bind.call($call, Array.prototype.concat);
-    var $spliceApply = bind.call($apply, Array.prototype.splice);
-    var $replace = bind.call($call, String.prototype.replace);
-    var $strSlice = bind.call($call, String.prototype.slice);
-    var $exec = bind.call($call, RegExp.prototype.exec);
+    var $concat = bind2.call($call, Array.prototype.concat);
+    var $spliceApply = bind2.call($apply, Array.prototype.splice);
+    var $replace = bind2.call($call, String.prototype.replace);
+    var $strSlice = bind2.call($call, String.prototype.slice);
+    var $exec = bind2.call($call, RegExp.prototype.exec);
     var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
     var reEscapeChar = /\\(\\)?/g;
     var stringToPath = function stringToPath2(string) {
@@ -17660,14 +17660,14 @@ var require_side_channel_map = __commonJS({
     function getSideChannelMap() {
       var $m;
       var channel = {
-        assert: function(key) {
-          if (!channel.has(key)) {
-            throw new $TypeError("Side channel does not contain " + inspect(key));
+        assert: function(key2) {
+          if (!channel.has(key2)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key2));
           }
         },
-        "delete": function(key) {
+        "delete": function(key2) {
           if ($m) {
-            var result = $mapDelete($m, key);
+            var result = $mapDelete($m, key2);
             if ($mapSize($m) === 0) {
               $m = void 0;
             }
@@ -17675,22 +17675,22 @@ var require_side_channel_map = __commonJS({
           }
           return false;
         },
-        get: function(key) {
+        get: function(key2) {
           if ($m) {
-            return $mapGet($m, key);
+            return $mapGet($m, key2);
           }
         },
-        has: function(key) {
+        has: function(key2) {
           if ($m) {
-            return $mapHas($m, key);
+            return $mapHas($m, key2);
           }
           return false;
         },
-        set: function(key, value) {
+        set: function(key2, value) {
           if (!$m) {
             $m = new $Map();
           }
-          $mapSet($m, key, value);
+          $mapSet($m, key2, value);
         }
       };
       return channel;
@@ -17718,50 +17718,50 @@ var require_side_channel_weakmap = __commonJS({
         var $wm;
         var $m;
         var channel = {
-          assert: function(key) {
-            if (!channel.has(key)) {
-              throw new $TypeError("Side channel does not contain " + inspect(key));
+          assert: function(key2) {
+            if (!channel.has(key2)) {
+              throw new $TypeError("Side channel does not contain " + inspect(key2));
             }
           },
-          "delete": function(key) {
-            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+          "delete": function(key2) {
+            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
               if ($wm) {
-                return $weakMapDelete($wm, key);
+                return $weakMapDelete($wm, key2);
               }
             } else if (getSideChannelMap) {
               if ($m) {
-                return $m["delete"](key);
+                return $m["delete"](key2);
               }
             }
             return false;
           },
-          get: function(key) {
-            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+          get: function(key2) {
+            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
               if ($wm) {
-                return $weakMapGet($wm, key);
+                return $weakMapGet($wm, key2);
               }
             }
-            return $m && $m.get(key);
+            return $m && $m.get(key2);
           },
-          has: function(key) {
-            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+          has: function(key2) {
+            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
               if ($wm) {
-                return $weakMapHas($wm, key);
+                return $weakMapHas($wm, key2);
               }
             }
-            return !!$m && $m.has(key);
+            return !!$m && $m.has(key2);
           },
-          set: function(key, value) {
-            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+          set: function(key2, value) {
+            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
               if (!$wm) {
                 $wm = new $WeakMap();
               }
-              $weakMapSet($wm, key, value);
+              $weakMapSet($wm, key2, value);
             } else if (getSideChannelMap) {
               if (!$m) {
                 $m = getSideChannelMap();
               }
-              $m.set(key, value);
+              $m.set(key2, value);
             }
           }
         };
@@ -17784,26 +17784,26 @@ var require_side_channel = __commonJS({
     module.exports = function getSideChannel() {
       var $channelData;
       var channel = {
-        assert: function(key) {
-          if (!channel.has(key)) {
-            var keyDesc = key && Object(key) === key ? "the given object key" : inspect(key);
+        assert: function(key2) {
+          if (!channel.has(key2)) {
+            var keyDesc = key2 && Object(key2) === key2 ? "the given object key" : inspect(key2);
             throw new $TypeError("Side channel does not contain " + keyDesc);
           }
         },
-        "delete": function(key) {
-          return !!$channelData && $channelData["delete"](key);
+        "delete": function(key2) {
+          return !!$channelData && $channelData["delete"](key2);
         },
-        get: function(key) {
-          return $channelData && $channelData.get(key);
+        get: function(key2) {
+          return $channelData && $channelData.get(key2);
         },
-        has: function(key) {
-          return !!$channelData && $channelData.has(key);
+        has: function(key2) {
+          return !!$channelData && $channelData.has(key2);
         },
-        set: function(key, value) {
+        set: function(key2, value) {
           if (!$channelData) {
             $channelData = makeChannel();
           }
-          $channelData.set(key, value);
+          $channelData.set(key2, value);
         }
       };
       return channel;
@@ -17881,9 +17881,9 @@ var require_utils2 = __commonJS({
     var markNamedOverflow = function markNamedOverflow2(obj) {
       namedOverflowChannel.set(obj, true);
     };
-    var isIndexKey = function isIndexKey2(key) {
-      var index = parseInt(key, 10);
-      return String(index) === key && index >= 0;
+    var isIndexKey = function isIndexKey2(key2) {
+      var index = parseInt(key2, 10);
+      return String(index) === key2 && index >= 0;
     };
     var hexTable = (function() {
       var array = [];
@@ -17929,16 +17929,16 @@ var require_utils2 = __commonJS({
       }
       return obj;
     };
-    var setProperty = function setProperty2(obj, key, value) {
-      if (key === "__proto__" && defineProperty) {
-        defineProperty(obj, key, {
+    var setProperty = function setProperty2(obj, key2, value) {
+      if (key2 === "__proto__" && defineProperty) {
+        defineProperty(obj, key2, {
           configurable: true,
           enumerable: true,
           value,
           writable: true
         });
       } else {
-        obj[key] = value;
+        obj[key2] = value;
       }
     };
     var maxNumericIndex = function maxNumericIndex2(obj, min) {
@@ -17977,23 +17977,23 @@ var require_utils2 = __commonJS({
     var mergeIntoOverflow = function mergeIntoOverflow2(merge2, target, source, options2, merging) {
       var keys2 = Object.keys(source);
       for (var i = 0; i < keys2.length; i++) {
-        var key = keys2[i];
-        var item2 = source[key];
-        if (has.call(target, key)) {
-          var targetItem = target[key];
+        var key2 = keys2[i];
+        var item2 = source[key2];
+        if (has.call(target, key2)) {
+          var targetItem = target[key2];
           if (targetItem && typeof targetItem === "object" && item2 && typeof item2 === "object") {
-            setProperty(target, key, merge2(targetItem, item2, options2, merging));
+            setProperty(target, key2, merge2(targetItem, item2, options2, merging));
           } else {
             var next = getMaxIndex(target) + 1;
             target[next] = item2;
             setMaxIndex(target, next);
           }
         } else {
-          setProperty(target, key, item2);
-          if (!isIndexKey(key)) {
+          setProperty(target, key2, item2);
+          if (!isIndexKey(key2)) {
             markNamedOverflow(target);
-          } else if (parseInt(key, 10) > getMaxIndex(target)) {
-            setMaxIndex(target, parseInt(key, 10));
+          } else if (parseInt(key2, 10) > getMaxIndex(target)) {
+            setMaxIndex(target, parseInt(key2, 10));
           }
         }
       }
@@ -18118,25 +18118,25 @@ var require_utils2 = __commonJS({
         }
         return target;
       }
-      return Object.keys(source).reduce(function(acc, key) {
-        var value = source[key];
-        if (has.call(acc, key)) {
-          setProperty(acc, key, merge2(acc[key], value, options2, merging));
+      return Object.keys(source).reduce(function(acc, key2) {
+        var value = source[key2];
+        if (has.call(acc, key2)) {
+          setProperty(acc, key2, merge2(acc[key2], value, options2, merging));
         } else {
-          setProperty(acc, key, value);
+          setProperty(acc, key2, value);
         }
         if (isOverflow(source) && !isOverflow(acc)) {
           markOverflow(acc, maxNumericIndex(acc, getMaxIndex(source)));
         }
         if (isOverflow(acc)) {
           markNamedOverflow(acc);
-          if (isIndexKey(key) && parseInt(key, 10) > getMaxIndex(acc)) {
-            setMaxIndex(acc, parseInt(key, 10));
+          if (isIndexKey(key2) && parseInt(key2, 10) > getMaxIndex(acc)) {
+            setMaxIndex(acc, parseInt(key2, 10));
           }
         }
         if (isConflict(acc)) {
-          var conflictKey = parseInt(key, 10);
-          if (String(conflictKey) === key && conflictKey > getConflictIndex(acc)) {
+          var conflictKey = parseInt(key2, 10);
+          if (String(conflictKey) === key2 && conflictKey > getConflictIndex(acc)) {
             markConflict(acc, conflictKey);
           }
         }
@@ -18144,8 +18144,8 @@ var require_utils2 = __commonJS({
       }, mergeTarget);
     };
     var assign2 = function assignSingleSource(target, source) {
-      return Object.keys(source).reduce(function(acc, key) {
-        setProperty(acc, key, source[key]);
+      return Object.keys(source).reduce(function(acc, key2) {
+        setProperty(acc, key2, source[key2]);
         return acc;
       }, target);
     };
@@ -18306,10 +18306,10 @@ var require_utils2 = __commonJS({
         var obj = item2.obj[item2.prop];
         var keys2 = Object.keys(obj);
         for (var j = 0; j < keys2.length; ++j) {
-          var key = keys2[j];
-          var val = obj[key];
+          var key2 = keys2[j];
+          var val = obj[key2];
           if (typeof val === "object" && val !== null && !refs.has(val)) {
-            queue[queue.length] = { obj, prop: key };
+            queue[queue.length] = { obj, prop: key2 };
             refs.set(val, true);
           }
         }
@@ -18409,8 +18409,8 @@ var require_stringify = __commonJS({
         return prefix + "[]";
       },
       comma: "comma",
-      indices: function indices(prefix, key) {
-        return prefix + "[" + key + "]";
+      indices: function indices(prefix, key2) {
+        return prefix + "[" + key2 + "]";
       },
       repeat: function repeat(prefix) {
         return prefix;
@@ -18548,12 +18548,12 @@ var require_stringify = __commonJS({
       }
       sideChannel.set(object, { depth: currentDepth, step });
       for (var j = 0; j < objKeys.length; ++j) {
-        var key = objKeys[j];
-        var value = typeof key === "object" && key && typeof key.value !== "undefined" ? key.value : obj[key];
-        if (key == null || skipNulls && value === null) {
+        var key2 = objKeys[j];
+        var value = typeof key2 === "object" && key2 && typeof key2.value !== "undefined" ? key2.value : obj[key2];
+        if (key2 == null || skipNulls && value === null) {
           continue;
         }
-        var encodedKey = allowDots && encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
+        var encodedKey = allowDots && encodeDotInKeys ? String(key2).replace(/\./g, "%2E") : String(key2);
         var keyPrefix = isArray(obj) ? typeof generateArrayPrefix === "function" ? generateArrayPrefix(adjustedPrefix, encodedKey) : adjustedPrefix : adjustedPrefix + (allowDots ? "." + encodedKey : "[" + encodedKey + "]");
         pushToArray(values, stringify2(
           value,
@@ -18675,15 +18675,15 @@ var require_stringify = __commonJS({
       }
       var sideChannel = getSideChannel();
       for (var i = 0; i < objKeys.length; ++i) {
-        var key = objKeys[i];
-        if (typeof key === "undefined" || key === null) {
+        var key2 = objKeys[i];
+        if (typeof key2 === "undefined" || key2 === null) {
           continue;
         }
-        var value = obj[key];
+        var value = obj[key2];
         if (options2.skipNulls && value === null) {
           continue;
         }
-        var encodedKey = options2.encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
+        var encodedKey = options2.encodeDotInKeys ? String(key2).replace(/\./g, "%2E") : String(key2);
         pushToArray(keys2, stringify(
           value,
           encodedKey,
@@ -18859,11 +18859,11 @@ var require_parse = __commonJS({
     };
     var isoSentinel = "utf8=%26%2310003%3b";
     var charsetSentinel = "utf8=%e2%9c%93";
-    var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key) {
+    var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key2) {
       var result = "";
       var depth = 0;
-      for (var i = 0; i < key.length; i += 1) {
-        var cu = key.charCodeAt(i);
+      for (var i = 0; i < key2.length; i += 1) {
+        var cu = key2.charCodeAt(i);
         if (cu === 91) {
           depth += 1;
           result += "[";
@@ -18872,16 +18872,16 @@ var require_parse = __commonJS({
             depth -= 1;
           }
           result += "]";
-        } else if (cu === 46 && depth === 0 && i + 1 < key.length && key.charCodeAt(i + 1) !== 46 && key.charCodeAt(i + 1) !== 91) {
+        } else if (cu === 46 && depth === 0 && i + 1 < key2.length && key2.charCodeAt(i + 1) !== 46 && key2.charCodeAt(i + 1) !== 91) {
           var start2 = i + 1;
           var j = start2;
-          while (j < key.length && key.charCodeAt(j) !== 46 && key.charCodeAt(j) !== 91) {
+          while (j < key2.length && key2.charCodeAt(j) !== 46 && key2.charCodeAt(j) !== 91) {
             j += 1;
           }
-          result += "[" + key.slice(start2, j) + "]";
+          result += "[" + key2.slice(start2, j) + "]";
           i = j - 1;
         } else {
-          result += key.charAt(i);
+          result += key2.charAt(i);
         }
       }
       return result;
@@ -18932,29 +18932,29 @@ var require_parse = __commonJS({
         var pos = bracketEqualsPos === -1 || bracketEqualsPos + 1 === equalsPos || part.lastIndexOf("[", equalsPos) === -1 && !hasLiteralBracketEquals(i) ? equalsPos : bracketEqualsPos + 1;
         var keyEnd = pos === -1 ? part.length : pos;
         var isEmptyBracketKey = keyEnd > 1 && part.slice(keyEnd - 2, keyEnd) === "[]";
-        var key;
+        var key2;
         var val;
         if (pos === -1) {
-          key = options2.decoder(part, defaults.decoder, charset, "key");
-          if (key === null) {
+          key2 = options2.decoder(part, defaults.decoder, charset, "key");
+          if (key2 === null) {
             continue;
           }
           val = options2.strictNullHandling ? null : "";
         } else {
-          key = options2.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
-          if (key === null) {
+          key2 = options2.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
+          if (key2 === null) {
             continue;
           }
         }
-        if (typeof key === "string" && options2.decodeDotInKeys) {
-          key = key.replace(/%2e/g, "%2E");
+        if (typeof key2 === "string" && options2.decodeDotInKeys) {
+          key2 = key2.replace(/%2e/g, "%2E");
         }
         if (pos !== -1) {
           val = utils.maybeMap(
             parseArrayValue(
               part.slice(pos + 1),
               options2,
-              isArray(obj[key]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
+              isArray(obj[key2]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key2].length : 0
             ),
             function(encodedVal) {
               return options2.decoder(encodedVal, defaults.decoder, charset, "value");
@@ -18972,18 +18972,18 @@ var require_parse = __commonJS({
         if (options2.comma && isArray(val) && val.length > options2.arrayLimit) {
           val = utils.combine([], val, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
         }
-        var existing = has.call(obj, key);
+        var existing = has.call(obj, key2);
         if (existing && (options2.duplicates === "combine" || isEmptyBracketKey)) {
-          obj[key] = combineDuplicate(obj[key], val, obj[key] === combined[key], options2);
-          combined[key] = obj[key];
+          obj[key2] = combineDuplicate(obj[key2], val, obj[key2] === combined[key2], options2);
+          combined[key2] = obj[key2];
         } else if (!existing || options2.duplicates === "last") {
-          obj[key] = val;
+          obj[key2] = val;
         }
       }
       return obj;
     };
-    var stripWrappingBrackets = function stripWrappingBrackets2(key) {
-      return key.charAt(0) === "[" && key.charAt(key.length - 1) === "]" ? key.slice(1, -1) : key;
+    var stripWrappingBrackets = function stripWrappingBrackets2(key2) {
+      return key2.charAt(0) === "[" && key2.charAt(key2.length - 1) === "]" ? key2.slice(1, -1) : key2;
     };
     var parseObject = function(chain, val, options2, valuesParsed) {
       var currentArrayLength = 0;
@@ -19035,18 +19035,18 @@ var require_parse = __commonJS({
       return leaf;
     };
     var splitKeyIntoSegments = function splitKeyIntoSegments2(originalKey, options2) {
-      var key = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
+      var key2 = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
       if (options2.depth <= 0) {
-        if (!options2.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key))) {
+        if (!options2.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key2))) {
           if (!options2.allowPrototypes) {
             return;
           }
         }
-        return [key];
+        return [key2];
       }
       var segments = [];
-      var first = key.indexOf("[");
-      var parent = first >= 0 ? key.slice(0, first) : key;
+      var first = key2.indexOf("[");
+      var parent = first >= 0 ? key2.slice(0, first) : key2;
       if (parent) {
         if (!options2.plainObjects && has.call(Object.prototype, parent)) {
           if (!options2.allowPrototypes) {
@@ -19055,7 +19055,7 @@ var require_parse = __commonJS({
         }
         segments[segments.length] = parent;
       }
-      var n = key.length;
+      var n = key2.length;
       var open = first;
       var collected = 0;
       while (open >= 0 && collected < options2.depth) {
@@ -19063,7 +19063,7 @@ var require_parse = __commonJS({
         var i = open + 1;
         var close = -1;
         while (i < n && close < 0) {
-          var cu = key.charCodeAt(i);
+          var cu = key2.charCodeAt(i);
           if (cu === 91) {
             level += 1;
           } else if (cu === 93) {
@@ -19075,28 +19075,28 @@ var require_parse = __commonJS({
           i += 1;
         }
         if (close < 0) {
-          segments[segments.length] = "[" + key.slice(open) + "]";
+          segments[segments.length] = "[" + key2.slice(open) + "]";
           return segments;
         }
-        var seg = key.slice(open, close + 1);
+        var seg = key2.slice(open, close + 1);
         var content = seg.slice(1, -1);
         if (!options2.plainObjects && has.call(Object.prototype, content) && !options2.allowPrototypes) {
           return;
         }
         segments[segments.length] = seg;
         collected += 1;
-        open = key.indexOf("[", close + 1);
+        open = key2.indexOf("[", close + 1);
       }
       if (open >= 0) {
         if (options2.strictDepth === true) {
           throw new RangeError("Input depth exceeded depth option of " + options2.depth + " and strictDepth is true");
         }
-        segments[segments.length] = "[" + key.slice(open) + "]";
+        segments[segments.length] = "[" + key2.slice(open) + "]";
       }
       return segments;
     };
-    var isFlatKey = function isFlatKey2(key, options2) {
-      return key !== "" && key !== "__proto__" && key.indexOf("[") === -1 && (!options2.allowDots || key.indexOf(".") === -1) && (!options2.decodeDotInKeys || key.indexOf("%") === -1) && (options2.plainObjects || options2.allowPrototypes || !has.call(Object.prototype, key));
+    var isFlatKey = function isFlatKey2(key2, options2) {
+      return key2 !== "" && key2 !== "__proto__" && key2.indexOf("[") === -1 && (!options2.allowDots || key2.indexOf(".") === -1) && (!options2.decodeDotInKeys || key2.indexOf("%") === -1) && (options2.plainObjects || options2.allowPrototypes || !has.call(Object.prototype, key2));
     };
     var parseKeys = function parseQueryStringKeys(givenKey, val, options2, valuesParsed) {
       if (!givenKey) {
@@ -19170,11 +19170,11 @@ var require_parse = __commonJS({
       var merging = isString ? null : getSideChannel();
       var keys2 = Object.keys(tempObj);
       for (var i = 0; i < keys2.length; ++i) {
-        var key = keys2[i];
-        if (isString && isFlatKey(key, options2)) {
-          obj[key] = has.call(obj, key) ? utils.merge(obj[key], tempObj[key], options2) : tempObj[key];
+        var key2 = keys2[i];
+        if (isString && isFlatKey(key2, options2)) {
+          obj[key2] = has.call(obj, key2) ? utils.merge(obj[key2], tempObj[key2], options2) : tempObj[key2];
         } else {
-          obj = utils.merge(obj, parseKeys(key, tempObj[key], options2, isString), options2, merging);
+          obj = utils.merge(obj, parseKeys(key2, tempObj[key2], options2, isString), options2, merging);
         }
       }
       if (options2.allowSparse === true) {
@@ -19492,7 +19492,7 @@ var require_finalhandler = __commonJS({
       var env = opts.env || "production";
       var onerror = opts.onerror;
       return function(err) {
-        var headers;
+        var headers2;
         var msg;
         var status;
         if (!err && res.headersSent) {
@@ -19504,7 +19504,7 @@ var require_finalhandler = __commonJS({
           if (status === void 0) {
             status = getResponseStatusCode(res);
           } else {
-            headers = getErrorHeaders(err);
+            headers2 = getErrorHeaders(err);
           }
           msg = getErrorMessage(err, status, env);
         } else {
@@ -19522,7 +19522,7 @@ var require_finalhandler = __commonJS({
           }
           return;
         }
-        send(req, res, status, headers, msg);
+        send(req, res, status, headers2, msg);
       };
     }
     function getErrorHeaders(err) {
@@ -19564,7 +19564,7 @@ var require_finalhandler = __commonJS({
       }
       return status;
     }
-    function send(req, res, status, headers, message2) {
+    function send(req, res, status, headers2, message2) {
       function write() {
         var body = createHtmlDocument(message2);
         res.statusCode = status;
@@ -19574,8 +19574,8 @@ var require_finalhandler = __commonJS({
         res.removeHeader("Content-Encoding");
         res.removeHeader("Content-Language");
         res.removeHeader("Content-Range");
-        for (const [key, value] of Object.entries(headers ?? {})) {
-          res.setHeader(key, value);
+        for (const [key2, value] of Object.entries(headers2 ?? {})) {
+          res.setHeader(key2, value);
         }
         res.setHeader("Content-Security-Policy", "default-src 'none'");
         res.setHeader("X-Content-Type-Options", "nosniff");
@@ -20613,12 +20613,12 @@ var require_utils3 = __commonJS({
           index = str.lastIndexOf(";", splitIndex - 1) + 1;
           continue;
         }
-        var key = str.slice(index, splitIndex).trim();
+        var key2 = str.slice(index, splitIndex).trim();
         var value = str.slice(splitIndex + 1, endIndex).trim();
-        if (key === "q") {
+        if (key2 === "q") {
           ret.quality = parseFloat(value);
         } else {
-          ret.params[key] = value;
+          ret.params[key2] = value;
         }
         index = endIndex + 1;
       }
@@ -21020,10 +21020,10 @@ var require_dist2 = __commonJS({
     function match(path, options2 = {}) {
       const { decode = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options2;
       const { regexp, keys: keys2 } = pathToRegexp(path, options2);
-      const decoders = keys2.map((key) => {
+      const decoders = keys2.map((key2) => {
         if (decode === false)
           return NOOP_VALUE;
-        if (key.type === "param")
+        if (key2.type === "param")
           return decode;
         return (value) => value.split(delimiter).map(decode);
       });
@@ -21036,9 +21036,9 @@ var require_dist2 = __commonJS({
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
             continue;
-          const key = keys2[i - 1];
+          const key2 = keys2[i - 1];
           const decoder = decoders[i - 1];
-          params[key.name] = decoder(m[i]);
+          params[key2.name] = decoder(m[i]);
         }
         return { path: path2, params };
       };
@@ -21359,8 +21359,8 @@ var require_layer = __commonJS({
             }
             const params = {};
             for (let i = 1; i < match.length; i++) {
-              const key = keys2[i - 1];
-              const prop = key.name;
+              const key2 = keys2[i - 1];
+              const prop = key2.name;
               const val = decodeParam(match[i]);
               if (val !== void 0) {
                 params[prop] = val;
@@ -21979,7 +21979,7 @@ var require_router = __commonJS({
       }
       let i = 0;
       let paramIndex = 0;
-      let key;
+      let key2;
       let paramVal;
       let paramCallbacks;
       let paramCalled;
@@ -21991,18 +21991,18 @@ var require_router = __commonJS({
           return done();
         }
         paramIndex = 0;
-        key = keys2[i++];
-        paramVal = req.params[key];
-        paramCallbacks = params[key];
-        paramCalled = called[key];
+        key2 = keys2[i++];
+        paramVal = req.params[key2];
+        paramCallbacks = params[key2];
+        paramCalled = called[key2];
         if (paramVal === void 0 || !paramCallbacks) {
           return param();
         }
         if (paramCalled && (paramCalled.match === paramVal || paramCalled.error && paramCalled.error !== "route")) {
-          req.params[key] = paramCalled.value;
+          req.params[key2] = paramCalled.value;
           return param(paramCalled.error);
         }
-        called[key] = paramCalled = {
+        called[key2] = paramCalled = {
           error: null,
           match: paramVal,
           value: paramVal
@@ -22011,7 +22011,7 @@ var require_router = __commonJS({
       }
       function paramCallback(err) {
         const fn = paramCallbacks[paramIndex++];
-        paramCalled.value = req.params[key];
+        paramCalled.value = req.params[key2];
         if (err) {
           paramCalled.error = err;
           param(err);
@@ -22025,11 +22025,11 @@ var require_router = __commonJS({
             layer,
             handler: fn,
             route: req[matchedRoute],
-            param: key
-          }, paramCallback, paramVal, key);
+            param: key2
+          }, paramCallback, paramVal, key2);
           return;
         }
-        callParam(fn, req, res, paramCallback, paramVal, key);
+        callParam(fn, req, res, paramCallback, paramVal, key2);
       }
       param();
     }
@@ -23218,7 +23218,7 @@ var require_dist3 = __commonJS({
             continue parameter;
           if (char === EQ) {
             const keyEnd = trailingOWS(header, keyStart, index);
-            const key = header.slice(keyStart, keyEnd).toLowerCase();
+            const key2 = header.slice(keyStart, keyEnd).toLowerCase();
             index = skipOWS(header, index + 1, len);
             if (index < len && header.charCodeAt(index) === DQUOTE) {
               index++;
@@ -23228,8 +23228,8 @@ var require_dist3 = __commonJS({
                   const code = header.charCodeAt(index++);
                   if (code === DQUOTE) {
                     index = parseToken(header, index, len);
-                    if (parameters[key] === void 0)
-                      parameters[key] = value2;
+                    if (parameters[key2] === void 0)
+                      parameters[key2] = value2;
                     break;
                   }
                   if (code === /* % */
@@ -23261,8 +23261,8 @@ var require_dist3 = __commonJS({
                   const code = header.charCodeAt(index++);
                   if (code === DQUOTE) {
                     index = parseToken(header, index, len);
-                    if (parameters[key] === void 0)
-                      parameters[key] = value2;
+                    if (parameters[key2] === void 0)
+                      parameters[key2] = value2;
                     break;
                   }
                   if (code === BSLASH && index < len) {
@@ -23278,10 +23278,10 @@ var require_dist3 = __commonJS({
             index = parseToken(header, index, len);
             const valueEnd = trailingOWS(header, valueStart, index);
             const value = header.slice(valueStart, valueEnd);
-            if (parameters[key] === void 0) {
-              parameters[key] = value;
-              if (extended && key.charCodeAt(key.length - 1) === ASTERISK) {
-                const normalizedKey = key.slice(0, -1);
+            if (parameters[key2] === void 0) {
+              parameters[key2] = value;
+              if (extended && key2.charCodeAt(key2.length - 1) === ASTERISK) {
+                const normalizedKey = key2.slice(0, -1);
                 const decoded = decodeExtended(value);
                 if (decoded !== void 0)
                   parameters[normalizedKey] = decoded;
@@ -23513,8 +23513,8 @@ var require_cookie = __commonJS({
         }
         var keyStartIdx = startIndex(str, index, eqIdx);
         var keyEndIdx = endIndex(str, eqIdx, keyStartIdx);
-        var key = str.slice(keyStartIdx, keyEndIdx);
-        if (!__hasOwnProperty.call(obj, key)) {
+        var key2 = str.slice(keyStartIdx, keyEndIdx);
+        if (!__hasOwnProperty.call(obj, key2)) {
           var valStartIdx = startIndex(str, eqIdx + 1, endIdx);
           var valEndIdx = endIndex(str, endIdx, valStartIdx);
           if (str.charCodeAt(valStartIdx) === 34 && str.charCodeAt(valEndIdx - 1) === 34) {
@@ -23522,7 +23522,7 @@ var require_cookie = __commonJS({
             valEndIdx--;
           }
           var val = str.slice(valStartIdx, valEndIdx);
-          obj[key] = tryDecode(val, dec);
+          obj[key2] = tryDecode(val, dec);
         }
         index = endIdx + 1;
       } while (index < len);
@@ -24117,11 +24117,11 @@ var require_send = __commonJS({
       }
       return list;
     }
-    function setHeaders(res, headers) {
-      var keys2 = Object.keys(headers);
+    function setHeaders(res, headers2) {
+      var keys2 = Object.keys(headers2);
       for (var i = 0; i < keys2.length; i++) {
-        var key = keys2[i];
-        res.setHeader(key, headers[key]);
+        var key2 = keys2[i];
+        res.setHeader(key2, headers2[key2]);
       }
     }
   }
@@ -24413,20 +24413,20 @@ var require_response = __commonJS({
         name = null;
         opts = filename;
       }
-      var headers = {
+      var headers2 = {
         "Content-Disposition": contentDisposition.create(basename(name || path2))
       };
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
         for (var i = 0; i < keys2.length; i++) {
-          var key = keys2[i];
-          if (key.toLowerCase() !== "content-disposition") {
-            headers[key] = opts.headers[key];
+          var key2 = keys2[i];
+          if (key2.toLowerCase() !== "content-disposition") {
+            headers2[key2] = opts.headers[key2];
           }
         }
       }
       opts = Object.create(opts);
-      opts.headers = headers;
+      opts.headers = headers2;
       var fullPath = !opts.root ? resolve2(path2) : path2;
       return this.sendFile(fullPath, opts, done);
     };
@@ -24440,11 +24440,11 @@ var require_response = __commonJS({
       var keys2 = Object.keys(obj).filter(function(v) {
         return v !== "default";
       });
-      var key = keys2.length > 0 ? req.accepts(keys2) : false;
+      var key2 = keys2.length > 0 ? req.accepts(keys2) : false;
       this.vary("Accept");
-      if (key) {
-        this.set("Content-Type", normalizeType(key).value);
-        obj[key](req, this, next);
+      if (key2) {
+        this.set("Content-Type", normalizeType(key2).value);
+        obj[key2](req, this, next);
       } else if (obj.default) {
         obj.default(req, this, next);
       } else {
@@ -24483,8 +24483,8 @@ var require_response = __commonJS({
         }
         this.setHeader(field, value);
       } else {
-        for (var key in field) {
-          this.set(key, field[key]);
+        for (var key2 in field) {
+          this.set(key2, field[key2]);
         }
       }
       return this;
@@ -24637,7 +24637,7 @@ var require_response = __commonJS({
       file.on("stream", onstream);
       onFinished(res2, onfinish);
       if (options2.headers) {
-        file.on("headers", function headers(res3) {
+        file.on("headers", function headers2(res3) {
           var obj = options2.headers;
           var keys2 = Object.keys(obj);
           for (var i = 0; i < keys2.length; i++) {
@@ -25191,42 +25191,42 @@ var require_permessage_deflate = __commonJS({
        */
       normalizeParams(configurations) {
         configurations.forEach((params) => {
-          Object.keys(params).forEach((key) => {
-            let value = params[key];
+          Object.keys(params).forEach((key2) => {
+            let value = params[key2];
             if (value.length > 1) {
-              throw new Error(`Parameter "${key}" must have only a single value`);
+              throw new Error(`Parameter "${key2}" must have only a single value`);
             }
             value = value[0];
-            if (key === "client_max_window_bits") {
+            if (key2 === "client_max_window_bits") {
               if (value !== true) {
                 if (!windowBitsRegex.test(value)) {
                   throw new TypeError(
-                    `Invalid value for parameter "${key}": ${value}`
+                    `Invalid value for parameter "${key2}": ${value}`
                   );
                 }
                 value = +value;
               } else if (!this._isServer) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key}": ${value}`
+                  `Invalid value for parameter "${key2}": ${value}`
                 );
               }
-            } else if (key === "server_max_window_bits") {
+            } else if (key2 === "server_max_window_bits") {
               if (!windowBitsRegex.test(value)) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key}": ${value}`
+                  `Invalid value for parameter "${key2}": ${value}`
                 );
               }
               value = +value;
-            } else if (key === "client_no_context_takeover" || key === "server_no_context_takeover") {
+            } else if (key2 === "client_no_context_takeover" || key2 === "server_no_context_takeover") {
               if (value !== true) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key}": ${value}`
+                  `Invalid value for parameter "${key2}": ${value}`
                 );
               }
             } else {
-              throw new Error(`Unknown parameter "${key}"`);
+              throw new Error(`Unknown parameter "${key2}"`);
             }
-            params[key] = value;
+            params[key2] = value;
           });
         });
         return configurations;
@@ -25274,8 +25274,8 @@ var require_permessage_deflate = __commonJS({
       _decompress(data2, fin, callback) {
         const endpoint = this._isServer ? "client" : "server";
         if (!this._inflate) {
-          const key = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key];
+          const key2 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
           this._inflate = zlib.createInflateRaw({
             ...this._options.zlibInflateOptions,
             windowBits
@@ -25323,8 +25323,8 @@ var require_permessage_deflate = __commonJS({
       _compress(data2, fin, callback) {
         const endpoint = this._isServer ? "server" : "client";
         if (!this._deflate) {
-          const key = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key];
+          const key2 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
           this._deflate = zlib.createDeflateRaw({
             ...this._options.zlibDeflateOptions,
             windowBits
@@ -27129,7 +27129,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
-    var { randomBytes, createHash } = __require("crypto");
+    var { randomBytes: randomBytes2, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -27683,7 +27683,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key = randomBytes(16).toString("base64");
+      const key2 = randomBytes2(16).toString("base64");
       const request = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -27694,7 +27694,7 @@ var require_websocket = __commonJS({
       opts.headers = {
         ...opts.headers,
         "Sec-WebSocket-Version": opts.protocolVersion,
-        "Sec-WebSocket-Key": key,
+        "Sec-WebSocket-Key": key2,
         Connection: "Upgrade",
         Upgrade: "websocket"
       };
@@ -27749,11 +27749,11 @@ var require_websocket = __commonJS({
           websocket._originalIpc = isIpcUrl;
           websocket._originalSecure = isSecure;
           websocket._originalHostOrSocketPath = isIpcUrl ? opts.socketPath : parsedUrl.host;
-          const headers = options2 && options2.headers;
+          const headers2 = options2 && options2.headers;
           options2 = { ...options2, headers: {} };
-          if (headers) {
-            for (const [key2, value] of Object.entries(headers)) {
-              options2.headers[key2.toLowerCase()] = value;
+          if (headers2) {
+            for (const [key3, value] of Object.entries(headers2)) {
+              options2.headers[key3.toLowerCase()] = value;
             }
           }
         } else if (websocket.listenerCount("redirect") === 0) {
@@ -27826,8 +27826,8 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
-        if (res.headers["sec-websocket-accept"] !== digest) {
+        const digest2 = createHash2("sha1").update(key2 + GUID).digest("base64");
+        if (res.headers["sec-websocket-accept"] !== digest2) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
         }
@@ -28211,7 +28211,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash } = __require("crypto");
+    var { createHash: createHash2 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -28413,7 +28413,7 @@ var require_websocket_server = __commonJS({
        */
       handleUpgrade(req, socket, head, cb) {
         socket.on("error", socketOnError);
-        const key = req.headers["sec-websocket-key"];
+        const key2 = req.headers["sec-websocket-key"];
         const upgrade = req.headers.upgrade;
         const version = req.headers["sec-websocket-version"];
         if (req.method !== "GET") {
@@ -28426,7 +28426,7 @@ var require_websocket_server = __commonJS({
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message2);
           return;
         }
-        if (key === void 0 || !keyRegex.test(key)) {
+        if (key2 === void 0 || !keyRegex.test(key2)) {
           const message2 = "Missing or invalid Sec-WebSocket-Key header";
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message2);
           return;
@@ -28480,13 +28480,13 @@ var require_websocket_server = __commonJS({
             req
           };
           if (this.options.verifyClient.length === 2) {
-            this.options.verifyClient(info, (verified, code, message2, headers) => {
+            this.options.verifyClient(info, (verified, code, message2, headers2) => {
               if (!verified) {
-                return abortHandshake(socket, code || 401, message2, headers);
+                return abortHandshake(socket, code || 401, message2, headers2);
               }
               this.completeUpgrade(
                 extensions,
-                key,
+                key2,
                 protocols,
                 req,
                 socket,
@@ -28498,7 +28498,7 @@ var require_websocket_server = __commonJS({
           }
           if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
         }
-        this.completeUpgrade(extensions, key, protocols, req, socket, head, cb);
+        this.completeUpgrade(extensions, key2, protocols, req, socket, head, cb);
       }
       /**
        * Upgrade the connection to WebSocket.
@@ -28513,7 +28513,7 @@ var require_websocket_server = __commonJS({
        * @throws {Error} If called more than once with the same socket
        * @private
        */
-      completeUpgrade(extensions, key, protocols, req, socket, head, cb) {
+      completeUpgrade(extensions, key2, protocols, req, socket, head, cb) {
         if (!socket.readable || !socket.writable) return socket.destroy();
         if (socket[kWebSocket]) {
           throw new Error(
@@ -28521,18 +28521,18 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
-        const headers = [
+        const digest2 = createHash2("sha1").update(key2 + GUID).digest("base64");
+        const headers2 = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${digest}`
+          `Sec-WebSocket-Accept: ${digest2}`
         ];
         const ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
           const protocol = this.options.handleProtocols ? this.options.handleProtocols(protocols, req) : protocols.values().next().value;
           if (protocol) {
-            headers.push(`Sec-WebSocket-Protocol: ${protocol}`);
+            headers2.push(`Sec-WebSocket-Protocol: ${protocol}`);
             ws._protocol = protocol;
           }
         }
@@ -28541,11 +28541,11 @@ var require_websocket_server = __commonJS({
           const value = extension2.format({
             [PerMessageDeflate2.extensionName]: [params]
           });
-          headers.push(`Sec-WebSocket-Extensions: ${value}`);
+          headers2.push(`Sec-WebSocket-Extensions: ${value}`);
           ws._extensions = extensions;
         }
-        this.emit("headers", headers, req);
-        socket.write(headers.concat("\r\n").join("\r\n"));
+        this.emit("headers", headers2, req);
+        socket.write(headers2.concat("\r\n").join("\r\n"));
         socket.removeListener("error", socketOnError);
         ws.setSocket(socket, head, {
           allowSynchronousEvents: this.options.allowSynchronousEvents,
@@ -28582,27 +28582,27 @@ var require_websocket_server = __commonJS({
     function socketOnError() {
       this.destroy();
     }
-    function abortHandshake(socket, code, message2, headers) {
+    function abortHandshake(socket, code, message2, headers2) {
       message2 = message2 || http.STATUS_CODES[code];
-      headers = {
+      headers2 = {
         Connection: "close",
         "Content-Type": "text/html",
         "Content-Length": Buffer.byteLength(message2),
-        ...headers
+        ...headers2
       };
       socket.once("finish", socket.destroy);
       socket.end(
         `HTTP/1.1 ${code} ${http.STATUS_CODES[code]}\r
-` + Object.keys(headers).map((h) => `${h}: ${headers[h]}`).join("\r\n") + "\r\n\r\n" + message2
+` + Object.keys(headers2).map((h) => `${h}: ${headers2[h]}`).join("\r\n") + "\r\n\r\n" + message2
       );
     }
-    function abortHandshakeOrEmitwsClientError(server2, req, socket, code, message2, headers) {
+    function abortHandshakeOrEmitwsClientError(server2, req, socket, code, message2, headers2) {
       if (server2.listenerCount("wsClientError")) {
         const err = new Error(message2);
         Error.captureStackTrace(err, abortHandshakeOrEmitwsClientError);
         server2.emit("wsClientError", err, socket, req);
       } else {
-        abortHandshake(socket, code, message2, headers);
+        abortHandshake(socket, code, message2, headers2);
       }
     }
   }
@@ -28615,7 +28615,7 @@ import { join, extname } from "node:path";
 import { gzip } from "node:zlib";
 import { promisify } from "node:util";
 var compress = promisify(gzip);
-function transfers(root) {
+function transfers(root, { privateAssets = false } = {}) {
   const files = /* @__PURE__ */ new Map();
   for (const dir of ["hands", "hands-lite", "models", "lite", "assets"]) {
     for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
@@ -28638,7 +28638,7 @@ function transfers(root) {
       );
       const body = await file.zipped;
       if (res.destroyed) return;
-      res.type(extname(file.path)).set("Content-Encoding", "gzip").set("Cache-Control", "public, max-age=0, must-revalidate").send(body);
+      res.type(extname(file.path)).set("Content-Encoding", "gzip").set("Cache-Control", privateAssets ? "private, no-store" : "public, max-age=0, must-revalidate").send(body);
     } catch {
       delete file.zipped;
       next();
@@ -28649,6 +28649,7 @@ function transfers(root) {
 // server/index.js
 var import_express = __toESM(require_express2(), 1);
 import { createServer } from "node:http";
+import { createServer as createSecureServer } from "node:https";
 
 // server/rotation.js
 function assign(room, ids, random = Math.random) {
@@ -29755,10 +29756,10 @@ function openFixture(s, id) {
 }
 function advanceFixtures(s, dt) {
   if (s.timer) s.timer.remaining = Math.max(0, s.timer.remaining - dt);
-  for (const [key, value] of Object.entries(s.fixtures || {})) {
+  for (const [key2, value] of Object.entries(s.fixtures || {})) {
     value.age += dt;
-    if (value.age >= (key.startsWith("ward") ? 0.8 : key === "pantry" ? 6 : 2.7))
-      delete s.fixtures[key];
+    if (value.age >= (key2.startsWith("ward") ? 0.8 : key2 === "pantry" ? 6 : 2.7))
+      delete s.fixtures[key2];
   }
   for (const p of s.players) {
     const g = p.gesture, id = g?.fixture;
@@ -30307,9 +30308,9 @@ function decodePacket(raw, binary = false) {
   } catch {
     return null;
   }
-  if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key) => keys.has(key))) return null;
+  if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key2) => keys.has(key2))) return null;
   if (present(k, "seq") && (!Number.isSafeInteger(k.seq) || k.seq < 0)) return null;
-  if (flags.some((key) => present(k, key) && !flag(k[key]))) return null;
+  if (flags.some((key2) => present(k, key2) && !flag(k[key2]))) return null;
   if (present(k, "x") && !axis(k.x) || present(k, "z") && !axis(k.z) || present(k, "lean") && !axis(k.lean) || present(k, "yaw") && (!Number.isFinite(k.yaw) || Math.abs(k.yaw) > 1e6) || present(k, "pitch") && !Number.isFinite(k.pitch)) return null;
   if (present(k, "start")) {
     if (k.start !== true || present(k, "ready") || present(k, "prepare") && typeof k.prepare !== "boolean") return null;
@@ -30329,7 +30330,7 @@ function decodePacket(raw, binary = false) {
     yaw: k.yaw,
     pitch: Math.max(-1.54, Math.min(1.3, k.pitch ?? 0)),
     lean: k.lean || 0,
-    ...Object.fromEntries(flags.map((key) => [key, !!k[key]]))
+    ...Object.fromEntries(flags.map((key2) => [key2, !!k[key2]]))
   };
 }
 
@@ -30356,8 +30357,8 @@ function upgradeGate({
 } = {}) {
   const addresses = /* @__PURE__ */ new Map(), global2 = bucket(globalRate, globalBurst);
   function sweep(now) {
-    for (const [key, row] of addresses)
-      if (now - row.last >= idleMs) addresses.delete(key);
+    for (const [key2, row] of addresses)
+      if (now - row.last >= idleMs) addresses.delete(key2);
   }
   return {
     allow(address, now = performance.now()) {
@@ -30461,7 +30462,8 @@ function attachRooms(server2, {
   slowMs = 1e4,
   upgradeOptions = {},
   origins = /* @__PURE__ */ new Set(),
-  allowOtherUpgrades = false
+  allowOtherUpgrades = false,
+  access: access2 = null
 } = {}) {
   const rooms2 = /* @__PURE__ */ new Map(), gate = upgradeGate(upgradeOptions);
   const counters = {
@@ -30474,7 +30476,7 @@ function attachRooms(server2, {
     expiredRooms: 0,
     slowPeers: 0
   };
-  let seq = 0;
+  let seq = 0, closing = false;
   const wss = new import_websocket_server.default({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms2.values()].reduce((sum, r) => sum + r.clients.size, 0);
   function reject(ws, code, reason) {
@@ -30496,12 +30498,15 @@ function attachRooms(server2, {
       counters.rejectedUpgrades++;
       rejectUpgrade(socket, status, reason);
     };
+    if (closing) return deny(503, "Service Unavailable");
     if (!gate.allow(req.socket.remoteAddress || "unknown")) return deny(429, "Too Many Requests");
     if (!allowedOrigin(req.headers.origin, req.headers.host, origins)) return deny(403, "Forbidden");
+    const session = access2?.upgrade(req);
+    if (access2 && !session) return deny(403, "Forbidden");
     if (wss.clients.size >= maxSeats + transportReserve) return deny(503, "Service Unavailable");
-    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req, session));
   });
-  wss.on("connection", (ws, req) => {
+  wss.on("connection", (ws, req, session) => {
     ws.on("error", () => ws.terminate());
     const path = /^\/room\/([A-Z0-9]{6})(\?create=1)?$/.exec(req.url);
     if (!path) return reject(ws, 4e3, "Invalid code or request");
@@ -30515,7 +30520,7 @@ function attachRooms(server2, {
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find((c) => "resume." + c.token === ws.protocol);
-      if (!seat || seat.until < Date.now() || !r.game || r.game.end)
+      if (!seat || access2 && seat.session !== session || seat.until < Date.now() || !r.game || r.game.end)
         return reject(ws, 4005, "Reconnect window ended.");
       const old = seat.ws;
       seat.ws = null;
@@ -30530,7 +30535,8 @@ function attachRooms(server2, {
         lastSeq: 0,
         token: randomUUID(),
         limit: bucket(inputRate, inputBurst),
-        badPackets: 0
+        badPackets: 0,
+        session
       };
       r.clients.set(seat.id, seat);
       r.lobbySince = Date.now();
@@ -30539,6 +30545,10 @@ function attachRooms(server2, {
     Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now(), slowSince: null });
     function consume() {
       if (seat.ws !== ws) return false;
+      if (access2 && !access2.valid(seat.session)) {
+        kick(r, seat, ws, 4012, "Access expired. Reload to sign in.");
+        return false;
+      }
       if (!seat.limit.take(performance.now())) {
         counters.rateKicks++;
         kick(r, seat, ws, 4008, "Input rate exceeded. Rejoin the room.");
@@ -30584,6 +30594,10 @@ function attachRooms(server2, {
     for (const r of rooms2.values())
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
+        if (access2 && !access2.valid(c.session)) {
+          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
+          continue;
+        }
         if (now - c.pong > (now < r.loadingUntil ? 3e4 : 9e3))
           c.ws.terminate();
         else c.ws.ping();
@@ -30623,6 +30637,10 @@ function attachRooms(server2, {
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
+        if (access2 && !access2.valid(c.session)) {
+          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
+          continue;
+        }
         if (c.ws.bufferedAmount >= 32768) {
           c.slowSince ??= now;
           if (now - c.slowSince >= slowMs) {
@@ -30645,6 +30663,23 @@ function attachRooms(server2, {
     rooms2.clear();
   });
   return {
+    drain() {
+      closing = true;
+      clearInterval(tick);
+      clearInterval(heartbeat);
+      const peers = [...wss.clients];
+      return Promise.all(peers.map((ws) => new Promise((resolve2) => {
+        const timer = setTimeout(() => {
+          ws.terminate();
+          resolve2();
+        }, 1e3);
+        ws.once("close", () => {
+          clearTimeout(timer);
+          resolve2();
+        });
+        ws.close(4013, "Server restarting. Reload and rejoin.");
+      })));
+    },
     stats() {
       const groups = [...rooms2.values()];
       const seats = groups.flatMap((r) => [...r.clients.values()]);
@@ -30656,7 +30691,7 @@ function attachRooms(server2, {
         reservedSeats: seats.filter((c) => !c.ws).length,
         sockets: wss.clients.size,
         limits: { rooms: maxRooms, seats: maxSeats },
-        acceptingNewRooms: groups.length < maxRooms && seats.length < maxSeats,
+        acceptingNewRooms: !closing && groups.length < maxRooms && seats.length < maxSeats,
         counters: { ...counters }
       };
     }
@@ -30664,11 +30699,11 @@ function attachRooms(server2, {
 }
 
 // server/config.js
-function integer(env, key, fallback, min, max) {
-  if (env[key] === void 0) return fallback;
-  const value = Number(env[key]);
-  if (!/^\d+$/.test(env[key]) || !Number.isSafeInteger(value) || value < min || value > max)
-    throw new Error(key + " must be an integer from " + min + " to " + max);
+function integer(env, key2, fallback, min, max) {
+  if (env[key2] === void 0) return fallback;
+  const value = Number(env[key2]);
+  if (!/^\d+$/.test(env[key2]) || !Number.isSafeInteger(value) || value < min || value > max)
+    throw new Error(key2 + " must be an integer from " + min + " to " + max);
   return value;
 }
 function serverOptions(env = process.env) {
@@ -30693,19 +30728,135 @@ function serverOptions(env = process.env) {
   };
 }
 
+// server/access.js
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
+var cookieName = "__Host-noir";
+var digest = (value) => createHash("sha256").update(value).digest();
+var headers = "Path=/; Secure; HttpOnly; SameSite=Lax";
+var tokenFrom = (req) => {
+  const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(cookieName + "="));
+  if (matches.length !== 1) return null;
+  const token = matches[0].slice(cookieName.length + 1);
+  return /^[a-f0-9]{64}$/.test(token) ? token : null;
+};
+function accessOptions(env = process.env) {
+  const origin = env.NOIR_PUBLIC_ORIGIN, direct = env.NOIR_ACCESS_KEY, file = env.NOIR_ACCESS_KEY_FILE;
+  if (origin === void 0 && direct === void 0 && file === void 0) return null;
+  let url;
+  try {
+    url = new URL(origin);
+  } catch {
+  }
+  if (!url || url.protocol !== "https:" || url.origin !== origin)
+    throw Error("NOIR_PUBLIC_ORIGIN must be an exact HTTPS origin");
+  if (direct === void 0 === (file === void 0))
+    throw Error("Set exactly one of NOIR_ACCESS_KEY or NOIR_ACCESS_KEY_FILE");
+  const key2 = direct ?? readFileSync(file, "utf8").replace(/\r?\n$/, "");
+  if (key2.length < 32 || key2.length > 512)
+    throw Error("NOIR access key must be 32\u2013512 characters; generate a random secret");
+  return { origin, key: key2 };
+}
+function loginPage(nonce) {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOIR \xB7 Private access</title>
+<style nonce="${nonce}">*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101113;color:#e9e1cf;font:16px system-ui;padding:24px}main{width:min(100%,390px);padding:32px;border:1px solid #584b31;background:#17191b}h1{font:44px Georgia,serif;letter-spacing:8px;margin:0 0 16px}p{color:#bab6ad;line-height:1.55}label{display:block;margin:24px 0 8px}input,button{font:inherit;width:100%;padding:13px;border:1px solid #827453;border-radius:4px}input{background:#101113;color:#fff}button{margin-top:14px;background:#d2bb83;color:#17191b;cursor:pointer;font-weight:600}button:disabled{opacity:.5}#status{min-height:2em;color:#ead29d}</style>
+<main><h1>NOIR</h1><p>The Hollow Hotel is open to invited guests. Enter the access key from your host to continue.</p>
+<form id="login"><label for="key">Access key</label><input id="key" type="password" maxlength="512" autocomplete="current-password" required autofocus><button>Enter the hotel</button><p id="status" role="status" aria-live="polite"></p></form></main>
+<script nonce="${nonce}">const form=document.getElementById("login"),key=document.getElementById("key"),notice=document.getElementById("status"),button=form.querySelector("button");form.addEventListener("submit",async event=>{event.preventDefault();button.disabled=true;notice.textContent="Checking access\u2026";try{const response=await fetch("/access/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key.value})});if(response.ok){key.value="";location.reload();return}notice.textContent=response.status===429?"Too many attempts. Wait a moment and try again.":response.status===503?"The hotel is at capacity. Try again later.":"Access denied. Check the key with your host."}catch{notice.textContent="Connection failed. Try again."}finally{button.disabled=false}});</script></html>`;
+}
+function createAccess({
+  origin,
+  key: key2,
+  ttlMs = 12 * 60 * 60 * 1e3,
+  maxSessions = 2048,
+  now = Date.now,
+  attempts = { rate: 1, burst: 20, globalRate: 2, globalBurst: 40 }
+}) {
+  const host = new URL(origin).host, secret = digest(key2), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
+  const correctHost = (req) => String(req.headers.host || "").toLowerCase() === host;
+  const correctOrigin = (req) => correctHost(req) && req.headers.origin === origin;
+  const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session;
+  function lookup(req) {
+    if (!correctHost(req)) return null;
+    const session = sessions.get(tokenFrom(req));
+    return valid(session) ? session : null;
+  }
+  function sweep() {
+    for (const [token, session] of sessions) if (!valid(session)) sessions.delete(token);
+  }
+  return {
+    valid,
+    lookup,
+    upgrade(req) {
+      return correctOrigin(req) ? lookup(req) : null;
+    },
+    mount(app2, jsonParser) {
+      app2.use((req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        res.set("X-Content-Type-Options", "nosniff");
+        res.set("Referrer-Policy", "no-referrer");
+        if (!correctHost(req)) return res.sendStatus(421);
+        next();
+      });
+      app2.post("/access/login", (req, res, next) => {
+        if (!correctOrigin(req)) return res.sendStatus(403);
+        if (!gate.allow(req.socket.remoteAddress || "unknown")) return res.sendStatus(429);
+        if (!req.is("application/json")) return res.sendStatus(415);
+        next();
+      }, jsonParser, (req, res) => {
+        if (typeof req.body?.key !== "string" || req.body.key.length > 512 || !timingSafeEqual(digest(req.body.key), secret)) return res.sendStatus(401);
+        sweep();
+        let session = lookup(req);
+        if (!session) {
+          if (sessions.size >= maxSessions) return res.sendStatus(503);
+          const token = randomBytes(32).toString("hex");
+          session = { token, expires: now() + ttlMs };
+          sessions.set(token, session);
+        }
+        res.set("Set-Cookie", `${cookieName}=${session.token}; ${headers}; Max-Age=${Math.max(1, Math.ceil((session.expires - now()) / 1e3))}`);
+        res.sendStatus(204);
+      });
+      app2.post("/access/logout", (req, res) => {
+        if (!correctOrigin(req)) return res.sendStatus(403);
+        const session = lookup(req);
+        if (session) sessions.delete(session.token);
+        res.set("Set-Cookie", `${cookieName}=; ${headers}; Max-Age=0`).sendStatus(204);
+      });
+      app2.use((req, res, next) => {
+        if (lookup(req)) return next();
+        if (req.method === "GET" && req.path === "/") {
+          const nonce = randomBytes(18).toString("base64");
+          res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
+          return res.type("html").send(loginPage(nonce));
+        }
+        res.sendStatus(401);
+      });
+    }
+  };
+}
+
 // server/index.js
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync as readFileSync2 } from "node:fs";
 var app = (0, import_express.default)();
-var server = createServer(app);
 var dev = process.argv.includes("--dev");
 var options = serverOptions();
+var accessConfig = accessOptions();
+var cert = process.env.NOIR_TLS_CERT_FILE;
+var key = process.env.NOIR_TLS_KEY_FILE;
+if (Boolean(cert) !== Boolean(key) || cert && !accessConfig)
+  throw Error("Direct TLS requires both certificate and key files and hosted access");
+var server = cert ? createSecureServer({ cert: readFileSync2(cert), key: readFileSync2(key), minVersion: "TLSv1.2" }, app) : createServer(app);
 server.headersTimeout = 1e4;
 server.requestTimeout = 3e4;
 server.keepAliveTimeout = 5e3;
 server.maxHeadersCount = 64;
-var rooms = attachRooms(server, { ...options, allowOtherUpgrades: dev });
+if (dev && accessConfig) throw Error("Hosted access requires the production server");
+var access = accessConfig && createAccess(accessConfig);
+var rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev });
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
+if (access) access.mount(app, import_express.default.json({ limit: "1kb", strict: true }));
+app.get("/access/status", (_, res) => res.set("Cache-Control", "no-store").json({ enabled: !!access }));
 if (options.detailedHealth)
   app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {
@@ -30717,14 +30868,33 @@ if (dev) {
 } else {
   if (!existsSync("dist/index.html"))
     throw new Error("Build the client with npm run build before starting.");
-  app.use(transfers("dist"));
+  app.use(transfers("dist", { privateAssets: !!access }));
   app.use(import_express.default.static("dist"));
 }
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  res.sendStatus(err.status === 413 ? 413 : err.status === 400 ? 400 : 500);
+});
 var port = Number(process.env.PORT || 3e3);
+var bind = process.env.NOIR_BIND_HOST || (access ? "127.0.0.1" : void 0);
 server.listen(
   port,
-  () => console.log("NOIR listening at http://localhost:" + port)
+  bind,
+  () => console.log("NOIR listening at " + (accessConfig?.origin || "http://localhost:" + port))
 );
+if (!dev) {
+  let stopping = false;
+  const shutdown = async () => {
+    if (stopping) return;
+    stopping = true;
+    await rooms.drain();
+    server.close(() => process.exit(0));
+    server.closeAllConnections();
+    setTimeout(() => process.exit(0), 3e3).unref();
+  };
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
+}
 /*! Bundled license information:
 
 depd/index.js:

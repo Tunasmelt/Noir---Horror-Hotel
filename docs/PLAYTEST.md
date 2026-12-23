@@ -1,6 +1,6 @@
-# Private release playtest · 0.16.33
+# Private release playtest · 0.16.34
 
-Use START.txt to host on a trusted local network. One person should host and another should join from a physical phone. The first objective is a full round with five or six people. Switch roles for the second round. A human session is still needed to assess balance.
+Use START.txt to host on a trusted local network, or the hosted HTTPS address and group access key from [the deployment guide](DEPLOY.md). When testing an internet deployment, include players on at least two independent networks. One person should host and another should join from a physical phone. The first objective is a full round with five or six people. Switch roles for the second round. A human session is still needed to assess balance.
 
 ## Checks before the round
 

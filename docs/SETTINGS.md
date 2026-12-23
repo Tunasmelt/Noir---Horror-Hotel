@@ -1,4 +1,4 @@
-# NOIR 0.16.33 · Player settings
+# NOIR 0.16.34 · Player settings
 
 From the lobby choose Settings. During a round use the gear or press M. Done and Escape return to the game. The clock and other players keep moving. Click the play area again to resume locked mouse look. Changes are local to the browser. Private browsing or a storage restriction can prevent persistence.
 

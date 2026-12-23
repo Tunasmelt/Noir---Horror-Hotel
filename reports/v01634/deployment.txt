@@ -1,0 +1,2 @@
+Compose YAML parsed successfully with PyYAML; confirmed only Caddy publishes ports and the Node service mounts the named access secret.
+Docker, Caddy and public DNS/TLS unavailable in this environment; image build and live reverse-proxy configuration were not executed.

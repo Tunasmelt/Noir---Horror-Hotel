@@ -3,7 +3,7 @@ import { Report } from "./Report.jsx";
 import { RoundDebrief } from "./RoundDebrief.jsx";
 import { Plan } from "./Plan.jsx";
 import { liteMode, setLite } from "./engine/quality.js";
-import { useCallback, lazy, Suspense, useState } from "react";
+import { useCallback, lazy, Suspense, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useRoom } from "./useRoom.js";
 import "./styles.css";
@@ -30,6 +30,21 @@ function App() {
       .slice(0, 6),
   );
   const [copy, setCopy] = useState("");
+  const [hosted, setHosted] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  useEffect(() => {
+    fetch("/access/status", {cache:"no-store"}).then(r => r.ok ? r.json() : null)
+      .then(data => setHosted(data?.enabled === true)).catch(() => {});
+  }, []);
+  async function signOut() {
+    setSigningOut(true);
+    try {
+      const res = await fetch("/access/logout", {method:"POST"});
+      if (res.ok) { location.reload(); return; }
+      setCopy("Sign-out failed. Try again.");
+    } catch { setCopy("Sign-out failed. Try again."); }
+    finally { setSigningOut(false); }
+  }
   function back() {
     if (room) leave();
     setCopy("");
@@ -159,6 +174,8 @@ function App() {
               <button disabled={code.length !== 6}>Join room</button>
             </form>
             {error && <p role="alert">{error}</p>}
+            {hosted && <button className="text" disabled={signingOut} onClick={signOut}>Sign out</button>}
+            {!room && copy && <p role="status">{copy}</p>}
             <div className="extras">
               <button onClick={() => setScreen("practice")}>
                 Solo practice

@@ -1,0 +1,12 @@
+.git
+node_modules
+**/node_modules
+dist
+reports
+previews
+test-results
+playwright-report
+.env*
+*.log
+play.mjs
+deploy/access-key.txt

@@ -1,6 +1,6 @@
-# NOIR · Private room server (0.16.33)
+# NOIR · Private room server (0.16.34)
 
-Run `npm ci && npm run build && npm start`, or use the regenerated portable `node play.mjs` launcher with the bundled client. Node 22.12+ is required. The server is authoritative for simulation and serves HTTP and WebSocket traffic from one process. Invite codes are for trusted playtests, not authentication.
+Run `npm ci && npm run build && npm start`, or use the regenerated portable `node play.mjs` launcher with the bundled client. Node 22.12+ is required. The server is authoritative for simulation and serves HTTP and WebSocket traffic from one process. Invite codes are for trusted playtests, not authentication. The optional hosted access gate authenticates the group before admitting a seat. See [deployment](DEPLOY.md).
 
 ## Operator configuration
 
@@ -23,6 +23,14 @@ Packets are text JSON, at most 512 bytes. Only defined control/input fields and 
 
 `GET /health` returns a simple readiness response without caching. If enabled, `GET /health/rooms` exposes aggregate room, active round, seat, reservation, transport, capacity and rejection counters. It contains no room codes, player IDs, reconnect secrets or addresses. Restrict the optional endpoint to operators at the reverse proxy; it has no built-in authentication. Counters reset with the process. Close codes 4006–4009 distinguish expiry, capacity, rate and invalid packets.
 
+## Hosted access
+
+Set `NOIR_PUBLIC_ORIGIN` to the exact HTTPS origin and exactly one of `NOIR_ACCESS_KEY` or `NOIR_ACCESS_KEY_FILE`. With these settings, the server binds to 127.0.0.1 by default; set `NOIR_BIND_HOST` explicitly for an isolated container network. Set both `NOIR_TLS_CERT_FILE` and `NOIR_TLS_KEY_FILE` for direct TLS, otherwise terminate TLS at a trusted proxy and do not expose the Node port. Without any hosted access settings, trusted LAN behavior is unchanged.
+
+The gate uses a shared random key, a bounded in-memory table of up to 2,048 random sessions, 12-hour expiration, and Secure/HttpOnly/SameSite=Lax cookies. Login and logout require the configured Origin and Host. Login attempts are limited per TCP peer (1/sec, 20 burst) and globally (2/sec, 40 burst). Login bodies are limited to 1 KiB. Hosted room upgrades require the exact Origin, Host and valid cookie; reconnects also require the original authenticated session. Logout or expiry removes that session's seats and interrupts affected rounds, without a reconnect reservation. No secret is included in invitations or reports. Restart revokes all sessions.
+
+SIGINT/SIGTERM drains rooms, rejects new upgrades and sends a restart notice. Active rounds cannot survive a process restart.
+
 ## Deployment limits
 
-Keep this build on a trusted LAN or private access-controlled network. Public internet deployment still requires an HTTPS/WSS endpoint, reverse proxy hardening, access controls, monitored resource limits, operational recovery and real-device/network load testing. This single-process design does not preserve matches across a restart or support horizontal scaling. Client snapshots include shared player state: server authority is not equivalent to complete anti-cheat or hidden-state protection. The limits reduce common misuse but do not guarantee DDoS protection or a formal security audit.
+Use LAN mode only on trusted networks. Hosted access and TLS setup are implemented for private internet games, but an actual host, valid public TLS certificate or proxy, monitored resource limits, operational recovery and real-device/network load testing remain operator tasks. This single-process design does not preserve matches across a restart or support horizontal scaling. Client snapshots include shared player state: server authority is not equivalent to complete anti-cheat or hidden-state protection. The limits reduce common misuse but do not guarantee DDoS protection or a formal security audit.

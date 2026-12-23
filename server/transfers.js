@@ -7,7 +7,7 @@ const compress = promisify(gzip);
 
 // Enumerate only generated client bundles and rigs. Share one compression
 // promise between concurrent seats, retaining no more than the built set.
-export function transfers(root) {
+export function transfers(root, { privateAssets = false } = {}) {
   const files = new Map();
   for (const dir of ["hands", "hands-lite", "models", "lite", "assets"]) {
     for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
@@ -39,7 +39,7 @@ export function transfers(root) {
       res
         .type(extname(file.path))
         .set("Content-Encoding", "gzip")
-        .set("Cache-Control", "public, max-age=0, must-revalidate")
+        .set("Cache-Control", privateAssets ? "private, no-store" : "public, max-age=0, must-revalidate")
         .send(body);
     } catch {
       delete file.zipped;

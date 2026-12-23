@@ -5,7 +5,7 @@
 | src | React lobby, session, HUD, practice and gallery | main.jsx, useRoom.js, Play.jsx, Gallery.jsx |
 | src/engine | WebGL lifecycle and player presentation | runtime.js → scene.js → hotel.js, actors.js, hands.js |
 | shared | Serializable rules, movement, actions, collision, chase and prediction | match.js, movement.js, world.js, chase.js |
-| server | Static production server, Vite in development and private rooms | index.js, rooms.js |
+| server | Static production server, optional HTTPS access gate, Vite in development and private rooms | index.js, rooms.js, access.js |
 | public | Cast variants, local texture pairs and six security stills | models, lite, hands, hands-lite, finishes, feeds |
 | assets | Placement records, prop and bed exports | props, furniture, catalogue.json, scene-inventory.json |
 | motion | Input motion and redistribution notice | LICENSE |
@@ -18,7 +18,7 @@
 
 ## Round debrief
 
-useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates imported v0.16.32 round reports before prefilling its manual form.
+useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates compatible v0.16.32–0.16.34 round reports before prefilling its manual form.
 
 ## Local inspection
 

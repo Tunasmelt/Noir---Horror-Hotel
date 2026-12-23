@@ -93,7 +93,7 @@ export function useRoom() {
       };
       socket.onclose = (e) => {
         if (!current()) return;
-        if (e.code >= 4000 && e.code < 4010)
+        if ((e.code >= 4000 && e.code < 4010) || e.code === 4012 || e.code === 4013)
           return fail(e.reason || "Room closed.");
         if (!session.data?.s || session.data.s.end)
           return fail("Connection lost. Rejoin the room.");

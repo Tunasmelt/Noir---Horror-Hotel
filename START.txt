@@ -1,4 +1,4 @@
-NOIR    /    THE HOLLOW HOTEL                                 0.16.33
+NOIR    /    THE HOLLOW HOTEL                                 0.16.34
 
 HOST ON A COMPUTER
 Extract the entire ZIP. Use Node.js 22.12 or newer and a WebGL 2 browser.
@@ -17,7 +17,9 @@ host's local network address printed in the terminal, then enter the
 six-character code. If several addresses appear, use the computer's
 Wi-Fi IPv4 address. Localhost only works on the host. On a phone use Lite.
 Start with 2–6 players. For a full round try 5 or 6. This package does
-not provide public internet hosting. Rooms last only while the server runs.
+not provide a public URL by itself. For online hosting, use the source
+repository deployment guide (docs/DEPLOY.md). Rooms last only while the
+server runs.
 
 FIRST ROUND
 Practice alone first. Try Evidence practice, then Chase trial.

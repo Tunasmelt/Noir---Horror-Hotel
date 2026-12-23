@@ -1,0 +1,2 @@
+Browser binary unavailable. Playwright download from cdn.playwright.dev was blocked by the network proxy and the retry timed out (55 seconds; exit 124).
+Hosted browser spec was parsed/listed successfully, but neither it nor the historical browser suite was executed in this environment.

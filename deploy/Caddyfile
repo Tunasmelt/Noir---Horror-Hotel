@@ -1,0 +1,11 @@
+{$NOIR_DOMAIN} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-X-Powered-By
+	}
+	@privateMetrics path /health/rooms
+	respond @privateMetrics 404
+	reverse_proxy noir:3000
+}

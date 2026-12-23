@@ -3,6 +3,7 @@ const port = 3219;
 export default defineConfig({
   testDir: "./tests",
   testMatch: "*.spec.js",
+  testIgnore: "hosted.spec.js",
   timeout: 150000,
   expect: { timeout: 45000 },
   workers: 1,

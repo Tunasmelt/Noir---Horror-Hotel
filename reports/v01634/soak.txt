@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.34 test:stress
+> node tests/stress.js
+
+{
+  "rooms": 8,
+  "clients": 44,
+  "seconds": 61,
+  "inputs": 65268,
+  "packets": 65883,
+  "bytes": 201355437,
+  "isolation": true,
+  "valid": true,
+  "rejoined": true,
+  "allMoved": true,
+  "lastInputsAcknowledged": true,
+  "unaffectedRoomHz": 24.56,
+  "snapshotGapMs": {
+    "samples": 65742,
+    "p50": 40.6,
+    "p95": 45.2,
+    "p99": 53.1,
+    "max": 131.8
+  },
+  "inputToAckMs": {
+    "samples": 64364,
+    "p50": 23.1,
+    "p95": 41.6,
+    "p99": 48.7,
+    "max": 121
+  },
+  "pendingAtRejoinMs": []
+}

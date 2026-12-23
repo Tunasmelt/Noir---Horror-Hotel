@@ -73,12 +73,12 @@ export function attachRooms(server, {
   maxRooms = 64, maxSeats = maxRooms * 6, transportReserve = 16,
   lobbyIdleMs = 1800000, inputRate = 80, inputBurst = 120,
   invalidLimit = 8, slowMs = 10000,
-  upgradeOptions = {}, origins = new Set(), allowOtherUpgrades = false,
+  upgradeOptions = {}, origins = new Set(), allowOtherUpgrades = false, access = null,
 } = {}) {
   const rooms = new Map(), gate = upgradeGate(upgradeOptions);
   const counters = { rejectedUpgrades: 0, rejectedJoins: 0, invalidMessages: 0,
     staleInputs: 0, rateKicks: 0, invalidKicks: 0, expiredRooms: 0, slowPeers: 0 };
-  let seq = 0;
+  let seq = 0, closing = false;
   const wss = new WebSocketServer({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms.values()].reduce((sum, r) => sum + r.clients.size, 0);
   function reject(ws, code, reason) {
@@ -102,12 +102,15 @@ export function attachRooms(server, {
       counters.rejectedUpgrades++;
       rejectUpgrade(socket, status, reason);
     };
+    if (closing) return deny(503, "Service Unavailable");
     if (!gate.allow(req.socket.remoteAddress || "unknown")) return deny(429, "Too Many Requests");
     if (!allowedOrigin(req.headers.origin, req.headers.host, origins)) return deny(403, "Forbidden");
+    const session = access?.upgrade(req);
+    if (access && !session) return deny(403, "Forbidden");
     if (wss.clients.size >= maxSeats + transportReserve) return deny(503, "Service Unavailable");
-    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req, session));
   });
-  wss.on("connection", (ws, req) => {
+  wss.on("connection", (ws, req, session) => {
     ws.on("error", () => ws.terminate());
     const path = /^\/room\/([A-Z0-9]{6})(\?create=1)?$/.exec(req.url);
     if (!path) return reject(ws, 4000, "Invalid code or request");
@@ -121,7 +124,7 @@ export function attachRooms(server, {
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find(c => "resume." + c.token === ws.protocol);
-      if (!seat || seat.until < Date.now() || !r.game || r.game.end)
+      if (!seat || (access && seat.session !== session) || seat.until < Date.now() || !r.game || r.game.end)
         return reject(ws, 4005, "Reconnect window ended.");
       const old = seat.ws;
       seat.ws = null;
@@ -131,7 +134,7 @@ export function attachRooms(server, {
         return reject(ws, 4001, "Room full or playing");
       if (occupied() >= maxSeats) return reject(ws, 4007, "Host player limit reached. Try again later.");
       seat = { id: ++seq, ack: 0, lastSeq: 0, token: randomUUID(),
-        limit: bucket(inputRate, inputBurst), badPackets: 0 };
+        limit: bucket(inputRate, inputBurst), badPackets: 0, session };
       r.clients.set(seat.id, seat);
       r.lobbySince = Date.now();
       rooms.set(code, r);
@@ -139,6 +142,10 @@ export function attachRooms(server, {
     Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now(), slowSince: null });
     function consume() {
       if (seat.ws !== ws) return false;
+      if (access && !access.valid(seat.session)) {
+        kick(r, seat, ws, 4012, "Access expired. Reload to sign in.");
+        return false;
+      }
       if (!seat.limit.take(performance.now())) {
         counters.rateKicks++;
         kick(r, seat, ws, 4008, "Input rate exceeded. Rejoin the room.");
@@ -181,6 +188,10 @@ export function attachRooms(server, {
     for (const r of rooms.values())
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
+        if (access && !access.valid(c.session)) {
+          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
+          continue;
+        }
         if (now - c.pong > (now < r.loadingUntil ? 30000 : 9000))
           c.ws.terminate();
         else c.ws.ping();
@@ -222,6 +233,10 @@ export function attachRooms(server, {
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
+        if (access && !access.valid(c.session)) {
+          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
+          continue;
+        }
         if (c.ws.bufferedAmount >= 32768) {
           c.slowSince ??= now;
           if (now - c.slowSince >= slowMs) {
@@ -245,6 +260,17 @@ export function attachRooms(server, {
     rooms.clear();
   });
   return {
+    drain() {
+      closing = true;
+      clearInterval(tick);
+      clearInterval(heartbeat);
+      const peers = [...wss.clients];
+      return Promise.all(peers.map(ws => new Promise(resolve => {
+        const timer = setTimeout(() => { ws.terminate(); resolve(); }, 1000);
+        ws.once("close", () => { clearTimeout(timer); resolve(); });
+        ws.close(4013, "Server restarting. Reload and rejoin.");
+      })));
+    },
     stats() {
       const groups = [...rooms.values()];
       const seats = groups.flatMap(r => [...r.clients.values()]);
@@ -252,7 +278,7 @@ export function attachRooms(server, {
         activeRounds: groups.filter(r => r.game && !r.game.end).length,
         seats: seats.length, reservedSeats: seats.filter(c => !c.ws).length,
         sockets: wss.clients.size, limits: { rooms: maxRooms, seats: maxSeats },
-        acceptingNewRooms: groups.length < maxRooms && seats.length < maxSeats,
+        acceptingNewRooms: !closing && groups.length < maxRooms && seats.length < maxSeats,
         counters: { ...counters } };
     },
   };

@@ -1,6 +1,6 @@
 # NOIR · The Hollow Hotel
 
-**0.16.33 · React 19, Vite, Three.js and Node.js**
+**0.16.34 · React 19, Vite, Three.js and Node.js**
 
 ![Held dossier in Room 102](reports/v01629/full-record.png)
 
@@ -8,9 +8,13 @@
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.34 · Authenticated internet-ready hosting
+
+Deploy the single-process game behind Caddy HTTPS/WSS with a shared private access key and session-bound reconnects, or supply your own certificate. LAN mode remains available with no access key. [Deployment instructions](docs/DEPLOY.md) · [Release review](docs/REVIEW.md) · [Release checklist](docs/RELEASE-CHECKLIST.md)
+
 ## Playtest 0.16.33 · Private multiplayer server hardening
 
-Room and seat ceilings, origin checks, bounded upgrade and input rates, strict packet validation, idle room expiry and optional aggregate health metrics. See [server operation](docs/SERVER.md) and [release review](docs/REVIEW.md). This remains a trusted private playtest, not public production hosting.
+Room and seat ceilings, origin checks, bounded upgrade and input rates, strict packet validation, idle room expiry and optional aggregate health metrics. See [server operation](docs/SERVER.md) and [release review](docs/REVIEW-v01633.md). This remains a trusted private playtest, not public production hosting.
 
 ## Playtest 0.16.32 · Round debrief and anonymous export
 
@@ -174,7 +178,7 @@ npm start
 
 The archive includes a compiled dist folder. To use it as supplied, run npm ci and npm start. The production server reads PORT, defaults to 3000 and serves the client, /health and WebSocket upgrades on /room/CODE from one origin. Use a single Node process with HTTPS and WebSocket forwarding for remote play. Static hosting alone cannot run a room.
 
-Rooms are temporary and use a shareable code. If a connection drops during a round the server pauses the clock and reserves the seat for 15 seconds after detecting the loss. During the first 90 seconds of a round, the connection checks allow up to 30 seconds of silence before declaring a timeout to accommodate initial graphics loading. A closed connection triggers the normal pause immediately. Keep the tab open. It retries automatically using a temporary credential held in memory. Reloading the page discards that credential. Selecting Leave ends the round immediately. If the grace period expires the host can start a fresh round. The game targets trusted playtests and has no accounts, persistent rooms or voice chat. The server now has origin and abuse controls; authenticated access, TLS deployment, stronger abuse defenses and real network testing remain before public access. See [server operation](docs/SERVER.md).
+Rooms are temporary and use a shareable code. If a connection drops during a round the server pauses the clock and reserves the seat for 15 seconds after detecting the loss. During the first 90 seconds of a round, the connection checks allow up to 30 seconds of silence before declaring a timeout to accommodate initial graphics loading. A closed connection triggers the normal pause immediately. Keep the tab open. It retries automatically using a temporary credential held in memory. Reloading the page discards that credential. Selecting Leave ends the round immediately. If the grace period expires the host can start a fresh round. The game targets trusted playtests and has no individual accounts, persistent rooms or voice chat. Hosted mode requires a private access key and HTTPS, but DNS, a public host and real internet playtests must still be arranged. See [deployment](docs/DEPLOY.md) and [server operation](docs/SERVER.md).
 
 ## Other movement and multiplayer checks
 
@@ -189,6 +193,8 @@ Rooms are temporary and use a shareable code. If a connection drops during a rou
 | Command | Coverage |
 | --- | --- |
 | `npm test` | Simulation, movement, lighting, sound, blending, prediction and server reconnection tests |
+| `npm run test:hosted` | Verified local HTTPS/WSS sessions against source and portable server (OpenSSL required) |
+| `npm run test:hosted:browser` | Hosted access, invitation and sign-out browser journey (Chromium/OpenSSL required) |
 | `npm run plan` | Regenerate the lobby plan from the map geometry. |
 | `node tests/route-room.js` | Start an isolated loopback server and complete a five-seat arcade run and a six-seat suite run in about a minute. |
 | `npm run test:latency` | Starts a temporary local server, then runs four six-seat tests with delayed inputs and snapshots. |

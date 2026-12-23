@@ -1,6 +1,6 @@
 {
   "name": "noir-hollow-hotel",
-  "version": "0.16.33",
+  "version": "0.16.34",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,7 +23,9 @@
     "test:contacts": "node tools/contact-report.js",
     "plan": "node tools/plan.js",
     "props": "node tools/export-props.js",
-    "portable": "npm run build && node tools/portable.js"
+    "portable": "npm run build && node tools/portable.js",
+    "test:hosted": "node tests/hosted.js",
+    "test:hosted:browser": "playwright test --config=playwright.hosted.config.js"
   },
   "dependencies": {
     "express": "^5.3.0",

@@ -1,0 +1,13 @@
+✔ hosted access configuration fails closed and requires an exact HTTPS origin plus one strong key (15.49464ms)
+✔ login page, wrong key, cookie attributes, CSRF and protected resources (267.204048ms)
+✔ hosted upgrade rejects missing cookie and bad origin; resumes only in the original session (342.608531ms)
+✔ expired sessions stop open sockets, reject handshakes, and free bounded session capacity (159.157633ms)
+✔ login attempts and body size are bounded; graceful drain blocks new rooms (103.184398ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2146.733364

@@ -1,29 +1,30 @@
-# NOIR 0.16.33 · Private multiplayer server hardening
+# NOIR 0.16.34 · Authenticated private online hosting
 
-The private playtest now limits room and seat creation and protects the authoritative simulation from malformed or excessive control traffic. The gameplay problem is that one misbehaving connection or abandoned lobby should not consume resources indefinitely or interrupt unrelated groups. The room, roles, match mechanics and graphics are unchanged.
+This release consolidates the remaining repository-side private-game hosting work. It preserves the hotel, match rules, role rotation, graphics and LAN mode. Players on different networks will be able to join the same private game once the operator provides a live host and a working HTTPS origin.
 
-## What changed
+## Implementation
 
-- Bounded room, seat and transport admission; reconnect reservations count against capacity but a valid resume does not require a new seat.
-- Browser origin checks, exact room request paths, bounded TCP-peer and global handshake rates. Origin-less native tools remain supported; this is not authentication.
-- Validated text-only JSON inputs, finite aim, bounded controls and sequential input replay protection. Arbitrary player state cannot be injected via the control channel.
-- Per-seat packet rate budget includes ping/pong frames; repeated malformed input and excessive rate remove the offending seat immediately, without stranding the room in a reconnect wait.
-- Idle lobby expiry, slow-consumer backpressure, shutdown cleanup and opt-in aggregate health metrics with no player or room identifiers.
-- The same server protections are bundled in the portable launcher. The standalone session log and current round report now use the 0.16.33 build label.
+- Optional shared-key access gate for hosted mode. It requires the exact public HTTPS origin and a strong operator-generated secret; the default LAN configuration does not require authentication.
+- Random, expiring, bounded server-side browser sessions with Secure/HttpOnly cookies, explicit logout, restricted origin/Host and bounded login attempts. Room upgrades require valid authenticated sessions in hosted mode; a leaked room resume token cannot attach to a different signed-in session. Logout and session expiry close live sockets and release their seats.
+- Native HTTPS/WSS option with PEM certificate and key files, or TLS termination at a reverse proxy. The Docker/Caddy configuration exposes only the proxy, uses a mounted secret, health check and non-root app process. The optional detailed room health endpoint remains private.
+- Clean server shutdown with a restart message. Rooms and access sessions remain temporary and cannot survive a server restart.
+- Anonymous round export is versioned 0.16.34; the offline log accepts compatible v0.16.32 and v0.16.33 exports too.
 
-See [server operation](SERVER.md) for exact ceilings, configuration, close codes and deployment caveats. See [previous review](REVIEW-v01632.md) for the debrief and [test guide](PLAYTEST.md) for private players.
+See [deployment guide](DEPLOY.md), [operator settings](SERVER.md), [previous review](REVIEW-v01633.md), and [release qualification checklist](RELEASE-CHECKLIST.md).
 
 ## Verification
 
-- Production client build and portable server regenerated successfully. Existing large-chunk warning remains. The build used the prior release's installed dependency versions; no package dependency changes. A fresh offline install was not verified because the cache previously lacked a package.
-- All 359 Node tests passed after generating dist, including nine new protocol/admission tests. These exercise real socket room and seat limits, reservation resume, origin and upgrade limits, lobby expiry, host-only start, stale input, malicious payload rejection and ping flooding.
-- Five focused production browser tests passed, including the phone lobby join, winning and interrupted debrief, offline report import and a real departure during preparation. The additional two-browser Lite journey passed in 37.1 seconds: real join, start, forced reconnect preserving role and seat, movement/aim/stance/torch/stamina, and interrupted-round debrief on leave. All six focused browser cases used software rendering.
-- Six-client smoke test passed against the portable server. All players shared changes to role, movement, aim, torch, vault, bell, telephone, kitchen door, alarm, lift and generator.
-- Simulated RTT 0/80/160/240 ms exercises passed. Torch consensus at 240 ms was 272 ms, not a measurement of actual remote internet conditions.
-- Eight rooms / 44 concurrent scripted clients ran for 17.99 seconds with 18,633 inputs and 18,548 received snapshots, isolated identities, valid state, reconnect, movement and all final acknowledgements. Median input-to-ack was 22 ms (p95 46.5 ms); maximum 339.2 ms. Unaffected-room frequency was 23.46 Hz against a nominal 25 Hz. This is a short loopback load check, not a hosting capacity benchmark.
-- The portable health endpoints returned the expected non-cached data; production detail endpoint returned 404 with the default settings.
-- Evidence: [release reports](../reports/v01633).
+- Production Vite build and portable launcher generation passed; the existing large Three.js bundle warning remains.
+- All 364 Node tests passed, including five new hosted-access tests and the previous nine server hardening cases.
+- Direct HTTPS/WSS integration passed against both the source and bundled server, verifying a transient loopback CA/certificate rather than disabling TLS validation. It checked the login gate, protected game assets, six independently authenticated WSS players per server, authoritative acknowledgement, session-bound reconnect, logout revocation and graceful SIGTERM.
+- Six-client LAN smoke test passed against the portable launcher.
+- Six-client injected latency scenarios passed at 0, 80, 160 and 240 ms RTT; torch consensus at 240 ms was 279 ms. These are loopback simulations.
+- The extended LAN transport run passed: 44 clients across eight rooms for 61 seconds, 65,268 inputs and 65,883 snapshots, valid isolated state, a resumed seat, and all final acknowledgements. Input-to-ack median 23.1 ms, p95 41.6 ms, p99 48.7 ms and max 121 ms. Unaffected room frequency 24.56 Hz against nominal 25 Hz. This is not a measured internet capacity or full-match endurance test.
+- The new hosted browser scenario parses and is listed by Playwright. No Chromium executable was available for this release and the browser download was blocked by the network proxy. The browser scenario and historical browser suite were not executed; the six focused browser scenarios passed in v0.16.33 before the access UI changes.
+- Offline clean installation failed because the npm cache lacks yallist 3.1.1. The unchanged locked dependency versions from the previous release were reused. Docker and Caddy are unavailable in this environment; compose YAML and service port/secret structure were checked but not the actual container image or public reverse proxy.
 
-## Remaining work
+See [release reports](../reports/v01634).
 
-This is not a public production release. No hosted TLS/WSS endpoint, authentication, discovery, account storage, persistent matches, distributed state, formal security audit, or DDoS guarantees are added. The server is still single-process and temporary invite codes are not access control. Client snapshots still include all player state; robust anti-cheat needs a visibility-aware protocol. Slow-consumer cutoff was implemented but not separately load-tested against intentionally stalled sockets. Default capacity settings are ceilings only, not measured safe player counts. Real Android and desktop hardware, actual internet links, a long endurance run and human five- or six-person playtesting remain required. Only targeted browser scenarios were rerun; historical full browser and optional tool suites were not rerun. Older versioned round report imports still require their corresponding offline log.
+## Remaining release qualification
+
+No host, domain, public certificate, DNS record or public URL has been provisioned. The deployed internet route, real mobile and desktop devices, five- and six-person human playtests, full-match endurance and measured production resource limits remain to be verified. The access gate is a shared private-group credential, not individual identity or public matchmaking. It does not prevent sharing the group key. Simulation authority and authenticated resume reduce some cheating risks, but shared snapshots still contain player state and a visibility-aware anti-cheat protocol is not implemented. Persistent accounts, match history, voice chat, horizontal scaling and formal security/DDoS assurance are outside this private build. See the release checklist before declaring 1.0.
