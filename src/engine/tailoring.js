@@ -43,7 +43,7 @@ export function tailor(mesh, lite) {
 export function respiration(bones) {
   let phase = 0,
     exertion = 0;
-  return (mode, player, dt, reduced, reach) => {
+  return (mode, player, dt, reduced, reach, effort) => {
     const pace =
       mode === "Sprint"
         ? 1
@@ -55,7 +55,12 @@ export function respiration(bones) {
     exertion = T.MathUtils.damp(exertion, pace, 4, dt);
     if (reduced) return 0;
     phase += (1.52 + 3.3 * exertion) * dt;
-    const lift = (0.44 + 0.56 * exertion) * (0.5 - 0.5 * Math.cos(phase));
+    const regular = (0.44 + 0.56 * exertion) * (0.5 - 0.5 * Math.cos(phase));
+    const fatigue = effort?.fatigue || 0;
+    // Use the same breath cycle as the local arms and crossfade back to
+    // ordinary clip breathing. Bound weights to the original morph range.
+    const winded = T.MathUtils.clamp(0.5 + 0.44 * (effort?.breath || 0), 0, 1);
+    const lift = T.MathUtils.lerp(regular, winded, fatigue);
     bones.Ribs.rotation.x -= 0.017 * lift;
     bones.Neck.rotation.x += 0.011 * lift;
     for (const side of ["L", "R"]) {

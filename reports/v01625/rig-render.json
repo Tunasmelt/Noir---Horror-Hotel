@@ -1,0 +1,186 @@
+{
+  "frames": 36,
+  "errors": [],
+  "rows": [
+    {
+      "role": "Detective",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Detective",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Detective",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Journalist",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Journalist",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Journalist",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Medic",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Medic",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Medic",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Hacker",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Hacker",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Hacker",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Insider",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Insider",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Insider",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Silencer",
+      "quality": "full",
+      "mode": "Idle"
+    },
+    {
+      "role": "Silencer",
+      "quality": "full",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Silencer",
+      "quality": "full",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Detective",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Detective",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Detective",
+      "quality": "lite",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Journalist",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Journalist",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Journalist",
+      "quality": "lite",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Medic",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Medic",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Medic",
+      "quality": "lite",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Hacker",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Hacker",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Hacker",
+      "quality": "lite",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Insider",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Insider",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Insider",
+      "quality": "lite",
+      "mode": "Crouch"
+    },
+    {
+      "role": "Silencer",
+      "quality": "lite",
+      "mode": "Idle"
+    },
+    {
+      "role": "Silencer",
+      "quality": "lite",
+      "mode": "Sprint"
+    },
+    {
+      "role": "Silencer",
+      "quality": "lite",
+      "mode": "Crouch"
+    }
+  ]
+}

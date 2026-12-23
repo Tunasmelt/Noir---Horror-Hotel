@@ -1,0 +1,4 @@
+PASS | injected RTT 0 ms | per-leg jitter 0 ms | all seats prepared | six-seat torch consensus 43 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 80 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 128 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 160 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 221 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 240 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 275 ms | blocked sprint, clear landing, reach, capture, stow

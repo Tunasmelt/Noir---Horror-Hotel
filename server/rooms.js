@@ -157,21 +157,16 @@ export function attachRooms(server, { grace = 15000, prepareMs = 90000 } = {}) {
       const paused = [...r.clients.values()].some((c) => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
+      // All seats see the same simulation tick. Serialize the heavy payload
+      // once while keeping acknowledgements and reconnect tokens per seat.
+      const shared=JSON.stringify({count:r.clients.size,s:r.game,paused,loading});
+      const prefix=shared.slice(0,-1)+",";
+      const host=r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (!c.ws || c.ws.readyState !== 1 || c.ws.bufferedAmount >= 32768)
           continue;
-        c.ws.send(
-          JSON.stringify({
-            id: c.id,
-            host: r.clients.values().next().value === c,
-            count: r.clients.size,
-            s: r.game,
-            ack: c.ack,
-            token: c.token,
-            paused,
-            loading,
-          }),
-        );
+        const personal=JSON.stringify({id:c.id,host:host===c,ack:c.ack,token:c.token});
+        c.ws.send(prefix+personal.slice(1));
       }
     }
   }, 40);

@@ -21,9 +21,10 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
     cell = p.gesture?.cell != null;
   const collect = file || cell;
   const confirmed = collect && p.gesture.collected;
-  if (!pose.contact && !confirmed) return;
-  const point = pose.contact || new T.Vector3(0, 0, -1);
-  const fov = pose.fov || 75;
+  const anchor = confirmed && pose.pickupAnchor;
+  if (!pose.contact && !anchor) return;
+  const point = anchor?.point || pose.contact;
+  const fov = anchor?.fov || pose.fov || 75;
   const center = projectGrip(
     point,
     fov,
@@ -31,14 +32,14 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
       ? 0.71 - 0.153 * (pose.phoneLift || 0)
       : 0.59,
   );
-  const turn = pose.orientation?.clone() || new T.Quaternion();
+  const turn = (anchor?.turn || pose.orientation)?.clone() || new T.Quaternion();
   // Keep the object's image size and near edge under the curved thumb.
   const depth = Math.max(0.22, -point.z);
   let size =
     ((0.59 / depth) * Math.tan((29 * Math.PI) / 180)) /
     Math.tan((fov * Math.PI) / 360);
   const travel = confirmed ? ease(0.4, 0.71, u) : 0;
-  const pocket = confirmed ? ease(0.71, 0.963, u) : 0;
+  const pocket = confirmed ? ease(0.71, 0.91, u) : 0;
   const carry = new T.Vector3(
     aspect < 0.8 ? 0.018 : -Math.min(0.094, 0.084 * aspect),
     -0.058,
@@ -47,7 +48,7 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
   const handSize = Math.min(file ? 0.63 : 0.84, aspect * (file ? 0.83 : 1.94));
   if (collect) {
     center.lerp(carry, travel);
-    center.y += 0.05 * Math.sin(travel * Math.PI) - 0.55 * pocket;
+    center.y += 0.05 * Math.sin(travel * Math.PI) - 0.62 * pocket;
     center.x -= Math.min(aspect * 0.13, 0.156) * pocket;
     center.z += 0.08 * pocket;
     turn.slerp(
@@ -62,11 +63,14 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
   if (confirmed && inspection) {
     const { mix, spin = 0, tip = 0 } = inspection;
     center.x *= 1 - 0.95 * mix;
-    center.y += mix * (file ? 0.012 : 0.066);
+    center.y += mix * (file ? 0.031 : 0.066);
+    // Reserve the top and bottom HUD bands for the entire rotation arc,
+    // including the extended memo. Keep both grip offsets in model space.
+    if (file) center.z -= mix * Math.min(.225, .31 * aspect);
     size *=
       1 +
       mix *
-        (file ? (aspect < 0.8 ? 0.012 : -0.083) : aspect < 0.8 ? 0.24 : 0.52);
+        (file ? (aspect < 0.8 ? 0.012 : -0.083) : Math.min(0.52, aspect * 2.02 - 1));
     const orientation = new T.Quaternion().setFromEuler(
       new T.Euler(0.025 + tip, 0.035 + spin, -0.032, "YXZ"),
     );
@@ -78,6 +82,14 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
     const limit = file ? 0.63 : 0.84;
     center.multiplyScalar(limit / size);
     size = limit;
+  }
+  // Tight-space transfer uses the same image ray and re-solves the pad after
+  // fitting the carried proxy. Exact contact on the award frame is unchanged.
+  if (confirmed && travel > 0 && pose.clearance) {
+    const fit = pose.clearance.carry(center,size,file?"record":"cell");
+    if (fit < .32) return; // no safe near-plane assembly in this exceptional cut
+    center.multiplyScalar(fit);
+    size *= fit;
   }
   const grip = center.clone();
   const assisting = p.gesture?.partner != null;
@@ -104,9 +116,9 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
   }
   if (collect)
     grip.add(new T.Vector3(0, 0, file ? 0.0136 : 0.015).applyQuaternion(turn));
-  const contact = collect ? ease(0, 0.38, u) * (1 - ease(0.92, 1, u)) : g.reach;
+  const contact = collect ? ease(0, 0.38, u) * (1 - ease(0.925, 1, u)) : g.reach;
   const curl = collect
-    ? ease(0.28, 0.42, u) * (1 - ease(0.92, 1, u)) * (file ? 0.48 : 0.93)
+    ? ease(0.28, 0.4, u) * (1 - ease(0.925, 1, u)) * (file ? 0.48 : 0.93)
     : g.grip;
   const hardware =
     ["phone", "breaker"].includes(p.gesture?.station) ||
@@ -192,7 +204,7 @@ export function gripFrame(p, pose, aspect, thumbPad, indexPad, wrapPad) {
     curl,
     collect,
     item: file ? "record" : cell ? "cell" : undefined,
-    show: !!confirmed && u < 0.963,
+    show: !!confirmed && u < 0.92,
     origin: file ? 0.28 : 0.108,
   };
 }
@@ -224,7 +236,9 @@ export function setContact(p, pose, camera, target, model, state) {
   const local = camera.worldToLocal(
     new T.Vector3(target.x, target.y, target.z),
   );
-  if (local.z < -0.1) {
+  const check = !p.gesture?.collected || pose.pickupFirstAward;
+  pose.reachBlocked = check && pose.clearance && !pose.clearance.target(target);
+  if (local.z < -0.1 && !pose.reachBlocked) {
     pose.contact = local;
     if (state && p.gesture?.door != null && !p.gesture.returnCatch)
       pose.leverRoll = leverRoll(state, p.gesture, camera, local);

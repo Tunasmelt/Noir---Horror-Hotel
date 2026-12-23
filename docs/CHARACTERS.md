@@ -50,3 +50,7 @@ The observer torso turns toward the working hand. The lead foot advances as the 
 ## Encounter poses in 0.9.8
 
 The Silencer reaches with both gloved hands. Investigators crouch to lift a teammate and follow the rising target. Captured motion and local eye height use the same recovery curve. For the bed, the body turns toward the room and lowers before the slide. Two-link limb solves position the shins and forearms over the rug, with a spine correction for each rig's resting head pitch. The wardrobe uses a short turn and a step onto the raised floor. These adjustments are applied during gameplay and do not add animation clips to the character exports.
+
+## Private-body fitting in 0.16.25
+
+The downward view trims crossing triangles at the actual height and arm influence boundaries, retaining their material coordinates and cloth morphs. Covered torso/arm skin is omitted in the private view only; ankle skin and footwear are retained. A local-only knee correction of at most 12 mm supports the bent trouser region on the six roles, including the Silencer’s trousers. This is a shape approximation, not fabric collision simulation.

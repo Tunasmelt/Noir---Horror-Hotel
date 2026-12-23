@@ -1,0 +1,17 @@
+NOIR 0.16.31
+347 Node tests passed. No skips or failures.
+Synthetic Chromium checks
+✓  1 tests/app.spec.js:48:1 › invite a second player, start, move and leave (4.9m)
+✓  2 tests/app.spec.js:393:3 › portrait inspection › hold Use on a battery, release and keep exactly one charge (18.3s)
+✓  3 tests/app.spec.js:429:3 › reception playtest › touch rings the desk bell while muted and diagnostics survive rotation (44.9s)
+✓  4 tests/app.spec.js:477:1 › look down in Lite, crouch, switch the body and return to reception (15.6s)
+✓  5 tests/inputs.spec.js:3:1 › touch swap, graphics cap and controller operate in practice (17.2s)
+✓  6 tests/performance.spec.js:9:1 › phone performance report is opt-in, survives rotation and exports local area data (17.1s)
+✓  7 tests/settings.spec.js:3:1 › settings persist, remap, reset and fit a phone (945ms)
+✓  8 tests/settings.spec.js:23:1 › live mixer and resolution update, audio loads locally and close restores play (28.9s)
+✓  1 tests/app.spec.js:748:1 › walk both ways through the kitchen passage (28.6s)
+✓  2 tests/inputs.spec.js:3:1 › touch swap, graphics cap and controller operate in practice (25.3s)
+✓  3 tests/localLobby.spec.js:2:1 › loopback host explains LAN joins and a phone-sized guest joins by code (5.3s)
+✓  4 tests/settings.spec.js:3:1 › settings persist, remap, reset and fit a phone (1.6s)
+✓  1 tests/app.spec.js:48:1 › invite a second player, start, move and leave (1.6m)
+✓  1 tests/performance.spec.js:9:1 › phone performance report is opt-in, survives rotation and exports local area data (15.1s)

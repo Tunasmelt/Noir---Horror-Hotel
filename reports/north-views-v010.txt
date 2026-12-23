@@ -1,0 +1,26 @@
+Full
+0 {"title":"North Arcade","room":"North Arcade","lite":false}
+100 {"title":"Room 103","room":"Room 103","lite":false}
+200 {"title":"Room 104","room":"Room 104","lite":false}
+300 {"title":"Winter Salon","room":"Winter Salon","lite":false}
+400 {"title":"Laundry","room":"Laundry","lite":false}
+500 {"title":"From 101","room":"Room 101","lite":false}
+600 {"title":"From Security","room":"Security","lite":false}
+700 {"title":"Connecting suite","room":"Room 103","lite":false}
+800 {"title":"East end","room":"North Arcade","lite":false}
+900 {"title":"Clock","room":"North Arcade","lite":false}
+1000 {"title":"Piano","room":"Winter Salon","lite":false}
+1100 {"title":"West end","room":"North Arcade","lite":false}
+Lite with reduced motion
+0 {"title":"North Arcade","room":"North Arcade","lite":true}
+100 {"title":"Room 103","room":"Room 103","lite":true}
+200 {"title":"Room 104","room":"Room 104","lite":true}
+300 {"title":"Winter Salon","room":"Winter Salon","lite":true}
+400 {"title":"Laundry","room":"Laundry","lite":true}
+500 {"title":"From 101","room":"Room 101","lite":true}
+600 {"title":"From Security","room":"Security","lite":true}
+700 {"title":"Connecting suite","room":"Room 103","lite":true}
+800 {"title":"East end","room":"North Arcade","lite":true}
+900 {"title":"Clock","room":"North Arcade","lite":true}
+1000 {"title":"Piano","room":"Winter Salon","lite":true}
+1100 {"title":"West end","room":"North Arcade","lite":true}

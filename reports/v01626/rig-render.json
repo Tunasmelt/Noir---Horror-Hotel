@@ -1,0 +1,174 @@
+{
+  "frames": 24,
+  "errors": [],
+  "rows": [
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Reach",
+      "source": true,
+      "held": false
+    },
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Award",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Lift",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Inspect",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Stow",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "record",
+      "phase": "Return",
+      "source": false,
+      "held": false
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Reach",
+      "source": true,
+      "held": false
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Award",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Lift",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Inspect",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Stow",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "full",
+      "type": "battery",
+      "phase": "Return",
+      "source": false,
+      "held": false
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Reach",
+      "source": true,
+      "held": false
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Award",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Lift",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Inspect",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Stow",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "record",
+      "phase": "Return",
+      "source": false,
+      "held": false
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Reach",
+      "source": true,
+      "held": false
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Award",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Lift",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Inspect",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Stow",
+      "source": false,
+      "held": true
+    },
+    {
+      "quality": "lite",
+      "type": "battery",
+      "phase": "Return",
+      "source": false,
+      "held": false
+    }
+  ]
+}

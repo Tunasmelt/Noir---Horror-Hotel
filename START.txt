@@ -1,0 +1,42 @@
+NOIR    /    THE HOLLOW HOTEL                                 0.16.31
+
+HOST ON A COMPUTER
+Extract the entire ZIP. Use Node.js 22.12 or newer and a WebGL 2 browser.
+On Windows double-click Start-NOIR.cmd. On macOS or Linux open a terminal
+in this folder and run
+
+    node play.mjs
+
+Keep that terminal open. Visit http://localhost:3000 on this computer.
+Stop the game with Ctrl+C. No npm install or account is needed.
+
+PLAY WITH FRIENDS
+Use a trusted private network. The host runs a server on port 3000.
+Choose Create private room. On the same Wi-Fi, other players open the
+host's local network address printed in the terminal, then enter the
+six-character code. If several addresses appear, use the computer's
+Wi-Fi IPv4 address. Localhost only works on the host. On a phone use Lite.
+Start with 2–6 players. For a full round try 5 or 6. This package does
+not provide public internet hosting. Rooms last only while the server runs.
+
+FIRST ROUND
+Practice alone first. Try Evidence practice, then Chase trial.
+Investigators collect three gold records, take the right lift at Reception,
+transmit on the roof, then escape through either courtyard gate. A majority
+must escape in 15 minutes. Rescue captured friends with Use. The Silencer
+can search hiding places, cut power and intercept the team.
+
+WASD move   Shift run   C crouch   Q/R lean   Space vault   F light
+Tap E to interact. Hold E or Use to inspect. Drag to turn, release to stow.
+Click to aim in multiplayer. Esc releases the mouse. On touch use the pad
+and drag the view with another finger. Enable reduced motion in your system
+settings to reduce movement and disable brief lighting flashes.
+
+SETTINGS
+Choose Settings in the lobby or press M during play. The game keeps
+running. Use Done to return. See SETTINGS.md for the mixer, remapping
+and performance controls. The three ElevenLabs cues are bundled locally.
+
+Release sticks and buttons after connecting a standard controller.
+See SETTINGS.md for controller actions and touch layouts. For a group
+test open Session.html separately and follow PLAYTEST.md.

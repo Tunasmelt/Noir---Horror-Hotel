@@ -1,0 +1,8 @@
+Node v24.24.0
+Clean install with npm ci from a separate extraction
+Regenerated plan, 180 passing unit checks, matching production build
+Four focused Chromium journeys on this build and the extended six-client smoke test
+Updated the older shutter test driver in both copies to send continuous sprint input
+Passed both reception outcomes and both guest rescues in the clean copy
+Runtime source, test files, scene inventory, public assets and distribution checked against the packaged bytes
+Vite emitted a chunk size warning

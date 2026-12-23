@@ -1,3 +1,6 @@
+import { torsoLean } from "./posture.js";
+import { exertion } from "./exertion.js";
+import { gait } from "../../shared/gait.js";
 import { groundHands } from "./crawl.js";
 import { vaultContact, settleFeet } from "./vaultContact.js";
 import { shoulderGrip } from "./assist.js";
@@ -88,8 +91,11 @@ export function animateCast(name, { scene, animations }, lite = false) {
       .skeleton.bones.map((b) => [b.name, b]),
   );
   features(scene, bones, name, lite);
-  const breath = respiration(bones);
+  const breath = respiration(bones),
+    step = gait(),
+    effort = exertion();
   const follow = secondary(scene, name, lite);
+  const bend = torsoLean(bones);
   const plant = contacts(scene, bones);
   const expression = face(scene, bones, name);
   scene.scale.setScalar(name === "Silencer" ? 1.15 : 1);
@@ -99,6 +105,8 @@ export function animateCast(name, { scene, animations }, lite = false) {
     b,
     q: b.quaternion.clone(),
     v: b.position.clone(),
+    bindQ: b.quaternion.clone(),
+    bindV: b.position.clone(),
   }));
   function play(mode, dt, player, focus, reduced = false) {
     clock += dt;
@@ -229,7 +237,14 @@ export function animateCast(name, { scene, animations }, lite = false) {
     }
     const hide = player?.sheltering;
     if (hide) hidePose(scene, bones, hide, reduced);
-    const inhale = breath(style, player, dt, reduced, hand.reach);
+    // Both viewpoints use the same distance phase and stamina envelope.
+    // Gallery clip previews have no simulation player and retain their own pacing.
+    const live = player && Number.isFinite(player.energy);
+    const exertionPose = live ? step(player, dt, reduced) : {};
+    effort(live ? player : undefined, exertionPose, dt, reduced);
+    const inhale = breath(style, player, dt, reduced, hand.reach, exertionPose);
+    bend(player);
+    exertionPose.leanOffset = player?.leanOffset;
     if (!hide || hide.t < 0.35) plant(style, player, hand);
     if (
       player &&
@@ -263,6 +278,7 @@ export function animateCast(name, { scene, animations }, lite = false) {
     bones.Neck.rotation.x += 0.16 * gaze;
     bones.Head.rotation.x += 0.31 * gaze;
     expression(style, dt, hide ? undefined : look, player);
+    return exertionPose;
   }
   scene.traverse((o) => {
     if (o.isSkinnedMesh) {
@@ -271,7 +287,17 @@ export function animateCast(name, { scene, animations }, lite = false) {
       o.receiveShadow = !lite;
     }
   });
-  return { scene, play, steer, grip: shoulderGrip(bones) };
+  function resetPose() {
+    blend.reset();
+    steer.reset();
+    if (pivot.isScheduled()) pivot.stop();
+    for (const { b, q, v, bindQ, bindV } of rest) {
+      b.quaternion.copy(q.copy(bindQ));
+      b.position.copy(v.copy(bindV));
+    }
+    limp = crawlingWeight = prone = gaze = 0;
+  }
+  return { scene, play, steer, resetPose, grip: shoulderGrip(bones) };
 }
 
 // A low slide clears the footboard. The shoulder turn comes before the

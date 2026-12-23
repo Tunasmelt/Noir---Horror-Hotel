@@ -1,3 +1,4 @@
+import {settings,subscribe,motionPreference} from "../settings.js";
 import { exertion } from "./exertion.js";
 import { crawlView } from "./crawl.js";
 import { assistView, assistPoints, incomingGrip } from "./firstAssist.js";
@@ -14,6 +15,8 @@ import { handling } from "./handling.js";
 import { fieldLamp } from "./fieldLamp.js";
 import { localBody } from "./body.js";
 import { setContact } from "./grip.js";
+import { interactionClearance } from "./interactionClearance.js";
+import { pickupPresentation } from "./pickupPresentation.js";
 import { rehearsal } from "./rehearsal.js";
 import { aimPoint } from "../../shared/props.js";
 import { liteMode, frameBudget } from "./quality.js";
@@ -24,7 +27,9 @@ import { disposeScene } from "./dispose.js";
 import { floorBrace, searchContact, searchView } from "./firstCover.js";
 import { conceal } from "../../shared/conceal.js";
 import { arc, vaultPose } from "../../shared/vault.js";
+import { leanView, safeLampOrigin, lampMount } from "./posture.js";
 import { lean } from "../../shared/lean.js";
+import { viewMotion } from "./viewMotion.js";
 import { gait } from "../../shared/gait.js";
 import { hands } from "./hands.js";
 import { actor } from "./actors.js";
@@ -38,18 +43,19 @@ export function createScene(
   record = false,
   fixed = false,
 ) {
-  let disposed = false,
-    tilt = 0;
+  let disposed = false;
   const lite = liteMode();
-  const tuck = handling(),
+  const peekView = leanView(),
+    tuck = handling(),
     aim = flashlight(),
     step = gait(),
+    transition = viewMotion(),
     exert = exertion(),
     shelter = conceal(),
     search = searchView(),
     helping = assistView(),
     crawlingHands = crawlView(),
-    reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    reduced = motionPreference();
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(75, 1, 0.05, 55),
     renderer = new T.WebGLRenderer({ canvas, antialias: !lite });
@@ -57,14 +63,14 @@ export function createScene(
   // Count shadow, hotel and view-model passes as one submitted frame.
   if (record) renderer.info.autoReset = false;
   let gpu = record ? gpuTimer(renderer.getContext()) : null;
-  const budget = frameBudget(lite);
+  const budget = frameBudget(true);
   const diagnostics =
     record || new URLSearchParams(location.search).get("stats") === "1";
   function resize() {
-    if (lite)
-      renderer.setPixelRatio(
-        Math.min(1, 1000 / Math.max(innerWidth, innerHeight)) * budget.scale,
-      );
+    const base = lite ? Math.min(1, 1000 / Math.max(innerWidth, innerHeight)) : 1;
+    const scale = fixed ? 1 : Math.min(settings().resolution / 100,
+      settings().adaptive ? budget.scale : 1);
+    renderer.setPixelRatio(base * scale);
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
@@ -76,6 +82,9 @@ export function createScene(
   };
   if (!fixed) window.addEventListener("resize", resetSize);
   document.addEventListener("visibilitychange", budget.reset);
+  const unsubscribe=subscribe((v,old)=>{
+    if(!fixed && (v.resolution!==old.resolution || v.adaptive!==old.adaptive)) resetSize();
+  });
   const update = hotel(scene, camera, renderer, lite);
   const drawHands = hands(renderer, fail, lite);
   const localRig = localBody(scene, lite, fail);
@@ -127,9 +136,10 @@ export function createScene(
     last = performance.now();
     return true;
   }
+  const pickupsView = pickupPresentation();
   let rehearsalTime = 0,
     last = performance.now();
-  function render(s, p, yaw, pitch, item, measure = false) {
+  function render(s, p, yaw, pitch, item, measure = false, holding = false) {
     if ((online || s.drill) && !spill) {
       spill = observerLight(
         scene,
@@ -142,19 +152,28 @@ export function createScene(
       dt = Math.min(0.1, (t - last) / 1000);
     if (
       !fixed &&
-      (lite || diagnostics) &&
+      (settings().adaptive || diagnostics || settings().stats) &&
       !document.hidden &&
-      budget.sample(t - last)
+      budget.sample(t - last) && settings().adaptive
     )
       resize();
     last = t;
+    const pickupView = pickupsView(s, p, item, dt, holding);
+    item = pickupView.inspection;
     const pose = step(p, dt, reduced.matches);
+    pose.pickupKey = pickupView.key;
+    pose.pickupCut = pickupView.cut;
+    pose.pickupHardReset = pickupView.hard;
+    pose.pickupFirstAward = pickupView.firstAward;
+    pose.transition = transition(p, yaw, dt, reduced.matches, item?.active || item?.mix > 0);
+    pose.roll += pose.transition.roll;
+    pose.inspection = item;
     exert(p, pose, dt, reduced.matches, item?.active || item?.mix > 0);
     const jump = vaultPose(p, reduced.matches);
     pose.arc = jump.lift;
     pose.brace = jump.brace;
     pose.land = reduced.matches ? 0 : jump.land;
-    const fov = 75 + pose.run * 4;
+    const fov = (fixed ? 75 : settings().fov) + (reduced.matches ? 0 : pose.run * 4);
     if (Math.abs(camera.fov - fov) > 0.005) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -164,9 +183,8 @@ export function createScene(
     const downed = reduced.matches ? Number(!!p.caught) : collapse(p);
     pose.height += (0.91 - pose.height) * downed;
     camera.position.set(p?.x ?? 0, pose.height, p?.z ?? 8);
-    tilt +=
-      ((p?.lean || 0) - tilt) * (reduced.matches ? 1 : 1 - Math.exp(-dt * 15));
-    const offset = lean(s, p, yaw, tilt);
+    const offset = peekView(s, p, yaw, dt, reduced.matches);
+    pose.lean = offset;
     camera.position.x += offset.x;
     camera.position.z += offset.z;
     pose.roll += offset.roll;
@@ -198,10 +216,21 @@ export function createScene(
     pose.help = helping(p, dt, reduced.matches);
     camera.position.y -= pose.help.drop;
     camera.rotation.x += pose.help.pitch;
+    pose.tuck = tuck(s, p, yaw, pitch, dt, reduced.matches, offset);
     pose.light = aim(p, yaw, pitch, dt, pose, reduced.matches);
     if (!reduced.matches) pose.light.power *= 1 - pose.help.returning;
     pose.reduced = reduced.matches;
-    pose.tuck = tuck(s, p, yaw, pitch, dt, reduced.matches);
+    if (offset.shift) pose.light.origin = safeLampOrigin(s, camera);
+    // Use the actual rendered eye, including crouch, pitch and lean.
+    // Planted, paired and concealment poses have their own contact solver.
+    if (!p.camera && !p.out && !p.caught && !p.vault && !p.cover &&
+        p.hidden == null && p.gesture?.partner == null &&
+        p.gesture?.searchSpot == null && !pose.search &&
+        !["Crawl", "Prone"].includes(p.motion)) {
+      camera.updateMatrixWorld(true);
+      pose.clearance = interactionClearance(s,camera);
+      pose.light.origin = pose.clearance.lampOrigin(pose.light.origin || lampMount);
+    }
     pose.light.power *= 1 - 0.89 * pose.tuck;
     pose.light.y -= 0.068 * pose.tuck;
     const down = p.camera ? 0 : T.MathUtils.smoothstep(-pitch, 0.56, 1.34);
@@ -223,13 +252,12 @@ export function createScene(
       : dim
         ? "brightness(" + (1 - dim) + ")"
         : "";
-    const local = item ? { ...p, gesture: item.gesture } : p;
-    pose.inspection = item;
+    const local = pickupView.player;
     const { object, clues, pickups } = update(s, local, t / 1000, pose.light);
     const others =
       s?.players.filter(
         (q) =>
-          q !== p && sameLevel(q, p) && !q.out && (q.hidden == null || q.cover),
+          q.id !== p.id && sameLevel(q, p) && !q.out && (q.hidden == null || q.cover),
       ) || [];
     if (!online && p.preview) {
       requestActor("Silencer");
@@ -269,7 +297,8 @@ export function createScene(
         1.29 * arc(q),
         sheltering?.z ?? q.z,
       );
-      a.scene.rotation.z = lean(s, q, q.yaw, q.lean).roll;
+      const leanOffset = lean(s, q, q.yaw, q.lean);
+      a.scene.rotation.z = 0;
       const bodyTurn = a.steer(q, dt, reduced.matches);
       a.scene.rotation.y = sheltering
         ? sheltering.yaw + Math.PI
@@ -293,15 +322,15 @@ export function createScene(
             gesture: { ...q.gesture, anchor: q.gesture.target, target: point },
           }
         : q;
-      a.play(
+      const exertionPose = a.play(
         mode,
         dt,
-        { ...acting, bodyTurn: sheltering ? null : bodyTurn, sheltering },
+        { ...acting, bodyTurn: sheltering ? null : bodyTurn, sheltering, leanOffset },
         attention(s, q),
         reduced.matches,
       );
-      a.litLamp = a.showLamp(acting, dt, reduced.matches, s);
-      if (q.gesture?.collected && !reduced.matches) {
+      a.litLamp = a.showLamp(acting, dt, reduced.matches, s, exertionPose);
+      if (q.gesture?.collected) {
         const g = q.gesture;
         carry(
           g.cell
@@ -315,7 +344,9 @@ export function createScene(
       a.feet.refresh(!q.vault && !(sheltering?.mix > 0.42));
     }
     spill?.(s, p, cast, p.camera ? camera.position : p, camera);
-    localRig.update(p, yaw, pitch, pose, dt);
+    if (localRig.update(p, yaw, pitch, pose, dt, s))
+      canvas.dataset.body = p.appearance || p.role;
+    else delete canvas.dataset.body;
     if (record) renderer.info.reset();
     const sample = measure && gpu?.begin?.();
     try {
@@ -370,7 +401,7 @@ export function createScene(
     },
     workload: record ? renderer.info.render : undefined,
     stats() {
-      if (!diagnostics) return;
+      if (!diagnostics && !settings().stats) return;
       const values = budget.stats;
       return (
         (values
@@ -384,6 +415,7 @@ export function createScene(
     },
     dispose() {
       disposed = true;
+      unsubscribe();
       window.removeEventListener("resize", resetSize);
       document.removeEventListener("visibilitychange", budget.reset);
       document.body.classList.remove("under", "slats");

@@ -26,7 +26,7 @@ One of four notes gives a route hint on a file. A charge strip shows the pack’
 
 ## Controls and balance
 
-WASD moves, left Shift sprints, C crouches, Q and R lean, F operates the flashlight, E uses the prompt, Space vaults. Drag to aim in practice. Touch controls are press-and-hold for movement. Walking is 3.3 m/s, sprinting 5.7 m/s after 320 ms. The Silencer retains a 9% speed bonus. Sprint uses 20 stamina/s. Regeneration waits 650 ms, then restores 14/s. At exhaustion 30% permits running again. Vaulting costs 22 and takes 560 or 740 ms. Closed doors obstruct sight, sound and movement. A blackout lasts 40 seconds with an 80-second switch cooldown. Short random outages also occur.
+WASD moves, left Shift sprints, C crouches, Q and R lean, F operates the flashlight, E uses the prompt, Space vaults. Drag to aim in practice. Touch controls are press-and-hold for movement. Corner peek changes only the camera and visual posture, by at most 0.45 m with an obstruction-aware sweep. It does not alter the movement collider or interaction origin. Reduced motion retains the lateral view but removes the peek roll. Directional start, stop and turn weight shifts are visual only; additional turn banking is capped at 0.024 radians and disabled in reduced motion. Walking is 3.3 m/s, sprinting 5.7 m/s after 320 ms. The Silencer retains a 9% speed bonus. Sprint uses 20 stamina/s. Regeneration waits 650 ms, then restores 14/s. At exhaustion 30% permits running again. Vaulting costs 22 and takes 560 or 740 ms. Closed doors obstruct sight, sound and movement. A blackout lasts 40 seconds with an 80-second switch cooldown. Short random outages also occur.
 
 ## Review criteria
 
@@ -50,7 +50,7 @@ The kitchen panel closes by 6 s. Once fully open, either side can wind the timer
 
 A tap leaves the flashlight in hand. Hold a confirmed record or battery to bring the second hand up. The light keeps its existing state while the torch model is lowered. Release to stow. This local inspection has no inventory or network cost.
 
-The two feet sample opposite sides of the path. Carpet softens footsteps, wood carries them further in the mix and tile has a brighter attack. Stone shortens stride most. The metal walkway at the transmitter has a distinct ring. Surface changes affect sound, cadence and view motion. Travel speed and stamina costs stay the same.
+The two feet sample opposite sides of the path. Carpet softens footsteps, wood carries them further in the mix and tile has a brighter attack. Stone shortens stride most. The metal walkway at the transmitter has a distinct ring. Surface changes affect sound, cadence and view motion. The client uses the displayed stride crossing for the sampled material and alternating stereo cues. The cue cursor avoids repeated predicted/interpolated contacts, suppresses stale bursts after cuts, and uses a separate fresh landing event for vault impact. Briefly missed crossings may be omitted. Floor acoustics and server pursuit behavior are unchanged. Travel speed and stamina costs stay the same.
 
 ## Body, pursuit and remote presence in 0.9.5
 
@@ -183,3 +183,7 @@ Stow the torch within the first fifth of a hide. Restore requested light only af
 ## First-person capture and rescue · 0.16.18
 
 The server resolves a capture at 320 ms and a rescue at 400 ms. Use the animated partner’s shoulders to guide the local grip. The receiver uses an eye-height estimate for the approaching hands. Blend out the helper’s bend after interruption. Reduced motion removes added pitch and bend. Automatic flashlight recovery must leave the switch alone.
+
+## Presentation preferences · 0.16.31
+
+Input devices share the same movement and interaction commands. The first standard controller requires neutral input after connection or a menu interruption. Touch slot changes preserve the action set. Frame limits apply only to world draws. The room light budget and shadow filter are fixed on scene creation. Exposure and dust settings update during play. Local preferences never override shared objective or movement rules. See SETTINGS.md for ranges.

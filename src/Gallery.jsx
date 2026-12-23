@@ -1,3 +1,4 @@
+import {motionPreference} from "./settings.js";
 import { liteMode } from "./engine/quality.js";
 import { durations } from "../shared/gestures.js";
 import { contactShadow } from "./engine/shadow.js";
@@ -40,7 +41,7 @@ export default function Gallery({ leave }) {
   }
   useEffect(() => {
     const lite = liteMode(),
-      reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      reduced = motionPreference();
     const scene = new T.Scene(),
       cam = new T.OrthographicCamera();
     let renderer,

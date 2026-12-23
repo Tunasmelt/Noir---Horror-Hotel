@@ -1,0 +1,36 @@
+Full · selected frames
+12 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":false}
+213 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":true}
+114 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":true}
+315 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":false}
+411 {"shown":true,"height":"1.620","x":"-5.470","z":"2.201","caught":false,"hidden":2}
+417 {"shown":true,"height":"1.620","x":"-5.470","z":"1.071","caught":false,"hidden":2}
+425 {"shown":false,"height":"1.620","x":"-5.470","z":"1.010","caught":false,"hidden":2}
+444 {"shown":true,"height":"1.620","x":"-5.470","z":"2.317","caught":false}
+513 {"shown":true,"height":"1.620","x":"-8.930","z":"6.390","caught":false,"hidden":3}
+521 {"shown":true,"height":"1.620","x":"-9.720","z":"6.390","caught":false,"hidden":3}
+528 {"shown":false,"height":"1.620","x":"-11.076","z":"6.390","caught":false,"hidden":3}
+544 {"shown":true,"height":"1.620","x":"-8.930","z":"6.390","caught":false}
+615 {"shown":true,"height":"1.620","x":"-0.278","z":"5.113","caught":false}
+622 {"shown":true,"height":"1.620","x":"-0.308","z":"4.199","caught":false}
+718 {"shown":"local","height":"1.411","x":"-0.308","z":"2.747","caught":false,"hidden":2}
+726 {"shown":"local","height":"1.393","x":"-0.308","z":"2.747","caught":false,"hidden":2}
+816 {"shown":"local","height":"0.137","x":"-0.308","z":"2.747","caught":false,"hidden":3}
+825 {"shown":"local","height":"0.137","x":"-0.308","z":"2.747","caught":false,"hidden":3}
+Lite · reduced motion
+12 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":false}
+114 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":true}
+213 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":true}
+315 {"shown":true,"height":"1.620","x":"0.000","z":"4.460","caught":false}
+411 {"shown":true,"height":"1.620","x":"-5.470","z":"2.201","caught":false,"hidden":2}
+417 {"shown":true,"height":"1.620","x":"-5.470","z":"1.071","caught":false,"hidden":2}
+425 {"shown":false,"height":"1.620","x":"-5.470","z":"1.071","caught":false,"hidden":2}
+444 {"shown":true,"height":"1.620","x":"-5.470","z":"2.317","caught":false}
+513 {"shown":true,"height":"1.620","x":"-8.930","z":"6.390","caught":false,"hidden":3}
+521 {"shown":true,"height":"1.620","x":"-9.720","z":"6.390","caught":false,"hidden":3}
+528 {"shown":false,"height":"1.620","x":"-9.720","z":"6.390","caught":false,"hidden":3}
+544 {"shown":true,"height":"1.620","x":"-8.930","z":"6.390","caught":false}
+615 {"shown":true,"height":"1.620","x":"-0.278","z":"5.113","caught":false}
+622 {"shown":true,"height":"1.620","x":"-0.308","z":"4.199","caught":false}
+720 {"shown":"local","height":"1.365","x":"-0.308","z":"4.199","caught":false,"hidden":2}
+825 {"shown":"local","height":"0.137","x":"-0.308","z":"4.199","caught":false,"hidden":3}

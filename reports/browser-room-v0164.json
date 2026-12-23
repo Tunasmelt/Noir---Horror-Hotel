@@ -1,0 +1,81 @@
+{
+  "frames": {
+    "samples": 20,
+    "work": {
+      "samples": 20,
+      "meanCalls": 721,
+      "meanTriangles": 307232,
+      "peakCalls": 721,
+      "peakTriangles": 307232
+    },
+    "p90Ms": 767,
+    "maxMs": 3517,
+    "over50": 20,
+    "fps": 1.4,
+    "seconds": 14.05
+  },
+  "inputAck": {
+    "samples": 10,
+    "p90Ms": 1521,
+    "maxMs": 4414,
+    "over50": 10
+  },
+  "minPixels": 331776,
+  "maxPixels": 518400,
+  "areas": {
+    "Gallery corridor": {
+      "samples": 20,
+      "work": {
+        "samples": 20,
+        "meanCalls": 721,
+        "meanTriangles": 307232,
+        "peakCalls": 721,
+        "peakTriangles": 307232
+      },
+      "p90Ms": 767,
+      "maxMs": 3517,
+      "over50": 20,
+      "fps": 1.4,
+      "seconds": 14.05
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 20,
+      "work": {
+        "samples": 20,
+        "meanCalls": 721,
+        "meanTriangles": 307232,
+        "peakCalls": 721,
+        "peakTriangles": 307232
+      },
+      "p90Ms": 767,
+      "maxMs": 3517,
+      "over50": 20,
+      "fps": 1.4,
+      "seconds": 14.05
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "version": "0.16.4",
+  "round": {
+    "result": "Incomplete",
+    "elapsedSeconds": 13,
+    "captures": 0,
+    "rescues": 0,
+    "escaped": 0,
+    "investigators": 5,
+    "records": 0,
+    "transmitted": false
+  },
+  "quality": "Lite",
+  "mode": "Private room",
+  "role": "Detective",
+  "seats": 6,
+  "preparedMs": 5700
+}

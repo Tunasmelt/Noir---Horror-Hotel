@@ -21,7 +21,7 @@ test("Lite reduces only for sustained slow frames and restores gradually", () =>
   feed(b, 16, 30);
   assert.equal(b.scale, 1);
 });
-test("suspension clears timing windows and Full never changes resolution", () => {
+test("suspension clears timing windows and fixed resolution remains fixed", () => {
   for (const lite of [true, false]) {
     const b = frameBudget(lite);
     for (let i = 0; i < 6; i++) {
@@ -50,4 +50,13 @@ test("Lite emergency resolution requires persistent severe stalls and recovers g
   assert.equal(b.scale, 0.72);
   feed(b, 16, 30);
   assert.equal(b.scale, 1);
+});
+test("two windows of sustained severe load reach the minimum before a third window",()=>{
+  const b=frameBudget(true);
+  feed(b,200,1.6);
+  assert.equal(b.scale,1);
+  feed(b,200,1.6);
+  assert.equal(b.scale,.6);
+  feed(b,16,7);
+  assert.equal(b.scale,.72);
 });

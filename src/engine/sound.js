@@ -1,14 +1,17 @@
-import { sameLevel } from "../../shared/levels.js";
+import {createMixer} from "./mixer.js";
+import {settings,change,subscribe} from "../settings.js";
 import { sounds } from "./noises.js";
-import { footSurface, footing } from "../../shared/floor.js";
+import { footfalls } from "./footAudio.js";
+import { shoeProfiles, shoeKey, shoeSample } from "./footSamples.js";
 export { floorAt } from "../../shared/floor.js";
+export { footfalls, stepMix } from "./footAudio.js";
 import { bellMix } from "../../shared/bell.js";
 import { ambience } from "./ambience.js";
-import { aperture } from "./acoustics.js";
-import { place, dist } from "../../shared/world.js";
+import { place } from "../../shared/world.js";
 
 // Step pitch, decay and texture vary with the floor finish.
 const finishes = {
+  switch: [1040,.125,.6],
   hood: [96, 0.48, 0.5],
   spin: [66, 0.48, 0.5],
   handset: [276, 0.27, 0.68],
@@ -28,59 +31,9 @@ const finishes = {
   stone: [119, 0.24, 0.76],
   metal: [286, 0.28, 0.54],
 };
-export function stepMix(s, ear, q, yaw) {
-  if (q.hidden != null || q.caught || q.out || q.camera || q.vault) return;
-  const distance = dist(ear, q);
-  if (!sameLevel(ear, q) || distance > 15) return;
-  const local = ear.id === q.id;
-  const volume = {
-    Sprint: 0.64,
-    Walk: 0.4,
-    Sneak: 0.11,
-    Limp: 0.32,
-    Crawl: 0.081,
-  }[q.motion];
-  if (!volume) return;
-  const open = local ? 1 : aperture(s, ear, q).open;
-  const finish = footSurface(q);
-  const pan = local
-    ? 0
-    : ((q.x - ear.x) * Math.cos(yaw) - (q.z - ear.z) * Math.sin(yaw)) /
-      Math.max(distance, 1);
-  return {
-    pan: Math.max(-1, Math.min(pan, 1)),
-    volume:
-      volume *
-      footing[finish].gain *
-      (local ? 0.72 : (0.28 + 0.72 * open) / (1 + 0.093 * distance ** 2)),
-    cutoff: 550 + 5650 * open ** 2,
-    finish,
-  };
-}
-export function footfalls() {
-  const last = new Map(),
-    landed = new Map();
-  return (s, ear, yaw, play) => {
-    for (const p of s.players) {
-      const previous = landed.get(p.id);
-      landed.set(p.id, p.landings || 0);
-      if (previous != null && p.landings > previous) {
-        const mix = stepMix(s, ear, { ...p, motion: "Sprint" }, yaw);
-        if (mix) play({ ...mix, cutoff: mix.cutoff * 0.62 }, 1);
-        last.set(p.id, Math.floor(p.stride || 0));
-        continue;
-      }
-      const step = Math.floor(p.stride || 0),
-        prev = last.get(p.id);
-      last.set(p.id, step);
-      if (prev == null || step <= prev) continue;
-      const mix = stepMix(s, ear, p, yaw);
-      if (mix) play(mix, step % 2);
-    }
-  };
-}
-// Render short, seeded samples once per context. No network audio requests.
-export function sample(ctx, finish) {
+// Short deterministic Foley doubles as a fallback for the local WAV cues.
+export function sample(ctx, finish, kind = "step", variant = 0) {
+  if (shoeProfiles[finish]) return shoeSample(ctx, finish, kind, variant);
   const [hz, duration, grit] = finishes[finish] || [0, 3, 1];
   const clip = ctx.createBuffer(
     1,
@@ -95,6 +48,13 @@ export function sample(ctx, finish) {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     const noise = seed / 2147483648 - 1;
     soft = 0.71 * soft + 0.29 * noise;
+    if(finish==="switch"){
+      // Two stops inside the flashlight barrel, spring then detent.
+      const stop=u=>u<0?0:Math.min(1, u*2400)*Math.exp(-u*80)*
+        (.36*noise+.21*Math.sin(6.283*1040*u)+.27*Math.sin(6.283*390*u));
+      data[i]=.76*stop(t)+stop(t-.029);
+      continue;
+    }
     if (finish === "spin" || finish === "hood") {
       const wave = Math.sin(2 * Math.PI * hz * t);
       data[i] =
@@ -193,27 +153,55 @@ export function sample(ctx, finish) {
   }
   return clip;
 }
+// Live and offline review share the exact same one-shot WebAudio graph.
+export function playCue(ctx,master,clip,{pan,volume,cutoff,rate=1},at=ctx.currentTime) {
+  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),
+    gain=ctx.createGain(),stereo=ctx.createStereoPanner();
+  src.buffer=clip;
+  src.playbackRate.value=rate;
+  filter.frequency.value=cutoff;
+  gain.gain.value=volume;
+  stereo.pan.value=pan;
+  src.connect(filter).connect(gain).connect(stereo).connect(master);
+  src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();stereo.disconnect();};
+  src.start(at);
+}
+
 export function sound() {
   let ctx,
     mood,
-    master,
+    mixer,
     rain,
     hum,
-    enabled = true,
+    enabled = !settings().muted,
     previousLight,
     lastBell;
   const eventsInRoom = sounds(),
     steps = footfalls(),
     clips = new Map();
+  // Keep the fallback audible until the local pack has actually decoded.
+  async function load(name, apply){
+    try {
+      const response=await fetch("/audio/"+name+".wav",{signal:events.signal});
+      if(!response.ok) return;
+      const buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+      if(!events.signal.aborted && ctx.state!=="closed") apply(buffer);
+    } catch { /* A cancelled load or unsupported decoder keeps the synth. */ }
+  }
   function unlock() {
     if (!enabled || !window.AudioContext) return;
     if (!ctx) {
       ctx = new AudioContext();
-      master = ctx.createGain();
-      master.gain.value = 0.72;
-      master.connect(ctx.destination);
-      mood = ambience(ctx, master);
-      for (const f of Object.keys(finishes)) clips.set(f, sample(ctx, f));
+      mixer=createMixer(ctx,settings());
+      mood = ambience(ctx, mixer.channels.effects, mixer.channels, clips);
+      for (const f of Object.keys(finishes)) {
+        if (shoeProfiles[f]) {
+          for (const [kind, count] of [["step",3],["landing",2]])
+            for (let variant=0;variant<count;variant++)
+              clips.set(shoeKey(f,kind,variant),sample(ctx,f,kind,variant));
+          clips.set(f,clips.get(shoeKey(f)));
+        } else clips.set(f,sample(ctx,f));
+      }
       const air = ctx.createBufferSource(),
         low = ctx.createBiquadFilter();
       air.buffer = sample(ctx, "air");
@@ -221,43 +209,47 @@ export function sound() {
       low.frequency.value = 2100;
       rain = ctx.createGain();
       rain.gain.value = 0;
-      air.connect(low).connect(rain).connect(master);
+      const dry=ctx.createGain();
+      air.connect(low).connect(dry).connect(rain).connect(mixer.channels.ambience);
       air.start();
+      for(const name of ["paper","bell"]) load(name,buf=>clips.set(name,buf));
+      load("rain",buf=>{
+        const wet=ctx.createGain(), loop=ctx.createBufferSource();
+        loop.buffer=buf;
+        loop.loop=true;
+        wet.gain.value=0;
+        loop.connect(wet).connect(rain);
+        loop.start();
+        dry.gain.setTargetAtTime(0,ctx.currentTime,.08);
+        wet.gain.setTargetAtTime(1,ctx.currentTime,.08);
+        air.stop(ctx.currentTime+.6);
+      });
       const motor = ctx.createOscillator();
       motor.frequency.value = 55;
       hum = ctx.createGain();
       hum.gain.value = 0;
-      motor.connect(hum).connect(master);
+      motor.connect(hum).connect(mixer.channels.ambience);
       motor.start();
     }
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
   }
-  function play({ pan, volume, cutoff, finish }, side) {
+  function play({ pan, volume, cutoff, finish, kind, variant, rate }, side) {
     if (!enabled || !ctx || ctx.state !== "running") return;
-    const src = ctx.createBufferSource(),
-      filter = ctx.createBiquadFilter(),
-      gain = ctx.createGain(),
-      stereo = ctx.createStereoPanner();
-    src.buffer = clips.get(finish);
-    src.playbackRate.value = finish === "bell" ? 1 : side ? 0.96 : 1.04;
-    filter.frequency.value = cutoff;
-    gain.gain.value = volume;
-    stereo.pan.value = pan;
-    src.connect(filter).connect(gain).connect(stereo).connect(master);
-    src.onended = () => {
-      src.disconnect();
-      filter.disconnect();
-      gain.disconnect();
-      stereo.disconnect();
-    };
-    src.start();
+    const clip = clips.get(kind ? shoeKey(finish,kind,variant) : finish);
+    if (clip) playCue(ctx,kind ? mixer.channels.steps : mixer.channels.effects,clip,{ pan,volume,cutoff,rate:rate ?? (finish === "bell" ? 1 : side ? .96 : 1.04) });
   }
+  const unsubscribe=subscribe((prefs,old)=>{
+    enabled=!prefs.muted;
+    if(enabled && old.muted) unlock();
+    mixer?.apply(prefs);
+  });
   const events = new AbortController();
   for (const key of ["pointerdown", "keydown"])
     window.addEventListener(key, unlock, { signal: events.signal });
   document.addEventListener(
     "visibilitychange",
     () => {
+      steps.reset();
       if (document.hidden) ctx?.suspend().catch(() => {});
       else unlock();
     },
@@ -265,11 +257,19 @@ export function sound() {
   );
   unlock();
   return {
+    resetSteps: steps.reset,
     setEnabled(on) {
-      enabled = on;
-      if (on) unlock();
-      if (ctx)
-        master.gain.setTargetAtTime(on ? 0.72 : 0, ctx.currentTime, 0.018);
+      change({muted:!on});
+    },
+    async output(id){
+      unlock();
+      if(!ctx?.setSinkId)throw Error("Audio output unavailable");
+      await ctx.setSinkId(id);
+    },
+    preview(){
+      unlock();
+      if(!enabled || !ctx)return;
+      playCue(ctx,mixer.channels.effects,clips.get("bell"),{pan:0,volume:.38,cutoff:6500});
     },
     update(s, p, yaw) {
       if (s.bell && s.bell.seq !== lastBell) {
@@ -285,7 +285,7 @@ export function sound() {
         p.hidden == null &&
         !p.camera
       )
-        play({ pan: 0.34, volume: 0.12, cutoff: 4700, finish: "metal" }, 0);
+        play({ pan: 0.34, volume: 0.12, cutoff: 4700, finish: "switch" }, 0);
       previousLight = p.light;
       if (!ctx || !enabled || ctx.state !== "running") return;
       mood(s, p);
@@ -302,6 +302,7 @@ export function sound() {
       );
     },
     dispose() {
+      unsubscribe();
       events.abort();
       ctx?.close().catch(() => {});
     },

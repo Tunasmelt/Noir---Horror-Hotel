@@ -2,7 +2,11 @@
 
 | Feature | Owner | Verification |
 | --- | --- | --- |
-| Sprint and recovery | exertion.js, hands.js, scene.js, flashlight.js | exertion.test.js |
+| Controller, touch layout and frame pacing | gamepad.js, controls.js, quality.js | inputs.spec.js, tuning.test.js |
+| Player preferences and sound | settings.js, Settings.jsx, mixer.js, sound.js, ambience.js | options.test.js, settings.spec.js |
+| Inspection aim and captions | controls.js, grip.js, Play.jsx, styles.css | inspectionAim.test.js, app.spec.js |
+| Portable hosting | tools/portable.js, main.jsx | localLobby.spec.js, smoke.js |
+| Sprint and recovery | exertion.js, hands.js, scene.js, flashlight.js, actors.js, fieldLamp.js, tailoring.js | exertion.test.js, observerExertion.test.js, sprint.spec.js |
 | Injured crawl and recovery | injury.js, crawl.js, actors.js, flashlight.js | injuryView.test.js, app.spec.js, tools/injury.js |
 | First-person capture and rescue | firstAssist.js, assist.js, scene.js, hands.js, viewRig.js, flashlight.js | firstAssist.test.js, partner.test.js, tools/first-assist.js |
 | First-person hiding and searching | firstCover.js, conceal.js, scene.js, body.js, hands.js, flashlight.js | firstCover.test.js, tools/first-cover.js |
@@ -41,7 +45,7 @@
 | Wardrobe and bed traversal | shared/cover.js, conceal.js, src/engine/actors.js | cover.test.js and observer frames |
 | Body clearance and lift arrivals | shared/spacing.js, movement.js, stations.js | spacing.test.js and extended room walk |
 | Delayed observer motion | shared/snapshots.js and prediction.js | delay.test.js, latency.js and the room reconnect journey |
-| First-person torso, legs and shoes | src/engine/body.js, scene.js | body.test.js and the Lite practice journey |
+| First-person torso, legs and shoes | src/engine/body.js, footPlacement.js, scene.js, shadow.js | body.test.js, footPlacement.test.js, footPlacement.spec.js |
 | Fingertip surfaces and support | tools/pads.js, src/engine/contact.js | pads.test.js, contact.test.js and support.test.js |
 | Facial contour and hair | src/engine/features.js, tools/editable.js | features.test.js, realism.test.js and cast portraits |
 | Captured gait and derived turns | steering.js, actors.js, tools/export-turns.js | pivot.test.js and transition.test.js |
@@ -66,7 +70,13 @@
 | Window projection, surface wear and skin detail | src/engine/moon.js, weathering.js, skin.js | polish.test.js, realism.test.js, Full and Lite captures |
 | Full and Lite hand geometry | tools/hands.js, hand-surface.js | grip.test.js and GLB validation |
 | First-person contact and item transfer | src/engine/contact.js, grip.js, hands.js, viewRig.js, hotel.js | contact.test.js, grip.test.js and renders |
-| Movement transitions | shared/gait.js, snapshots.js, src/engine/blend.js, flashlight.js | transition.test.js and movement.test.js |
+| Crouch and corner-peek posture | posture.js, shared/lean.js, shared/gait.js, handling.js, actors.js and lighting.js | posture.test.js, posture.spec.js and app.spec.js |
+| Flashlight/support wrist exchange | src/engine/inspectionExchange.js, hands.js, contact.js, viewRig.js, pickupPresentation.js | inspectionExchange.test.js, tools/inspection-exchange-review.js |
+| Height-aware local reach and lamp clearance | src/engine/interactionClearance.js, grip.js, hands.js, scene.js | interactionClearance.test.js, tools/clearance-review.js |
+| First-person pickup timeline and stow | src/engine/pickupPresentation.js, grip.js, hands.js, scene.js | pickupPresentation.test.js, grip.test.js, inspection.test.js, app.spec.js |
+| Private body seam and knee correction | src/engine/body.js, bodyClothing.js | bodyClothing.test.js, body.test.js, footPlacement.spec.js |
+| Surface-aware footstep and landing audio | src/engine/footAudio.js, footSamples.js, sound.js, ambience.js | footAudio.test.js, footAudio.spec.js, tools/foot-audio-review.js |
+| Movement transitions | shared/gait.js, snapshots.js, src/engine/blend.js, viewMotion.js, flashlight.js | transition.test.js, movement.test.js, viewMotion.test.js and viewMotion.spec.js |
 | Reception bell | shared/bell.js, match.js, src/engine/hotel.js, sound.js | bell.test.js, smoke.js and app.spec.js |
 | Adaptive Lite resolution and local metrics | src/engine/quality.js, scene.js, Play.jsx | budget.test.js, app.spec.js and DEVICE.md |
 | Battery, breathing, pulse, score, ambient sound and pursuit | shared/battery.js, shared/pursuit.js, src/engine/ambience.js | immersion.test.js and the browser practice scenarios |

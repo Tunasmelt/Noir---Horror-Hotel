@@ -1,0 +1,162 @@
+[
+  {
+    "pursuit": false,
+    "seats": 5,
+    "route": "arcade",
+    "firstGate": "west",
+    "seconds": 53.16,
+    "transmit": 31.32,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 5,
+    "route": "arcade",
+    "firstGate": "east",
+    "seconds": 53.16,
+    "transmit": 31.32,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 5,
+    "route": "arcade",
+    "firstGate": "west",
+    "seconds": 67.56,
+    "transmit": 31.32,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 5,
+    "route": "arcade",
+    "firstGate": "east",
+    "seconds": 67.56,
+    "transmit": 31.32,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 5,
+    "route": "suite",
+    "firstGate": "west",
+    "seconds": 59.76,
+    "transmit": 37.92,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 5,
+    "route": "suite",
+    "firstGate": "east",
+    "seconds": 59.76,
+    "transmit": 37.92,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 5,
+    "route": "suite",
+    "firstGate": "west",
+    "seconds": 74.16,
+    "transmit": 37.92,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 5,
+    "route": "suite",
+    "firstGate": "east",
+    "seconds": 74.16,
+    "transmit": 37.92,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 6,
+    "route": "arcade",
+    "firstGate": "west",
+    "seconds": 53.16,
+    "transmit": 31.32,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 6,
+    "route": "arcade",
+    "firstGate": "east",
+    "seconds": 53.16,
+    "transmit": 31.32,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 6,
+    "route": "arcade",
+    "firstGate": "west",
+    "seconds": 67.56,
+    "transmit": 31.32,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 6,
+    "route": "arcade",
+    "firstGate": "east",
+    "seconds": 67.56,
+    "transmit": 31.32,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 6,
+    "route": "suite",
+    "firstGate": "west",
+    "seconds": 59.76,
+    "transmit": 37.92,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": false,
+    "seats": 6,
+    "route": "suite",
+    "firstGate": "east",
+    "seconds": 59.76,
+    "transmit": 37.92,
+    "captures": 0,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 6,
+    "route": "suite",
+    "firstGate": "west",
+    "seconds": 74.16,
+    "transmit": 37.92,
+    "captures": 1,
+    "escaped": 3
+  },
+  {
+    "pursuit": true,
+    "seats": 6,
+    "route": "suite",
+    "firstGate": "east",
+    "seconds": 74.16,
+    "transmit": 37.92,
+    "captures": 1,
+    "escaped": 3
+  }
+]

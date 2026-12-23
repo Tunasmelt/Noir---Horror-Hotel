@@ -128,6 +128,7 @@ export function contacts(scene, bones) {
     for (const side of ["L", "R"]) {
       const ankle = bones["Foot" + side];
       if (
+        !p?.firstPersonBody &&
         ["Walk", "Sprint", "Sneak", "Limp"].includes(mode) &&
         Number.isFinite(p?.stride) &&
         !p.vault

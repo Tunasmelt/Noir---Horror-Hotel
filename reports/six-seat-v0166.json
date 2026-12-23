@@ -1,0 +1,85 @@
+{
+  "frames": {
+    "samples": 373,
+    "work": {
+      "samples": 373,
+      "meanCalls": 700,
+      "meanTriangles": 253213,
+      "peakCalls": 715,
+      "peakTriangles": 288956
+    },
+    "p90Ms": 350,
+    "maxMs": 6300,
+    "over50": 373,
+    "fps": 3.6,
+    "seconds": 104.48
+  },
+  "inputAck": {
+    "samples": 208,
+    "p90Ms": 646,
+    "maxMs": 1050,
+    "over50": 207
+  },
+  "minPixels": 186624,
+  "maxPixels": 518400,
+  "areas": {
+    "Gallery corridor": {
+      "samples": 373,
+      "work": {
+        "samples": 373,
+        "meanCalls": 700,
+        "meanTriangles": 253213,
+        "peakCalls": 715,
+        "peakTriangles": 288956
+      },
+      "p90Ms": 350,
+      "maxMs": 6300,
+      "over50": 373,
+      "fps": 3.6,
+      "seconds": 104.48
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 373,
+      "work": {
+        "samples": 373,
+        "meanCalls": 700,
+        "meanTriangles": 253213,
+        "peakCalls": 715,
+        "peakTriangles": 288956
+      },
+      "p90Ms": 350,
+      "maxMs": 6300,
+      "over50": 373,
+      "fps": 3.6,
+      "seconds": 104.48
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "version": "0.16.6",
+  "gpu": {
+    "status": "unavailable",
+    "samples": 0
+  },
+  "round": {
+    "result": "Incomplete",
+    "elapsedSeconds": 102,
+    "captures": 0,
+    "rescues": 0,
+    "escaped": 0,
+    "investigators": 5,
+    "records": 0,
+    "transmitted": false
+  },
+  "quality": "Lite",
+  "mode": "Private room",
+  "role": "Hacker",
+  "seats": 6,
+  "preparedMs": 3084
+}

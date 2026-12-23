@@ -1,0 +1,11 @@
+Source run
+PASS | injected RTT 0 ms | per-leg jitter 0 ms | six-seat torch consensus 37 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 80 ms | per-leg jitter ±12 ms | six-seat torch consensus 131 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 160 ms | per-leg jitter ±12 ms | six-seat torch consensus 192 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 240 ms | per-leg jitter ±12 ms | six-seat torch consensus 262 ms | blocked sprint, clear landing, reach, capture, stow
+
+Clean install repeat
+PASS | injected RTT 0 ms | per-leg jitter 0 ms | six-seat torch consensus 38 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 80 ms | per-leg jitter ±12 ms | six-seat torch consensus 136 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 160 ms | per-leg jitter ±12 ms | six-seat torch consensus 194 ms | blocked sprint, clear landing, reach, capture, stow
+PASS | injected RTT 240 ms | per-leg jitter ±12 ms | six-seat torch consensus 300 ms | blocked sprint, clear landing, reach, capture, stow

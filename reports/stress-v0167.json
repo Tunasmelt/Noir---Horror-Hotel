@@ -1,0 +1,28 @@
+{
+  "rooms": 8,
+  "clients": 44,
+  "seconds": 17.98,
+  "inputs": 19293,
+  "packets": 19426,
+  "bytes": 57066107,
+  "isolation": true,
+  "valid": true,
+  "rejoined": true,
+  "allMoved": true,
+  "lastInputsAcknowledged": true,
+  "unaffectedRoomHz": 24.59,
+  "snapshotGapMs": {
+    "samples": 19289,
+    "p50": 40.3,
+    "p95": 46.7,
+    "p99": 62.4,
+    "max": 81.7
+  },
+  "inputToAckMs": {
+    "samples": 18772,
+    "p50": 29.3,
+    "p95": 43.2,
+    "p99": 58.5,
+    "max": 84.2
+  }
+}

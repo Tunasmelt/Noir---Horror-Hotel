@@ -179,6 +179,8 @@ export function bindHands(scene, arms, role, lite = false) {
     branches.forEach((apply) => apply(reach, grip, press, point, item, frame));
     supportRight(frame);
   };
+  update(0,0,0);
+  supportRight.captureRest();
   // Measure each skeleton once in cuff space. Interpolate during finger closure.
   const samples = [0, 0.48, 0.93].map((curl) => {
     update(1, curl, 0);

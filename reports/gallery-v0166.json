@@ -1,0 +1,114 @@
+{
+  "frames": {
+    "samples": 224,
+    "work": {
+      "samples": 224,
+      "meanCalls": 613,
+      "meanTriangles": 242780,
+      "peakCalls": 661,
+      "peakTriangles": 312797
+    },
+    "p90Ms": 350,
+    "maxMs": 550,
+    "over50": 224,
+    "fps": 3.7,
+    "seconds": 60.55
+  },
+  "inputAck": {
+    "samples": 0
+  },
+  "minPixels": 256000,
+  "maxPixels": 256000,
+  "areas": {
+    "Team lights": {
+      "samples": 62,
+      "work": {
+        "samples": 62,
+        "meanCalls": 654,
+        "meanTriangles": 294189,
+        "peakCalls": 661,
+        "peakTriangles": 312797
+      },
+      "p90Ms": 350,
+      "maxMs": 550,
+      "over50": 62,
+      "fps": 3.1,
+      "seconds": 20.23
+    },
+    "Your light": {
+      "samples": 64,
+      "work": {
+        "samples": 64,
+        "meanCalls": 627,
+        "meanTriangles": 248808,
+        "peakCalls": 628,
+        "peakTriangles": 257586
+      },
+      "p90Ms": 367,
+      "maxMs": 450,
+      "over50": 64,
+      "fps": 3.2,
+      "seconds": 20.23
+    },
+    "Lights off": {
+      "samples": 98,
+      "work": {
+        "samples": 98,
+        "meanCalls": 579,
+        "meanTriangles": 206319,
+        "peakCalls": 580,
+        "peakTriangles": 215070
+      },
+      "p90Ms": 300,
+      "maxMs": 367,
+      "over50": 98,
+      "fps": 4.9,
+      "seconds": 20.08
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 224,
+      "work": {
+        "samples": 224,
+        "meanCalls": 613,
+        "meanTriangles": 242780,
+        "peakCalls": 661,
+        "peakTriangles": 312797
+      },
+      "p90Ms": 350,
+      "maxMs": 550,
+      "over50": 224,
+      "fps": 3.7,
+      "seconds": 60.55
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "benchmark": {
+    "Team lights": {
+      "status": "unavailable",
+      "samples": 0
+    },
+    "Your light": {
+      "status": "unavailable",
+      "samples": 0
+    },
+    "Lights off": {
+      "status": "unavailable",
+      "samples": 0
+    }
+  },
+  "mode": "Gallery test",
+  "role": "Journalist",
+  "seats": 6,
+  "quality": "Lite",
+  "version": "0.16.6",
+  "preparedMs": 3472,
+  "width": 640,
+  "height": 400
+}

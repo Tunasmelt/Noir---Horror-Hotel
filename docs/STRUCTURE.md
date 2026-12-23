@@ -36,17 +36,19 @@ shared/bell.js checks reach and builds a sound mix. shared/match.js records the 
 
 - shared/props.js computes panel pose, moving contact points and lever travel. shared/fixtures.js owns reach checks, drawer and pantry timers and one alarm sequence per wind. shared/match.js advances them online and in practice.
 - src/engine/storage.js builds the fitted panels, handles, memo and timer for rooms.js and service.js. The fittings stay attached to the room. Their motion reads shared state.
-- shared/floor.js maps each shoe position to a material. src/engine/noises.js filters nearby sounds and suppresses duplicate cues from repeated snapshots. runtime.js publishes the caption separately.
+- shared/floor.js maps each shoe position to a material. footAudio.js reads the displayed local/observer stride clock and interpolates the material position at the integer crossing, then consumes it once with a per-player high-water mark. It uses the current body position for the existing aperture, range and level gates. footSamples.js creates the original short heel/toe and landing clips, sound.js owns and disposes the WebAudio graph, and ambience.js scales breathing by boost and stamina debt. noises.js continues to own the shared fixture cues. runtime.js resets the stride cursor at practice jumps and session discontinuities and publishes captions separately.
 - src/engine/viewRig.js fits the two-hand inspection, while tailoring.js and face.js handle body and face motion on third-person characters. The editable exports carry the deformation shapes.
 
 ## Player presence
 
-body.js builds a private cropped copy of the actor. The server never receives that geometry. steering.js derives pivot steps from Walk. tools/export-turns.js bakes the two explicit quarter turns. features.js fits the faces and hair before the animation controls are built. tools/pads.js sculpts the close-up hands during node tools/hands.js.
+body.js builds a private cropped copy of the actor. The server never receives that geometry. footPlacement.js samples the actual skinned sole, models the top of major floor layers, anchors a contact landmark during stance and uses the existing leg IK with bounded correction. On body re-entry, positionBody resets the private mixer, steering and bind transforms before applying the current pose. Local shoe shadows use measured lift. None of this affects shared collision, movement, audio events or observed rigs. steering.js derives pivot steps from Walk. tools/export-turns.js bakes the two explicit quarter turns. features.js fits the faces and hair before the animation controls are built. tools/pads.js sculpts the close-up hands during node tools/hands.js.
 
 World interactions use shared/traces.js for authoritative events and analytic poses. scatter.js draws them and noises.js consumes each new event once. fieldLamp.js positions the observer's copy of the torch after the remote actor pose. The local HUD and item inspection keep reading the immediate player state.
 
 ## Hand fit and light in 0.9.6
 
+- src/engine/viewMotion.js samples actual movement heading and local view turns, filters world-space travel before projecting into view space, and leaves simulation and aim unchanged. flashlight.js shares its wrapped-angle and view-discontinuity utilities.
+- src/engine/posture.js handles guarded peek easing, crouch arm offsets, spine pivot and spotlight origin sweep. The shared lean sweep clips against the existing world without shifting the player capsule.
 - src/engine/handling.js samples wall clearance and defines the approach and release curves. pressure.js sets the lamp mount and supplies the contact shader and its CPU reference. grip.js computes targets for the two views.
 - src/engine/handoff.js moves the awarded world mesh after the other actor has solved its hand pose. hotel.js restores it from the catalogue before each frame. fieldLamp.js solves the other hand, then observerLight.js assigns the eligible shadow maps according to the graphics tier.
 - lighting.js manages practice weather and close-range exposure. motes.js draws a single transparent particle batch in Full. Reference notes and clip links are in docs/REFERENCES.md.
@@ -101,3 +103,21 @@ src/engine/scene.js prepares local hands and the occupied remote cast. src/engin
 ## Performance reports
 
 The profiler is optional. src/engine/runtime.js samples visible animation frames, src/useRoom.js reports socket acknowledgements, src/engine/profile.js holds fixed millisecond histograms and at most 100 outstanding inputs. src/main.jsx keeps the latest report in React state. src/Report.jsx exports a local JSON blob. The exported values omit URLs, room codes, seat identifiers and resume tokens. server/rotation.js separates gameplay slots from socket order. tests/stress.js starts a separate server process and drives local clients.
+
+## Private body clothing
+
+bodyClothing.js clips only the local cloned body at the view height and arm-weight boundaries. It interpolates UVs, existing morphs and normalized joint influences. Covered skin above the ankle is omitted; local knee morphs follow the final thigh/shin bend after foot placement. Remote cast, hands, shared movement and audio are not changed.
+
+## Private pickup presentation
+
+pickupPresentation.js schedules the local reach and carry independently of snapshot progress after the authoritative award. scene.js passes only the derived visual player to the hand/world presentation; the shared state and owner remain unchanged. A camera-relative contact anchor prevents the held item from tracking the shelf after transfer. The visual timeline retires on interruption and stops below the viewport before finger release.
+
+
+## Interaction clearance
+
+interactionClearance.js builds a nearby, height-aware set of visual proxies from the hotel wall list, authored worktop dimensions, current door transforms and shutter slats. The rendered world eye checks the target before setContact projects it; a blocked award cannot revive an invalid anchor. For near-view carried items the image ray and scale change together before the wrist/pad solve. Free and lamp wrists use a separate conservative proxy fold; the beam mount remains inside the clear segment. Shared ownership, movement, remote actors and planted or paired poses are unchanged. The proxy is not a per-triangle hand collision system.
+
+
+## Inspection exchange
+
+inspectionExchange.js owns a private two-stage exchange between the flashlight and the mirrored right support wrist. Both sides are below the frustum at the midpoint. The full support transform uses the current item and left grip while inspecting; on release it is retained in camera space and gradually lowered independently of the left hand. contact.js captures mirrored finger targets and interpolates from relaxed authored rotations. The flashlight prop, sleeve and pressure shader follow the chosen mode. Reduced motion switches directly; paired/plant/cover contacts and hard camera cuts reset the exchange. A short pending hold can pause the private carry before inspection confirmation; only a confirmed item remains visible, and the shared battery, light, action and inventory state remain untouched.

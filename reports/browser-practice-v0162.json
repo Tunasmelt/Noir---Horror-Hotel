@@ -1,0 +1,79 @@
+{
+  "frames": {
+    "samples": 75,
+    "p90Ms": 183,
+    "maxMs": 1833,
+    "over50": 61,
+    "fps": 7.9,
+    "seconds": 9.47
+  },
+  "inputAck": {
+    "samples": 0
+  },
+  "minPixels": 260514,
+  "maxPixels": 322260,
+  "areas": {
+    "Reception": {
+      "samples": 24,
+      "p90Ms": 267,
+      "maxMs": 1833,
+      "over50": 23,
+      "fps": 4.6,
+      "seconds": 5.23
+    },
+    "Kitchen": {
+      "samples": 9,
+      "p90Ms": 433,
+      "maxMs": 433,
+      "over50": 9,
+      "fps": 7.8,
+      "seconds": 1.15
+    },
+    "Basement": {
+      "samples": 8,
+      "p90Ms": 367,
+      "maxMs": 367,
+      "over50": 8,
+      "fps": 8.6,
+      "seconds": 0.93
+    },
+    "Rooftop": {
+      "samples": 8,
+      "p90Ms": 83,
+      "maxMs": 83,
+      "over50": 3,
+      "fps": 20.9,
+      "seconds": 0.38
+    },
+    "Courtyard": {
+      "samples": 26,
+      "p90Ms": 83,
+      "maxMs": 217,
+      "over50": 18,
+      "fps": 14.7,
+      "seconds": 1.77
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 75,
+      "p90Ms": 183,
+      "maxMs": 1833,
+      "over50": 61,
+      "fps": 7.9,
+      "seconds": 9.47
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "version": "0.16.2",
+  "quality": "Lite",
+  "mode": "Practice",
+  "role": "Detective",
+  "seats": 1,
+  "preparedMs": 727
+}

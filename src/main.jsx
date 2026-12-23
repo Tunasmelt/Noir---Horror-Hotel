@@ -1,3 +1,4 @@
+import {Settings} from "./Settings.jsx";
 import { Report } from "./Report.jsx";
 import { Plan } from "./Plan.jsx";
 import { liteMode, setLite } from "./engine/quality.js";
@@ -70,6 +71,10 @@ function App() {
       </Suspense>
     );
   async function invite() {
+    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      setCopy("For another device, share the host’s Wi-Fi address and the room code above. This address only works on this computer.");
+      return;
+    }
     try {
       await navigator.clipboard.writeText(location.href);
       setCopy("Invite link copied");
@@ -160,6 +165,7 @@ function App() {
               <button onClick={() => setScreen("objects")}>Objects</button>
             </div>
             <div className="planTools">
+              <Settings/>
               <label className="graphics">
                 Graphics{" "}
                 <select
@@ -206,7 +212,7 @@ function App() {
         </p>
         <p>
           Face a turquoise battery and use it to refill your flashlight. Drag to
-          look around. In multiplayer, click for mouse look. Enable reduced
+          look around. Hold E or Use to read a file, drag to rotate it, then release to stow. In multiplayer, click for mouse look. Enable reduced
           motion on your device to disable brief lighting flashes.
         </p>
       </details>

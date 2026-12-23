@@ -1,0 +1,19 @@
+Role | clip | grounded intervals | raw travel mm | corrected travel mm | change
+Detective Walk 78 300 25 -92%
+Detective Sprint 26 79 14 -83%
+Detective Sneak 123 517 78 -85%
+Journalist Walk 81 365 45 -88%
+Journalist Sprint 68 308 114 -63%
+Journalist Sneak 119 472 22 -95%
+Medic Walk 114 670 261 -61%
+Medic Sprint 71 329 165 -50%
+Medic Sneak 129 580 134 -77%
+Hacker Walk 120 776 367 -53%
+Hacker Sprint 68 299 89 -70%
+Hacker Sneak 129 580 134 -77%
+Insider Walk 91 469 120 -74%
+Insider Sprint 65 279 48 -83%
+Insider Sneak 123 517 78 -85%
+Silencer Walk 53 193 1 -100%
+Silencer Sprint 31 94 6 -93%
+Silencer Sneak 113 454 0 -100%

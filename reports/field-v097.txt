@@ -1,0 +1,38 @@
+✔ every Full and Lite observer rig wraps the same barrel and tracks pitch, yaw and charge (1143.08295ms)
+✔ local and remote stowed lamps draw no power and cannot project (0.561336ms)
+✔ five independent pools, Lite handover, closed doors and a source behind a door (9.166163ms)
+✔ observer beam honours shadows, lamp orientation, stable ownership and stow (8.614852ms)
+✔ untimed practice cannot pin the hotel in a perpetual flash (0.297818ms)
+✔ observers see only the winning hand lift and stow the awarded object (0.865524ms)
+✔ door return catches on both sides engage before the panel swings (4.512863ms)
+Detective Full maximum sampled joint gap 15 mm
+Detective Lite maximum sampled joint gap 15 mm
+Journalist Full maximum sampled joint gap 15 mm
+Journalist Lite maximum sampled joint gap 15 mm
+Medic Full maximum sampled joint gap 15 mm
+Medic Lite maximum sampled joint gap 15 mm
+Hacker Full maximum sampled joint gap 15 mm
+Hacker Lite maximum sampled joint gap 15 mm
+Insider Full maximum sampled joint gap 15 mm
+Insider Lite maximum sampled joint gap 15 mm
+Silencer Full maximum sampled joint gap 15 mm
+Silencer Lite maximum sampled joint gap 15 mm
+✔ standing control reaches stay within hand depth, with clear flashlight origins on both tiers (1125.719691ms)
+✔ one handset follows the closed grip and shares its clue only after pickup (7.947169ms)
+✔ leaving the desk or losing control frees the receiver without a clue (2.715046ms)
+✔ power follows the lever, releasing before its detent cancels the cut (3.97448ms)
+✔ the radio requires three records through contact and accepts one transmission (1.471135ms)
+✔ CCTV releases the hand before entry, loss of power cancels the view (0.472115ms)
+✔ call the lift once, then transfer at the end of the press (0.808731ms)
+✔ handset sounds are positional and the line tone stays with the listener (33.714898ms)
+✔ wardrobe hand releases before the turn, the eye ends behind a slatted door (1.647916ms)
+✔ observers interpolate gaze, lean and the same reach while the local award stays current (1.458377ms)
+✔ remote brass torch tracks the right hand and view on every rig and stows on capture or vault (922.006352ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1349.154229

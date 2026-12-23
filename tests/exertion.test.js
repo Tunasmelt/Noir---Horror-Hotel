@@ -81,3 +81,16 @@ test("changing the viewed investigator discards previous exhaustion", () => {
   Object.assign(p, { id: 2, energy: 100, motion: "Idle", boost: 0 });
   assert.equal(frame().fatigue, 0);
 });
+
+test("wall tuck suppresses additional lamp swing without freezing the free arm", () => {
+  const left = new Group(), right = new Group(), aim = flashlight();
+  const p = { id: 1, light: true, battery: 100 };
+  const pose = { pump: 1, fatigue: 1, breath: -1, tuck: 1, bob: 0, sway: 0 };
+  armEffort(left, right, pose);
+  assert.ok(left.position.z > 0.05);
+  assert.equal(right.position.length(), 0);
+  assert.ok(Math.abs(right.rotation.z) < 1e-8);
+  const beam = aim(p, 0, 0, 0.04, pose);
+  assert.equal(beam.x, 0);
+  assert.equal(beam.y, 0);
+});

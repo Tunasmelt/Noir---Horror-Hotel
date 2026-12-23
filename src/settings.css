@@ -1,0 +1,38 @@
+.settingsPanel {
+  color:#fff1d8; background:linear-gradient(140deg,#251c18,#100e0c);
+  border:1px solid #92704a; border-radius:10px;
+  width:min(94vw,500px); max-height:90dvh; padding:0 18px 20px;
+  scrollbar-color:#936d46 #171210; overscroll-behavior:contain;
+}
+.settingsPanel::backdrop {background:#080503ba}
+.settingsPanel .settingsHead {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#211914;padding:12px 0;z-index:1;border-bottom:1px solid #775736}
+.settingsHead strong {font:24px Georgia,serif}
+.settingsPanel p {color:#d2c0ae;font-size:13px;line-height:1.5}
+.settingsPanel fieldset {min-width:0;margin:14px 0;border:1px solid #81634185;padding:8px 12px;border-radius:5px}
+.settingsPanel legend {font:600 12px system-ui;text-transform:uppercase;letter-spacing:.14em;color:#efc389}
+.settingsPanel label {display:grid;align-items:center;grid-template-columns:1fr 35% 40px;gap:6px;min-height:42px;font:14px system-ui}
+.settingsPanel output {color:#efc389;text-align:right;font-variant-numeric:tabular-nums}
+.settingsPanel input {accent-color:#eab877;margin:0;min-height:0;padding:0;width:100%}
+.settingsPanel input[type=checkbox] {grid-column:3;width:21px;height:21px;justify-self:end}
+.settingsPanel button {min-height:38px;font:14px system-ui;padding:7px 12px}
+.settingsHead button {background:#efc389;color:#24170c}
+.game nav .settingsOpen {font-size:18px;padding:3px 8px}
+@media(max-width:540px){.game nav .settingsOpen{padding:3px 5px}.settingsPanel{padding-inline:12px}.settingsPanel label{font-size:13px}}
+.settingsPanel label select {grid-column:2 / span 2;padding:6px;text-align:center}
+.padEditor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.padEditor select{padding:8px 4px;font-size:13px}
+.game .pad{opacity:var(--padOpacity)}
+.game.forcePad .pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(96%,520px);bottom:max(9px,env(safe-area-inset-bottom))}
+.game .pad button{padding:0 1px;min-height:max(38px,calc(40px * var(--padSize)));font-size:13px;touch-action:none}
+.game.forcePad footer{bottom:calc(24px + 80px * var(--padSize) + env(safe-area-inset-bottom))}
+.game.forcePad .help{display:none}
+@media(pointer:coarse){
+  .game footer{bottom:calc(24px + 80px * var(--padSize) + env(safe-area-inset-bottom))}
+}
+@media(max-height:540px){
+  .game.forcePad .pad{width:97%;grid-template-columns:repeat(11,minmax(0,1fr))}
+  .game.forcePad footer{bottom:calc(17px + 40px * var(--padSize) + env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse) and (max-height:540px){
+  .game footer,.game.inspecting footer{bottom:calc(17px + 40px * var(--padSize) + env(safe-area-inset-bottom))}
+}

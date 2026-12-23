@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOIR • Group playtest</title>
+<style>
+body{background:#131312;color:#ede5d5;max-width:760px;margin:4vh auto;padding:16px;font:16px/1.55 system-ui}
+h1{font:36px Georgia;color:#ecc785}strong{color:#ecc785}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:flex;flex-direction:column}input,select,button{background:#242421;border:1px solid #766749;color:inherit;font:inherit;padding:10px;border-radius:4px;min-width:0}
+button{background:#ecc785;color:#19170e;font-weight:bold;cursor:pointer}button:disabled{opacity:.45}
+p,li{color:#c6c0b3}li{padding:5px}output{display:block;margin:22px 0}small{letter-spacing:2px}
+</style>
+<small>NOIR &nbsp; / &nbsp; 0.16.31</small><h1>Group playtest</h1>
+<p>One host records each round once. Rotate the Silencer and keep the group size constant for a fair comparison. Entries stay in memory until you close or refresh this page. Download before leaving. Omit player names and room codes.</p>
+<form id="entry">
+<label>Players<select name="players"><option>5</option><option>6</option><option>4</option><option>3</option><option>2</option></select></label>
+<label>Outcome<select name="result"><option>Investigators</option><option>Silencer</option><option>Interrupted</option></select></label>
+<label>Elapsed seconds<input name="seconds" type="number" min="0" max="900" required></label>
+<label>Route<select name="route"><option>Basement</option><option>Service passage</option><option>Other</option></select></label>
+<label>Group assessment<select name="rating"><option>Unsure</option><option>Even</option><option>Favors Silencer</option><option>Favors investigators</option></select></label>
+<label>Main issue<select name="issue"><option>None</option><option>Model clipping</option><option>Input</option><option>Frame rate</option><option>Audio</option><option>Network</option><option>Objective</option></select></label>
+<label>Device and browser<input name="hardware" maxlength="90" placeholder="Model, OS, browser"></label>
+<label>Details<input name="detail" maxlength="250" placeholder="Room, role, actual vs expected"></label>
+<button>Add round</button></form>
+<output id="summary" aria-live="polite"></output><button id="save">Download JSON</button> <button id="undo">Undo last entry</button>
+<ol id="historyList"></ol>
+<script>
+const rows=[],el=id=>document.getElementById(id);
+function render(){
+ const complete=rows.filter(r=>r.result!=='Interrupted'),wins=complete.filter(r=>r.result==='Investigators').length;
+ el('summary').textContent=complete.length+' completed • '+(rows.length-complete.length)+' interrupted • Investigators '+wins+' wins • Silencer '+(complete.length-wins)+' wins';
+ el('historyList').replaceChildren(...rows.map(row=>{const li=document.createElement('li');li.textContent=Object.values(row).join(' / ');return li}));
+ el('undo').disabled=el('save').disabled=!rows.length;
+}
+el('entry').onsubmit=e=>{
+ e.preventDefault();const form=e.target,row=Object.fromEntries(new FormData(form));
+ row.seconds=Number(row.seconds);row.players=Number(row.players);rows.push(row);
+ form.elements.seconds.value='';form.elements.detail.value='';render();
+};
+el('undo').onclick=()=>{rows.pop();render()};
+el('save').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({build:'0.16.31',rounds:rows},null,2)],{type:'application/json'}));
+ link.download='NOIR-group.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};render();
+</script></html>

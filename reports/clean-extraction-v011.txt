@@ -1,0 +1,13 @@
+NOIR 0.11.0
+Node v24.24.0
+Clean extraction into a separate folder followed by npm ci.
+The final plan generator was synced after the Security hinge change.
+Regenerated plan and production build matched the working project byte for byte.
+The final preview script was synced after updating the two open-door views.
+Runtime source, assets, tests and tools were compared to the clean copy.
+npm test passed 172 checks.
+The hotel catalogue verified 3947 instances, 37 placements and 14 props.
+Chromium passed all 18 journeys before the final hinge amendment.
+Four relevant browser journeys were rerun on the final build and passed.
+The extended six-seat smoke run, two chase rooms, two objective routes and four latency runs passed locally.
+Vite reported the large JavaScript chunk warning. No physical phone measurements were taken.

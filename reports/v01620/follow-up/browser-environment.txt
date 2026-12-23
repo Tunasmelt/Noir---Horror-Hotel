@@ -1,0 +1,4 @@
+Bundled browser installation via Playwright's Chromium CDN was unavailable.
+An alternate Chromium 158.0.8127.0 headless shell was installed in an isolated test directory via the @sparticuz/chromium npm package.
+A direct Chromium probe created a WebGL 2.0 context using ANGLE/SwiftShader.
+Browser runs below use software rendering; their timings are not physical-device benchmarks. The game itself requires no alternate browser package dependency.

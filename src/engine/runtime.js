@@ -1,6 +1,7 @@
+import {settings,motionPreference} from "../settings.js";
 import { outcome } from "./outcome.js";
 import { profile } from "./profile.js";
-import { liteMode } from "./quality.js";
+import { liteMode,drawClock } from "./quality.js";
 import { objective } from "../objective.js";
 import { machines, equipment } from "../../shared/serviceWing.js";
 import { opening } from "../../shared/foyer.js";
@@ -48,7 +49,7 @@ export function run(
   }
   const predict = prediction();
   const examine = inspection(),
-    reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    reduced = motionPreference();
   let epoch = session?.epoch;
   const paused = () => session.disconnected || session.data.paused;
   function receive() {
@@ -56,6 +57,7 @@ export function run(
       meter?.interrupt();
       predict.clear();
       examine.reset();
+      audio.resetSteps();
       epoch = session.epoch;
     }
     const { s: state, id } = session.data;
@@ -74,6 +76,7 @@ export function run(
   const trialIndex = views.findIndex(([name]) => name === "Chase trial");
   function jump(i) {
     examine.reset();
+    audio.resetSteps();
     const [, x, z, a, b, preview = false] = views[i];
     if (drill) {
       const appearance = p.appearance;
@@ -224,6 +227,7 @@ export function run(
     .catch((e) => {
       if (!disposed) fail(e);
     });
+  const shouldDraw=drawClock();
   function step(now) {
     if (disposed) return;
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -277,14 +281,17 @@ export function run(
         };
     }
     audio.update(current, view, input.look()[0]);
-    const item = examine.step(s, p, input.holding(), dt, reduced.matches);
-    input.inspect(item, dt);
-    world.render(
+    const holding=input.holding();
+    const item = examine.step(s, p, holding, dt, reduced.matches);
+    input.inspect(item, dt, reduced.matches);
+    const drawn=shouldDraw(now,settings().cap);
+    if(drawn)world.render(
       current,
       view,
       ...input.look(),
       item,
       !!meter && !document.hidden,
+      holding,
     );
     document.body.classList.toggle("watch", !!p.camera);
     const assist = p.gesture?.kind === "assist";
@@ -369,7 +376,7 @@ export function run(
     };
     if (s.trial)
       Object.assign(hud, chaseHud(s), { trial: true, room: "Chase trial" });
-    if (meter && !document.hidden)
+    if (drawn && meter && !document.hidden)
       meter.frame(now, hud.room, canvas.width, canvas.height, world.workload);
     const key = JSON.stringify(hud);
     if (key !== previous) {
@@ -404,7 +411,7 @@ export function run(
         if (report.frames.samples)
           saveReport({
             ...report,
-            version: "0.16.20",
+            version: "0.16.31",
             gpu: world.gpu.read(),
             round: online ? outcome(session.data.s || s) : undefined,
             quality,

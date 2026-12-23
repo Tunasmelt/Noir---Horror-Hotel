@@ -1,0 +1,48 @@
+[
+  {
+    "name": "gallery",
+    "owners": [
+      4
+    ],
+    "calls": 590,
+    "triangles": 194478
+  },
+  {
+    "name": "blackout",
+    "owners": [
+      4
+    ],
+    "calls": 579,
+    "triangles": 194456
+  },
+  {
+    "name": "switch",
+    "owners": [
+      4
+    ],
+    "calls": 579,
+    "triangles": 194456
+  },
+  {
+    "name": "restore",
+    "owners": [
+      4
+    ],
+    "calls": 579,
+    "triangles": 194456
+  },
+  {
+    "name": "off",
+    "owners": [],
+    "calls": 567,
+    "triangles": 181445
+  },
+  {
+    "name": "close",
+    "owners": [
+      4
+    ],
+    "calls": 579,
+    "triangles": 194456
+  }
+]

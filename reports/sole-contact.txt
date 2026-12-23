@@ -1,0 +1,43 @@
+clip · min sole Y, max lowest sole Y, right ankle Z travel (metres)
+Silencer 31556 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.001 0.003 0.669
+Sprint -0.003 0.037 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000
+Detective 37742 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.001 0.003 0.669
+Sprint -0.003 0.029 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000
+Journalist 35278 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.002 0.002 0.668
+Sprint -0.003 0.029 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000
+Hacker 34558 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.002 0.002 0.669
+Sprint -0.003 0.030 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000
+Medic 34332 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.002 0.002 0.668
+Sprint -0.003 0.037 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000
+Insider 45822 triangles · 55 weighted joints []
+Idle 0.002 0.002 0.000
+Walk 0.001 0.003 0.669
+Sprint -0.003 0.037 0.979
+Crouch 0.002 0.002 0.000
+Sneak 0.001 0.006 0.494
+Captured 0.002 0.002 0.000

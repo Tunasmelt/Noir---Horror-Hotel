@@ -1,0 +1,23 @@
+[
+  {
+    "yaw": 0,
+    "calls": 675,
+    "triangles": 318034,
+    "shadows": 107618,
+    "medianMs": 367
+  },
+  {
+    "yaw": 3.141592653589793,
+    "calls": 209,
+    "triangles": 128601,
+    "shadows": 51715,
+    "medianMs": 123
+  },
+  {
+    "yaw": 0,
+    "calls": 675,
+    "triangles": 318034,
+    "shadows": 107618,
+    "medianMs": 338
+  }
+]

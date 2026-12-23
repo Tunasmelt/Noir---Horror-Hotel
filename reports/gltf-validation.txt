@@ -1,0 +1,19 @@
+File | errors | warnings | informational codes
+models/Detective.glb 0 0 UNUSED_OBJECT
+models/Hacker.glb 0 0 UNUSED_OBJECT
+models/Insider.glb 0 0 UNUSED_OBJECT
+models/Journalist.glb 0 0 UNUSED_OBJECT
+models/Medic.glb 0 0 UNUSED_OBJECT
+models/Silencer.glb 0 0 UNUSED_OBJECT
+lite/Detective.glb 0 0 UNUSED_OBJECT
+lite/Hacker.glb 0 0 UNUSED_OBJECT
+lite/Insider.glb 0 0 UNUSED_OBJECT
+lite/Journalist.glb 0 0 UNUSED_OBJECT
+lite/Medic.glb 0 0 UNUSED_OBJECT
+lite/Silencer.glb 0 0 UNUSED_OBJECT
+hands/Detective.glb 0 0
+hands/Hacker.glb 0 0
+hands/Insider.glb 0 0
+hands/Journalist.glb 0 0
+hands/Medic.glb 0 0
+hands/Silencer.glb 0 0

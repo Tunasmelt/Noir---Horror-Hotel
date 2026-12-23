@@ -1,0 +1,26 @@
+✔ opposite arm travel locks to stride and settles after braking (5.430338ms)
+✔ winded breathing survives a stop, then settles without operating the switch (4.123666ms)
+✔ reduced motion and committed actions release the arm layer immediately (3.05131ms)
+✔ changing the viewed investigator discards previous exhaustion (0.35185ms)
+✔ wall tuck suppresses additional lamp swing without freezing the free arm (0.265883ms)
+✔ every Full and Lite observer rig wraps the same barrel and tracks pitch, yaw and charge (564.303669ms)
+✔ local and remote stowed lamps draw no power and cannot project (0.406421ms)
+✔ five independent pools, Lite handover, closed doors and a source behind a door (16.14227ms)
+✔ torch folds toward the chest at a wall and relaxes in a clear passage without changing the player (10.61432ms)
+✔ wrists arc above an edge on approach, then drop below it on release (0.260956ms)
+{ observerPadSamples: 19500, maxAimErrorRadians: 0.008147172561229855 }
+✔ every observer cast shares the sprint phase, fatigue and visible lamp grip through recovery (783.2251ms)
+{ firstPersonPadSamples: 39000, maxLocalDrift: 9.869723137110134e-16 }
+✔ actual first-person rigs keep lamp grip invariant in both screen shapes during sprint and recovery (658.123568ms)
+Worst proxy intrusion in mm before/after surface response { cell: [ 7.853063088097842, 0 ], record: [ 3.560866510437768, 0 ] }
+✔ inspection volumes exclude the animated skin on both sides of a file and cell (543.995281ms)
+Worst radial fit before response, mm 7.5877609911787
+✔ lamp core clears the full skinned palm and fingers through switch travel (233.99644ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1693.088464

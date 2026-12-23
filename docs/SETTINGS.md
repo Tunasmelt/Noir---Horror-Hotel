@@ -1,0 +1,44 @@
+# NOIR 0.16.31 · Player settings
+
+From the lobby choose Settings. During a round use the gear or press M. Done and Escape return to the game. The clock and other players keep moving. Click the play area again to resume locked mouse look. Changes are local to the browser. Private browsing or a storage restriction can prevent persistence.
+
+## Mixer
+
+Master sets the overall level. The other sliders each set a percentage of the original balance. Mute retains the last mix. In play, Test desk bell uses the objects channel and respects mute.
+
+| Control | What it changes |
+| --- | --- |
+| Chase music | Music triggered by direct pursuit |
+| Weather & rooms | Rain, motor, wind, drips and clocks |
+| Footsteps & landings | Your steps and those of other players |
+| Objects & alerts | Bell, switch, pickups, alarms, machines, doors and radio |
+| Breathing & heartbeat | Exertion and proximity cues |
+| Night mode | More compression on loud peaks |
+| Mono | Combines left and right after directional placement. This removes stereo direction cues. |
+
+The bell, paper and rain are mastered local WAVs generated with ElevenLabs. Their generation IDs and prompts are in AUDIO-ORIGIN.json. The rain loop has a crossfaded seam. Short fallback sounds remain available if loading or decoding fails. The client needs no ElevenLabs account or API key.
+
+## Controls and accessibility
+
+- Look sensitivity spans 25–250%. Invert vertical look affects the camera. Inspection uses the same sensitivity and its own drag direction.
+- Vertical field of view spans 65–85 degrees. Reduced motion also removes sprint zoom. System reduced motion stays in effect even with the in-game option off.
+- Eleven keyboard actions can use letters other than M, either Shift key or Space. Assigning an occupied key swaps its previous action. The touch pad retains the original action labels. Arrow keys turn. M is reserved for settings.
+- Reset these settings restores the panel defaults. The lobby graphics choice is separate. Explicit graphics URLs take priority on initial load.
+
+## Performance
+
+Start with Lite on a phone. Show frame rate adds the frame rate, 90th-percentile frame time and actual render dimensions. The optional lobby performance report records a longer sample and can export JSON. No report upload is required.
+
+Render resolution sets a 60–100% ceiling relative to the current quality tier. Lite also caps the long edge at 1,000 pixels. With adaptive resolution on, both graphics tiers can lower the pixel count during sustained slow frames. At 60% in each dimension the pixel count is approximately 36% of the base. If a device struggles at this limit, try Lite and a smaller window. The manual ceiling remains active when adaptation is off.
+
+Frame limit offers display rate or 30, 45, 60, 90 and 120 FPS. This caps drawing only. Exposure adjusts from 75 to 125%. Dust can be disabled in Full. Set Room lights to zero for automatic selection (four Lite or six Full), or select one to six nearby lights. Auto shadows use sharp edges in Lite and soft filtering in Full. Lights and shadow changes apply on the next hotel entry.
+
+## Touch and controllers
+
+Assign any of eleven actions to a touch slot to swap it with the existing action. Reverse order mirrors the sequence. Button height spans 90–125% and opacity spans 35–100%. Always show touch buttons enables the pad on hybrid displays.
+
+Press and release a button on a standard gamepad. Some browsers require localhost or HTTPS. Release both sticks and all buttons when connecting or closing settings. Move with the left stick or D-pad and aim with the right stick. A uses, B crouches, X switches the torch, Y vaults, bumpers lean and RT or clicking the left stick sprints. Hold A and use the right stick to inspect. Adjust stick speed and dead zone separately. Use touch or mouse for menus.
+
+## Limits
+
+Choose speakers appears during play where browser audio routing is available. Otherwise use the operating system. There is no voice chat mixer, arbitrary touch positioning, gamepad rebinding or individual light editor. Match rules and objectives remain server-controlled.

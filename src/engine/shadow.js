@@ -1,4 +1,5 @@
 import * as T from "three";
+import { floorElevation } from "./footPlacement.js";
 // Small contact shadows keep feet readable even outside the flashlight cone.
 export function contactShadow() {
   const c = document.createElement("canvas");
@@ -37,21 +38,22 @@ export function footShadows(model) {
   }));
   const at = new T.Vector3(),
     tip = new T.Vector3();
-  function refresh(visible) {
+  function refresh(visible, placement) {
     group.visible = visible;
     if (!visible) return;
     const scale = model.scale.x;
-    for (const { ankle, toe, patch } of feet) {
+    for (const [i, { ankle, toe, patch }] of feet.entries()) {
       ankle.getWorldPosition(at);
       toe.getWorldPosition(tip);
-      const lift = Math.max(
+      const lift = placement ? placement[i].lift : Math.max(
         0,
         Math.min(at.y / scale - 0.11, tip.y / scale - 0.045),
       );
       const strength = 1 - T.MathUtils.smoothstep(lift, 0.008, 0.23);
       patch.material.opacity = 0.92 * strength;
       patch.visible = strength > 0.01;
-      patch.position.set((at.x + tip.x) * 0.5, 0.035, (at.z + tip.z) * 0.5);
+      const x=(at.x+tip.x)*.5,z=(at.z+tip.z)*.5;
+      patch.position.set(x, placement ? floorElevation(x,z)+.004 : .035, z);
       patch.rotation.set(
         -Math.PI / 2,
         Math.atan2(tip.x - at.x, tip.z - at.z),

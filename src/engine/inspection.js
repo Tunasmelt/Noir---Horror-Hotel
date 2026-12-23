@@ -18,7 +18,8 @@ export function inspection() {
       p.out ||
       p.hidden != null ||
       p.camera ||
-      p.motion === "Sprint";
+      p.motion === "Sprint" || p.cover ||
+      p.gesture?.kind === "assist" || p.motion === "Crawl" || p.motion === "Prone";
     if (invalid) {
       reset();
       return;

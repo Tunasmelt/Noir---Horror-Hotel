@@ -888,3 +888,34 @@ footer strong,
 .benchStatus {position:fixed;z-index:3;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90%,340px);box-sizing:border-box;display:grid;gap:6px;padding:14px 18px;background:#0d1418ea;text-align:center;border:1px solid #aa8455;border-radius:6px;color:#ffe4bb}
 .benchStatus small {font-size:11px;letter-spacing:.14em;color:#d9af75}
 .benchStatus strong {font:normal 21px Georgia,serif}
+
+/* Inspection keeps the centre clear. Do not move a held Use button. */
+.game.inspecting nav { left:auto; right:8px; top:max(6px,env(safe-area-inset-top)); }
+.game.inspecting aside { top:max(9px,env(safe-area-inset-top)); left:10px; }
+.lampReadout, .game.inspecting .inspectHint {
+  background:#100f0ef2;
+  border:1px solid #8e704f;
+  border-radius:5px;
+  padding:6px 10px;
+  font-size:12px;
+  line-height:1.35;
+  color:#f0c58d;
+}
+.game.inspecting .inspectHint { display:inline-block; }
+.game.inspecting .itemText {
+  position:static; width:auto; height:auto; clip-path:none; white-space:normal;
+  display:block; color:#fff3db; font:16px/1.3 Georgia,serif; margin-bottom:3px;
+}
+@media (pointer:fine) {
+  .game.inspecting footer { bottom:max(6px,env(safe-area-inset-bottom)); }
+}
+@media (max-height:540px) {
+  .game.inspecting .itemText { font:13px/1.2 Georgia,serif; margin-bottom:1px; }
+  .game.inspecting .inspectHint { padding:3px 7px; }
+}
+@media (pointer:coarse) and (max-height:540px) {
+  .game.inspecting footer { left:1%; transform:none; width:25%; bottom:56px; }
+}
+/* Keep the uncontrolled practice selectors mounted across a hold. */
+.game.inspecting nav select,
+.game.inspecting nav button:nth-last-child(n+3) { display:none; }

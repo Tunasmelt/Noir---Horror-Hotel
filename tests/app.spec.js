@@ -1,4 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+async function pickupCapture(page,name){
+  if(!process.env.PICKUP_FRAMES)return;
+  await mkdir(process.env.PICKUP_FRAMES,{recursive:true});
+  await page.evaluate(async()=>{for(let i=0;i<2;i++)await new Promise(requestAnimationFrame);});
+  await page.screenshot({path:process.env.PICKUP_FRAMES+"/"+name+".png"});
+}
 test("practice, controls, cleanup and cast gallery", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -102,7 +109,7 @@ test("invite a second player, start, move and leave", async ({
   const observe = () =>
     page.evaluate((id) => {
       const p = window.roomFrame.s.players.find((q) => q.id === id);
-      return { yaw: p.yaw, light: p.light };
+      return { yaw: p.yaw, light: p.light, energy: p.energy, low: p.low, lean: p.lean };
     }, seat);
   const initial = await observe();
   await guest.keyboard.down("ArrowLeft");
@@ -110,13 +117,32 @@ test("invite a second player, start, move and leave", async ({
     .poll(async () => Math.abs((await observe()).yaw - initial.yaw))
     .toBeGreaterThan(0.23);
   await guest.keyboard.up("ArrowLeft");
+  await guest.keyboard.down("c");
+  await guest.keyboard.down("q");
+  try {
+    await expect.poll(async () => !!(await observe()).low).toBe(true);
+    await expect.poll(async () => (await observe()).lean).toBe(-1);
+  } finally {
+    await guest.keyboard.up("q");
+    await guest.keyboard.up("c");
+  }
+  await expect.poll(async () => (await observe()).lean).toBe(0);
+  await expect.poll(async () => !!(await observe()).low).toBe(false);
   await guest.keyboard.press("f");
   await expect.poll(async () => (await observe()).light).toBe(false);
   await guest.keyboard.down("Shift");
   await guest.keyboard.down("w");
-  await expect(guest.locator("aside")).not.toContainText("100%");
-  await guest.keyboard.up("w");
-  await guest.keyboard.up("Shift");
+  try {
+    // The battery can remain at 100% indefinitely while the lamp is off.
+    // Test the stamina meter and the observer's authoritative room packet.
+    await Promise.all([
+      expect.poll(async () => Number(await guest.getByRole("meter", { name: "Stamina" }).getAttribute("aria-valuenow"))).toBeLessThan(100),
+      expect.poll(async () => (await observe()).energy).toBeLessThan(100),
+    ]);
+  } finally {
+    await guest.keyboard.up("w");
+    await guest.keyboard.up("Shift");
+  }
   await guest.getByText("Leave", { exact: true }).click();
   await expect(page.getByText(/Player left/)).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
@@ -329,6 +355,9 @@ test("hold an awarded record, turn it, release and keep one award", async ({
     .getByLabel("Practice location")
     .selectOption({ label: "Evidence practice" });
   await expect(page.locator("footer")).toContainText("Hold to inspect");
+  if (!(await page.locator("aside").textContent()).includes("Light on"))
+    await page.keyboard.press("f");
+  await expect(page.locator("aside")).toContainText("Light on");
   await page.keyboard.down("e");
   await expect(page.locator(".inspectHint")).toContainText(
     "Use the roof radio",
@@ -340,9 +369,17 @@ test("hold an awarded record, turn it, release and keep one award", async ({
   await page.keyboard.down("ArrowLeft");
   await expect(page.locator(".inspectHint")).toContainText("Release to stow");
   await page.keyboard.up("ArrowLeft");
+  // The stowed visual lamp must not change the shared switch state.
+  await page.keyboard.press("f");
+  await expect(page.locator("aside")).toContainText("Light off");
+  await expect(page.locator(".inspectHint")).toContainText("Release to stow");
+  await pickupCapture(page,"full-record");
   await page.keyboard.up("e");
   await expect(page.locator(".inspectHint")).toHaveCount(0);
   await expect(page.locator("aside")).toContainText("1/3");
+  await expect(page.locator("aside")).toContainText("Light off");
+  await expect(page.getByLabel("Practice location").locator("option:checked")).toHaveText("Evidence practice");
+  await pickupCapture(page,"full-record-restored");
   await page.getByText("Leave", { exact: true }).click();
   expect(failures).toEqual([]);
 });
@@ -372,6 +409,7 @@ test.describe("portrait inspection", () => {
     });
     await expect(page.locator(".inspectHint")).toContainText("Battery");
     await expect(page.locator("aside")).toContainText("72%");
+    await pickupCapture(page,"portrait-battery");
     await cdp.send("Input.dispatchTouchEvent", {
       type: "touchEnd",
       touchPoints: [],

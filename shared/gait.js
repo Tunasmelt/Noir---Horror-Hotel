@@ -14,7 +14,9 @@ export function gait() {
     run = 0,
     tilt = 0,
     fast = 0,
-    slow = 0;
+    slow = 0,
+    crouch = 0,
+    previous;
   return (p, dt, reduced = false) => {
     let moving =
       { Walk: 1, Sprint: 1.48, Sneak: 0.46, Limp: 0.8, Crawl: 0.33 }[
@@ -26,9 +28,15 @@ export function gait() {
     )
       moving = 1 + 0.48 * p.boost;
     const active = !p.camera && p.hidden == null && !p.caught && !p.out;
+    const cut = previous && (previous.id !== p.id || previous.role !== p.role ||
+      previous.appearance !== p.appearance ||
+      Math.hypot(p.x - previous.x, p.z - previous.z) > 1.8);
+    previous = { id: p.id, role: p.role, appearance: p.appearance, x: p.x, z: p.z };
+    const quiet = reduced || !active || p.cover || p.vault || p.gesture?.partner != null;
+    if (cut || quiet) weight = run = tilt = fast = slow = 0;
     // Two response times give a short impulse without accumulating offsets.
     const target = moving / 1.48;
-    if (reduced || !active || p.vault) fast = slow = 0;
+    if (quiet || cut) fast = slow = 0;
     else {
       fast += (target - fast) * (1 - Math.exp(-dt * 30));
       slow += (target - slow) * (1 - Math.exp(-dt * 9));
@@ -39,25 +47,27 @@ export function gait() {
       reduced ? target : value + (target - value) * speed;
     weight = blend(
       weight,
-      active && !reduced ? moving * footing[floorAt(p)].bob : 0,
+      !quiet && !cut ? moving * footing[floorAt(p)].bob : 0,
     );
     run = blend(
       run,
-      !reduced && active ? (p.boost ?? Number(p.motion === "Sprint")) : 0,
+      !quiet && !cut ? (p.boost ?? Number(p.motion === "Sprint")) : 0,
       1 - Math.exp(-dt * 7),
     );
     if (Number.isFinite(p.stride)) phase = p.stride * Math.PI;
     else if (active && moving)
       phase += dt * (p.motion === "Sprint" ? 10.65 : p.low ? 6.28 : 7.95);
     const aim = p.injured && p.low ? 0.49 : p.low ? 1 : 1.62;
-    height = active ? blend(height, aim) : aim;
+    height = active && !cut ? blend(height, aim) : aim;
+    crouch = active ? (cut ? Number(!!p.low && !p.injured) : blend(crouch, Number(!!p.low && !p.injured))) : 0;
     const lateral = Number.isFinite(p.direction)
       ? Math.sin(p.direction - (p.yaw || 0))
       : 0;
-    tilt = blend(tilt, !reduced && active ? lateral * moving * 0.012 : 0);
-    const sway = Math.sin(phase) * weight,
-      bob = -Math.cos(phase * 2) * weight;
+    tilt = blend(tilt, !quiet && !cut ? lateral * moving * 0.012 : 0);
+    const sway = weight ? Math.sin(phase) * weight : 0,
+      bob = weight ? -Math.cos(phase * 2) * weight : 0;
     return {
+      crouch,
       brake,
       sway,
       bob,

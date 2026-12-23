@@ -14,7 +14,7 @@ try {
       width: process.env.PORTRAIT ? 393 : 640,
       height: process.env.PORTRAIT ? 820 : 360,
     },
-    reducedMotion: "no-preference",
+    reducedMotion: process.env.REDUCED === "1" ? "reduce" : "no-preference",
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));

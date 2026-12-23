@@ -1,0 +1,14 @@
+NOIR 0.10.0 · 17 December 2026
+
+Installed the game and optional hotel tooling from a clean extraction using both lockfiles. Rebuilt the production browser bundle, the prop catalogue and exports, the floor plan and the editable characters. The assets, public files, exports and dist matched byte for byte. The final package verifies its runtime files against this extraction. Updated the extraction with the final route and geometry tests and reran the Node suite. Documentation, review tools and previews were added separately from runtime code.
+
+The production build reported the Vite Three.js chunk size warning. Browser checks ran in software-rendered Chromium. Mobile dimensions and touch controls were emulated. A five-client room and a six-client room completed the two navigation routes on a local server. The extended six-client regression and the separate injected-delay tests also ran locally. This does not measure physical device performance or human match balance.
+ℹ tests 166
+ℹ suites 0
+ℹ pass 166
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6349.672814
+  17 passed (5.5m)

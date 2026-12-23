@@ -1,6 +1,6 @@
 # The Hollow Hotel · proposed path to a complete map
 
-The 0.16.18 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Expansion and finishing continue section by section. The stages after 0.16.18 are proposed.
+The 0.16.31 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Physical devices and human multiplayer sessions remain to be verified. See [the test guide](PLAYTEST.md).
 
 | Stage | Focus | Playable check before moving on |
 | --- | --- | --- |
@@ -29,7 +29,19 @@ The 0.16.18 playtest has seventeen named areas on three levels. The north wing g
 | 0.16.16 · automated pass complete | First-person vaults. | Compare wrist placement, camera rise and landing recovery on landscape, portrait and reduced motion settings. |
 | 0.16.17 · automated pass complete | First-person hiding and searches. | Inspect hands, torch visibility and camera recovery when entering, leaving or being discovered. |
 | 0.16.18 · automated pass complete | First-person capture and rescue. | Check reach, contact, interrupted recovery and torch return from both viewpoints. |
-| 0.16.19 · proposed | Injured movement after rescue. | Compare limp, crawl, turning, standing and light recovery from first-person and teammate views. |
+| 0.16.19 · automated pass complete | Injured movement after rescue. | Compare limp, crawl, turning, standing and light recovery from first-person and teammate views. |
+| 0.16.20 · sprint follow-up | First-person and teammate sprint, fatigue, flashlight grip and recovery. | Check exhausted sprint, reduced motion, Full/Lite grip, wall tuck and multiplayer simulation. See REVIEW-v01620.md for browser coverage. |
+| 0.16.21 · crouch and corner peek | Camera sweep, crouch arms, planted observer torso and flashlight clearance. | Full/Lite posture, portrait reduced motion, interaction interruption and network regression. |
+| 0.16.22 · movement transitions | Directional arm inertia, bounded turn bank, discontinuity reset and frame-rate-independent lamp lag. | Check normal and reduced-motion starts, stops, reversals, turns and interaction cancellation. |
+| 0.16.23 · first-person footing | Sole-aware stance anchors, visual floor clearance, contact shadows and body re-entry. | Sample six cast rigs in both qualities, side-steps and turns, verify downward gameplay and reduced motion. |
+| 0.16.24 · footstep audio | Stride-crossing contact material, bounded cue replay prevention, distinct landing Foley and boost-based breath. | Verify all five finishes, mute/resume, delayed observer poses and landing sequence. |
+| 0.16.25 · clothing refinement | First-person clothing and visible body seam refinement. | Check the cropped waist and knees in stance, sprint and crouch across six roles, both qualities and portrait. |
+| 0.16.26 · pickup continuity | First-person interaction reach and item stow continuity. | Check transitions from movement to reach and back, interruption, both graphics tiers and remote ownership. |
+| 0.16.27 · interaction clearance | Interaction clearance near counters, walls and doors. | Review reachable targets from oblique and crouched viewpoints, preserve shared use rules and flashlight clearance. |
+| 0.16.28 · inspection exchange | First-person flashlight and supporting wrist visibility during item inspection. | Refine the stowed lamp transition and alternate-hand recovery under interruptions; preserve lamp state and battery rules. |
+| 0.16.29 · implemented | Inspection aim and view-model placement during rapid turns. | Check screen-edge readability, grip alignment, reduced motion and interruptions without changing the camera or match rules. |
+| 0.16.30 · implemented | Local mixer, game settings, observer pickups, network packet and rendering improvements. | See REVIEW-v01630.md and SETTINGS.md. |
+| 0.16.31 · implemented | Controller, touch slots, draw limits, Lite batching and arm clearance. | See REVIEW.md, SETTINGS.md and Session.html. |
 | 1.0 | Release candidate after device, network and human playtests. | Confirm every intended area is reachable, complete and consistent across clients. Document known limits and hosting requirements. |
 
 For each section, start with the playable route and a collision test. Add furniture, interaction points, surfaces, lighting and sound. Verify a complete chase, rescue and exit from both viewpoints before starting the next section. Update HOTEL.md, the placement catalogue and the scene survey as geometry changes.

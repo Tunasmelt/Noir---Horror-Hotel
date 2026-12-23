@@ -21,8 +21,9 @@ export function kit(scene, lite = false) {
   const batches = new Map(),
     materials = new Map(),
     cube = new T.BoxGeometry(),
-    round = new T.CylinderGeometry(0.5, 0.5, 1, 16),
-    ball = new T.SphereGeometry(0.5, 12, 8);
+    round = new T.CylinderGeometry(0.5, 0.5, 1, lite ? 10 : 16),
+    ball = new T.SphereGeometry(0.5, lite ? 8 : 12, lite ? 6 : 8);
+  const solid = new T.MeshLambertMaterial({color:0xffffff});
   const rgb = (c) => {
     if (mat[c]) return mat[c];
     if (c?.isMaterial) return c;
@@ -36,15 +37,17 @@ export function kit(scene, lite = false) {
     // Keep thin window bars together across the floor. Screening their
     // individual batches produced isolated edge pixels at grazing angles.
     const windowFrame = c === "windowIron";
-    const m = windowFrame ? mat.iron : rgb(c),
+    const tint = lite && typeof c==="number";
+    const m = windowFrame ? mat.iron : tint ? solid : rgb(c),
       key = [windowFrame && lite ? "windows" : zone, m.id, g.id].join("/");
-    if (!batches.has(key)) batches.set(key, { m, g, windowFrame, list: [] });
+    if (!batches.has(key)) batches.set(key, { m, g, windowFrame, list: [], colors: [] });
     const matrix = new T.Matrix4().compose(
       new T.Vector3(x, y, z),
       new T.Quaternion().setFromEuler(new T.Euler(0, angle, roll, "YXZ")),
       new T.Vector3(w, h, d),
     );
     batches.get(key).list.push(matrix);
+    if(tint)batches.get(key).colors.push(new T.Color(c));
   }
   const box = (...args) => add(cube, ...args),
     tube = (...args) => add(round, ...args),
@@ -136,9 +139,11 @@ export function kit(scene, lite = false) {
     box("shadow", x, height, z, w, 0.002, d);
   }
   function finish() {
-    for (const { g, m, list, windowFrame } of batches.values()) {
+    for (const { g, m, list, colors, windowFrame } of batches.values()) {
       const group = new T.InstancedMesh(g, m, list.length);
       list.forEach((a, j) => group.setMatrixAt(j, a));
+      if(lite)group.userData.fixedBatch=true;
+      colors.forEach((color,i)=>group.setColorAt(i,color));
       if (windowFrame || m.userData.windowPane) group.userData.keepFrame = true;
       group.receiveShadow = true;
       group.castShadow =

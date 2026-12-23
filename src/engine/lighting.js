@@ -1,3 +1,4 @@
+import {motionPreference,settings} from "../settings.js";
 import { level } from "../../shared/levels.js";
 import { motes } from "./motes.js";
 import { moon } from "./moon.js";
@@ -75,11 +76,13 @@ export function lighting(scene, camera, renderer, k, lite) {
   scene.background = new T.Color(0x172235);
   scene.fog = new T.FogExp2(0x182438, 0.058);
   const ambient = new T.HemisphereLight(0xb1d6ff, 0x635577, 0.55);
-  const pool = Array.from({ length: lite ? 4 : 6 }, () => new T.PointLight());
+  const options=settings();
+  const pool = Array.from({ length: options.localLights || (lite ? 4 : 6) }, () => new T.PointLight());
   const torch = new T.SpotLight(0xfff0dc, 0, 17, 0.47, 0.65);
   torch.name = "Flashlight";
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.type = (options.shadowMode==="hard" || (options.shadowMode==="auto" && lite))
+    ? T.BasicShadowMap : T.PCFShadowMap;
   torch.castShadow = true;
   torch.shadow.mapSize.setScalar(lite ? 256 : 768);
   torch.shadow.bias = -0.00032;
@@ -115,7 +118,7 @@ export function lighting(scene, camera, renderer, k, lite) {
     scene.add(sprite);
     halos.push(sprite);
   }
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = motionPreference();
   const all = k.lamps.map(([x, y, z, c, f]) => ({
     x,
     y,
@@ -143,7 +146,8 @@ export function lighting(scene, camera, renderer, k, lite) {
       reduced.matches,
     );
     const { power } = state;
-    dust?.(t, beam, state.outside, reduced.matches);
+    renderer.toneMappingExposure = 1.08 * settings().exposure / 100;
+    dust?.(t, beam, state.outside, reduced.matches || !settings().particles);
     const gallery = s?.dim > 0 ? 0.058 : 1;
     const active = key?.(power, t, gallery);
     windowKey?.(eye, state.sky);
@@ -171,6 +175,7 @@ export function lighting(scene, camera, renderer, k, lite) {
         (1 - smoothstep(d, 9, 15));
     }
     // Keeping the lamp in the shader avoids a second compilation on toggle.
+    torch.position.set(beam.origin?.x ?? .105, beam.origin?.y ?? -.1, beam.origin?.z ?? -.06);
     torch.intensity = beam.on ? beam.power * 0.96 : 0;
     torch.shadow.autoUpdate = beam.on;
     torch.target.position.set(

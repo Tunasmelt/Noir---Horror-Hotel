@@ -2,7 +2,7 @@ import { blocked } from "../../shared/world.js";
 import { doors, ease, panelHit } from "../../shared/props.js";
 // Sweep the camera-to-lamp segment. Side offset follows the right shoulder.
 // Use the existing door and furniture footprints so this works in Lite too.
-export function clearance(s, p, yaw, pitch) {
+export function clearance(s, p, yaw, pitch, offset) {
   if (!p || p.vault || p.hidden != null || p.camera || p.caught || p.out)
     return 0;
   const sn = Math.sin(yaw),
@@ -17,8 +17,8 @@ export function clearance(s, p, yaw, pitch) {
     const d = 0.22 + 0.05 * i,
       forward = d * Math.max(0.53, Math.cos(pitch)),
       side = 0.154 * d;
-    const x = p.x + cs * side - sn * forward,
-      z = p.z - sn * side - cs * forward;
+    const x = p.x + (offset?.x || 0) + cs * side - sn * forward,
+      z = p.z + (offset?.z || 0) - sn * side - cs * forward;
     // Lead a moving leaf by up to two network ticks so the wrist can fold.
     if (blocked(s, x, z, 0.066)) return 1 - ease(0.29, 0.92, d);
     if (moving)
@@ -42,8 +42,8 @@ export function handling() {
     velocity = 0,
     lastX,
     lastZ;
-  return (s, p, yaw, pitch, dt, reduced) => {
-    const target = clearance(s, p, yaw, pitch);
+  return (s, p, yaw, pitch, dt, reduced, offset) => {
+    const target = clearance(s, p, yaw, pitch, offset);
     if (
       reduced ||
       lastX == null ||

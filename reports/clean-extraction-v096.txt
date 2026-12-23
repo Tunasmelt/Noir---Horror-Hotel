@@ -1,0 +1,26 @@
+NOIR 0.9.6 · clean extraction
+Fresh installs for the game and optional hotel tooling. The regenerated editable models and production build matched the archived workspace byte for byte.
+MCP stdio verified 31 placements, 14 props, clear approach and solid desk
+14 models, 31 placements
+Detective 8 clips, 90 degree left and right turns and 855 head-parented strands
+Journalist 8 clips, 90 degree left and right turns and 855 head-parented strands
+Medic 8 clips, 90 degree left and right turns and 855 head-parented strands
+Hacker 8 clips, 90 degree left and right turns and 855 head-parented strands
+Insider 8 clips, 90 degree left and right turns and 855 head-parented strands
+Silencer 8 clips, 90 degree left and right turns and fixed mask
+ℹ tests 120
+ℹ suites 0
+ℹ pass 120
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4687.769603
+(!) Some chunks are larger than 500 kB after minification. Consider:
+dist/assets/three-Ckg_rcSU.js       670.50 kB │ gzip: 168.58 kB
+✓ built in 2.80s
+All clients received bounded aim pitch
+Shared sprint trail and vault impact reached all six clients
+All six clients received the same reception bell strike
+All six clients synced the kitchen door, sliding cupboard and delayed alarm
+Six clients synced roles, sprint, stamina, running vault, landing and disconnect

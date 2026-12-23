@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Reception",
+    "calls": 361,
+    "triangles": 96200,
+    "medianMs": 391.1
+  },
+  {
+    "name": "Kitchen",
+    "calls": 231,
+    "triangles": 55334,
+    "medianMs": 272.9
+  },
+  {
+    "name": "Basement",
+    "calls": 208,
+    "triangles": 50064,
+    "medianMs": 239.7
+  },
+  {
+    "name": "Rooftop",
+    "calls": 90,
+    "triangles": 39006,
+    "medianMs": 186.8
+  },
+  {
+    "name": "Courtyard",
+    "calls": 133,
+    "triangles": 58930,
+    "medianMs": 261.3
+  },
+  {
+    "name": "Reception",
+    "calls": 361,
+    "triangles": 96200,
+    "medianMs": 449.5
+  }
+]

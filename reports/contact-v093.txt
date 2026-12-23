@@ -1,0 +1,15 @@
+✔ elbow follows the lower pole and preserves link lengths in reach (2.418705ms)
+Pad centre clearance in mm {
+  record: [ 8.503609524625986, 11.772726050537061 ],
+  cell: [ 8.338264061758325, 9.11468381659137 ]
+}
+✔ six Full and six Lite rigs keep index and middle pads on the back during carry and rotation (241.622161ms)
+✔ all six calibrated index pads follow the bell plunger at full extension (77.731419ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 505.779325

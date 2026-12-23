@@ -1,0 +1,42 @@
+[
+  {
+    "yaw": 0,
+    "lights": "all",
+    "calls": 947,
+    "triangles": 849576,
+    "shadows": 380338,
+    "medianMs": 2055
+  },
+  {
+    "yaw": 3.141592653589793,
+    "lights": "all",
+    "calls": 395,
+    "triangles": 368806,
+    "shadows": 274652,
+    "medianMs": 378
+  },
+  {
+    "yaw": 0,
+    "lights": "all",
+    "calls": 947,
+    "triangles": 849576,
+    "shadows": 380338,
+    "medianMs": 1788
+  },
+  {
+    "yaw": 0,
+    "lights": "local",
+    "calls": 783,
+    "triangles": 644738,
+    "shadows": 175500,
+    "medianMs": 1984
+  },
+  {
+    "yaw": 0,
+    "lights": "off",
+    "calls": 708,
+    "triangles": 534780,
+    "shadows": 65542,
+    "medianMs": 2176
+  }
+]

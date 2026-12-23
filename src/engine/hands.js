@@ -1,18 +1,25 @@
+import {batchShell,tuckElbow} from "./lampShell.js";
+import { armTransition } from "./viewMotion.js";
+import { armPosture } from "./posture.js";
 import { armEffort } from "./exertion.js";
 import { assistFrame } from "./firstAssist.js";
 import { braceHands } from "./firstVault.js";
 import { reachArc } from "./handling.js";
+import { foldArm } from "./interactionClearance.js";
+import { inspectionExchange, lowerLamp } from "./inspectionExchange.js";
+import { canHoldLamp } from "../../shared/battery.js";
 import { softContact, mountLamp } from "./pressure.js";
 import { elbowPoint } from "./contact.js";
 import { grain } from "./surfaces.js";
 import { gripFrame } from "./grip.js";
+import { pickupProjection } from "./pickupPresentation.js";
 import { bindHands, wardrobe, barrelMount } from "./viewRig.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { disposeScene } from "./dispose.js";
 import { gesture } from "../../shared/gestures.js";
 import { coverStow } from "./firstCover.js";
 import * as T from "three";
-// A second depth pass keeps the view model clear of nearby walls.
+// A second depth pass keeps the view model independent of world depth.
 export function hands(renderer, fail = console.error, lite = false) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(58, 1, 0.01, 3);
@@ -36,7 +43,7 @@ export function hands(renderer, fail = console.error, lite = false) {
     return m;
   }
   const oval = (p, c, x, y, z, w, h, d) => {
-    const m = part(p, new T.SphereGeometry(1, 14, 10), c, x, y, z);
+    const m = part(p, new T.SphereGeometry(1, lite ? 10 : 14, lite ? 7 : 10), c, x, y, z);
     m.scale.set(w, h, d);
     return m;
   };
@@ -49,7 +56,7 @@ export function hands(renderer, fail = console.error, lite = false) {
     const g = new T.Group();
     scene.add(g);
     // Taper and folds radiating from the cuff seam.
-    const fabric = new T.CylinderGeometry(0.106, 0.058, 0.71, 24, 48);
+    const fabric = new T.CylinderGeometry(0.106, 0.058, 0.71, lite ? 18 : 24, lite ? 32 : 48);
     const p = fabric.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i),
@@ -145,8 +152,21 @@ export function hands(renderer, fail = console.error, lite = false) {
       }));
   }
   const torch = new T.Group();
+  torch.name = "View lamp";
   arms[1].g.add(torch);
   mountLamp(torch);
+  torch.updateMatrix();
+  const lampProxies = [
+    [new T.Vector3(0,0,-.18).applyMatrix4(torch.matrix),.049],
+    [new T.Vector3(0,0,-.115).applyMatrix4(torch.matrix),.045],
+    [new T.Vector3(0,0,.055).applyMatrix4(torch.matrix),.032],
+    [new T.Vector3(0,0,.138).applyMatrix4(torch.matrix),.032],
+    [new T.Vector3(),.063],
+  ];
+  const freeProxies = [[new T.Vector3(),.064],
+    [new T.Vector3(.035,-.015,-.11),.045],
+    [new T.Vector3(0,-.018,.058),.057]];
+  let leftFold=0,rightFold=0;
   const casing = tube(torch, black, 0, 0, 0, 0.041, 0.237);
   if (!lite) {
     casing.material.bumpMap = grain();
@@ -183,20 +203,26 @@ export function hands(renderer, fail = console.error, lite = false) {
   const rim = tube(torch, brass, 0, 0, -0.174, 0.075, 0.003);
   oval(torch, 0x211815, 0, 0.039, -0.009, 0.022, 0.009, 0.028);
   const button = oval(torch, brass, 0, 0.041, -0.009, 0.017, 0.007, 0.022);
+  batchShell(torch,[rim,enamel,button]);
   let held,
     source,
     insert,
     previousReach = 0,
     lastPair,
-    recovery = 0;
+    recovery = 0,
+    lastPickup,
+    releasePickup;
+  const pickupAnchor = pickupProjection(), exchange=inspectionExchange();
   const lastWrist = new T.Vector3(),
     lastTurn = new T.Quaternion();
   const wristHome = new T.Vector3(),
     rotationHome = new T.Quaternion();
   const draw = (p, time, dt, dark, pose) => {
     if (!p || p.camera || p.out || p.caught || pose.cover >= 0.99) {
-      lastPair = undefined;
-      previousReach = recovery = 0;
+      lastPair = lastPickup = releasePickup = undefined;
+      pickupAnchor.reset();
+      exchange.reset();
+      previousReach = recovery = leftFold = rightFold = 0;
       return;
     }
     equip(p.appearance || p.role);
@@ -252,7 +278,7 @@ export function hands(renderer, fail = console.error, lite = false) {
       point: pressFinger,
       sweep,
       retract,
-    } = gesture(p);
+    } = gesture(pose.reachBlocked && !p.gesture?.collected ? {...p,gesture:undefined}:p);
     const tuck = pose.tuck || 0,
       run = pose.run || 0;
     const sway = pose.reduced ? 0 : pose.sway;
@@ -265,6 +291,13 @@ export function hands(renderer, fail = console.error, lite = false) {
     left.rotation.z -= 0.091 * sway;
     left.position.x += 0.022 * sway;
     armEffort(left, right, pose);
+    armPosture(left, right, pose, p);
+    armTransition(left, right, pose, p);
+    if (pose.pickupCut || pose.reachBlocked && !p.gesture?.collected) {
+      lastPair = lastPickup = releasePickup = undefined;
+      previousReach = recovery = leftFold = rightFold = 0;
+    }
+    pickupAnchor.apply(p, pose);
     const frame = pose.assist
       ? assistFrame(p, pose.assist, poseHand.assist, camera.aspect)
       : p.cover && !p.cover.entering
@@ -278,7 +311,7 @@ export function hands(renderer, fail = console.error, lite = false) {
             poseHand.wrap,
           );
 
-    right.position.y -= 0.52 * T.MathUtils.smoothstep(frame?.mix || 0, 0, 0.33);
+    if(!frame?.collect)right.position.y -= 0.52 * T.MathUtils.smoothstep(frame?.mix || 0, 0, 0.33);
     if (!pose.reduced) right.position.y -= 0.36 * (pose.help?.returning || 0);
     if (held) held.visible = false;
     if (frame) {
@@ -326,7 +359,7 @@ export function hands(renderer, fail = console.error, lite = false) {
             ),
           );
       }
-    } else if (!p.gesture?.target && !p.cover) {
+    } else if (!pose.reachBlocked && !p.gesture?.target && !p.cover) {
       left.position.x += x * 0.58 * reach;
       left.position.y += 0.19 * reach;
       left.position.z -= 0.25 * reach;
@@ -342,13 +375,20 @@ export function hands(renderer, fail = console.error, lite = false) {
       !p.camera
     ) {
       recovery = 0.145;
+      releasePickup = lastPickup;
       wristHome.copy(lastWrist);
       rotationHome.copy(lastTurn);
     }
-    if (frame || pose.reduced || p.vault || p.hidden != null) recovery = 0;
+    if (frame || pose.reduced || p.vault || p.hidden != null) {
+      recovery = 0; releasePickup = undefined;
+    }
+    let releaseWeight = 0;
     if (recovery > 0) {
-      recovery = Math.max(0, recovery - dt);
+      // Begin an interrupted pickup return at the last displayed wrist.
+      // Other reaches retain the original return envelope.
+      if (!releasePickup) recovery = Math.max(0, recovery - dt);
       const k = T.MathUtils.smoothstep(recovery, 0, 0.145);
+      if (releasePickup) { releaseWeight = k; recovery = Math.max(0, recovery - dt); }
       left.position.lerp(wristHome, k);
       left.quaternion.slerp(rotationHome, k);
     }
@@ -356,12 +396,20 @@ export function hands(renderer, fail = console.error, lite = false) {
       lastPair = frame?.paired && frame.mirror ? frame : undefined;
     if (lastPair && !frame)
       right.position.y -= 0.52 * T.MathUtils.smoothstep(recovery, 0, 0.095);
-    const supportFrame = pose.vaultHands
+    const normalSupport = pose.vaultHands
       ? braceHands(pose.vaultHands, left, right, poseHand.plant, camera.aspect)
       : frame || (recovery > 0.065 ? lastPair : undefined);
-    supportSleeve.visible = !!supportFrame?.mirror;
-    right.visible = !supportSleeve.visible;
+    leftFold = !frame && !normalSupport && pose.clearance
+      ? foldArm(left,pose.clearance,freeProxies,leftFold,dt,pose.reduced) : 0;
+    // Planted and paired actions retain their existing dedicated hand poses.
+    const dedicated=!canHoldLamp(p)||pose.vaultHands||pose.assist||normalSupport?.paired||pose.search||p.gesture?.searchSpot!=null;
+    if(dedicated)exchange.reset();
+    const swap=dedicated?null:exchange.apply(normalSupport,left,pose.inspection,dt,pose.reduced,pose.pickupHardReset);
+    const supportFrame=swap?swap.frame:normalSupport;
+    supportSleeve.visible=!!supportFrame?.mirror;
+    right.visible=!supportSleeve.visible;
     previousReach = frame?.contact || 0;
+    lastPickup = frame?.collect ? {contact:frame.contact,curl:frame.curl,item:frame.item} : undefined;
     lastWrist.copy(left.position);
     lastTurn.copy(left.quaternion);
     // The elbow stays below the lens as the wrist turns independently.
@@ -375,10 +423,7 @@ export function hands(renderer, fail = console.error, lite = false) {
     );
     // The camera has no upper arm. Hide the proximal end below the frustum
     // even at high reach or when the player looks down at the counter.
-    elbow.y = Math.min(
-      elbow.y,
-      elbow.z * Math.tan((camera.fov * Math.PI) / 360) - 0.137,
-    );
+    tuckElbow(elbow,camera.fov);
     socket.worldToLocal(elbow);
     cuff.position.lerpVectors(wrist, elbow, 0.5);
     cuff.scale.y = (elbow.distanceTo(wrist) + 0.065) / 0.71;
@@ -386,10 +431,13 @@ export function hands(renderer, fail = console.error, lite = false) {
       new T.Vector3(0, 1, 0),
       elbow.sub(wrist).normalize(),
     );
-    right.position.y -= 0.044 * reach + 0.047 * (pose.inspection?.mix || 0);
+    right.position.y -= 0.044 * reach;
     right.position.x += 0.024 * reach;
     right.position.x -= x * 0.5 * support;
     right.position.z -= 0.18 * support;
+    if(swap)lowerLamp(right,swap.lower);
+    rightFold = right.visible && !pose.vaultHands && pose.clearance
+      ? foldArm(right,pose.clearance,lampProxies,rightFold,dt,pose.reduced) : 0;
 
     if (supportFrame?.mirror) {
       socket.updateWorldMatrix(true, false);
@@ -400,11 +448,11 @@ export function hands(renderer, fail = console.error, lite = false) {
         supportSleeve.scale,
       );
       const elbow = supportSleeve.worldToLocal(
-        elbowPoint(
+        tuckElbow(elbowPoint(
           new T.Vector3(0.19, -0.21, 0.045),
           supportSleeve.localToWorld(wrist.clone()),
           new T.Vector3(0.56, -1, 0.22),
-        ),
+        ),camera.fov),
       );
       supportCuff.position.lerpVectors(wrist, elbow, 0.5);
       supportCuff.scale.y = (elbow.distanceTo(wrist) + 0.065) / 0.71;
@@ -414,11 +462,11 @@ export function hands(renderer, fail = console.error, lite = false) {
       );
     }
     poseHand(
-      Math.max(frame?.contact ?? reach, brace, pose.vaultHands?.load || 0),
-      frame?.curl ?? grip,
+      Math.max(frame?.contact ?? reach, (releasePickup?.contact||0)*releaseWeight, brace, pose.vaultHands?.load || 0),
+      frame?.curl ?? Math.max(grip,(releasePickup?.curl||0)*releaseWeight),
       click,
       pressFinger,
-      frame?.item,
+      frame?.item ?? (releaseWeight>0?releasePickup?.item:undefined),
       supportFrame,
     );
     pressure(supportFrame, click);

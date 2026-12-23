@@ -43,7 +43,7 @@ export function steering() {
     z,
     step = 0,
     phase = 0;
-  return (p, dt, reduced) => {
+  const steer = (p, dt, reduced) => {
     const gaze = p.yaw + Math.PI,
       moving =
         ["Walk", "Sprint", "Sneak", "Limp", "Crawl"].includes(p.motion) &&
@@ -100,4 +100,9 @@ export function steering() {
       bank: reduced ? 0 : limit(d, -1, 1) * (p.boost || 0) * 0.14,
     };
   };
+  steer.reset = () => {
+    planted = angle = x = z = undefined;
+    step = phase = 0;
+  };
+  return steer;
 }

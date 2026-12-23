@@ -1,0 +1,132 @@
+{
+  "frames": {
+    "samples": 67,
+    "work": {
+      "samples": 67,
+      "meanCalls": 113,
+      "meanTriangles": 33341,
+      "peakCalls": 166,
+      "peakTriangles": 48256
+    },
+    "p90Ms": 267,
+    "maxMs": 2883,
+    "over50": 55,
+    "fps": 6,
+    "seconds": 11.23
+  },
+  "inputAck": {
+    "samples": 0
+  },
+  "minPixels": 115620,
+  "maxPixels": 322260,
+  "areas": {
+    "Reception": {
+      "samples": 18,
+      "work": {
+        "samples": 18,
+        "meanCalls": 166,
+        "meanTriangles": 48256,
+        "peakCalls": 166,
+        "peakTriangles": 48256
+      },
+      "p90Ms": 367,
+      "maxMs": 2883,
+      "over50": 18,
+      "fps": 2.7,
+      "seconds": 6.63
+    },
+    "Kitchen": {
+      "samples": 9,
+      "work": {
+        "samples": 9,
+        "meanCalls": 128,
+        "meanTriangles": 29488,
+        "peakCalls": 128,
+        "peakTriangles": 29488
+      },
+      "p90Ms": 450,
+      "maxMs": 450,
+      "over50": 8,
+      "fps": 7.7,
+      "seconds": 1.17
+    },
+    "Basement": {
+      "samples": 8,
+      "work": {
+        "samples": 8,
+        "meanCalls": 144,
+        "meanTriangles": 29480,
+        "peakCalls": 144,
+        "peakTriangles": 29480
+      },
+      "p90Ms": 450,
+      "maxMs": 450,
+      "over50": 8,
+      "fps": 7.3,
+      "seconds": 1.1
+    },
+    "Rooftop": {
+      "samples": 8,
+      "work": {
+        "samples": 8,
+        "meanCalls": 25,
+        "meanTriangles": 17158,
+        "peakCalls": 25,
+        "peakTriangles": 17158
+      },
+      "p90Ms": 133,
+      "maxMs": 133,
+      "over50": 5,
+      "fps": 16,
+      "seconds": 0.5
+    },
+    "Courtyard": {
+      "samples": 24,
+      "work": {
+        "samples": 24,
+        "meanCalls": 86,
+        "meanTriangles": 30281,
+        "peakCalls": 94,
+        "peakTriangles": 33898
+      },
+      "p90Ms": 133,
+      "maxMs": 217,
+      "over50": 16,
+      "fps": 13.1,
+      "seconds": 1.83
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 67,
+      "work": {
+        "samples": 67,
+        "meanCalls": 113,
+        "meanTriangles": 33341,
+        "peakCalls": 166,
+        "peakTriangles": 48256
+      },
+      "p90Ms": 267,
+      "maxMs": 2883,
+      "over50": 55,
+      "fps": 6,
+      "seconds": 11.23
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "version": "0.16.31",
+  "gpu": {
+    "status": "unavailable",
+    "samples": 0
+  },
+  "quality": "Lite",
+  "mode": "Practice",
+  "role": "Detective",
+  "seats": 1,
+  "preparedMs": 1185
+}

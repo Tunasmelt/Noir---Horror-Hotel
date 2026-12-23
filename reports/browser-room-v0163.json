@@ -1,0 +1,60 @@
+{
+  "frames": {
+    "samples": 20,
+    "p90Ms": 683,
+    "maxMs": 1767,
+    "over50": 20,
+    "fps": 2.3,
+    "seconds": 8.72
+  },
+  "inputAck": {
+    "samples": 10,
+    "p90Ms": 985,
+    "maxMs": 2440,
+    "over50": 10
+  },
+  "minPixels": 331776,
+  "maxPixels": 518400,
+  "areas": {
+    "Gallery corridor": {
+      "samples": 20,
+      "p90Ms": 683,
+      "maxMs": 1767,
+      "over50": 20,
+      "fps": 2.3,
+      "seconds": 8.72
+    }
+  },
+  "activeMinutes": {
+    "0-5": {
+      "samples": 20,
+      "p90Ms": 683,
+      "maxMs": 1767,
+      "over50": 20,
+      "fps": 2.3,
+      "seconds": 8.72
+    },
+    "5-10": {
+      "samples": 0
+    },
+    "10+": {
+      "samples": 0
+    }
+  },
+  "version": "0.16.3",
+  "round": {
+    "result": "Incomplete",
+    "elapsedSeconds": 8,
+    "captures": 0,
+    "rescues": 0,
+    "escaped": 0,
+    "investigators": 5,
+    "records": 0,
+    "transmitted": false
+  },
+  "quality": "Lite",
+  "mode": "Private room",
+  "role": "Medic",
+  "seats": 6,
+  "preparedMs": 3114
+}

@@ -1,0 +1,13 @@
+NOIR 0.9.8 · 17 December 2026
+
+Reinstalled the project and hotel tooling from lockfiles in a clean extraction. Rebuilt the production client, props and editable characters. Compared the outputs byte for byte. The source, gameplay, server, assets and production build in the final archive match that extraction. Added the latency script and expanded joint tests to the clean test directory for the final run. Documentation, recording tools, reports and preview sheets were packaged separately from the gameplay build.
+
+15 Chromium journeys passed. The 6-client room route ran on both builds, including an extended route on the source build. The separate six-client delay suite passed on both. The hotel tooling verified 2,940 mesh instances, 31 placements and 14 props. The browser tests used software graphics and touch emulation. The Vite build flagged the Three.js bundle above its default chunk-size threshold. No physical phone, WAN or six-human validation.
+ℹ tests 152
+ℹ suites 0
+ℹ pass 152
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6298.275853

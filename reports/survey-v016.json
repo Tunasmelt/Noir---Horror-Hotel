@@ -1,0 +1,43 @@
+[
+  {
+    "label": "Hotel",
+    "areas": [
+      "Gallery corridor",
+      "Courtyard",
+      "Room 102",
+      "Kitchen",
+      "Reception",
+      "Room 101",
+      "Security",
+      "North Arcade",
+      "Room 103",
+      "Winter Salon",
+      "Room 104",
+      "Laundry",
+      "Linen passage"
+    ],
+    "reachableSamples": 67587,
+    "starts": 50,
+    "unreachable": []
+  },
+  {
+    "label": "Basement",
+    "areas": [
+      "Basement",
+      "Boiler room",
+      "Workshop"
+    ],
+    "reachableSamples": 19372,
+    "starts": 8,
+    "unreachable": []
+  },
+  {
+    "label": "Roof",
+    "areas": [
+      "Rooftop"
+    ],
+    "reachableSamples": 23558,
+    "starts": 4,
+    "unreachable": []
+  }
+]

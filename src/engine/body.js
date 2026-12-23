@@ -1,7 +1,9 @@
 import { actor } from "./actors.js";
+import { footPlacement } from "./footPlacement.js";
 import { footShadows } from "./shadow.js";
 import { disposeScene } from "./dispose.js";
 import { arc } from "../../shared/vault.js";
+import { clipClothing, fitKnees } from "./bodyClothing.js";
 // Strip triangles once on a private rig. The two detailed wrists are in the hand pass.
 export function cropBody(scene) {
   scene.scale.setScalar(1);
@@ -16,37 +18,7 @@ export function cropBody(scene) {
       m.visible = false;
       continue;
     }
-    const g = m.geometry,
-      { position, skinIndex, skinWeight } = g.attributes;
-    const keep = new Uint8Array(position.count);
-    for (let i = 0; i < position.count; i++) {
-      if (position.getY(i) >= 1.37) continue;
-      const height = position.getY(i);
-      position.setZ(
-        i,
-        position.getZ(i) -
-          Math.max(0, Math.min(1, (height - 0.22) / 0.9)) * 0.221,
-      );
-      let arm = 0;
-      for (let j = 0; j < 4; j++)
-        if (
-          /Arm|Forearm|Hand|Thumb|Index|Middle|Ring|Little/.test(
-            m.skeleton.bones[skinIndex.getComponent(i, j)].name,
-          )
-        )
-          arm += skinWeight.getComponent(i, j);
-      keep[i] = +(arm < 0.26);
-    }
-    const indices = g.index?.array ?? Array.from(keep, (_, i) => i),
-      chosen = [];
-    for (let i = 0; i < indices.length; i += 3) {
-      const a = indices[i],
-        b = indices[i + 1],
-        c = indices[i + 2];
-      if (keep[a] && keep[b] && keep[c]) chosen.push(a, b, c);
-    }
-    g.setIndex(chosen);
-    m.visible = chosen.length > 0;
+    m.visible = clipClothing(m);
     m.castShadow = false;
     m.material.onBeforeCompile = (shader) => {
       shader.uniforms.bodyFill = m.userData.fill;
@@ -60,6 +32,7 @@ export function cropBody(scene) {
     m.userData.fill = { value: 1 };
     m.material.needsUpdate = true;
   }
+  scene.userData.updateLocalKnees = fitKnees(scene);
 }
 export const bodyVisible = (p, pitch, cover) =>
   pitch < -0.61 &&
@@ -69,7 +42,16 @@ export const bodyVisible = (p, pitch, cover) =>
   !p.out &&
   p.hidden == null &&
   !(p.injured && p.low);
-export function positionBody(a, p, yaw, dt, reduced) {
+export function positionBody(a, p, yaw, dt, reduced, leanOffset, state, reentry = false) {
+  const last = a.localPose;
+  const cut = reentry || last && (last.id !== p.id || last.role !== p.role ||
+    last.appearance !== p.appearance || Math.hypot(p.x-last.x,p.z-last.z)>1.8);
+  a.localPose = {id:p.id,role:p.role,appearance:p.appearance,x:p.x,z:p.z};
+  a.localFeet ??= footPlacement(a.scene);
+  if (cut) {
+    a.resetPose();
+    a.localFeet.reset();
+  }
   const back = 0.211 + (p.low ? 0.048 : 0) + 0.045 * (p.boost || 0);
   a.scene.position.set(
     p.x + back * Math.sin(yaw),
@@ -85,24 +67,29 @@ export function positionBody(a, p, yaw, dt, reduced) {
       -0.53,
       Math.min(0.53, Math.atan2(Math.sin(drift), Math.cos(drift))),
     );
-  a.play(p.motion || "Idle", dt, { ...p, bodyTurn }, null, reduced);
+  a.play(p.motion || "Idle", dt, { ...p, bodyTurn, leanOffset, firstPersonBody:true }, null, reduced);
   // Compensate for the forward spine pitch in the sprint capture. Keep the
   // cut collar behind the eye without changing either ankle or the camera.
   const spine = a.scene.getObjectByName("Spine");
   const lean = Math.max(0, spine.rotation.x);
   spine.rotation.x -= Math.min(0.45, lean + 0.32) * (p.boost || 0);
+  const placement = a.localFeet(p,reduced,state);
+  a.scene.userData.updateLocalKnees?.();
+  return placement;
 }
 export function localBody(scene, lite, fail) {
   let requestID = 0,
     requested,
     current,
-    disposed = false;
+    disposed = false,
+    wasVisible = false;
   function clear() {
     if (!current) return;
     scene.remove(current.scene, current.feet.group);
     disposeScene(current.scene);
     disposeScene(current.feet.group);
     current = null;
+    wasVisible = false;
   }
   async function load(role) {
     requested = role;
@@ -121,7 +108,7 @@ export function localBody(scene, lite, fail) {
     }
   }
   return {
-    update(p, yaw, pitch, pose, dt) {
+    update(p, yaw, pitch, pose, dt, state) {
       const role = p.appearance || p.role,
         show =
           !pose.search && !pose.help?.drop && bodyVisible(p, pitch, pose.cover);
@@ -130,16 +117,18 @@ export function localBody(scene, lite, fail) {
         requested = null;
         if (pitch < -0.25) load(role);
       }
-      if (!current) return;
+      if (!current) return false;
       current.scene.visible = show;
       current.feet.group.visible = show && !p.vault;
       if (show) {
         for (const m of current.scene.children)
           if (m.isMesh && m.visible)
             m.userData.fill.value = pose.light.on ? 1 : 0.13;
-        positionBody(current, p, yaw, dt, pose.reduced);
-        current.feet.refresh(!p.vault);
+        const placement=positionBody(current, p, yaw, dt, pose.reduced, pose.lean, state, !wasVisible);
+        current.feet.refresh(!p.vault, placement);
       }
+      wasVisible=show;
+      return show;
     },
     dispose() {
       disposed = true;

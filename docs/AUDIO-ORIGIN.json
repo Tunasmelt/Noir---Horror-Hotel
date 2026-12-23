@@ -1,0 +1,20 @@
+[
+  {
+    "file": "audio/rain.wav",
+    "generation": "LQk3Qlc5dVDNvYpAGfzA",
+    "model": "ElevenLabs Sound Effects v2",
+    "prompt": "Steady soft rain pattering on a deserted hotel terrace, airy distant wash with crisp scattered close droplets on stone, seamless even ambience, no music, no voices, no thunder."
+  },
+  {
+    "file": "audio/bell.wav",
+    "generation": "yXIg2OUGutIXdMTt8W39",
+    "model": "ElevenLabs Sound Effects v2",
+    "prompt": "Single old brass hotel reception desk bell ding at the very start, crisp small mechanical plunger click, warm clear ringing metal with natural decay in a quiet lobby, isolated, one strike only."
+  },
+  {
+    "file": "audio/paper.wav",
+    "generation": "QjSwUYVqrIPCRcKLfqQE",
+    "model": "ElevenLabs Sound Effects v2",
+    "prompt": "One close dry foley sound of a thick manila file folder lifted from a wooden desk, soft page rustle and muted paper flap, instant onset, quiet room, isolated."
+  }
+]

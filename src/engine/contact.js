@@ -115,7 +115,9 @@ export function supportHand(bone) {
       pairs.push([bone(digit + j + "R"), bone(digit + j + "L")]);
   const local = new T.Matrix4(),
     axis = new T.Matrix4().makeScale(-1, 1, 1);
-  return (frame) => {
+  const rest=pairs.map(()=>new T.Quaternion()), remembered=pairs.map(()=>new T.Quaternion());
+  const reflected=(a,q)=>q.set(a.x,-a.y,-a.z,a.w);
+  const apply = (frame) => {
     if (!frame?.mirror) return;
     left.updateWorldMatrix(true, false);
     right.parent.updateWorldMatrix(true, false);
@@ -126,9 +128,14 @@ export function supportHand(bone) {
       .multiply(left.matrixWorld)
       .multiply(axis);
     local.decompose(right.position, right.quaternion, right.scale);
-    for (const [a, b] of pairs) {
-      const { x, y, z, w } = a.quaternion;
-      b.quaternion.set(x, -y, -z, w);
+    for (let i=0;i<pairs.length;i++) {
+      const [a,b]=pairs[i];
+      if(frame.supportExchange){
+        if(!frame.supportFrozen)reflected(a.quaternion,remembered[i]);
+        b.quaternion.copy(rest[i]).slerp(remembered[i],frame.supportAmount);
+      }else reflected(a.quaternion,b.quaternion);
     }
   };
+  apply.captureRest=()=>pairs.forEach(([a],i)=>reflected(a.quaternion,rest[i]));
+  return apply;
 }

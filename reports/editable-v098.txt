@@ -1,0 +1,6 @@
+Detective 8 clips, 90 degree left and right turns and 855 head-parented strands
+Journalist 8 clips, 90 degree left and right turns and 855 head-parented strands
+Medic 8 clips, 90 degree left and right turns and 855 head-parented strands
+Hacker 8 clips, 90 degree left and right turns and 855 head-parented strands
+Insider 8 clips, 90 degree left and right turns and 855 head-parented strands
+Silencer 8 clips, 90 degree left and right turns and fixed mask

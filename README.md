@@ -1,10 +1,30 @@
 # NOIR · The Hollow Hotel
 
-**0.16.20 · React 19, Vite, Three.js and Node.js**
+**0.16.31 · React 19, Vite, Three.js and Node.js**
 
-![Sprint hand rig study](previews/Sprint-v01620.jpg)
+![Held dossier in Room 102](reports/v01629/full-record.png)
 
-## Start here
+## Play the bundled game
+
+Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
+
+## Playtest 0.16.31 · Performance and controls
+
+[Review](docs/REVIEW.md) · [Settings](docs/SETTINGS.md) · [Offline group log](docs/Session.html)
+
+This build reduces visible geometry and lamp draw calls, adjusts arm clearance, adds controller input, configurable touch slots and advanced graphics controls.
+
+## Playtest 0.16.30 · Settings, sound and multiplayer review
+
+Choose Settings in the lobby or press M in a round. The mixer, input mapping and render controls are described in [Player settings](docs/SETTINGS.md). Audio files are bundled locally. [Walkthrough findings](docs/REVIEW-v01630.md) include backend, animation and graphics checks. See [audio origins](docs/AUDIO-ORIGIN.json) for credits.
+
+## Playtest 0.16.29 · Inspection and private hosting
+
+In Evidence practice hold E or Use, drag the file, read the clue, then release. On a phone, keep Use pressed and drag with a second finger. In Battery practice, check the charge before and after release. [Review](docs/REVIEW-v01629.md) · [Group test guide](docs/PLAYTEST.md)
+
+For source changes run `npm ci` and `npm run portable` to regenerate the client, portable server and notices. Use `npm test` for deterministic checks. The self-contained package includes dist, play.mjs, THIRD-PARTY.txt, motion, CAST-CREDITS.md, START.txt, Start-NOIR.cmd and PLAYTEST.md.
+
+## Develop from source
 
 Clone this repository. Use Node.js 22.12+ and a browser with WebGL 2. In the project folder run
 
@@ -18,9 +38,41 @@ Open http://localhost:3000. The same Node process serves the React client and th
 - **Battery practice** starts at 12% with a fresh pack. Face it and press E or Use. A pack restores 60 points, up to 100. F toggles the lamp. A full charge lasts three minutes of continuous use. Keep an eye on the percentage when the beam dims.
 - **Chase trial** adds breathing, footsteps, proximity pulse and an original synthesized score. The pursuer responds to sight and sound, remembers a lost target briefly and can route around the desk. Try walking first, then retry at a sprint.
 
+## Playtest 0.16.28 · Flashlight and support-hand exchange
+
+In Solo practice choose Evidence practice or Battery practice. Hold E or Use until inspection opens, turn the item, toggle the flashlight if desired, then release. The right wrist lowers the lamp below the view before its support fingers approach the item. On release or a sprint interruption, the support wrist retreats from its last camera-relative pose before the lamp returns with the current switch and charge state. A tap still needs only the free hand. [Review and verification](docs/REVIEW-v01628.md)
+
+## Playtest 0.16.27 · Interaction clearance
+
+In Solo practice, visit Desk bell, Door practice and Evidence practice. Watch the hand approach a worktop from above, then crouch or turn near the door. A private height-aware sweep retracts a free hand or flashlight when the nearby surface limits the pose. A confirmed pickup stays in the same image position as its carry proxy fits the available space. The shared action and award rules do not change. [Review and verification](docs/REVIEW-v01627.md)
+
+## Playtest 0.16.26 · First-person reach and stow
+
+In Solo practice, choose Evidence practice or Battery practice. Tap E to collect, or hold E (Use on touch) to examine an awarded item and turn it before release. The private hand starts its lift on the actual award, keeps the prop at its captured camera-relative grip, and drops it below the visible frame before the fingers open. A cancelled or lost reach never creates a local item. [Review and verification](docs/REVIEW-v01626.md)
+
+## Playtest 0.16.25 · First-person clothing
+
+In Solo practice, choose Body practice and look down while standing, sprinting, crouching and changing direction. The private body now cuts partial seam triangles at the view boundary, hides covered underlying skin above the ankles, and adds up to 12 mm of posture-driven knee volume correction. Existing sole placement and third-person models are unchanged. [Review and verification](docs/REVIEW-v01625.md)
+
+## Playtest 0.16.24 · Footstep audio and surface transitions
+
+In Solo practice, enable Sound and walk along Corridor, Kitchen and Rooftop. The two shoes now sample their material at the stride crossing, with subtle left/right stereo placement, different heel/toe textures, and a separate landing impact for Space at Vault practice. Sprint and release Shift to hear exertion rise with boost and fade as stamina recovers. [Audio audition](previews/Footsteps-v01624.wav) · [Review and verification](docs/REVIEW-v01624.md)
+
+## Playtest 0.16.23 · First-person footing
+
+In Solo practice select Body practice and turn on the light. Look down at the shoes while walking, sprinting, side-stepping, turning and crouching. Feet hold a local contact landmark near the floor, release before the swing, and re-align when the body comes back into view. This is a private visual correction; the movement capsule and server rules are unchanged. [Review and verification](docs/REVIEW-v01623.md)
+
+## Playtest 0.16.22 · Turning and movement transitions
+
+In Solo practice choose Corridor and turn while walking or sprinting, then release the movement and run keys. The view model shifts its weight on changes of direction, the arms settle on stopping, and the lamp follows turn input consistently across render rates. The camera aim itself remains directly controlled. Try crouch-walking after a run, then repeat with reduced motion. [Review and verification](docs/REVIEW-v01622.md)
+
+## Playtest 0.16.21 · Crouch and corner peek
+
+Hold C to lower your stance, Q or R to peek left or right; release to return. The camera sweeps against walls and door panels, the lamp clearance follows the peek, and remote torsos bend without moving the foot anchors. Reduced motion keeps the useful peek but removes the extra camera roll. Try Corridor in Solo practice with the light on, then repeat in a private room. [Verification](docs/REVIEW-v01621.md)
+
 ## Playtest 0.16.20 · Sprint and recovery
 
-Switch on the flashlight with F, hold Shift and W, then stop when winded. Watch the free arm and flashlight settle as stamina returns. [Rig study](previews/Sprint-v01620.mp4) · [Verification](docs/REVIEW.md)
+Switch on the flashlight with F, hold Shift and W, then stop when winded. Watch the free arm and flashlight settle as stamina returns. Teammates now share the same stride-driven effort and stamina-recovery breathing; the lamp's extra swing is reduced near walls. [Rig study](previews/Sprint-v01620.mp4) · [Verification](docs/REVIEW-v01620.md)
 
 ## Playtest 0.16.19 · Movement after rescue
 
@@ -164,7 +216,7 @@ The server draws one Silencer. Investigators start in the central gallery facing
 ## Rendering and action timing
 
 - src/engine/lighting.js manages the lamp pool, blackout state, fog, fixture glow and beam pattern. Full graphics uses six local lights plus one shadowed ceiling spotlight. Lite uses four local lights and omits the extra shadow pass. Both keep a flashlight shadow map.
-- src/engine/shadow.js places each floor contact from an ankle and toe. The ceiling spotlight follows the camera’s view and may fade between lamps. Only one ceiling shadow map runs at a time.
+- src/engine/shadow.js places floor contact from an ankle and toe, with the local rig using the measured sole lift and visual floor height. The ceiling spotlight follows the camera’s view and may fade between lamps. Only one ceiling shadow map runs at a time.
 - shared/props.js and shared/gestures.js give the server and client a common timeline. Collision follows the hinge angle. Record collection commits at the grip point. Captures and rescues still commit on input. The first-person fingers are posed procedurally and can intersect the flashlight or a prop.
 - tools/camera.js, tools/portrait.js and tools/reel.js provide fixed-timestep review cameras. With npm run dev running locally, use node tools/check-frame.js to render the default three views. Set CHROMIUM_PATH for an existing browser and PREFIX to an output path prefix. The default prefix is /tmp/.
 
@@ -176,7 +228,7 @@ Use the solo area menu for these quick tests. Multiplayer uses the same actions 
 |---|---|
 | First-person view | F or Light toggles the brass flashlight. Hand motion and the thumb press are procedural. |
 | Gait | Walk, hold Shift to sprint, or hold C to crouch. Device reduced-motion mode removes camera bob and roll. |
-| Lean | Hold Q or R to peek. A camera sweep limits reach at obstacles. |
+| Lean | Hold Q or R to peek. A collision sweep limits the camera and lamp near obstacles; remote torsos bend without tilting the whole model. Reduced motion removes camera roll. |
 | Vault practice | Face the reception counter or kitchen island at close range and press Space or Vault. Each crossing costs 22 stamina and takes 0.74 seconds from standing or 0.56 seconds at speed. Leave the landing clear. |
 | Wardrobe and Under bed | Choose either preset, then E or Use to enter and leave. Drag to look around inside. |
 | Injury | Rescue applies a 20-second limp. Hold C or Low to crawl. Injured players cannot sprint or vault. Use the solo Injury button to simulate rescue and Heal to reset. |

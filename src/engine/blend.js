@@ -3,7 +3,7 @@ export function blendClips(actions) {
   const entries = Object.entries(actions),
     weights = {};
   let initialized = false;
-  return (mode, dt, stride, boost, kneel) => {
+  const blend = (mode, dt, stride, boost, kneel) => {
     const running =
       (mode === "Walk" || mode === "Sprint") &&
       Number.isFinite(boost) &&
@@ -49,4 +49,12 @@ export function blendClips(actions) {
       } else action.setEffectiveTimeScale(1);
     }
   };
+  blend.reset = () => {
+    initialized = false;
+    for (const [name, action] of entries) {
+      weights[name] = 0;
+      action.stop();
+    }
+  };
+  return blend;
 }

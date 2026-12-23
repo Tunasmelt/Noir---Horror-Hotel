@@ -1,3 +1,5 @@
+import {staticBatches} from "./staticBatches.js";
+import {motionPreference} from "../settings.js";
 import { screenHotel } from "./occlusion.js";
 import { directory } from "./directions.js";
 import { level } from "../../shared/levels.js";
@@ -250,8 +252,9 @@ export function hotel(scene, camera, renderer, lite = false) {
     camera.position,
     walls.filter(([x, z]) => Math.abs(x) <= 25 && z <= 10 && z !== -6.5),
   );
+  if(lite) for(const layer of layers)layer.compact=staticBatches(layer.objects,camera);
   let currentLayer;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = motionPreference();
   return (s, p, t, beam) => {
     const here = level(camera.position);
     if (currentLayer !== here) {
@@ -259,7 +262,9 @@ export function hotel(scene, camera, renderer, lite = false) {
         for (const obj of layer.objects) obj.visible = here === layer.name;
       currentLayer = here;
     }
-    layers.find((l) => l.name === here).updatePanels(s);
+    const activeLayer=layers.find((l) => l.name === here);
+    activeLayer.compact?.();
+    activeLayer.updatePanels(s);
     if (here === "main") {
       updatePhone(s);
       updateHouse(s);

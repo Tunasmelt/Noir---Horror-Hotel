@@ -1,0 +1,28 @@
+NOIR 0.9.7 · 17 December 2026
+
+Reinstalled the game and optional hotel tooling in a clean extraction with npm ci and their lockfiles. The production dist, exported hotel props and editable cast rebuilt byte for byte. The release source, shared simulation, server, public files, assets and dist match the tested extraction. Reports, preview sheets, documentation and the extra film and room test sequences were added separately. The extended room route ran on the same game code.
+
+A production build emitted the usual Vite large chunk warning for Three.js. Chromium used software rendering. Touch checks used emulation. Socket clients ran locally. No real-device timing or completed human round is implied.
+
+ℹ tests 133
+ℹ suites 0
+ℹ pass 133
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5588.809211
+
+  14 passed (5.0m)
+
+Scene inventory 2940 meshes
+MCP stdio verified 31 placements, 14 props, clear approach and solid desk
+
+All clients received bounded aim pitch
+All six clients saw every torch switch, yaw and pitch across four patterns
+Shared sprint trail and vault impact reached all six clients
+All six clients received the same reception bell strike
+All six clients saw pickup, listening and replacement of the receiver
+All six clients synced the kitchen door, sliding cupboard and delayed alarm
+All six clients received the lift press, floor transfer and generator check
+Six clients synced roles, sprint, stamina, running vault, landing and disconnect

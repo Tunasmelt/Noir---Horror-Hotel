@@ -1,3 +1,4 @@
+import { lampEffort } from "./exertion.js";
 import { fitDigit, fitThumb, lampWrist } from "./viewRig.js";
 import { mountLamp, lampRadius } from "./pressure.js";
 import { blocked, visible } from "../../shared/world.js";
@@ -71,7 +72,7 @@ export function fieldLamp(root) {
     .applyQuaternion(toLamp);
   const parent = new T.Quaternion();
   let tuck = 0;
-  return (p, dt = 0, reduced = false, state) => {
+  return (p, dt = 0, reduced = false, state, effort) => {
     torch.visible = canHoldLamp(p);
     if (!torch.visible) {
       glass.emissiveIntensity = 0;
@@ -79,9 +80,16 @@ export function fieldLamp(root) {
       return;
     }
     const on = lit(p);
-    const pitch = on ? (p.pitch ?? 0) : -0.98;
+    const active = !reduced && !!effort;
+    const rawAim = lampEffort(active ? effort : undefined);
+    const basePitch = on ? p.pitch ?? 0 : -0.98;
     const near = Math.max(
-      state ? clearance(state, p, p.yaw, pitch) : 0,
+      state ? Math.max(
+        clearance(state, p, p.yaw, basePitch, effort?.leanOffset),
+        active && on && (rawAim.x || rawAim.y)
+          ? clearance(state, p, p.yaw - rawAim.x, basePitch + rawAim.y, effort?.leanOffset)
+          : 0,
+      ) : 0,
       p.gesture?.door != null || p.gesture?.searchSpot != null
         ? 0.53 * gesture(p).reach
         : 0,
@@ -89,8 +97,13 @@ export function fieldLamp(root) {
     tuck =
       !raised || reduced || !dt ? near : T.MathUtils.damp(tuck, near, 22, dt);
     torch.userData.tuck = tuck;
+    const offsetAim = lampEffort(active ? effort : undefined, tuck);
+    const pitch = basePitch + (on ? offsetAim.y : 0);
+    const yaw = p.yaw - (on ? offsetAim.x : 0);
+    const pump = active ? (effort.pump || 0) * (1 - tuck) : 0;
+    const fatigue = active ? (effort.fatigue || 0) * (1 - tuck) : 0;
     desired.setFromEuler(
-      angles.set(-pitch + 0.068 * tuck, p.yaw + Math.PI, 0, "YXZ"),
+      angles.set(-pitch + 0.068 * tuck, yaw + Math.PI, 0, "YXZ"),
     );
     if (!raised || reduced || !dt || q.angleTo(desired) > 1.7) q.copy(desired);
     else q.slerp(desired, 1 - Math.exp(-16 * dt));
@@ -100,7 +113,7 @@ export function fieldLamp(root) {
     upper.getWorldPosition(shoulder);
     // A leaning character can be half a metre ahead of the movement capsule.
     // Check the projected glass from the animated shoulder, including the mount.
-    const advance = 0.37 - 0.29 * tuck;
+    const advance = 0.37 - 0.29 * tuck - 0.027 * pump;
     let retreat = 0;
     if (state) {
       projected
@@ -122,7 +135,7 @@ export function fieldLamp(root) {
     goal
       .copy(shoulder)
       .addScaledVector(axis, (advance - retreat) * root.scale.x);
-    goal.y -= (0.115 + 0.135 * tuck) * root.scale.x;
+    goal.y -= (0.115 + 0.135 * tuck + 0.019 * fatigue + 0.014 * pump) * root.scale.x;
     pole.set(-0.5, -1, -0.65).applyQuaternion(root.quaternion);
     solve(upper, fore, wrist, goal, pole, 1);
     wrist.parent.getWorldQuaternion(parent);

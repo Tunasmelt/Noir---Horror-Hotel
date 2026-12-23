@@ -1,0 +1,9 @@
+Node v24.24.0
+Clean extraction and npm ci, regenerated map, 188 automated tests passed.
+The final arrow labels and multiplayer test were synced into the extraction.
+Production build compared byte for byte against the working project.
+Six focused Chromium journeys passed. See browser-tests.txt.
+Six-seat extended smoke checks passed. See room-test.txt.
+Five and six seats verified the new service outcomes using the clean copy.
+Source, tests, assets and distribution verified during archive assembly.
+Vite reported a large chunk warning.

@@ -22,7 +22,7 @@ export function makeFinishes(lite) {
     );
     if (!relief) tex.colorSpace = T.SRGBColorSpace;
     tex.wrapS = tex.wrapT = T.RepeatWrapping;
-    tex.anisotropy = lite ? 2 : 4;
+    tex.anisotropy = lite ? 1 : 4;
     return tex;
   }
   const mat = {

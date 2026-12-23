@@ -1,8 +1,11 @@
 // The hand and shadow-casting spot share the same delayed aim.
 const clamp = (n, max) => Math.max(-max, Math.min(n, max));
+import { angleDelta, viewContinuity, motionAllowed } from "./viewMotion.js";
+import { lampEffort } from "./exertion.js";
 import { lit, canHoldLamp } from "../../shared/battery.js";
 export { lit };
 export function flashlight() {
+  const continuity = viewContinuity();
   let previous,
     stowed = false,
     lastYaw,
@@ -10,8 +13,10 @@ export function flashlight() {
     lag = 0,
     vertical = 0,
     raised = 0,
-    elapsed = 1;
+    elapsed = 1,
+    suspended = true;
   return (p, yaw, pitch, dt, pose, reduced = false) => {
+    const cut = continuity(p);
     const on = lit(p);
     const automatic = !!(
       p.motion === "Crawl" ||
@@ -23,7 +28,7 @@ export function flashlight() {
       p.gesture?.partner != null ||
       (p.reaction?.age < 0.045 && !p.reaction.capture)
     );
-    if (automatic || stowed) elapsed = 1;
+    if (cut || automatic || stowed) elapsed = 1;
     else if (previous !== undefined && previous !== on && canHoldLamp(p))
       elapsed = 0;
     stowed = automatic;
@@ -31,26 +36,32 @@ export function flashlight() {
     elapsed = Math.min(1, elapsed + dt / 0.31);
     const press =
       reduced || elapsed >= 1 ? 0 : Math.sin(Math.PI * elapsed) ** 2;
-    const dx = yaw - (lastYaw ?? yaw),
+    const dx = angleDelta(yaw, lastYaw ?? yaw),
       dy = pitch - (lastPitch ?? pitch);
-    const reset = reduced || !on || Math.abs(dx) > 0.75 || Math.abs(dy) > 0.65;
-    lag = reset ? 0 : clamp((lag + dx) * Math.exp(-dt * 12), 0.115);
-    vertical = reset ? 0 : clamp((vertical + dy) * Math.exp(-dt * 14), 0.083);
+    const allowed = on && !reduced && motionAllowed(p) && !pose.inspection;
+    const reset = cut || suspended || !allowed || Math.abs(dx) > 0.75 || Math.abs(dy) > 0.65;
+    const t = Math.max(0, Math.min(.1, dt));
+    // Exact response to the mean angular velocity in this render interval.
+    const sample = (value, delta, k, max) => {
+      const decay = Math.exp(-t * k);
+      return clamp(value * decay + (t ? delta / (t * k) * (1 - decay) : 0), max);
+    };
+    lag = reset ? 0 : sample(lag, dx, 12, .115);
+    vertical = reset ? 0 : sample(vertical, dy, 14, .083);
+    suspended = !allowed;
     lastYaw = yaw;
     lastPitch = pitch;
     raised += (Number(on) - raised) * (reduced ? 1 : 1 - Math.exp(-dt * 13));
+    const effort = lampEffort(pose);
+    const room = 1 - Math.max(0, Math.min(1, pose.tuck || 0));
     return {
       on,
       press,
       raised,
-      x: lag + pose.sway * 0.012 + 0.009 * (pose.pump || 0),
+      x: room * (lag + pose.sway * 0.012) + effort.x,
       y:
-        -vertical -
-        0.064 * (pose.brake || 0) +
-        pose.bob * 0.008 +
-        0.015 * (pose.breath || 0) -
-        0.022 * (pose.fatigue || 0) -
-        0.012 * (pose.pump || 0) -
+        room * (-vertical - 0.064 * (pose.brake || 0) + pose.bob * 0.008) +
+        effort.y -
         press * 0.023,
       power: on
         ? (15 + 34 * raised) *

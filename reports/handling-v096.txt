@@ -1,0 +1,24 @@
+✔ grip follows changing camera FOV on desktop, ultrawide and phone (4.704604ms)
+✔ the authored finger pad stays on the held edge from transfer through stow (1.441912ms)
+✔ all six hand rigs wrap the flashlight and follow the switch (134.313604ms)
+✔ left thumb pad reaches each cover during pickup on six skeletons (68.881645ms)
+✔ Full hand surfaces subdivide all six Lite meshes and keep normalized skin weights (61.448796ms)
+✔ the turn follows the left thumb and keeps the support pads behind the item (48.180885ms)
+✔ the thumb and middle pad oppose each other across the moving drawer pull (50.624245ms)
+✔ torch folds toward the chest at a wall and relaxes in a clear passage without changing the player (8.008587ms)
+✔ wrists arc above an edge on approach, then drop below it on release (0.189839ms)
+✔ observer beam honours shadows, lamp orientation, stable ownership and stow (6.447679ms)
+✔ untimed practice cannot pin the hotel in a perpetual flash (0.215047ms)
+✔ observers see only the winning hand lift and stow the awarded object (0.790193ms)
+Worst proxy intrusion in mm before/after surface response { cell: [ 7.853063088097842, 0 ], record: [ 3.560866510437768, 0 ] }
+✔ inspection volumes exclude the animated skin on both sides of a file and cell (467.591273ms)
+Worst radial fit before response, mm 7.5877609911787
+✔ lamp core clears the full skinned palm and fingers through switch travel (226.004071ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 901.579287

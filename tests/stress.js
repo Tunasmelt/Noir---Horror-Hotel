@@ -11,6 +11,7 @@ const server = spawn(process.execPath, ["server/index.js"], {
   stdio: ["ignore", "pipe", "inherit"],
 });
 const actions = [],
+  interrupted = [],
   gaps = [],
   clients = [];
 let isolation = true,
@@ -34,6 +35,13 @@ async function connect(c, resume = false) {
   const ws = (c.ws = resume
     ? new WebSocket(url, "resume." + c.data.token)
     : new WebSocket(url));
+  // The disconnected peer never receives the room's pause packet.
+  // Count pending pre-disconnect inputs separately from live socket traffic.
+  if (resume) {
+    const now = performance.now();
+    for (const t of c.sent.values()) interrupted.push(now - t);
+    c.sent.clear();
+  }
   c.last = null;
   ws.on("message", (buf) => {
     if (ws !== c.ws) return;
@@ -177,6 +185,7 @@ try {
         ).toFixed(2),
         snapshotGapMs: stats(gaps),
         inputToAckMs: stats(actions),
+        pendingAtRejoinMs: interrupted.map(ms => +ms.toFixed(1)),
       },
       null,
       2,

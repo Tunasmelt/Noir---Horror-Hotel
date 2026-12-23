@@ -1,3 +1,6 @@
+import {Settings} from "./Settings.jsx";
+import {subscribe,settings,change,keyName} from "./settings.js";
+import {useSyncExternalStore} from "react";
 import { memos } from "./engine/inserts.js";
 import { wardrobe } from "./engine/viewRig.js";
 import { useRef, useState, useEffect } from "react";
@@ -17,7 +20,8 @@ const buttons = {
   Space: "Vault",
 };
 export default function Play({ session, leave, saveReport }) {
-  const [audible, setAudible] = useState(true);
+  const {muted,keys,touch,forcePad,touchOpacity,touchSize}=useSyncExternalStore(subscribe,settings);
+  const audible=!muted, key=id=>keyName(keys[id]);
   const canvas = useRef(),
     game = useRef();
   const [stage, setStage] = useState("Preparing hands and flashlight…");
@@ -51,7 +55,7 @@ export default function Play({ session, leave, saveReport }) {
   }, [entered]);
   const pickup = ["Collect record", "Take battery"].includes(hud?.hint);
   return (
-    <main className="game">
+    <main className={"game"+(hud?.examining?" inspecting":"")+(forcePad?" forcePad":"")} style={{"--padSize":touchSize/100,"--padOpacity":touchOpacity/100}}>
       <canvas
         style={{ visibility: hud && !error ? "visible" : "hidden" }}
         aria-label="Hollow Hotel"
@@ -95,12 +99,12 @@ export default function Play({ session, leave, saveReport }) {
             )}
           </>
         )}
+        <Settings game={game} canvas={canvas}/>
         <button
           aria-label="Game audio"
           aria-pressed={audible}
           onClick={() => {
-            game.current?.audio.setEnabled(!audible);
-            setAudible(!audible);
+            change({muted:audible});
           }}
         >
           {audible ? "Sound" : "Muted"}
@@ -120,6 +124,9 @@ export default function Play({ session, leave, saveReport }) {
       ) : (
         <>
           <aside>
+            {hud.examining ? (
+              <div className="lampReadout">Light {hud.light ? "on" : "off"} · {hud.battery}%</div>
+            ) : <>
             <small>
               {session ? hud.role : "Practice"}　/　{hud.room}
             </small>
@@ -153,6 +160,7 @@ export default function Play({ session, leave, saveReport }) {
               {hud.tired ? "Winded · recover to 30%" : hud.effort}
             </div>
             {hud.stats && <small data-testid="frame-stats">{hud.stats}</small>}
+            </>}
           </aside>
           <div className="reticle" aria-hidden="true">
             {hud.examining ? "" : "·"}
@@ -185,34 +193,34 @@ export default function Play({ session, leave, saveReport }) {
                 {hud.trial || hud.notification
                   ? ""
                   : hud.hint === "Vault"
-                    ? "Space · "
+                    ? key("Space")+" · "
                     : ["Captured", "Escaped"].some((x) =>
                           hud.hint.startsWith(x),
                         )
                       ? ""
-                      : "E · "}
+                      : key("KeyE")+" · "}
                 {hud.hint}
                 {pickup ? " · Hold to inspect" : ""}
               </strong>
             ) : (
               <span className="help">
-                WASD move　 Shift run　 C low　 Q / R lean　 F light　 E use
+                {["KeyW","KeyA","KeyS","KeyD"].map(key).join("")} move　 {key("ShiftLeft")} run　 {key("KeyC")} low　 {key("KeyQ")} / {key("KeyR")} lean　 {key("KeyF")} light　 {key("KeyE")} use
               </span>
             )}
           </footer>
           <div className="pad">
-            {Object.entries(buttons).map(([code, label]) => (
+            {touch.map((code) => (
               <button
                 key={code}
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
-                  game.current.input.press(code);
+                  game.current.input.touch(code,e.pointerId);
                 }}
-                onPointerUp={() => game.current?.input.release(code)}
-                onPointerCancel={() => game.current?.input.release(code)}
-                onLostPointerCapture={() => game.current?.input.release(code)}
+                onPointerUp={e => game.current?.input.lift(code,e.pointerId)}
+                onPointerCancel={e => game.current?.input.lift(code,e.pointerId)}
+                onLostPointerCapture={e => game.current?.input.lift(code,e.pointerId)}
               >
-                {label}
+                {buttons[code]}
               </button>
             ))}
           </div>

@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Reception",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Guest rooms",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Corridor",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Body practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Kitchen",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Security",
+    "changed": 1,
+    "maxDelta": 9
+  },
+  {
+    "name": "Courtyard",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Vault practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Wardrobe",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Under bed",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Door practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Lighting test",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Evidence practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Battery practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Guest drawer",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Kitchen cupboard",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Desk bell",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Telephone",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Night watch",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Roof lift",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Capture practice",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Rescue practice",
+    "changed": 1,
+    "maxDelta": 157
+  },
+  {
+    "name": "North Arcade",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Room 103",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Room 104",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Winter Salon",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Laundry",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Room 101",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Room 102",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Heron drawer",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Swift drawer",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Heron bed",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Swift bed",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Staff passage",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Security shutter",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Gallery lights",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Gallery lounge",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Linen camera",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Kitchen extractor",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Washer",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Linen passage",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Service entrance",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Basement lift",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "West exit",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "East exit",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Kitchen passage",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Security passage",
+    "changed": 0,
+    "maxDelta": 0
+  },
+  {
+    "name": "Chase trial",
+    "changed": 0,
+    "maxDelta": 0
+  }
+]

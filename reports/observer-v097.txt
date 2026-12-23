@@ -1,0 +1,171 @@
+Full · scripted renderer
+0 {"label":"0 active","owners":[],"lenses":0,"errorMM":0}
+1 {"label":"1 active","owners":[1],"lenses":1,"errorMM":0}
+2 {"label":"2 active","owners":[1,2],"lenses":2,"errorMM":0}
+3 {"label":"3 active","owners":[3,2,1],"lenses":3,"errorMM":0}
+4 {"label":"4 active","owners":[3,2,1,4],"lenses":4,"errorMM":0}
+5 {"label":"5 active","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+6 {"label":"Switch off","owners":[],"lenses":0,"errorMM":0}
+10 {"label":"Closed door","owners":[],"lenses":1,"errorMM":0}
+11 {"label":"Open door","owners":[1],"lenses":1,"errorMM":0}
+12 {"label":"Empty cell","owners":[],"lenses":0,"errorMM":0}
+13 {"label":"Wardrobe","owners":[],"lenses":0,"errorMM":0}
+14 {"label":"Captured","owners":[],"lenses":0,"errorMM":0}
+15 {"label":"CCTV","owners":[],"lenses":0,"errorMM":0}
+16 {"label":"Prone","owners":[],"lenses":0,"errorMM":0}
+17 {"label":"Escaped","owners":[],"lenses":0,"errorMM":0}
+18 {"label":"Off","owners":[],"lenses":0,"errorMM":0}
+19 {"label":"Low battery","owners":[1],"lenses":1,"errorMM":0}
+20 {"label":"Check telephone","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+21 {"label":"Restart generator","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+22 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+23 {"label":"Transmit","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+24 {"label":"Lift to Roof","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+25 {"label":"Collect record","owners":[1],"lenses":1,"errorMM":0,"wrist":157}
+26 {"label":"Take battery","owners":[1],"lenses":1,"errorMM":0,"wrist":156}
+27 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+28 {"label":"Open cupboard","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+29 {"label":"Ring desk bell","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+30 {"label":"Open door","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+31 {"label":"Hide in wardrobe","owners":[],"lenses":0,"errorMM":0}
+32 {"label":"Hide under bed","owners":[],"lenses":0,"errorMM":0}
+33 {"label":"Rescue","owners":[],"lenses":0,"errorMM":0,"wrist":269}
+34 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+35 {"label":"Wind timer","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+36 {"label":"Close door","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+37 {"label":"Check telephone","owners":[1],"lenses":1,"errorMM":0,"wrist":1008}
+
+Lite · scripted renderer
+0 {"label":"0 active","owners":[],"lenses":0,"errorMM":0}
+1 {"label":"1 active","owners":[1],"lenses":1,"errorMM":0}
+2 {"label":"2 active","owners":[1],"lenses":2,"errorMM":0}
+3 {"label":"3 active","owners":[3],"lenses":3,"errorMM":0}
+4 {"label":"4 active","owners":[3],"lenses":4,"errorMM":0}
+5 {"label":"5 active","owners":[3],"lenses":5,"errorMM":0}
+6 {"label":"Switch off","owners":[],"lenses":0,"errorMM":0}
+10 {"label":"Closed door","owners":[],"lenses":1,"errorMM":0}
+11 {"label":"Open door","owners":[1],"lenses":1,"errorMM":0}
+12 {"label":"Empty cell","owners":[],"lenses":0,"errorMM":0}
+13 {"label":"Wardrobe","owners":[],"lenses":0,"errorMM":0}
+14 {"label":"Captured","owners":[],"lenses":0,"errorMM":0}
+15 {"label":"CCTV","owners":[],"lenses":0,"errorMM":0}
+16 {"label":"Prone","owners":[],"lenses":0,"errorMM":0}
+17 {"label":"Escaped","owners":[],"lenses":0,"errorMM":0}
+18 {"label":"Off","owners":[],"lenses":0,"errorMM":0}
+19 {"label":"Low battery","owners":[1],"lenses":1,"errorMM":0}
+20 {"label":"Check telephone","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+21 {"label":"Restart generator","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+22 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+23 {"label":"Transmit","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+24 {"label":"Lift to Roof","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+25 {"label":"Collect record","owners":[1],"lenses":1,"errorMM":0,"wrist":157}
+26 {"label":"Take battery","owners":[1],"lenses":1,"errorMM":0,"wrist":156}
+27 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+28 {"label":"Open cupboard","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+29 {"label":"Ring desk bell","owners":[1],"lenses":1,"errorMM":0,"wrist":158,"boneGapMM":15}
+30 {"label":"Open door","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+31 {"label":"Hide in wardrobe","owners":[],"lenses":0,"errorMM":0}
+32 {"label":"Hide under bed","owners":[],"lenses":0,"errorMM":0}
+33 {"label":"Rescue","owners":[],"lenses":0,"errorMM":0,"wrist":269}
+34 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+35 {"label":"Wind timer","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+36 {"label":"Close door","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+37 {"label":"Check telephone","owners":[1],"lenses":1,"errorMM":0,"wrist":1008}
+
+Full · moving observer sequence
+900 {"label":"Gallery  /  Six players","owners":[],"lenses":0,"errorMM":0}
+901 {"label":"Gallery  /  Six players","owners":[],"lenses":0,"errorMM":0}
+902 {"label":"Gallery  /  Six players","owners":[],"lenses":0,"errorMM":0}
+903 {"label":"Gallery  /  Six players","owners":[],"lenses":0,"errorMM":0}
+904 {"label":"Gallery  /  Six players","owners":[1],"lenses":1,"errorMM":0}
+905 {"label":"Gallery  /  Six players","owners":[1],"lenses":1,"errorMM":0}
+906 {"label":"Gallery  /  Six players","owners":[1],"lenses":1,"errorMM":0}
+907 {"label":"Gallery  /  Six players","owners":[1],"lenses":1,"errorMM":0}
+908 {"label":"Gallery  /  Six players","owners":[1,2],"lenses":2,"errorMM":0}
+909 {"label":"Gallery  /  Six players","owners":[1,2],"lenses":2,"errorMM":0}
+910 {"label":"Gallery  /  Six players","owners":[1,2],"lenses":2,"errorMM":0}
+911 {"label":"Gallery  /  Six players","owners":[1,2],"lenses":2,"errorMM":0}
+912 {"label":"Gallery  /  Six players","owners":[3,2,1],"lenses":3,"errorMM":0}
+913 {"label":"Gallery  /  Six players","owners":[3,2,1],"lenses":3,"errorMM":0}
+914 {"label":"Gallery  /  Six players","owners":[3,2,1],"lenses":3,"errorMM":0}
+915 {"label":"Gallery  /  Six players","owners":[3,2,1],"lenses":3,"errorMM":0}
+916 {"label":"Gallery  /  Six players","owners":[3,2,1,4],"lenses":4,"errorMM":0}
+917 {"label":"Gallery  /  Six players","owners":[3,2,1,4],"lenses":4,"errorMM":0}
+918 {"label":"Gallery  /  Six players","owners":[3,2,1,4],"lenses":4,"errorMM":0}
+919 {"label":"Gallery  /  Six players","owners":[3,2,1,4],"lenses":4,"errorMM":0}
+920 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+921 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+922 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+923 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+924 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+925 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+926 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+927 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+928 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+929 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+930 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+931 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+932 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+933 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+934 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+935 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+936 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+937 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+938 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+939 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+940 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+941 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+942 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+943 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+944 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+945 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+946 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+947 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+948 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+949 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+950 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+951 {"label":"Gallery  /  Six players","owners":[3,2,1,4,5],"lenses":5,"errorMM":0}
+952 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":1252}
+953 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":1158}
+954 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":920}
+955 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":621}
+956 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":339}
+957 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":141}
+958 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":116}
+959 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+960 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+961 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+962 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+963 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+964 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+965 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":113,"boneGapMM":0}
+966 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":114,"boneGapMM":0}
+967 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":115}
+968 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":133}
+969 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":195}
+970 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":340}
+971 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":593}
+972 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":815}
+973 {"label":"Search drawers","owners":[1],"lenses":1,"errorMM":0,"wrist":943}
+974 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":1077}
+975 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":974}
+976 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":729}
+977 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":447}
+978 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":232}
+979 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":155}
+980 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":155}
+981 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+982 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+983 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+984 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":159,"boneGapMM":15}
+985 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":155}
+986 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":171}
+987 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":392}
+988 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":776}
+989 {"label":"View corridor camera","owners":[1],"lenses":1,"errorMM":0,"wrist":1044}
+990 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+991 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+992 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+993 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+994 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}
+995 {"label":"View corridor camera","owners":[],"lenses":0,"errorMM":0}

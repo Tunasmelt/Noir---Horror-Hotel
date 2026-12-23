@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.10 test:browser
+> playwright test -g chase trial|solo lighting rehearsal|phone performance|walk both ways|staff shutter|delayed lite|delayed full
+
+[WebServer] (node:755) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:763) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/app.spec.js:184:1 › solo lighting rehearsal, blackout and evidence pickup (11.9s)
+  ✓  2 tests/app.spec.js:211:1 › chase trial, capture, retry and vault practice (33.3s)
+  ✓  3 tests/app.spec.js:569:1 › staff shutter and gallery lighting respond from both sides of the shortcut (16.7s)
+  ✓  4 tests/app.spec.js:710:1 › walk both ways through the kitchen passage (12.3s)
+  ✓  5 tests/performance.spec.js:9:1 › phone performance report is opt-in, survives rotation and exports local area data (13.0s)
+  ✓  6 tests/startup.spec.js:3:3 › delayed lite hands gate the first playable frame (6.1s)
+  ✓  7 tests/startup.spec.js:3:3 › delayed full hands gate the first playable frame (14.0s)
+
+  7 passed (1.8m)

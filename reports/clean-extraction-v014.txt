@@ -1,0 +1,7 @@
+Node v24.24.0
+Fresh ZIP extraction and npm ci succeeded.
+Regenerated plan and production build. Distribution compared byte for byte.
+194 automated checks passed in both copies.
+Five focused Chromium journeys passed on the working production build.
+Checked the final archive against source, assets, tests and the clean distribution.
+Vite reported a chunk size warning.
