@@ -1,5 +1,6 @@
 import {Settings} from "./Settings.jsx";
 import { Report } from "./Report.jsx";
+import { RoundDebrief } from "./RoundDebrief.jsx";
 import { Plan } from "./Plan.jsx";
 import { liteMode, setLite } from "./engine/quality.js";
 import { useCallback, lazy, Suspense, useState } from "react";
@@ -105,6 +106,7 @@ function App() {
                       ? "Ready to start"
                       : "Waiting for host"}
                 </p>
+                <RoundDebrief debrief={room.debrief} />
                 {room.host && (
                   <button
                     className="gold"

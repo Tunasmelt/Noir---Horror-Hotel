@@ -1,0 +1,3 @@
+npm ci --offline: failed with ENOTCACHED for yallist-3.1.1.tgz (missing local cache entry).
+No dependency versions changed from v0.16.31. Copied the previously installed v0.16.31 dependencies from its clean verification extraction and used them for build and tests.
+Fresh independent install not verified in this environment.

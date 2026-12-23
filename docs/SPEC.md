@@ -11,6 +11,7 @@ Players should be able to read the hotel by lamplight, recognize danger by sound
 3. Take the right lift behind reception, transmit at the rooftop radio and return. Leave through either courtyard gate. A strict majority of the investigators must escape. With five investigators that means three.
 4. The Silencer can capture nearby visible investigators, search hiding places and cut power at the basement panel. Free teammates can rescue captives. A rescued player limps for 20 seconds and can crawl. If no free investigators remain before the majority escapes, or time expires, the Silencer wins.
 5. A lost connection pauses the room while the seat is reserved. Explicit departure ends the round. On restart roles and match resources reset.
+6. In the results lobby, remaining participants see an anonymous debrief from the ended server snapshot. Interrupted rounds count for neither side. Original seat count, elapsed simulation time, records, radio, escapes, captures and rescues can be exported locally; no player IDs, room codes or reconnect tokens are included. A new lobby joiner does not inherit the old debrief.
 
 ## Reception bell
 

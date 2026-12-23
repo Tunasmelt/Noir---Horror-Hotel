@@ -1,4 +1,4 @@
-# Private release playtest · 0.16.31
+# Private release playtest · 0.16.32
 
 Use START.txt to host on a trusted local network. One person should host and another should join from a physical phone. The first objective is a full round with five or six people. Switch roles for the second round. A human session is still needed to assess balance.
 
@@ -21,6 +21,6 @@ Use START.txt to host on a trusted local network. One person should host and ano
 
 Record the build, device model, browser version, graphics setting, player count, network type, disconnects, final outcome and time. For each problem note the room, role, input, expected result and observed result. Avoid recording invite codes or player identifiers. Include a performance export only with that player's consent.
 
-Open Session.html directly in a browser on the host. Enter one result per round and download the JSON before closing. Interrupted rounds stay separate. Record at least one round per Silencer, then repeat with roles swapped and the same group. Compare human outcomes by route and seat count. Scripted completions are functional checks only.
+At the end of a multiplayer round, use Download round JSON in the lobby. It contains only the server-confirmed team totals and the original player count, even when a seat leaves. For the host’s session notes, open Session.html directly in a browser and select Load a round report. The data fills the form; choose the route, assessment and issue, then Add round exactly once. Download the combined JSON before closing (the log remains in memory). Interrupted rounds stay separate. Record at least one round per Silencer, then repeat with roles swapped and the same group. Compare human outcomes by route and seat count. Scripted completions are functional checks only.
 
 For a sustained device check, run 20 minutes each on a phone and desktop with the performance report enabled. Repeat the same five locations early and late. Compare cold and repeat visits, heat, FPS, slow frames and audio dropouts. Check both phone orientations with maximum button height. Try disconnecting a controller while holding Use. Check that the item returns and movement stops. Release controls after reconnecting. Compare a vault, door reach and rescue from the actor and teammate views.

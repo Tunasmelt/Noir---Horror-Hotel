@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { snapshots } from "../shared/snapshots.js";
+import { completedRound } from "./roundDebrief.js";
 
 function close(session) {
   if (!session) return;
@@ -79,6 +80,7 @@ export function useRoom() {
           host: next.host,
           count: next.count,
           end: next.s?.end,
+          debrief: completedRound(next.s, next.id),
           paused: next.paused,
         };
         const key = JSON.stringify(status);

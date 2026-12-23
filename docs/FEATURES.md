@@ -81,5 +81,6 @@
 | Adaptive Lite resolution and local metrics | src/engine/quality.js, scene.js, Play.jsx | budget.test.js, app.spec.js and DEVICE.md |
 | Battery, breathing, pulse, score, ambient sound and pursuit | shared/battery.js, shared/pursuit.js, src/engine/ambience.js | immersion.test.js and the browser practice scenarios |
 | Rotatable object viewer | src/Objects.jsx | app.spec.js covers all 14 selections, rotation, zoom and exit |
+| Anonymous end-of-round debrief | src/roundDebrief.js, RoundDebrief.jsx, useRoom.js, docs/Session.html | roundDebrief.test.js, debrief.spec.js |
 
 Gameplay balance is in SPEC.md. The room-by-room art review is in HOTEL.md. A release is a private playtest build until the remaining physical-device, network and human playtests are recorded.

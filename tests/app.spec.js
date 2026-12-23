@@ -145,6 +145,7 @@ test("invite a second player, start, move and leave", async ({
   }
   await guest.getByText("Leave", { exact: true }).click();
   await expect(page.getByText(/Player left/)).toBeVisible();
+  await expect(page.getByLabel("Round debrief")).toContainText("Round interrupted");
   await expect(page.locator("canvas")).toHaveCount(0);
   expect(errors).toEqual([]);
 });

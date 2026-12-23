@@ -1,0 +1,566 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.32 test
+> node --test tests/*.test.js
+
+✔ competing wind attempts trigger one delayed cue, audible beyond the cupboard (111.345303ms)
+✔ turning away before winding stops the timer, and the chime has audio headroom (79.23217ms)
+✔ hotel exports agree with runtime, floor footprints and room identities (606.262238ms)
+✔ each prop has valid normals and finite positions on both detail tiers (529.546711ms)
+✔ gallery luggage and both utility cells sit on solid supports at their contact surfaces (790.426284ms)
+✔ unsent torch input previews once and never drains or unstows a blocked lamp (5.798842ms)
+✔ remote ignition uses the new aim immediately without teleporting or losing subsequent interpolation (1.094276ms)
+✔ Lite prioritizes a corridor beam, releases its shadow and keeps unlit actors irrelevant (42.301882ms)
+✔ Lite holds an approaching crossing beam and releases on loss of power (203.30794ms)
+✔ actor spotlight limit preserves skin hooks and shared materials (8.889473ms)
+✔ one reception strike at fingertip contact, with a shared cooldown and a working phone (27.48262ms)
+✔ a cancelled press or approach behind reception never rings (8.448299ms)
+✔ bell sample decays, pans toward desk and excludes other floors and stale strikes (100.271484ms)
+✔ hidden time and warmup do not count toward three isolated 20 second phases (11.722392ms)
+✔ the local rig keeps both shoes and the torso without face or wrist duplicates (4370.175056ms)
+✔ the local body stays out of CCTV, cover, low crawl and inactive views (1.267301ms)
+✔ the top of a sprinting coat stays behind the eye rather than cutting into the centre (3253.250443ms)
+✔ a crossing seam retains its partial triangles and shares the interpolated edge (4.770723ms)
+✔ partial sleeve triangles stop at the weighted arm boundary (1.444783ms)
+{
+  newCutVertices: 3012,
+  maxKneeDisplacementMetres: 0.012000000442116788,
+  peakBend: 1
+}
+✔ every local outfit has a continuous clipped edge, matching attributes and bounded knee fields (3164.561529ms)
+✔ Lite reduces only for sustained slow frames and restores gradually (13.778911ms)
+✔ suspension clears timing windows and fixed resolution remains fixed (0.924515ms)
+✔ Lite emergency resolution requires persistent severe stalls and recovers gradually (1.863949ms)
+✔ two windows of sustained severe load reach the minimum before a third window (0.327716ms)
+✔ sprint reaches top speed in 320 ms and eases back to walking (27.83544ms)
+✔ prediction replays a sprint ramp without modifying authority and stop clears it (24.41656ms)
+✔ sprint turns arc, reversals brake, walking remains precise (10.201626ms)
+✔ turns across the yaw seam, diagonal caps and rollback agree (2.652044ms)
+✔ blocked sprint never drains energy or banks speed (1.637084ms)
+✔ exhaustion, cooldown and recovery use elapsed time, even while concealed (7.584822ms)
+✔ a running vault clears the desk in 560 ms, lands once and carries momentum (3.929788ms)
+✔ other players cannot enter or double book a landing during a vault (1.091762ms)
+✔ door blocks movement and sight during latch, pauses at a body, then resumes (9.300066ms)
+✔ a record commits at grip, never twice, and cancels out of range or if captured (1.763601ms)
+✔ chase starts on input, rewards the sprint-vault-turn route and catches a walker (368.9341ms)
+✔ early vault prompt accepts 0–400 ms delay and rechecks the landing before takeoff (393.484274ms)
+✔ sprinting behind reception stops outside the hooks of the key cabinet (0.577821ms)
+✔ the trial clock stops at the lift while the pursuer finishes landing (133.370703ms)
+✔ elbow follows the lower pole and preserves link lengths in reach (6.031346ms)
+Pad centre clearance in mm {
+  record: [ 9.109354324854042, 11.489912792216314 ],
+  cell: [ 7.954475654434412, 10.061146670783893 ]
+}
+✔ six Full and six Lite rigs keep index and middle pads on the back during carry and rotation (698.033684ms)
+✔ all six calibrated index pads follow the bell plunger at full extension (143.115758ms)
+✔ spot 0 has reversible entry, a concealed hold and a reserved exit (107.742142ms)
+✔ spot 1 has reversible entry, a concealed hold and a reserved exit (4.005365ms)
+✔ spot 2 has reversible entry, a concealed hold and a reserved exit (12.961733ms)
+✔ spot 3 has reversible entry, a concealed hold and a reserved exit (2.309789ms)
+✔ spot 4 has reversible entry, a concealed hold and a reserved exit (4.108223ms)
+✔ spot 5 has reversible entry, a concealed hold and a reserved exit (1.821801ms)
+✔ spot 6 has reversible entry, a concealed hold and a reserved exit (2.695974ms)
+✔ spot 7 has reversible entry, a concealed hold and a reserved exit (8.759785ms)
+✔ searching a wardrobe is interrupted when the hunter steps away (1.632244ms)
+✔ entry and return keep investigator joints above the carpet under the bed (2786.233227ms)
+✔ mid-entry search reverses the current path and clears the searcher's feet (30.520375ms)
+✔ delayed reach and cover never rewind or predict a capture, one way 0 ms (90.074028ms)
+✔ delayed reach and cover never rewind or predict a capture, one way 40 ms (17.052585ms)
+✔ delayed reach and cover never rewind or predict a capture, one way 80 ms (18.236654ms)
+✔ delayed reach and cover never rewind or predict a capture, one way 120 ms (46.802881ms)
+✔ an observer never blends between two partners or across a long stall (2.404652ms)
+Grip projections 384 maximum error in pixels 9.636219430167403e-13
+✔ both sides of every lever and return keep their projected pad on target (776.720082ms)
+✔ simultaneous uses reserve one latch and pause safely at an opposing player (2.800603ms)
+✔ leaving before contact cancels opening or closing, a released latch continues (7.906803ms)
+✔ the torch anticipates a moving door and ignores a stalled prediction (2.968654ms)
+✔ all four hotel doors muffle footsteps and suppress chase through a closed leaf (46.670088ms)
+✔ a partly exposed source softens at a jamb without chase through the wall (11.151928ms)
+✔ a clear torso cannot project a lamp hidden behind the jamb (13.336101ms)
+✔ a current panel rejects a stale buffered position and retains smooth aim (1.586273ms)
+✔ opposite arm travel locks to stride and settles after braking (18.74332ms)
+✔ winded breathing survives a stop, then settles without operating the switch (15.782981ms)
+✔ reduced motion and committed actions release the arm layer immediately (20.70595ms)
+✔ changing the viewed investigator discards previous exhaustion (4.502802ms)
+✔ wall tuck suppresses additional lamp swing without freezing the free arm (0.679145ms)
+✔ beam follows fast turns, recenters and synchronizes with thumb (6.451885ms)
+✔ distance-based gait is frame-rate independent and stops against a wall (41.474115ms)
+✔ footsteps fire once per stride and pan, muffle and stop at cover (25.439992ms)
+✔ synthesized footfalls produce five distinct finite audio samples (112.444856ms)
+✔ rapid walk-sprint reversals preserve stride and normalized weights (2.793083ms)
+✔ pending inputs predict movement for at most 160 ms without changing authority (2.87086ms)
+✔ face edits stay on the head, fibre tips follow the head joint and the mask stays rigid (1474.075619ms)
+✔ every Full and Lite observer rig wraps the same barrel and tracks pitch, yaw and charge (2530.572836ms)
+✔ local and remote stowed lamps draw no power and cannot project (1.315416ms)
+✔ five independent pools, Lite handover, closed doors and a source behind a door (69.899087ms)
+✔ 5 seats, rescued runner can stand, then be captured again (34.819039ms)
+✔ 6 seats, rescued runner can stand, then be captured again (12.107446ms)
+✔ aim selects exit or rescue at -4 (1.876229ms)
+✔ aim selects exit or rescue at 4 (0.731252ms)
+✔ objective changes with records, lifts and both approaches (0.940403ms)
+✔ each Full finish provides a local relief and colour pair (35.088458ms)
+✔ both bed styles have lower cost Lite cloth and keep the under-bed opening (313.099461ms)
+✔ the two portable furniture exports preserve valid cloth colour ranges (20.677791ms)
+{ count: 2334, maxPixels: 5.42230086581081e-13 }
+✔ both middle joints reach the independently projected shoulders at capture and rescue (4019.665578ms)
+✔ an interrupted rescue unwinds the bend without moving the player or awarding a rescue (21.186658ms)
+✔ assistants stow their light, automatic returns skip the switch and manual input survives recovery (6.50767ms)
+✔ incoming hands straddle the receiver as they stand and reduced motion preserves aim (0.464382ms)
+✔ eight exits keep the lamp stowed and suppress automatic switch presses (53.385738ms)
+✔ turn direction stays continuous while moving past the hidden look limit (6.808017ms)
+✔ low search recovers after interruption and respects reduced motion (6.893007ms)
+{ count: 576, maxPixels: 5.650425112307357e-12 }
+✔ bed contact across both orientations, all rigs, qualities and screen shapes (1846.859806ms)
+{ count: 2544, maxPixels: 2.559008018129955e-12 }
+✔ both hand joints track visible support points across rigs and camera shapes (801.759216ms)
+✔ landing settles once, preserves aim and never clicks the switch on automatic recovery (16.532539ms)
+✔ drawer1 opens at contact, moves the grip and closes itself (21.636041ms)
+✔ drawer0 opens at contact, moves the grip and closes itself (3.460126ms)
+✔ pantry opens at contact, moves the grip and closes itself (2.076361ms)
+✔ departure and capture before contact leave the drawer closed (3.550246ms)
+✔ wardrobe slides for entry, returns closed, then opens on exit (2.383324ms)
+✔ floor sounds follow rendered rug ends, wet stone, kitchen tiles and rooftop grate (7.076272ms)
+✔ quiet carpet, shorter outdoor steps and alternating foot placement preserve travel (21.670121ms)
+{
+  variants: 25,
+  minPeak: 0.2849458158016205,
+  maxPeak: 0.6870149970054626
+}
+✔ stride crossing samples the rug at contact rather than the frame endpoint (9.345168ms)
+✔ prediction rewinds, packet repeats, giant jumps and practice cuts do not replay a footfall (7.183467ms)
+✔ guarded states and return never replay steps; fresh landing only once with its own material (0.933215ms)
+✔ moving steps track shared stride at 30, 60 and 120 Hz without changing movement (138.527693ms)
+✔ buffered remote footsteps cross the displayed stride and keep doorway and floor gates (14.211637ms)
+✔ 25 deterministic shoe variants have distinct energy and finite, click-free tails (332.831095ms)
+✔ audible breath ramps with sprint boost and stays present during winded recovery; cover softens it (1.028109ms)
+✔ walkable floor elevations match the rendered major surfaces, not acoustic material alone (2.434022ms)
+{
+  wholeShoeScans: 10368,
+  worstGap: 0.0015709064085197705,
+  maxProxyError: 0.006471281627522363,
+  maxSwing: 0.47362043244891977
+}
+✔ actual Full and Lite shoes clear major floor surfaces through walk, sprint, crouch and limp (15864.290847ms)
+✔ stance anchors survive small stop and turn changes but clear on a cut, reduced motion or interaction (611.184998ms)
+✔ returning to the local body snaps to the current stance instead of blending stale sprint legs (765.222458ms)
+{
+  turnAndBoundaryScans: 3840,
+  minGap: -0.0024828889603539725,
+  peakAnchorTravel: 0.07398445401476794
+}
+✔ turning, side-step, raised-floor crossing and interrupted return keep the capsule untouched (5660.580289ms)
+✔ diagonals and sprint exhaustion (44.641153ms)
+✔ closed door prevents capture and movement until opened (10.630968ms)
+✔ rescue, evidence and majority escape (2.666358ms)
+✔ timeout (0.349883ms)
+✔ each assigned role loads with a skeleton and animation tracks (688.162233ms)
+✔ motion tracks movement, stamina and crouching (1.979069ms)
+✔ GPU timings are optional and absent values do not appear as zeros (2.543912ms)
+✔ GPU timings use a single reusable pair without blocking the next frame (1.514217ms)
+✔ a clock discontinuity before completion invalidates both measurements (0.246557ms)
+✔ grip follows changing camera FOV on desktop, ultrawide and phone (2.974633ms)
+✔ the authored finger pad stays on the held edge from transfer through stow (3.604058ms)
+✔ all six hand rigs wrap the flashlight and follow the switch (204.165925ms)
+✔ left thumb pad reaches each cover during pickup on six skeletons (114.898154ms)
+✔ Full hand surfaces subdivide all six Lite meshes and keep normalized skin weights (108.567595ms)
+✔ the turn follows the left thumb and keeps the support pads behind the item (75.986192ms)
+✔ the thumb and middle pad oppose each other across the moving drawer pull (160.140715ms)
+✔ Heron desk leaves space beside luggage and across the rescue lane (19.593099ms)
+✔ Heron drawer has one reader at contact and a moving brass pull (26.150549ms)
+✔ Heron bed looks outward and releases the player to a clear lane (3.173427ms)
+✔ Swift desk leaves space beside luggage and across the rescue lane (4.216503ms)
+✔ Swift drawer has one reader at contact and a moving brass pull (2.747633ms)
+✔ Swift bed looks outward and releases the player to a clear lane (1.089941ms)
+✔ torch folds toward the chest at a wall and relaxes in a clear passage without changing the player (26.579505ms)
+✔ wrists arc above an edge on approach, then drop below it on release (0.469652ms)
+✔ from spawn to three records through the guest passage, rooftop, then either exit (1197.535788ms)
+✔ basement restores lights and camera access (304.140136ms)
+✔ both wardrobes and all four beds support hiding and searches (4.41692ms)
+✔ a single timed closure is usable on both sides and reopens before reset (17.518895ms)
+✔ a player under the shutter keeps it open and power loss releases it (34.113076ms)
+✔ gallery dimming is local, timed and reversible, and interruption is free (6.545163ms)
+✔ both directions allow escape and the closed shutter stops a sprint and sight (9.21949ms)
+✔ pressing against a closed shutter never triggers its occupancy hold (1.727962ms)
+✔ Security folds clear of both controls and the full centre lane from either side (147.846113ms)
+✔ light drains only while requested and switches off at empty (1.326845ms)
+✔ all four spare cells have a clear approach and a single owner at grip (17.506648ms)
+✔ turning away cancels a cell pickup, and a record behind the player is not claimed (1.894831ms)
+✔ breathing follows effort, covers dampen the pulse and concealment suppresses chase music (7.239773ms)
+✔ all synthesized layers have nonzero energy, finite samples and headroom (209.995507ms)
+✔ pursuit remembers a lost target briefly without following through an opaque desk (1.599209ms)
+✔ a tired pursuer detours around the occupied desk landing without crossing it (28.72818ms)
+{
+  count: 9600,
+  minima: {
+    Hand: 0.10899999999999965,
+    Middle2: 0.060584831040610174,
+    Index3: 0.08646669579671842,
+    Middle3: 0.04873290389429561,
+    Ring3: 0.024852199015693084,
+    Little3: 0.01154509219323275,
+    Shin: 0.06597275803094232,
+    Foot: 0.01510751147677316
+  }
+}
+✔ remote crawling joints stay above the carpet through a stride and a stop (2501.302083ms)
+✔ stance holds over straight travel while the free hand lifts (1.023874ms)
+✔ rescue, crawl, turn in place, rise and expiry preserve torch intent and movement limits (52.464127ms)
+✔ observer gaze follows the beam again within 400 ms of rising (681.138092ms)
+✔ holding stretches only the local carry after an award, release stows once (55.206269ms)
+✔ a tap, a cancelled reach or a missing award cannot open an inspection (1.184468ms)
+✔ capture, hiding, CCTV, vaulting, sprinting, end and rollback clear the hand (2.416176ms)
+✔ a second pointer cannot steal a flick, stow freezes it, reduced motion is direct (6.52535ms)
+✔ held record, extended insert and cell stay inside the screen throughout rotation (134.91604ms)
+{ clockSamples: 131 }
+✔ exchange has a fully hidden boundary at every sampled render rate; short holds reverse without a support pop (10.346764ms)
+✔ release freezes the support wrist even when the left hand begins another action, then restores lamp (26.571686ms)
+{
+  rigSamples: 96,
+  skinnedVertices: 878816,
+  minimumBoundaryClearanceMetres: 0.319467468573498,
+  maxThumbSymmetryErrorMetres: 4.570099284175142e-16
+}
+✔ both skinned wrist poses are below the frustum at the prop swap; full support pad and lamp pose remain calibrated (2991.558622ms)
+✔ brief pending hold waits for late authoritative inspection, never creates an extra award or stalls forever (12.629383ms)
+✔ lamp switch, charge and guarded inspection remain authoritative through entry and interruption (2.707087ms)
+{ locations: 19, contacts: 387 }
+{ carrySamples: 8, minScale: 0.349609375 }
+✔ three-dimensional worktop ray allows an over-edge reach but blocks the face and underside (7.369973ms)
+✔ door leaves use the current oriented panel from either side; shutter uses its actual vertical gap (3.165457ms)
+✔ existing practice contacts remain clear at authored standing positions across action phases (177.711753ms)
+✔ an occluded contact suppresses the old reach, and an obstructed award cannot replay its old anchor (2.39768ms)
+✔ tight-space carry shrinks centre and item together and re-solves the authored grip (13.492466ms)
+✔ free wrist and mounted lamp fold away from a nearby solid, then recover without changing state (6.469746ms)
+✔ both sides of the door depress the same lever before release (32.745218ms)
+✔ walking changes the camera smoothly, sprint is stronger, idle settles and reduced motion is stable (13.824937ms)
+✔ lean respects facing, walls, closed doors, and hiding (14.948008ms)
+✔ vault paths, stamina, direction, obstruction and completed landing (3.063015ms)
+✔ wardrobe entry and bed slide reverse cleanly, never slide under mattress while upright (2.14566ms)
+✔ rescue gives 20s limp, blocks sprint and vault, permits crawling, recovers (17.527576ms)
+✔ 85ms interpolation preserves local authority, wraps angles, skips lifts, hiding and disconnects (1.493899ms)
+✔ context gestures distinguish push, pull, pickup and rescue, then expire (15.506672ms)
+✔ eleven thresholds are passable and visible both ways, flanked by real walls (26.05549ms)
+✔ sealed ends stay solid and the north shell has no leaks (5.247082ms)
+✔ new practice starts and their floor materials agree with the layout (0.718231ms)
+✔ the Full scene has 1.4 m of clear width through each opening at player height (38.13014ms)
+✔ capture and rescue work across each threshold, with the wall beside it blocking both (18.77392ms)
+✔ arcade columns occlude a pursuer and both running lanes clear the bases (4.165919ms)
+✔ observer beam honours shadows, lamp orientation, stable ownership and stow (43.191568ms)
+✔ untimed practice cannot pin the hotel in a perpetual flash (0.43331ms)
+✔ observers see only the winning hand lift and stow the awarded object (5.767774ms)
+✔ a stale rescue offer cannot steal the target and interruption releases the claim (34.185762ms)
+✔ partner reaction and the observer clock agree through contact and release (85.718547ms)
+{
+  lite: false,
+  capture: true,
+  d: 0.75,
+  worst: 3.297433616941163e-9,
+  min: 0.6504592902382296
+}
+{
+  lite: false,
+  capture: true,
+  d: 1.12,
+  worst: 1.6652410257814698e-9,
+  min: 0.7639935714323721
+}
+{
+  lite: false,
+  capture: true,
+  d: 1.35,
+  worst: 1.931581629992395e-9,
+  min: 0.7780665861544263
+}
+{
+  lite: false,
+  capture: false,
+  d: 0.75,
+  worst: 3.0952967058862144e-9,
+  min: 0.5328190908189274
+}
+{
+  lite: false,
+  capture: false,
+  d: 1.12,
+  worst: 1.7730405358436354e-9,
+  min: 0.5298931735245137
+}
+{
+  lite: false,
+  capture: false,
+  d: 1.35,
+  worst: 1.3973225823135456e-9,
+  min: 0.6406511441070233
+}
+{
+  lite: true,
+  capture: true,
+  d: 0.75,
+  worst: 3.297433616941163e-9,
+  min: 0.6504592902382296
+}
+{
+  lite: true,
+  capture: true,
+  d: 1.12,
+  worst: 1.6652410257814698e-9,
+  min: 0.7639935714323721
+}
+{
+  lite: true,
+  capture: true,
+  d: 1.35,
+  worst: 1.931581629992395e-9,
+  min: 0.7780665861544263
+}
+{
+  lite: true,
+  capture: false,
+  d: 0.75,
+  worst: 3.0952967058862144e-9,
+  min: 0.5328190908189274
+}
+{
+  lite: true,
+  capture: false,
+  d: 1.12,
+  worst: 1.7730405358436354e-9,
+  min: 0.5298931735245137
+}
+{
+  lite: true,
+  capture: false,
+  d: 1.35,
+  worst: 1.3973225823135456e-9,
+  min: 0.6406511441070233
+}
+✔ two hands follow shoulder anchors while the lamp is stowed (5647.050366ms)
+✔ interrupted capture and rescue return the lamp without changing the partner (219.330848ms)
+✔ all eight places reject stale claims and release interrupted searches (42.110923ms)
+✔ cover, handle and search stay together under delayed packets (65.739825ms)
+{
+  min: 0.10216263798183953,
+  maxFlat: 0.14078261078504084,
+  maxGap: 4.919993023156517e-11
+}
+✔ forced exits keep the head above the floor and the lamp off (3297.94821ms)
+✔ a stale lit mesh cannot spill light during entry, concealment or exit (14.59772ms)
+{
+  count: 192,
+  grip: 0.012025764497405403,
+  press: 0.014999999993549779,
+  rear: 0.004672215671645656,
+  lead: 0.1482419323313507,
+  blockedCount: 0
+}
+✔ all remote rigs plant at the lever, clear the torch and press the return (5850.083253ms)
+✔ delayed observers keep door motion, fingers and interruptions on one packet (46.949446ms)
+{ observerPadSamples: 19500, maxAimErrorRadians: 0.008147172561229855 }
+✔ every observer cast shares the sprint phase, fatigue and visible lamp grip through recovery (3637.14389ms)
+{ firstPersonPadSamples: 39000, maxLocalDrift: 9.869723137110134e-16 }
+✔ actual first-person rigs keep lamp grip invariant in both screen shapes during sprint and recovery (2740.306689ms)
+✔ cell stale offers and interrupted reaches (333.927105ms)
+✔ record stale offers and interrupted reaches (19.787193ms)
+{ gap: 5.4261901146914444e-11, coat: 0.3994682776035897 }
+✔ free hand meets the item, carries it to the coat and releases on every rig (9218.808913ms)
+✔ both lanes reject occupied landings, reserve once and recover the observer lamp (53.394521ms)
+{
+  gap: 0.01701865432459279,
+  issue: [ 'Medic', -1, 5.6, 0.94, 12, 'L' ],
+  sole: 0.08907600098647173,
+  head: 2.330079905431673,
+  shoeSamples: 273839,
+  paths: 288
+}
+✔ vault contacts and clearance across both lanes, directions, speeds, rigs and detail levels (5770.082912ms)
+✔ preferences reject malformed types, unsafe ranges and duplicate actions (16.670151ms)
+✔ a changed key fires once and opening the menu clears held movement and use (14.612622ms)
+✔ independent mixer buses, mute, downmix and compression (0.988456ms)
+✔ bundled WAVs decode as mono PCM with headroom and a clean rain seam (66.14319ms)
+✔ ten reconstructed fingertip pads and knuckles stay within a 1.6 mm edit envelope (1857.862275ms)
+✔ capture and rescue require contact, reserve one partner and recover once (25.615487ms)
+✔ through-door, out-of-reach, turn, vault, hide and interrupted rescue fail before contact (25.185595ms)
+✔ target choice favours the person in view even when another is nearer behind (0.693845ms)
+✔ late authoritative award begins at exact contact and finishes once after the server clears (103.949918ms)
+✔ stalled and rewound approach packets never reach the award pose or synthesize an item (2.696714ms)
+✔ a held inspection reaches the carry pose smoothly, survives gesture expiry and stows once (8.735203ms)
+✔ camera-relative anchor stays fixed after award/turn and missing anchors never pop in (2.100104ms)
+✔ hard interruptions, changed role and award rollback retire the current pickup (13.512002ms)
+{
+  sampledPadContacts: 336,
+  maxProjectedPadErrorMetres: 5.822058658345461e-16,
+  minimumStowFrustumClearanceMetres: 0.03964659113742003
+}
+✔ visible item is locked to its calibrated pad until below view; six roles and both tiers (1168.597258ms)
+✔ quarter turn takes the short path, settles and stops stepping at 30 and 60 Hz (11.061168ms)
+✔ backpedalling and strafe keep facing toward the view, teleports clear turn state (0.351274ms)
+✔ each turn is derived from the actor's captured walk with a quarter rotation in editable clips (772.811673ms)
+✔ a slow keyboard turn eventually moves the planted feet (1.213172ms)
+✔ all four plant doors clear a 1.4 m channel in both directions during a blackout (87.165488ms)
+✔ no gaps in extended perimeter and no embedded practice starts (5.473467ms)
+✔ locker -45.38 supports discovery and rescue in the dark (24.747317ms)
+✔ locker -34.62 supports discovery and rescue in the dark (4.694992ms)
+✔ lighting preserves blackout, regional palettes and reduced motion (2.643531ms)
+✔ overhead shadows use actual lamp locations and switch off during an outage (4.267554ms)
+✔ visible Silencer triggers alarm, pain and breathing recover on both model tiers (1851.959406ms)
+✔ latch turns before the panel moves, follows its hinge and reverses continuously (7.95875ms)
+✔ pickups identify the record and time the grip, pull, and release (3.376246ms)
+✔ solo lighting demo stays in the corridor and respects reduced motion (0.729892ms)
+✔ moonlight fades at thresholds, stays in window rooms and survives a power cut (22.32078ms)
+{ samples: 5216, changed: 306, clipped: 0 }
+✔ peek response settles consistently across frame rates and resets on guarded states (63.501589ms)
+✔ crouch arm blend follows eye height and avoids interaction overrides (2.623704ms)
+✔ lamp swept clearance follows peek and mounted origin stays on the clear side (1446.661177ms)
+{ torsoSamples: 96 }
+✔ every Full and Lite rig bends toward the viewing side without pivoting either foot (654.335943ms)
+{ animatedLampPadSamples: 180 }
+✔ animated standing and crouched observers preserve leg poses and the lamp grip (1791.290725ms)
+Worst proxy intrusion in mm before/after surface response { cell: [ 7.8530622058081425, 0 ], record: [ 3.560866510437726, 0 ] }
+✔ inspection volumes exclude the animated skin on both sides of a file and cell (1727.993187ms)
+Worst radial fit before response, mm 7.5877609911787
+✔ lamp core clears the full skinned palm and fingers through switch travel (757.775847ms)
+✔ profile excludes interruptions, retains stalls and bounds per-area metrics (4.069061ms)
+✔ network profile drops stale sequences and never includes player or lobby data (0.861753ms)
+✔ workload snapshots stay local to each frame, time band and area (3.476411ms)
+{"pursuit":true,"seats":5,"route":"arcade","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Capture","Courtyard",54.76],["Escape","Courtyard",59.6],["Escape","Courtyard",63.68],["Escape","Courtyard",67.52]],"seconds":67.56}
+{"pursuit":true,"seats":5,"route":"arcade","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Capture","Courtyard",54.76],["Escape","Courtyard",59.6],["Escape","Courtyard",63.68],["Escape","Courtyard",67.52]],"seconds":67.56}
+{"pursuit":true,"seats":5,"route":"suite","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Capture","Courtyard",61.36],["Escape","Courtyard",66.2],["Escape","Courtyard",70.28],["Escape","Courtyard",74.12]],"seconds":74.16}
+{"pursuit":true,"seats":5,"route":"suite","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Capture","Courtyard",61.36],["Escape","Courtyard",66.2],["Escape","Courtyard",70.28],["Escape","Courtyard",74.12]],"seconds":74.16}
+{"pursuit":true,"seats":6,"route":"arcade","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Capture","Courtyard",54.76],["Escape","Courtyard",59.6],["Escape","Courtyard",63.68],["Escape","Courtyard",67.52]],"seconds":67.56}
+{"pursuit":true,"seats":6,"route":"arcade","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Capture","Courtyard",54.76],["Escape","Courtyard",59.6],["Escape","Courtyard",63.68],["Escape","Courtyard",67.52]],"seconds":67.56}
+{"pursuit":true,"seats":6,"route":"suite","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Capture","Courtyard",61.36],["Escape","Courtyard",66.2],["Escape","Courtyard",70.28],["Escape","Courtyard",74.12]],"seconds":74.16}
+{"pursuit":true,"seats":6,"route":"suite","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Capture","Courtyard",61.36],["Escape","Courtyard",66.2],["Escape","Courtyard",70.28],["Escape","Courtyard",74.12]],"seconds":74.16}
+✔ 5 seats, courtyard pursuit, arcade, first exit west (168.4929ms)
+✔ 5 seats, courtyard pursuit, arcade, first exit east (107.232419ms)
+✔ 5 seats, courtyard pursuit, suites, first exit west (107.167596ms)
+✔ 5 seats, courtyard pursuit, suites, first exit east (121.547685ms)
+✔ 6 seats, courtyard pursuit, arcade, first exit west (72.427538ms)
+✔ 6 seats, courtyard pursuit, arcade, first exit east (98.805077ms)
+✔ 6 seats, courtyard pursuit, suites, first exit west (117.979564ms)
+✔ 6 seats, courtyard pursuit, suites, first exit east (81.855877ms)
+✔ door return catches on both sides engage before the panel swings (69.343269ms)
+Detective Full maximum sampled joint gap 15 mm
+Detective Lite maximum sampled joint gap 15 mm
+Journalist Full maximum sampled joint gap 15 mm
+Journalist Lite maximum sampled joint gap 15 mm
+Medic Full maximum sampled joint gap 15 mm
+Medic Lite maximum sampled joint gap 15 mm
+Hacker Full maximum sampled joint gap 15 mm
+Hacker Lite maximum sampled joint gap 15 mm
+Insider Full maximum sampled joint gap 15 mm
+Insider Lite maximum sampled joint gap 15 mm
+Silencer Full maximum sampled joint gap 15 mm
+Silencer Lite maximum sampled joint gap 15 mm
+✔ standing control reaches stay within hand depth, with clear flashlight origins on both tiers (3022.417459ms)
+✔ 5 seats wait for all rigs, reject stale readiness and discard early inputs (3398.386646ms)
+✔ 6 seats wait for all rigs, reject stale readiness and discard early inputs (3417.632173ms)
+✔ stalled preparation returns everyone to lobby (449.19785ms)
+✔ every face tracks, exposed lids close and reopen, brows and jaw respond to stress (1464.456978ms)
+✔ concealed players cannot attract gaze (0.89442ms)
+✔ full material detail retains skin maps and uses filtered strand coverage, lite skips expensive maps (243.167773ms)
+✔ door gesture transmits a handle position and wrist IK reaches within 1mm for reachable points (1014.513821ms)
+mid-stance drift (mm) 0.0000020412412871095853
+✔ planted left ankle holds through mid-stance on a straight walk (367.85871ms)
+✔ secondary motion moves, settles, and disables on reduced motion for all roles (1167.738402ms)
+✔ role-specific first person meshes use both wrists and all 30 articulated finger bones (499.096019ms)
+✔ lite rigs retain all 55 weighted joints and clips, reduce geometry, and run each pose (383.806567ms)
+✔ nearby crouched players draw a lower gaze and closed doors block tracking (5.355364ms)
+✔ skin shading follows each fitted eye line, keeps UVs and skips relief in Lite (510.782731ms)
+✔ solid wall screening leaves doorway edges, overhead props and shadow casters intact (6.27758ms)
+✔ lite pose envelopes cover every skinned vertex after lamp IK (1059.331032ms)
+✔ models pose envelopes cover every skinned vertex after lamp IK (1398.004904ms)
+✔ tight mesh boxes skip objects outside the view and keep window edges (1.850718ms)
+✔ joint bounds retain a limb spanning the light and reject an empty corner of the sphere (2.909327ms)
+✔ an actor retains camera and own-beam coverage when the light slot changes hands (0.652966ms)
+✔ a dropped player pauses the clock, resumes the same slot, or expires (1469.0513ms)
+✔ 2 seats share each role and spawn once per cycle (2.866127ms)
+✔ 3 seats share each role and spawn once per cycle (0.454796ms)
+✔ 4 seats share each role and spawn once per cycle (0.288828ms)
+✔ 5 seats share each role and spawn once per cycle (0.308694ms)
+✔ 6 seats share each role and spawn once per cycle (0.381461ms)
+✔ replacement seats reset the roster and exclude departed players (0.250257ms)
+✔ debrief exports authoritative anonymous totals for the original seats (118.74485ms)
+✔ interrupted rounds retain the original group size and never award a win (0.364195ms)
+✔ elapsed clock remains legible and report build matches package version (38.238338ms)
+✔ reports count each change once and exclude identities and incomplete wins (3.672623ms)
+✔ 5 seats finish a 15-minute simulated match with no extraction (1678.977016ms)
+✔ 6 seats finish a 15-minute simulated match with no extraction (2020.587155ms)
+{"pursuit":false,"seats":5,"route":"arcade","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Escape","Courtyard",44.84],["Escape","Courtyard",48.92],["Escape","Courtyard",53.12]],"seconds":53.16}
+{"pursuit":false,"seats":5,"route":"arcade","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Escape","Courtyard",44.84],["Escape","Courtyard",48.92],["Escape","Courtyard",53.12]],"seconds":53.16}
+{"pursuit":false,"seats":5,"route":"suite","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Escape","Courtyard",51.44],["Escape","Courtyard",55.52],["Escape","Courtyard",59.72]],"seconds":59.76}
+{"pursuit":false,"seats":5,"route":"suite","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Escape","Courtyard",51.44],["Escape","Courtyard",55.52],["Escape","Courtyard",59.72]],"seconds":59.76}
+{"pursuit":false,"seats":6,"route":"arcade","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Escape","Courtyard",44.84],["Escape","Courtyard",48.92],["Escape","Courtyard",53.12]],"seconds":53.16}
+{"pursuit":false,"seats":6,"route":"arcade","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",22.4],["Open door","Security",25.56],["Lift to Roof","Reception",28.16],["Transmit","Rooftop",31.32],["Lift to Reception","Rooftop",34.52],["Escape","Courtyard",44.84],["Escape","Courtyard",48.92],["Escape","Courtyard",53.12]],"seconds":53.16}
+{"pursuit":false,"seats":6,"route":"suite","firstGate":"west","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Escape","Courtyard",51.44],["Escape","Courtyard",55.52],["Escape","Courtyard",59.72]],"seconds":59.76}
+{"pursuit":false,"seats":6,"route":"suite","firstGate":"east","events":[["Open door","Gallery corridor",1.2],["Collect record","Room 102",5],["Collect record","Room 101",11],["Collect record","Security",29],["Open door","Security",32.16],["Lift to Roof","Reception",34.76],["Transmit","Rooftop",37.92],["Lift to Reception","Rooftop",41.12],["Escape","Courtyard",51.44],["Escape","Courtyard",55.52],["Escape","Courtyard",59.72]],"seconds":59.76}
+✔ 5 seats, arcade, first exit west (185.99024ms)
+✔ 5 seats, arcade, first exit east (109.869414ms)
+✔ 5 seats, suites, first exit west (215.041094ms)
+✔ 5 seats, suites, first exit east (94.875938ms)
+✔ 6 seats, arcade, first exit west (42.007989ms)
+✔ 6 seats, arcade, first exit east (61.06203ms)
+✔ 6 seats, suites, first exit west (50.430784ms)
+✔ 6 seats, suites, first exit east (51.404152ms)
+✔ washer contact, mutual exclusion, manual stop and expiry (36.056913ms)
+✔ washer cancels on turning away, power loss or capture (8.995447ms)
+✔ washer has bounded audio and no repeated pulse on duplicate state (16.346102ms)
+✔ extractor contact, mutual exclusion, manual stop and expiry (12.444495ms)
+✔ extractor cancels on turning away, power loss or capture (3.242679ms)
+✔ extractor has bounded audio and no repeated pulse on duplicate state (5.092418ms)
+✔ live linen camera is investigator only and power loss clears the feed and motors (1.605503ms)
+✔ linen run is bounded and clear along both sides (4.191793ms)
+✔ roof perimeter, banks, bypasses and catwalk (31.291629ms)
+✔ gate motion advances during untimed practice and survives snapshots (14.812381ms)
+✔ two clear approaches and locked threshold -1 (4.060954ms)
+✔ two clear approaches and locked threshold 1 (2.67047ms)
+✔ head-on sprint stops, including prediction and large frames, and retreat remains possible (21.387208ms)
+✔ two walking investigators brush past without swapping through each other (14.604081ms)
+✔ lift landings leave space for six without stepping through scenery (22.531928ms)
+✔ concealed and escaped players do not block the aisle, a captured player does (2.38891ms)
+✔ one handset follows the closed grip and shares its clue only after pickup (20.11033ms)
+✔ leaving the desk or losing control frees the receiver without a clue (11.252503ms)
+✔ power follows the lever, releasing before its detent cancels the cut (7.031799ms)
+✔ the radio requires three records through contact and accepts one transmission (2.725565ms)
+✔ CCTV releases the hand before entry, loss of power cancels the view (0.762072ms)
+✔ call the lift once, then transfer at the end of the press (21.660913ms)
+✔ handset sounds are positional and the line tone stays with the listener (58.850518ms)
+✔ wardrobe hand releases before the turn, the eye ends behind a slatted door (3.875669ms)
+✔ opposite thumbs support both props on every rig, then restore the torch pose (420.421155ms)
+✔ 10 cm flood from each floor reaches all practice starts and lift landings (803.295508ms)
+✔ cross-floor actors and footsteps cannot leak into the linen corridor (0.639451ms)
+✔ gate motor and final latch play once per nearby gate despite duplicate packets (3.452678ms)
+✔ cross passage clear at foot, chest and head height x=-7.5 (4.805858ms)
+✔ cross passage clear at foot, chest and head height x=7.5 (5.573534ms)
+✔ fitted coats breathe and fold at the elbow, facial tension relaxes and mask stays rigid (2135.972446ms)
+✔ a sprint scatters a bounded persistent paper trail once for both witnesses (9.621486ms)
+✔ vault impact swings the hanging tags and settles without changing the route (0.714901ms)
+✔ compressed production rigs match source bytes and preserve ranges and validation (1748.324967ms)
+✔ a half-speed run blends both planted phases, a brake settles to idle (6.448473ms)
+✔ stop impulse settles at 30 and 60 Hz and cancels under reduced motion or vault (31.81782ms)
+✔ remote speed and foot phase interpolate on the same clock (6.462668ms)
+✔ turning back restores instance order and colors (11.080097ms)
+✔ frame cap recovers from idle and follows setting changes (0.448714ms)
+✔ controller requires neutral and emits one action per press (1.469369ms)
+✔ touch permutations preserve every action and discard corrupted layouts (0.971528ms)
+✔ directional inertia responds to starts, stops, strafes and reversals independent of render rate (9.877871ms)
+✔ turn cue uses short angle across wrap and discards interrupted or teleported input (1.794716ms)
+✔ turning lamp uses wrapped, frame-rate-invariant angular lag and respects tuck (4.404245ms)
+✔ gait drops stale sprint pose at location jumps and guarded actions (2.953668ms)
+✔ arm transitions preserve priority, wall tuck and lamp-relative finger transforms (1.709369ms)
+{
+  firstPersonTransitionPadSamples: 21600,
+  maxLocalDrift: 1.1367509385026326e-15,
+  maxDirectionalCue: 0.5606677362211137
+}
+✔ real Full/Lite hand rigs keep lamp grip during starts, reversals, turns and recovery (1560.344241ms)
+✔ observers interpolate gaze and lean while the remote pickup tracks the award (3.950664ms)
+✔ remote brass torch tracks the right hand and view on every rig and stows on capture or vault (1096.501066ms)
+✔ unrelated remote gestures still interpolate between packets (0.927325ms)
+ℹ tests 350
+ℹ suites 0
+ℹ pass 350
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27469.572043

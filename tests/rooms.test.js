@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import WebSocket from "ws";
 import { attachRooms } from "../server/rooms.js";
+import { completedRound } from "../src/roundDebrief.js";
 
 test(
   "a dropped player pauses the clock, resumes the same slot, or expires",
@@ -59,5 +60,10 @@ test(
     const result = await wait(host, (d) => d?.s?.end);
     assert.match(result.s.end, /Player left/);
     assert.equal(result.count, 1);
+    const debrief = completedRound(result.s, result.id);
+    assert.equal(debrief.players, 2);
+    assert.equal(debrief.round.result, "Interrupted");
+    assert.equal(debrief.round.investigators, 1);
+    assert.ok(!JSON.stringify(debrief).includes(result.token));
   },
 );

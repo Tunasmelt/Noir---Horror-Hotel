@@ -1,3 +1,4 @@
+import { BUILD_VERSION } from "../buildVersion.js";
 import {settings,motionPreference} from "../settings.js";
 import { outcome } from "./outcome.js";
 import { profile } from "./profile.js";
@@ -411,7 +412,7 @@ export function run(
         if (report.frames.samples)
           saveReport({
             ...report,
-            version: "0.16.31",
+            version: BUILD_VERSION,
             gpu: world.gpu.read(),
             round: online ? outcome(session.data.s || s) : undefined,
             quality,

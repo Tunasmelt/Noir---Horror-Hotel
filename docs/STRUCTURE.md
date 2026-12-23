@@ -16,6 +16,10 @@
 | .agents/skills | Project workflows for rooms, grip, device checks and release | SKILL.md in each workflow |
 | dist | Generated browser client and mirrored public data | index.html |
 
+## Round debrief
+
+useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates imported v0.16.32 round reports before prefilling its manual form.
+
 ## Local inspection
 
 A key or pointer press in controls.js supplies a single use intent and a local held flag. The first goes through normal simulation. After the pickup is confirmed, inspection.js reads the current award and drives a copy of the gesture for the local view. runtime.js keeps authoritative state for the HUD, sound and network. In scene.js, only the hand render and the local object lookup receive the extended gesture. grip.js composes the turn with the object-space wrist pose. inserts.js creates the hidden memo or strip once per world pickup. The held clone shares its resources.

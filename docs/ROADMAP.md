@@ -1,6 +1,6 @@
 # The Hollow Hotel · proposed path to a complete map
 
-The 0.16.31 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Physical devices and human multiplayer sessions remain to be verified. See [the test guide](PLAYTEST.md).
+The 0.16.32 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Physical devices and human multiplayer sessions remain to be verified. See [the test guide](PLAYTEST.md).
 
 | Stage | Focus | Playable check before moving on |
 | --- | --- | --- |
@@ -41,7 +41,8 @@ The 0.16.31 playtest has seventeen named areas on three levels. The north wing g
 | 0.16.28 · inspection exchange | First-person flashlight and supporting wrist visibility during item inspection. | Refine the stowed lamp transition and alternate-hand recovery under interruptions; preserve lamp state and battery rules. |
 | 0.16.29 · implemented | Inspection aim and view-model placement during rapid turns. | Check screen-edge readability, grip alignment, reduced motion and interruptions without changing the camera or match rules. |
 | 0.16.30 · implemented | Local mixer, game settings, observer pickups, network packet and rendering improvements. | See REVIEW-v01630.md and SETTINGS.md. |
-| 0.16.31 · implemented | Controller, touch slots, draw limits, Lite batching and arm clearance. | See REVIEW.md, SETTINGS.md and Session.html. |
+| 0.16.31 · implemented | Controller, touch slots, draw limits, Lite batching and arm clearance. | See REVIEW-v01631.md, SETTINGS.md and Session.html. |
+| 0.16.32 | Server-authoritative round debrief, anonymous report download and offline playtest log import. | Completed and interrupted rounds, original group size, privacy, phone layout and restart checks. |
 | 1.0 | Release candidate after device, network and human playtests. | Confirm every intended area is reachable, complete and consistent across clients. Document known limits and hosting requirements. |
 
 For each section, start with the playable route and a collision test. Add furniture, interaction points, surfaces, lighting and sound. Verify a complete chase, rescue and exit from both viewpoints before starting the next section. Update HOTEL.md, the placement catalogue and the scene survey as geometry changes.

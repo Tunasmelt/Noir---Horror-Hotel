@@ -1,6 +1,6 @@
 # NOIR · The Hollow Hotel
 
-**0.16.31 · React 19, Vite, Three.js and Node.js**
+**0.16.32 · React 19, Vite, Three.js and Node.js**
 
 ![Held dossier in Room 102](reports/v01629/full-record.png)
 
@@ -8,9 +8,13 @@
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.32 · Round debrief and anonymous export
+
+After a multiplayer round, the lobby displays the result, time, records, transmission, escapes, captures and rescues using the completed server snapshot. An interrupted round is not a win. Download round JSON independently of performance recording. The host can load it into [the offline group log](docs/Session.html), then choose the route and add notes. [Review](docs/REVIEW.md) · [Playtest guide](docs/PLAYTEST.md)
+
 ## Playtest 0.16.31 · Performance and controls
 
-[Review](docs/REVIEW.md) · [Settings](docs/SETTINGS.md) · [Offline group log](docs/Session.html)
+[Review](docs/REVIEW-v01631.md) · [Settings](docs/SETTINGS.md) · [Offline group log](docs/Session.html)
 
 This build reduces visible geometry and lamp draw calls, adjusts arm clearance, adds controller input, configurable touch slots and advanced graphics controls.
 

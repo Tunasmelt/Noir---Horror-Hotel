@@ -1,3 +1,4 @@
+import { BUILD_VERSION } from "./buildVersion.js";
 import { useEffect, useRef, useState } from "react";
 import { createScene } from "./engine/scene.js";
 import { liteMode } from "./engine/quality.js";
@@ -29,7 +30,7 @@ export default function Benchmark({ leave, finish }) {
             finish({
               ...run.report(),
               quality,
-              version: "0.16.31",
+              version: BUILD_VERSION,
               preparedMs,
               width: world.width,
               height: world.height,

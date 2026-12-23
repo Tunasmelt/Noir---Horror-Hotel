@@ -1,4 +1,4 @@
-NOIR    /    THE HOLLOW HOTEL                                 0.16.31
+NOIR    /    THE HOLLOW HOTEL                                 0.16.32
 
 HOST ON A COMPUTER
 Extract the entire ZIP. Use Node.js 22.12 or newer and a WebGL 2 browser.
@@ -39,4 +39,5 @@ and performance controls. The three ElevenLabs cues are bundled locally.
 
 Release sticks and buttons after connecting a standard controller.
 See SETTINGS.md for controller actions and touch layouts. For a group
-test open Session.html separately and follow PLAYTEST.md.
+test download the round JSON from the results lobby, then load it in
+Session.html and follow PLAYTEST.md.
