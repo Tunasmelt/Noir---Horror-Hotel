@@ -1,4 +1,4 @@
-# Private release playtest · 0.16.32
+# Private release playtest · 0.16.33
 
 Use START.txt to host on a trusted local network. One person should host and another should join from a physical phone. The first objective is a full round with five or six people. Switch roles for the second round. A human session is still needed to assess balance.
 

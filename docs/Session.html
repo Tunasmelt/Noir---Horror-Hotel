@@ -8,7 +8,7 @@ label{display:flex;flex-direction:column}input,select,button{background:#242421;
 button{background:#ecc785;color:#19170e;font-weight:bold;cursor:pointer}button:disabled{opacity:.45}
 p,li{color:#c6c0b3}li{padding:5px}output{display:block;margin:22px 0}small{letter-spacing:2px}
 </style>
-<small>NOIR &nbsp; / &nbsp; 0.16.32</small><h1>Group playtest</h1>
+<small>NOIR &nbsp; / &nbsp; 0.16.33</small><h1>Group playtest</h1>
 <p>One host records each round once. Rotate the Silencer and keep the group size constant for a fair comparison. Entries stay in memory until you close or refresh this page. Download before leaving. Omit player names and room codes.</p>
 <label>Load a round report (optional)<input id="importRound" type="file" accept=".json,application/json"></label>
 <p id="importStatus" role="status"></p>
@@ -34,7 +34,7 @@ el('importRound').onchange=async e=>{
  try{
   if(file.size>65536)throw Error('Too large');
   const data=JSON.parse(await file.text()), r=data?.round;
-  if(data?.schema!=='noir-round-v1'||data.build!=='0.16.32'||!r||
+  if(data?.schema!=='noir-round-v1'||data.build!=='0.16.33'||!r||
    !Object.hasOwn(resultNames,r.result)||!integer(data.players,2,6)||
    !integer(r.elapsedSeconds,0,900)||r.investigators!==data.players-1||
    !integer(r.escaped,0,r.investigators)||!integer(r.records,0,3)||
@@ -46,7 +46,7 @@ el('importRound').onchange=async e=>{
   form.detail.value='Records '+r.records+'/3; radio '+(r.transmitted?'sent':'not sent')+
    '; escaped '+r.escaped+'/'+r.investigators+'; captures '+r.captures+'; rescues '+r.rescues+'.';
   el('importStatus').textContent='Round loaded. Choose the route and assessment, then Add round.';
- }catch{el('importStatus').textContent='Could not read a v0.16.32 round report. Existing entries are unchanged.'}
+ }catch{el('importStatus').textContent='Could not read a v0.16.33 round report. Existing entries are unchanged.'}
 };
 function render(){
  const complete=rows.filter(r=>r.result!=='Interrupted'),wins=complete.filter(r=>r.result==='Investigators').length;
@@ -61,7 +61,7 @@ el('entry').onsubmit=e=>{
 };
 el('undo').onclick=()=>{rows.pop();render()};
 el('save').onclick=()=>{
- const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({build:'0.16.32',rounds:rows},null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({build:'0.16.33',rounds:rows},null,2)],{type:'application/json'}));
  link.download='NOIR-group.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 };render();
 </script></html>

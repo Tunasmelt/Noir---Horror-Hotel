@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:31) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+(node:39) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/5] tests/debrief.spec.js:9:1 › finished lobby renders anonymous debrief on phone and exports original round totals
+[2/5] tests/debrief.spec.js:48:1 › offline log can load a round export without adding duplicates or accepting malformed data
+[3/5] tests/debrief.spec.js:66:1 › winning debrief uses the shared extraction result and is available to a guest
+[4/5] tests/debrief.spec.js:87:1 › live room departure reaches the host debrief even during preparation
+[5/5] tests/localLobby.spec.js:2:1 › loopback host explains LAN joins and a phone-sized guest joins by code
+  5 passed (14.7s)

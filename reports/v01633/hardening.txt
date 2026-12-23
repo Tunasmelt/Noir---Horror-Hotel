@@ -1,0 +1,17 @@
+✔ packet validation rejects malformed values, injected state and binary data (12.152266ms)
+✔ token buckets refill monotonically, and address table is capped and expires (3.249767ms)
+✔ origin verification and operator settings validate exact values (1.078517ms)
+✔ room and seat caps include disconnected reservations while valid resume succeeds (270.69317ms)
+✔ origin and upgrade limits reject before a room is admitted (82.618048ms)
+✔ idle lobby expires and its code can be reused; active round survives idle deadline (1607.623998ms)
+✔ host-only start, stale sequence rejection and malformed packet kick isolate other room (521.984052ms)
+✔ sustained packet burst releases the offending seat without a reconnect reservation (233.468405ms)
+✔ client ping frames share the seat packet budget (62.018606ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3498.011103

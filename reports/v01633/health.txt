@@ -1,0 +1,24 @@
+Portable /health:
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 11
+ETag: W/"b-Ai2R8hgEarLmHKwesT1qcY913ys"
+Date: Wed, 23 Dec 2026 21:43:22 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ok":true}
+Portable /health/rooms:
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 287
+ETag: W/"11f-R7da1UMY1D8o5MMWVX96XcxjdmE"
+Date: Wed, 23 Dec 2026 21:43:22 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ok":true,"rooms":0,"activeRounds":0,"seats":0,"reservedSeats":0,"sockets":0,"limits":{"rooms":64,"seats":384},"acceptingNewRooms":true,"counters":{"rejectedUpgrades":0,"rejectedJoins":0,"invalidMessages":0,"staleInputs":0,"rateKicks":0,"invalidKicks":0,"expiredRooms":0,"slowPeers":0}}
+
+Default production /health/rooms status: 404

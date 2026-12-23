@@ -1,31 +1,29 @@
-# NOIR 0.16.32 · Round debrief
+# NOIR 0.16.33 · Private multiplayer server hardening
 
-The next release is a private playtest build. It is aimed at making the first human multiplayer sessions measurable without asking players to capture development diagnostics.
+The private playtest now limits room and seat creation and protects the authoritative simulation from malformed or excessive control traffic. The gameplay problem is that one misbehaving connection or abandoned lobby should not consume resources indefinitely or interrupt unrelated groups. The room, roles, match mechanics and graphics are unchanged.
 
-## Player problem and acceptance checks
+## What changed
 
-Previous rounds returned to the lobby with a short winner or interruption message. The detailed totals were available only when local performance recording was enabled. The host then had to transcribe the results into the standalone session log.
+- Bounded room, seat and transport admission; reconnect reservations count against capacity but a valid resume does not require a new seat.
+- Browser origin checks, exact room request paths, bounded TCP-peer and global handshake rates. Origin-less native tools remain supported; this is not authentication.
+- Validated text-only JSON inputs, finite aim, bounded controls and sequential input replay protection. Arbitrary player state cannot be injected via the control channel.
+- Per-seat packet rate budget includes ping/pong frames; repeated malformed input and excessive rate remove the offending seat immediately, without stranding the room in a reconnect wait.
+- Idle lobby expiry, slow-consumer backpressure, shutdown cleanup and opt-in aggregate health metrics with no player or room identifiers.
+- The same server protections are bundled in the portable launcher. The standalone session log and current round report now use the 0.16.33 build label.
 
-The results lobby now shows the original group size, server-confirmed winner or interruption, elapsed simulation time (minutes and seconds), records out of three, rooftop transmission, escaped investigators, captures and rescues. The remaining seats see the same aggregate result. If someone leaves, the original seat count and interrupted status remain distinct from the current lobby count. A new lobby joiner does not receive the old round's debrief. Practice and ongoing rounds have no debrief. The host can still start a new round or leave.
-
-The Download round JSON button exports an explicit, versioned, anonymous team summary, independent of the optional performance report. It contains no seat IDs, invite code, reconnect token, device identifier, coordinates or complete snapshot. It is downloaded locally; there is no automatic transmission or persistence. The host can select the export in [the offline group log](Session.html). Import validates the schema and bounded values, fills the form, and requires the host to explicitly add the round after choosing the route and assessment. Invalid imports do not append or alter existing entries.
-
-[Player guide](PLAYTEST.md) · [Previous graphics and controls review](REVIEW-v01631.md)
+See [server operation](SERVER.md) for exact ceilings, configuration, close codes and deployment caveats. See [previous review](REVIEW-v01632.md) for the debrief and [test guide](PLAYTEST.md) for private players.
 
 ## Verification
 
-- Production browser build and portable-server generation succeeded. The existing large Three.js chunk warning remains.
-- A fresh offline dependency install could not complete because the local npm cache lacks one package. The dependency versions are unchanged, and checks used the previous release's installed dependencies. See [install details](../reports/v01632/install.txt).
-- All 350 deterministic Node tests passed. They check the two result classes, original seat count, omission of identifiers, post-round joiner, elapsed clock and version consistency. The real socket test also checks the debrief after a reconnect expiry.
-- Five focused production-browser scenarios passed, including real server interruption during preparation. They cover the 393 × 820 phone result, 640 × 400 winner result, JSON content and import validation, host restart control, new guest isolation, and ordinary lobby joins. The [phone screenshot](../reports/v01632/debrief-phone.png) uses synthetic room data.
-- The extended two-browser movement/reconnect/leave journey passed in 3.1 minutes with software rendering; it verified a real interrupted-round debrief on returning to the lobby.
-- The six-client injected latency suite passed at 0, 80, 160 and 240 ms round-trip. The torch consensus took 268 ms in the highest-delay case. These are controlled loopback conditions.
-- The six-client room smoke exercise and optional hotel-tool inventory verification passed. No collision, movement, rendering, match-rule or network-protocol behavior changed.
-
-See [release evidence](../reports/v01632).
+- Production client build and portable server regenerated successfully. Existing large-chunk warning remains. The build used the prior release's installed dependency versions; no package dependency changes. A fresh offline install was not verified because the cache previously lacked a package.
+- All 359 Node tests passed after generating dist, including nine new protocol/admission tests. These exercise real socket room and seat limits, reservation resume, origin and upgrade limits, lobby expiry, host-only start, stale input, malicious payload rejection and ping flooding.
+- Five focused production browser tests passed, including the phone lobby join, winning and interrupted debrief, offline report import and a real departure during preparation. The additional two-browser Lite journey passed in 37.1 seconds: real join, start, forced reconnect preserving role and seat, movement/aim/stance/torch/stamina, and interrupted-round debrief on leave. All six focused browser cases used software rendering.
+- Six-client smoke test passed against the portable server. All players shared changes to role, movement, aim, torch, vault, bell, telephone, kitchen door, alarm, lift and generator.
+- Simulated RTT 0/80/160/240 ms exercises passed. Torch consensus at 240 ms was 272 ms, not a measurement of actual remote internet conditions.
+- Eight rooms / 44 concurrent scripted clients ran for 17.99 seconds with 18,633 inputs and 18,548 received snapshots, isolated identities, valid state, reconnect, movement and all final acknowledgements. Median input-to-ack was 22 ms (p95 46.5 ms); maximum 339.2 ms. Unaffected-room frequency was 23.46 Hz against a nominal 25 Hz. This is a short loopback load check, not a hosting capacity benchmark.
+- The portable health endpoints returned the expected non-cached data; production detail endpoint returned 404 with the default settings.
+- Evidence: [release reports](../reports/v01633).
 
 ## Remaining work
 
-The debrief remains only until the next round or leave; download before restarting. The separate offline group log still loses unsaved entries on reload. A player who has already disconnected or left cannot retrieve the round's report without asking a remaining participant. This release does not implement server-wide persistent match history, matchmaking, analytics transmission or physical-device benchmarks.
-
-Real Android and desktop hardware, actual network conditions and a human five- or six-person game remain required for release-candidate status. See the previous review for the performance and hardware caveats. The browser checks use simulated participants and software rendering; they cannot establish game balance. The complete historical browser suite was not rerun, only the six targeted browser scenarios.
+This is not a public production release. No hosted TLS/WSS endpoint, authentication, discovery, account storage, persistent matches, distributed state, formal security audit, or DDoS guarantees are added. The server is still single-process and temporary invite codes are not access control. Client snapshots still include all player state; robust anti-cheat needs a visibility-aware protocol. Slow-consumer cutoff was implemented but not separately load-tested against intentionally stalled sockets. Default capacity settings are ceilings only, not measured safe player counts. Real Android and desktop hardware, actual internet links, a long endurance run and human five- or six-person playtesting remain required. Only targeted browser scenarios were rerun; historical full browser and optional tool suites were not rerun. Older versioned round report imports still require their corresponding offline log.

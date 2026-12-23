@@ -57,13 +57,13 @@ var require_ms = __commonJS({
     var d = h * 24;
     var w = d * 7;
     var y = d * 365.25;
-    module.exports = function(val, options) {
-      options = options || {};
+    module.exports = function(val, options2) {
+      options2 = options2 || {};
       var type = typeof val;
       if (type === "string" && val.length > 0) {
         return parse(val);
       } else if (type === "number" && isFinite(val)) {
-        return options.long ? fmtLong(val) : fmtShort(val);
+        return options2.long ? fmtLong(val) : fmtShort(val);
       }
       throw new Error(
         "val is not a non-empty string or a valid number. val=" + JSON.stringify(val)
@@ -667,9 +667,9 @@ var require_node = __commonJS({
     }
     function init(debug) {
       debug.inspectOpts = {};
-      const keys = Object.keys(exports.inspectOpts);
-      for (let i = 0; i < keys.length; i++) {
-        debug.inspectOpts[keys[i]] = exports.inspectOpts[keys[i]];
+      const keys2 = Object.keys(exports.inspectOpts);
+      for (let i = 0; i < keys2.length; i++) {
+        debug.inspectOpts[keys2[i]] = exports.inspectOpts[keys2[i]];
       }
     }
     module.exports = require_common()(exports);
@@ -1405,25 +1405,25 @@ var require_bytes = __commonJS({
       pb: Math.pow(1024, 5)
     };
     var parseRegExp = /^((-|\+)?(\d+(?:\.\d+)?)) *(kb|mb|gb|tb|pb)$/i;
-    function bytes(value, options) {
+    function bytes(value, options2) {
       if (typeof value === "string") {
         return parse(value);
       }
       if (typeof value === "number") {
-        return format(value, options);
+        return format(value, options2);
       }
       return null;
     }
-    function format(value, options) {
+    function format(value, options2) {
       if (!Number.isFinite(value)) {
         return null;
       }
       var mag = Math.abs(value);
-      var thousandsSeparator = options && options.thousandsSeparator || "";
-      var unitSeparator = options && options.unitSeparator || "";
-      var decimalPlaces = options && options.decimalPlaces !== void 0 ? options.decimalPlaces : 2;
-      var fixedDecimals = Boolean(options && options.fixedDecimals);
-      var unit = options && options.unit || "";
+      var thousandsSeparator = options2 && options2.thousandsSeparator || "";
+      var unitSeparator = options2 && options2.unitSeparator || "";
+      var decimalPlaces = options2 && options2.decimalPlaces !== void 0 ? options2.decimalPlaces : 2;
+      var fixedDecimals = Boolean(options2 && options2.fixedDecimals);
+      var unit = options2 && options2.unit || "";
       if (!unit || !map[unit.toLowerCase()]) {
         if (mag >= map.pb) {
           unit = "PB";
@@ -1550,7 +1550,7 @@ var require_bom_handling = __commonJS({
     "use strict";
     var BOMChar = "\uFEFF";
     exports.PrependBOM = PrependBOMWrapper;
-    function PrependBOMWrapper(encoder, options) {
+    function PrependBOMWrapper(encoder, options2) {
       this.encoder = encoder;
       this.addBOM = true;
     }
@@ -1565,10 +1565,10 @@ var require_bom_handling = __commonJS({
       return this.encoder.end();
     };
     exports.StripBOM = StripBOMWrapper;
-    function StripBOMWrapper(decoder, options) {
+    function StripBOMWrapper(decoder, options2) {
       this.decoder = decoder;
       this.pass = false;
-      this.options = options || {};
+      this.options = options2 || {};
     }
     StripBOMWrapper.prototype.write = function(buf) {
       var res = this.decoder.write(buf);
@@ -1643,7 +1643,7 @@ var require_internal = __commonJS({
     InternalCodec.prototype.encoder = InternalEncoder;
     InternalCodec.prototype.decoder = InternalDecoder;
     var StringDecoder = __require("string_decoder").StringDecoder;
-    function InternalDecoder(options, codec) {
+    function InternalDecoder(options2, codec) {
       this.decoder = new StringDecoder(codec.enc);
     }
     InternalDecoder.prototype.write = function(buf) {
@@ -1655,7 +1655,7 @@ var require_internal = __commonJS({
     InternalDecoder.prototype.end = function() {
       return this.decoder.end();
     };
-    function InternalEncoder(options, codec) {
+    function InternalEncoder(options2, codec) {
       this.enc = codec.enc;
     }
     InternalEncoder.prototype.write = function(str) {
@@ -1663,7 +1663,7 @@ var require_internal = __commonJS({
     };
     InternalEncoder.prototype.end = function() {
     };
-    function InternalEncoderBase64(options, codec) {
+    function InternalEncoderBase64(options2, codec) {
       this.prevStr = "";
     }
     InternalEncoderBase64.prototype.write = function(str) {
@@ -1676,7 +1676,7 @@ var require_internal = __commonJS({
     InternalEncoderBase64.prototype.end = function() {
       return Buffer2.from(this.prevStr, "base64");
     };
-    function InternalEncoderCesu8(options, codec) {
+    function InternalEncoderCesu8(options2, codec) {
     }
     InternalEncoderCesu8.prototype.write = function(str) {
       var buf = Buffer2.alloc(str.length * 3);
@@ -1698,7 +1698,7 @@ var require_internal = __commonJS({
     };
     InternalEncoderCesu8.prototype.end = function() {
     };
-    function InternalDecoderCesu8(options, codec) {
+    function InternalDecoderCesu8(options2, codec) {
       this.acc = 0;
       this.contBytes = 0;
       this.accBytes = 0;
@@ -1760,7 +1760,7 @@ var require_internal = __commonJS({
       }
       return res;
     };
-    function InternalEncoderUtf8(options, codec) {
+    function InternalEncoderUtf8(options2, codec) {
       this.highSurrogate = "";
     }
     InternalEncoderUtf8.prototype.write = function(str) {
@@ -1804,7 +1804,7 @@ var require_utf32 = __commonJS({
     exports.ucs4be = "utf32be";
     Utf32Codec.prototype.encoder = Utf32Encoder;
     Utf32Codec.prototype.decoder = Utf32Decoder;
-    function Utf32Encoder(options, codec) {
+    function Utf32Encoder(options2, codec) {
       this.isLE = codec.isLE;
       this.highSurrogate = 0;
     }
@@ -1855,7 +1855,7 @@ var require_utf32 = __commonJS({
       this.highSurrogate = 0;
       return buf;
     };
-    function Utf32Decoder(options, codec) {
+    function Utf32Decoder(options2, codec) {
       this.isLE = codec.isLE;
       this.badChar = codec.iconv.defaultCharUnicode.charCodeAt(0);
       this.overflow = [];
@@ -1922,17 +1922,17 @@ var require_utf32 = __commonJS({
     };
     exports.utf32 = Utf32AutoCodec;
     exports.ucs4 = "utf32";
-    function Utf32AutoCodec(options, iconv) {
+    function Utf32AutoCodec(options2, iconv) {
       this.iconv = iconv;
     }
     Utf32AutoCodec.prototype.encoder = Utf32AutoEncoder;
     Utf32AutoCodec.prototype.decoder = Utf32AutoDecoder;
-    function Utf32AutoEncoder(options, codec) {
-      options = options || {};
-      if (options.addBOM === void 0) {
-        options.addBOM = true;
+    function Utf32AutoEncoder(options2, codec) {
+      options2 = options2 || {};
+      if (options2.addBOM === void 0) {
+        options2.addBOM = true;
       }
-      this.encoder = codec.iconv.getEncoder(options.defaultEncoding || "utf-32le", options);
+      this.encoder = codec.iconv.getEncoder(options2.defaultEncoding || "utf-32le", options2);
     }
     Utf32AutoEncoder.prototype.write = function(str) {
       return this.encoder.write(str);
@@ -1940,11 +1940,11 @@ var require_utf32 = __commonJS({
     Utf32AutoEncoder.prototype.end = function() {
       return this.encoder.end();
     };
-    function Utf32AutoDecoder(options, codec) {
+    function Utf32AutoDecoder(options2, codec) {
       this.decoder = null;
       this.initialBufs = [];
       this.initialBufsLen = 0;
-      this.options = options || {};
+      this.options = options2 || {};
       this.iconv = codec.iconv;
     }
     Utf32AutoDecoder.prototype.write = function(buf) {
@@ -2078,12 +2078,12 @@ var require_utf16 = __commonJS({
     }
     Utf16Codec.prototype.encoder = Utf16Encoder;
     Utf16Codec.prototype.decoder = Utf16Decoder;
-    function Utf16Encoder(options, codec) {
-      options = options || {};
-      if (options.addBOM === void 0) {
-        options.addBOM = true;
+    function Utf16Encoder(options2, codec) {
+      options2 = options2 || {};
+      if (options2.addBOM === void 0) {
+        options2.addBOM = true;
       }
-      this.encoder = codec.iconv.getEncoder("utf-16le", options);
+      this.encoder = codec.iconv.getEncoder("utf-16le", options2);
     }
     Utf16Encoder.prototype.write = function(str) {
       return this.encoder.write(str);
@@ -2091,11 +2091,11 @@ var require_utf16 = __commonJS({
     Utf16Encoder.prototype.end = function() {
       return this.encoder.end();
     };
-    function Utf16Decoder(options, codec) {
+    function Utf16Decoder(options2, codec) {
       this.decoder = null;
       this.initialBufs = [];
       this.initialBufsLen = 0;
-      this.options = options || {};
+      this.options = options2 || {};
       this.iconv = codec.iconv;
     }
     Utf16Decoder.prototype.write = function(buf) {
@@ -2179,7 +2179,7 @@ var require_utf7 = __commonJS({
     Utf7Codec.prototype.decoder = Utf7Decoder;
     Utf7Codec.prototype.bomAware = true;
     var nonDirectChars = /[^A-Za-z0-9'\(\),-\.\/:\? \n\r\t]+/g;
-    function Utf7Encoder(options, codec) {
+    function Utf7Encoder(options2, codec) {
       this.iconv = codec.iconv;
     }
     Utf7Encoder.prototype.write = function(str) {
@@ -2189,7 +2189,7 @@ var require_utf7 = __commonJS({
     };
     Utf7Encoder.prototype.end = function() {
     };
-    function Utf7Decoder(options, codec) {
+    function Utf7Decoder(options2, codec) {
       this.iconv = codec.iconv;
       this.inBase64 = false;
       this.base64Accum = "";
@@ -2261,7 +2261,7 @@ var require_utf7 = __commonJS({
     Utf7IMAPCodec.prototype.encoder = Utf7IMAPEncoder;
     Utf7IMAPCodec.prototype.decoder = Utf7IMAPDecoder;
     Utf7IMAPCodec.prototype.bomAware = true;
-    function Utf7IMAPEncoder(options, codec) {
+    function Utf7IMAPEncoder(options2, codec) {
       this.iconv = codec.iconv;
       this.inBase64 = false;
       this.base64Accum = Buffer2.alloc(6);
@@ -2322,7 +2322,7 @@ var require_utf7 = __commonJS({
       }
       return buf.slice(0, bufIdx);
     };
-    function Utf7IMAPDecoder(options, codec) {
+    function Utf7IMAPDecoder(options2, codec) {
       this.iconv = codec.iconv;
       this.inBase64 = false;
       this.base64Accum = "";
@@ -2412,7 +2412,7 @@ var require_sbcs_codec = __commonJS({
     }
     SBCSCodec.prototype.encoder = SBCSEncoder;
     SBCSCodec.prototype.decoder = SBCSDecoder;
-    function SBCSEncoder(options, codec) {
+    function SBCSEncoder(options2, codec) {
       this.encodeBuf = codec.encodeBuf;
     }
     SBCSEncoder.prototype.write = function(str) {
@@ -2424,7 +2424,7 @@ var require_sbcs_codec = __commonJS({
     };
     SBCSEncoder.prototype.end = function() {
     };
-    function SBCSDecoder(options, codec) {
+    function SBCSDecoder(options2, codec) {
       this.decodeBuf = codec.decodeBuf;
     }
     SBCSDecoder.prototype.write = function(buf) {
@@ -3221,25 +3221,25 @@ var require_dbcs_codec = __commonJS({
       return this.encodeTable[high];
     };
     DBCSCodec.prototype._setEncodeChar = function(uCode, dbcsCode) {
-      var bucket = this._getEncodeBucket(uCode);
+      var bucket2 = this._getEncodeBucket(uCode);
       var low = uCode & 255;
-      if (bucket[low] <= SEQ_START) {
-        this.encodeTableSeq[SEQ_START - bucket[low]][DEF_CHAR] = dbcsCode;
-      } else if (bucket[low] == UNASSIGNED) {
-        bucket[low] = dbcsCode;
+      if (bucket2[low] <= SEQ_START) {
+        this.encodeTableSeq[SEQ_START - bucket2[low]][DEF_CHAR] = dbcsCode;
+      } else if (bucket2[low] == UNASSIGNED) {
+        bucket2[low] = dbcsCode;
       }
     };
     DBCSCodec.prototype._setEncodeSequence = function(seq, dbcsCode) {
       var uCode = seq[0];
-      var bucket = this._getEncodeBucket(uCode);
+      var bucket2 = this._getEncodeBucket(uCode);
       var low = uCode & 255;
       var node;
-      if (bucket[low] <= SEQ_START) {
-        node = this.encodeTableSeq[SEQ_START - bucket[low]];
+      if (bucket2[low] <= SEQ_START) {
+        node = this.encodeTableSeq[SEQ_START - bucket2[low]];
       } else {
         node = {};
-        if (bucket[low] !== UNASSIGNED) node[DEF_CHAR] = bucket[low];
-        bucket[low] = SEQ_START - this.encodeTableSeq.length;
+        if (bucket2[low] !== UNASSIGNED) node[DEF_CHAR] = bucket2[low];
+        bucket2[low] = SEQ_START - this.encodeTableSeq.length;
         this.encodeTableSeq.push(node);
       }
       for (var j = 1; j < seq.length - 1; j++) {
@@ -3286,7 +3286,7 @@ var require_dbcs_codec = __commonJS({
       }
       return hasValues;
     };
-    function DBCSEncoder(options, codec) {
+    function DBCSEncoder(options2, codec) {
       this.leadSurrogate = -1;
       this.seqObj = void 0;
       this.encodeTable = codec.encodeTable;
@@ -3421,7 +3421,7 @@ var require_dbcs_codec = __commonJS({
       return newBuf.slice(0, j);
     };
     DBCSEncoder.prototype.findIdx = findIdx;
-    function DBCSDecoder(options, codec) {
+    function DBCSDecoder(options2, codec) {
       this.nodeIdx = 0;
       this.prevBytes = [];
       this.decodeTables = codec.decodeTables;
@@ -5042,11 +5042,11 @@ var require_streams = __commonJS({
     var Buffer2 = require_safer().Buffer;
     module.exports = function(streamModule) {
       var Transform = streamModule.Transform;
-      function IconvLiteEncoderStream(conv, options) {
+      function IconvLiteEncoderStream(conv, options2) {
         this.conv = conv;
-        options = options || {};
-        options.decodeStrings = false;
-        Transform.call(this, options);
+        options2 = options2 || {};
+        options2.decodeStrings = false;
+        Transform.call(this, options2);
       }
       IconvLiteEncoderStream.prototype = Object.create(Transform.prototype, {
         constructor: { value: IconvLiteEncoderStream }
@@ -5083,11 +5083,11 @@ var require_streams = __commonJS({
         });
         return this;
       };
-      function IconvLiteDecoderStream(conv, options) {
+      function IconvLiteDecoderStream(conv, options2) {
         this.conv = conv;
-        options = options || {};
-        options.encoding = this.encoding = "utf8";
-        Transform.call(this, options);
+        options2 = options2 || {};
+        options2.encoding = this.encoding = "utf8";
+        Transform.call(this, options2);
       }
       IconvLiteDecoderStream.prototype = Object.create(Transform.prototype, {
         constructor: { value: IconvLiteDecoderStream }
@@ -5142,14 +5142,14 @@ var require_lib = __commonJS({
     module.exports.encodings = null;
     module.exports.defaultCharUnicode = "\uFFFD";
     module.exports.defaultCharSingleByte = "?";
-    module.exports.encode = function encode(str, encoding, options) {
+    module.exports.encode = function encode(str, encoding, options2) {
       str = "" + (str || "");
-      var encoder = module.exports.getEncoder(encoding, options);
+      var encoder = module.exports.getEncoder(encoding, options2);
       var res = encoder.write(str);
       var trail = encoder.end();
       return trail && trail.length > 0 ? Buffer2.concat([res, trail]) : res;
     };
-    module.exports.decode = function decode(buf, encoding, options) {
+    module.exports.decode = function decode(buf, encoding, options2) {
       if (typeof buf === "string") {
         if (!module.exports.skipDecodeWarning) {
           console.error("Iconv-lite warning: decode()-ing strings is deprecated. Refer to https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding");
@@ -5157,7 +5157,7 @@ var require_lib = __commonJS({
         }
         buf = Buffer2.from("" + (buf || ""), "binary");
       }
-      var decoder = module.exports.getDecoder(encoding, options);
+      var decoder = module.exports.getDecoder(encoding, options2);
       var res = decoder.write(buf);
       var trail = decoder.end();
       return trail ? res + trail : res;
@@ -5215,19 +5215,19 @@ var require_lib = __commonJS({
     module.exports._canonicalizeEncoding = function(encoding) {
       return ("" + encoding).toLowerCase().replace(/:\d{4}$|[^0-9a-z]/g, "");
     };
-    module.exports.getEncoder = function getEncoder(encoding, options) {
+    module.exports.getEncoder = function getEncoder(encoding, options2) {
       var codec = module.exports.getCodec(encoding);
-      var encoder = new codec.encoder(options, codec);
-      if (codec.bomAware && options && options.addBOM) {
-        encoder = new bomHandling.PrependBOM(encoder, options);
+      var encoder = new codec.encoder(options2, codec);
+      if (codec.bomAware && options2 && options2.addBOM) {
+        encoder = new bomHandling.PrependBOM(encoder, options2);
       }
       return encoder;
     };
-    module.exports.getDecoder = function getDecoder(encoding, options) {
+    module.exports.getDecoder = function getDecoder(encoding, options2) {
       var codec = module.exports.getCodec(encoding);
-      var decoder = new codec.decoder(options, codec);
-      if (codec.bomAware && !(options && options.stripBOM === false)) {
-        decoder = new bomHandling.StripBOM(decoder, options);
+      var decoder = new codec.decoder(options2, codec);
+      if (codec.bomAware && !(options2 && options2.stripBOM === false)) {
+        decoder = new bomHandling.StripBOM(decoder, options2);
       }
       return decoder;
     };
@@ -5238,11 +5238,11 @@ var require_lib = __commonJS({
       var streams = require_streams()(streamModule2);
       module.exports.IconvLiteEncoderStream = streams.IconvLiteEncoderStream;
       module.exports.IconvLiteDecoderStream = streams.IconvLiteDecoderStream;
-      module.exports.encodeStream = function encodeStream(encoding, options) {
-        return new module.exports.IconvLiteEncoderStream(module.exports.getEncoder(encoding, options), options);
+      module.exports.encodeStream = function encodeStream(encoding, options2) {
+        return new module.exports.IconvLiteEncoderStream(module.exports.getEncoder(encoding, options2), options2);
       };
-      module.exports.decodeStream = function decodeStream(encoding, options) {
-        return new module.exports.IconvLiteDecoderStream(module.exports.getDecoder(encoding, options), options);
+      module.exports.decodeStream = function decodeStream(encoding, options2) {
+        return new module.exports.IconvLiteDecoderStream(module.exports.getDecoder(encoding, options2), options2);
       };
       module.exports.supportsStreams = true;
     };
@@ -5325,21 +5325,21 @@ var require_raw_body = __commonJS({
         });
       }
     }
-    function getRawBody(stream, options, callback) {
+    function getRawBody(stream, options2, callback) {
       var done = callback;
-      var opts = options || {};
+      var opts = options2 || {};
       if (stream === void 0) {
         throw new TypeError("argument stream is required");
       } else if (typeof stream !== "object" || stream === null || typeof stream.on !== "function") {
         throw new TypeError("argument stream must be a stream");
       }
-      if (options === true || typeof options === "string") {
+      if (options2 === true || typeof options2 === "string") {
         opts = {
-          encoding: options
+          encoding: options2
         };
       }
-      if (typeof options === "function") {
-        done = options;
+      if (typeof options2 === "function") {
+        done = options2;
         opts = {};
       }
       if (done !== void 0 && typeof done !== "function") {
@@ -5688,15 +5688,15 @@ var require_dist = __commonJS({
       }
       return result;
     }
-    function parse(header, options) {
-      const stopChar = options?.comma === true ? COMMA : 65536;
+    function parse(header, options2) {
+      const stopChar = options2?.comma === true ? COMMA : 65536;
       const len = header.length;
-      let index = skipOWS(header, options?.start ?? 0, len);
+      let index = skipOWS(header, options2?.start ?? 0, len);
       const valueStart = index;
       index = skipValue(header, index, len, stopChar);
       const valueEnd = trailingOWS(header, valueStart, index);
       const type = header.slice(valueStart, valueEnd).toLowerCase();
-      if (options?.parameters === false) {
+      if (options2?.parameters === false) {
         return { type, index, parameters: new NullObject() };
       }
       return parseParameters(header, type, index, len, stopChar);
@@ -15467,7 +15467,7 @@ var require_read = __commonJS({
     var contentType = require_dist();
     module.exports = read;
     var hasZstandardSupport = "createZstdDecompress" in zlib;
-    function read(req, res, next, parse, debug, options) {
+    function read(req, res, next, parse, debug, options2) {
       if (onFinished.isFinished(req)) {
         debug("body already parsed");
         next();
@@ -15482,15 +15482,15 @@ var require_read = __commonJS({
         return;
       }
       debug("content-type %j", req.headers["content-type"]);
-      if (!options.shouldParse(req)) {
+      if (!options2.shouldParse(req)) {
         debug("skip parsing");
         next();
         return;
       }
       let encoding = null;
-      if (options?.skipCharset !== true) {
-        encoding = getCharset(req) || options.defaultCharset;
-        if (!!options?.isValidCharset && !options.isValidCharset(encoding)) {
+      if (options2?.skipCharset !== true) {
+        encoding = getCharset(req) || options2.defaultCharset;
+        if (!!options2?.isValidCharset && !options2.isValidCharset(encoding)) {
           debug("invalid charset");
           next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
             charset: encoding,
@@ -15501,7 +15501,7 @@ var require_read = __commonJS({
       }
       let length;
       let stream;
-      const verify = options.verify;
+      const verify = options2.verify;
       if (verify && encoding !== null && !iconv.encodingExists(encoding)) {
         return next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
           charset: encoding.toLowerCase(),
@@ -15511,7 +15511,7 @@ var require_read = __commonJS({
       try {
         const contentEncoding = (req.headers["content-encoding"] || "identity").toLowerCase();
         debug('content-encoding "%s"', contentEncoding);
-        if (options.inflate === false && contentEncoding !== "identity") {
+        if (options2.inflate === false && contentEncoding !== "identity") {
           throw createError(415, "content encoding unsupported", {
             encoding: contentEncoding,
             type: "encoding.unsupported"
@@ -15530,7 +15530,7 @@ var require_read = __commonJS({
       const rawBodyOptions = {
         length,
         encoding: verify ? null : encoding,
-        limit: options.limit
+        limit: options2.limit
       };
       debug("read body");
       getBody(stream, rawBodyOptions, function(error, body) {
@@ -15640,17 +15640,17 @@ var require_utils = __commonJS({
         return Boolean(typeis(req, type));
       };
     }
-    function normalizeOptions(options, defaultType) {
+    function normalizeOptions(options2, defaultType) {
       if (!defaultType) {
         throw new TypeError("defaultType must be provided");
       }
-      const inflate = options?.inflate !== false;
-      const limit = typeof options?.limit === "undefined" || options?.limit === null ? 102400 : bytes.parse(options.limit);
-      const type = options?.type || defaultType;
-      const verify = options?.verify || false;
-      const defaultCharset = options?.defaultCharset || "utf-8";
+      const inflate = options2?.inflate !== false;
+      const limit = typeof options2?.limit === "undefined" || options2?.limit === null ? 102400 : bytes.parse(options2.limit);
+      const type = options2?.type || defaultType;
+      const verify = options2?.verify || false;
+      const defaultCharset = options2?.defaultCharset || "utf-8";
       if (limit === null) {
-        throw new TypeError(`option limit "${String(options.limit)}" is invalid`);
+        throw new TypeError(`option limit "${String(options2.limit)}" is invalid`);
       }
       if (verify !== false && typeof verify !== "function") {
         throw new TypeError("option verify must be function");
@@ -15681,9 +15681,9 @@ var require_json = __commonJS({
     var FIRST_NON_WHITESPACE_REGEXP = /^[\x20\x09\x0a\x0d]*([^\x20\x09\x0a\x0d]|$)/;
     var JSON_SYNTAX_CHAR = "#";
     var JSON_SYNTAX_REGEXP = /#+/g;
-    function json(options) {
-      const normalizedOptions = normalizeOptions(options, "application/json");
-      const parse = createJsonParser(options);
+    function json(options2) {
+      const normalizedOptions = normalizeOptions(options2, "application/json");
+      const parse = createJsonParser(options2);
       const readOptions = {
         ...normalizedOptions,
         // assert charset per RFC 7159 sec 8.1
@@ -15693,9 +15693,9 @@ var require_json = __commonJS({
         read(req, res, next, parse, debug, readOptions);
       };
     }
-    function createJsonParser(options) {
-      const reviver = options?.reviver;
-      const strict = options?.strict !== false;
+    function createJsonParser(options2) {
+      const reviver = options2?.reviver;
+      const strict = options2?.strict !== false;
       if (strict) {
         return function parse(body) {
           if (body.length === 0) {
@@ -15757,9 +15757,9 @@ var require_json = __commonJS({
       return match && match[1] ? match[1] : void 0;
     }
     function normalizeJsonSyntaxError(error, obj) {
-      const keys = Object.getOwnPropertyNames(error);
-      for (let i = 0; i < keys.length; i++) {
-        const key = keys[i];
+      const keys2 = Object.getOwnPropertyNames(error);
+      for (let i = 0; i < keys2.length; i++) {
+        const key = keys2[i];
         if (key !== "stack" && key !== "message") {
           delete error[key];
         }
@@ -15779,8 +15779,8 @@ var require_raw = __commonJS({
     var read = require_read();
     var { normalizeOptions, passthrough } = require_utils();
     module.exports = raw;
-    function raw(options) {
-      const normalizedOptions = normalizeOptions(options, "application/octet-stream");
+    function raw(options2) {
+      const normalizedOptions = normalizeOptions(options2, "application/octet-stream");
       const readOptions = {
         ...normalizedOptions,
         // Skip charset validation and parse the body as is
@@ -15801,8 +15801,8 @@ var require_text = __commonJS({
     var read = require_read();
     var { normalizeOptions, passthrough } = require_utils();
     module.exports = text;
-    function text(options) {
-      const normalizedOptions = normalizeOptions(options, "text/plain");
+    function text(options2) {
+      const normalizedOptions = normalizeOptions(options2, "text/plain");
       return function textParser(req, res, next) {
         read(req, res, next, passthrough, debug, normalizedOptions);
       };
@@ -16037,8 +16037,8 @@ var require_object_inspect = __commonJS({
       "double": /(["\\])/g,
       single: /(['\\])/g
     };
-    module.exports = function inspect_(obj, options, depth, seen, breakState) {
-      var opts = options || {};
+    module.exports = function inspect_(obj, options2, depth, seen, breakState) {
+      var opts = options2 || {};
       if (has(opts, "quoteStyle") && !has(quotes, opts.quoteStyle)) {
         throw new TypeError('option "quoteStyle" must be "single" or "double"');
       }
@@ -16146,12 +16146,12 @@ var require_object_inspect = __commonJS({
       if (typeof obj === "function" && !isRegExp(obj)) {
         var name = nameOf(obj);
         var fnDepth = enter();
-        var keys = arrObjKeys(obj, inspect);
-        leaveIfEmpty(keys, fnDepth);
-        if (layout && keys.length > 0) {
-          return breakLines(keys, bracesOf("{", "}", "[Function" + (name ? ": " + name : " (anonymous)") + "]", " "), layout);
+        var keys2 = arrObjKeys(obj, inspect);
+        leaveIfEmpty(keys2, fnDepth);
+        if (layout && keys2.length > 0) {
+          return breakLines(keys2, bracesOf("{", "}", "[Function" + (name ? ": " + name : " (anonymous)") + "]", " "), layout);
         }
-        return "[Function" + (name ? ": " + name : " (anonymous)") + "]" + (keys.length > 0 ? " { " + $join.call(keys, ", ") + " }" : "");
+        return "[Function" + (name ? ": " + name : " (anonymous)") + "]" + (keys2.length > 0 ? " { " + $join.call(keys2, ", ") + " }" : "");
       }
       if (isSymbol(obj)) {
         var symString = hasShammedSymbols ? $replace.call(String(obj), /^(Symbol\(.*\))_[^)]*$/, "$1") : symToString.call(obj);
@@ -17893,11 +17893,11 @@ var require_utils2 = __commonJS({
       return array;
     })();
     var arrayIndices = function arrayIndices2(arr) {
-      var keys = Object.keys(arr);
+      var keys2 = Object.keys(arr);
       var indices = [];
-      for (var i = 0; i < keys.length; ++i) {
-        var index = parseInt(keys[i], 10);
-        if (String(index) === keys[i] && index >= 0 && index < arr.length) {
+      for (var i = 0; i < keys2.length; ++i) {
+        var index = parseInt(keys2[i], 10);
+        if (String(index) === keys2[i] && index >= 0 && index < arr.length) {
           indices[indices.length] = index;
         }
       }
@@ -17919,8 +17919,8 @@ var require_utils2 = __commonJS({
         }
       }
     };
-    var arrayToObject = function arrayToObject2(source, options) {
-      var obj = options && options.plainObjects ? { __proto__: null } : {};
+    var arrayToObject = function arrayToObject2(source, options2) {
+      var obj = options2 && options2.plainObjects ? { __proto__: null } : {};
       var indices = arrayIndices(source);
       for (var i = 0; i < indices.length; ++i) {
         if (typeof source[indices[i]] !== "undefined") {
@@ -17943,10 +17943,10 @@ var require_utils2 = __commonJS({
     };
     var maxNumericIndex = function maxNumericIndex2(obj, min) {
       var max = min;
-      var keys = Object.keys(obj);
-      for (var i = 0; i < keys.length; ++i) {
-        var num = parseInt(keys[i], 10);
-        if (String(num) === keys[i] && num > max) {
+      var keys2 = Object.keys(obj);
+      for (var i = 0; i < keys2.length; ++i) {
+        var num = parseInt(keys2[i], 10);
+        if (String(num) === keys2[i] && num > max) {
           max = num;
         }
       }
@@ -17961,28 +17961,28 @@ var require_utils2 = __commonJS({
       }
       return count;
     };
-    var limitedPair = function limitedPair2(first, second, options) {
+    var limitedPair = function limitedPair2(first, second, options2) {
       var pair = [first, second];
-      if (options && typeof options.arrayLimit === "number" && pair.length > options.arrayLimit) {
-        if (options.throwOnLimitExceeded) {
-          throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+      if (options2 && typeof options2.arrayLimit === "number" && pair.length > options2.arrayLimit) {
+        if (options2.throwOnLimitExceeded) {
+          throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
         }
-        return markOverflow(arrayToObject(pair, options), 1);
+        return markOverflow(arrayToObject(pair, options2), 1);
       }
       return pair;
     };
     var isOpaqueObject = function isOpaqueObject2(value) {
       return !!value && typeof value === "object" && !isArray(value) && objectToString.call(value) !== "[object Object]";
     };
-    var mergeIntoOverflow = function mergeIntoOverflow2(merge2, target, source, options, merging) {
-      var keys = Object.keys(source);
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
+    var mergeIntoOverflow = function mergeIntoOverflow2(merge2, target, source, options2, merging) {
+      var keys2 = Object.keys(source);
+      for (var i = 0; i < keys2.length; i++) {
+        var key = keys2[i];
         var item2 = source[key];
         if (has.call(target, key)) {
           var targetItem = target[key];
           if (targetItem && typeof targetItem === "object" && item2 && typeof item2 === "object") {
-            setProperty(target, key, merge2(targetItem, item2, options, merging));
+            setProperty(target, key, merge2(targetItem, item2, options2, merging));
           } else {
             var next = getMaxIndex(target) + 1;
             target[next] = item2;
@@ -17999,18 +17999,18 @@ var require_utils2 = __commonJS({
       }
       return target;
     };
-    var arrayLikeOverflowTarget = function arrayLikeOverflowTarget2(target, source, options) {
+    var arrayLikeOverflowTarget = function arrayLikeOverflowTarget2(target, source, options2) {
       if (!isArray(source)) {
         if (!isOverflow(source) || isConflict(target)) {
           return void 0;
         }
         if (isArray(target)) {
-          return markOverflow(arrayToObject(target, options), target.length - 1);
+          return markOverflow(arrayToObject(target, options2), target.length - 1);
         }
       }
       return isOverflow(target) && !namedOverflowChannel.has(target) ? target : void 0;
     };
-    var mergeOnce = function mergeOnce2(merge2, target, source, options, merging) {
+    var mergeOnce = function mergeOnce2(merge2, target, source, options2, merging) {
       var inProgress = merging.get(target) || [];
       for (var i = 0; i < inProgress.length; i++) {
         if (inProgress[i] === source) {
@@ -18019,22 +18019,22 @@ var require_utils2 = __commonJS({
       }
       inProgress[inProgress.length] = source;
       merging.set(target, inProgress);
-      var merged = merge2(target, source, options, merging, true);
+      var merged = merge2(target, source, options2, merging, true);
       inProgress.length -= 1;
       return merged;
     };
-    var merge = function merge2(target, source, options, merging, entered) {
+    var merge = function merge2(target, source, options2, merging, entered) {
       if (typeof source === "undefined") {
         return target;
       }
       if (source === null || typeof source !== "object" && typeof source !== "function" || isOpaqueObject(source)) {
         if (isArray(target)) {
           var nextIndex = target.length;
-          if (options && typeof options.arrayLimit === "number" && target.length >= options.arrayLimit && countElements(target) >= options.arrayLimit) {
-            if (options.throwOnLimitExceeded) {
-              throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+          if (options2 && typeof options2.arrayLimit === "number" && target.length >= options2.arrayLimit && countElements(target) >= options2.arrayLimit) {
+            if (options2.throwOnLimitExceeded) {
+              throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
             }
-            return markOverflow(arrayToObject(target.concat(source), options), nextIndex);
+            return markOverflow(arrayToObject(target.concat(source), options2), nextIndex);
           }
           target[nextIndex] = source;
         } else if (target && typeof target === "object" && !isOpaqueObject(target)) {
@@ -18042,23 +18042,23 @@ var require_utils2 = __commonJS({
             var newIndex = getMaxIndex(target) + 1;
             target[newIndex] = source;
             setMaxIndex(target, newIndex);
-          } else if (options && options.strictMerge && isConflict(target)) {
+          } else if (options2 && options2.strictMerge && isConflict(target)) {
             var nextConflict = getConflictIndex(target) + 1;
-            if (options.throwOnLimitExceeded && typeof options.arrayLimit === "number" && nextConflict >= options.arrayLimit) {
-              throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+            if (options2.throwOnLimitExceeded && typeof options2.arrayLimit === "number" && nextConflict >= options2.arrayLimit) {
+              throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
             }
             target[nextConflict] = source;
             markConflict(target, nextConflict);
-          } else if (options && options.strictMerge) {
-            var conflict = limitedPair(target, source, options);
+          } else if (options2 && options2.strictMerge) {
+            var conflict = limitedPair(target, source, options2);
             return isArray(conflict) ? markConflict(conflict, 1) : conflict;
           } else if (isOpaqueObject(source)) {
-            return limitedPair(target, source, options);
-          } else if (source !== null && source !== "" && (options && (options.plainObjects || options.allowPrototypes) || !has.call(Object.prototype, source))) {
+            return limitedPair(target, source, options2);
+          } else if (source !== null && source !== "" && (options2 && (options2.plainObjects || options2.allowPrototypes) || !has.call(Object.prototype, source))) {
             target[source] = true;
           }
         } else {
-          return limitedPair(target, source, options);
+          return limitedPair(target, source, options2);
         }
         return target;
       }
@@ -18066,7 +18066,7 @@ var require_utils2 = __commonJS({
         if (isOverflow(source)) {
           var shift = has.call(source, 0) ? 1 : 0;
           var sourceKeys = Object.keys(source);
-          var result = options && options.plainObjects ? { __proto__: null, 0: target } : { 0: target };
+          var result = options2 && options2.plainObjects ? { __proto__: null, 0: target } : { 0: target };
           for (var m = 0; m < sourceKeys.length; m++) {
             var oldKey = parseInt(sourceKeys[m], 10);
             result[oldKey + shift] = source[sourceKeys[m]];
@@ -18074,25 +18074,25 @@ var require_utils2 = __commonJS({
           return markOverflow(result, getMaxIndex(source) + shift);
         }
         var combined = [target].concat(source);
-        if (options && typeof options.arrayLimit === "number" && countElements(combined) > options.arrayLimit) {
-          if (options.throwOnLimitExceeded) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+        if (options2 && typeof options2.arrayLimit === "number" && countElements(combined) > options2.arrayLimit) {
+          if (options2.throwOnLimitExceeded) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           }
-          return markOverflow(arrayToObject(combined, options), combined.length - 1);
+          return markOverflow(arrayToObject(combined, options2), combined.length - 1);
         }
-        if (options && options.strictMerge && !isArray(source)) {
+        if (options2 && options2.strictMerge && !isArray(source)) {
           markConflict(combined, combined.length - 1);
         }
         return combined;
       }
       if (merging && !entered) {
-        return mergeOnce(merge2, target, source, options, merging);
+        return mergeOnce(merge2, target, source, options2, merging);
       }
-      var overflowTarget = arrayLikeOverflowTarget(target, source, options);
+      var overflowTarget = arrayLikeOverflowTarget(target, source, options2);
       if (overflowTarget) {
-        return mergeIntoOverflow(merge2, overflowTarget, source, options, merging);
+        return mergeIntoOverflow(merge2, overflowTarget, source, options2, merging);
       }
-      var mergeTarget = isArray(target) && !isArray(source) ? arrayToObject(target, options) : target;
+      var mergeTarget = isArray(target) && !isArray(source) ? arrayToObject(target, options2) : target;
       if (mergeTarget !== target && isConflict(target)) {
         markConflict(mergeTarget, target.length - 1);
       }
@@ -18102,7 +18102,7 @@ var require_utils2 = __commonJS({
           if (has.call(target, i)) {
             var targetItem = target[i];
             if (targetItem && typeof targetItem === "object" && item2 && typeof item2 === "object") {
-              target[i] = merge2(targetItem, item2, options, merging);
+              target[i] = merge2(targetItem, item2, options2, merging);
             } else {
               target[target.length] = item2;
             }
@@ -18110,18 +18110,18 @@ var require_utils2 = __commonJS({
             target[i] = item2;
           }
         });
-        if (options && typeof options.arrayLimit === "number" && target.length > options.arrayLimit && countElements(target) > options.arrayLimit) {
-          if (options.throwOnLimitExceeded) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+        if (options2 && typeof options2.arrayLimit === "number" && target.length > options2.arrayLimit && countElements(target) > options2.arrayLimit) {
+          if (options2.throwOnLimitExceeded) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           }
-          return markOverflow(arrayToObject(target, options), target.length - 1);
+          return markOverflow(arrayToObject(target, options2), target.length - 1);
         }
         return target;
       }
       return Object.keys(source).reduce(function(acc, key) {
         var value = source[key];
         if (has.call(acc, key)) {
-          setProperty(acc, key, merge2(acc[key], value, options, merging));
+          setProperty(acc, key, merge2(acc[key], value, options2, merging));
         } else {
           setProperty(acc, key, value);
         }
@@ -18304,9 +18304,9 @@ var require_utils2 = __commonJS({
       for (var i = 0; i < queue.length; ++i) {
         var item2 = queue[i];
         var obj = item2.obj[item2.prop];
-        var keys = Object.keys(obj);
-        for (var j = 0; j < keys.length; ++j) {
-          var key = keys[j];
+        var keys2 = Object.keys(obj);
+        for (var j = 0; j < keys2.length; ++j) {
+          var key = keys2[j];
           var val = obj[key];
           if (typeof val === "object" && val !== null && !refs.has(val)) {
             queue[queue.length] = { obj, prop: key };
@@ -18330,9 +18330,9 @@ var require_utils2 = __commonJS({
       return value === null || typeof value !== "object" && typeof value !== "function";
     };
     var appendOverflow = function appendOverflow2(target, offset, source) {
-      var keys = Object.keys(source);
-      for (var i = 0; i < keys.length; ++i) {
-        target[offset + parseInt(keys[i], 10)] = source[keys[i]];
+      var keys2 = Object.keys(source);
+      for (var i = 0; i < keys2.length; ++i) {
+        target[offset + parseInt(keys2[i], 10)] = source[keys2[i]];
       }
       return markOverflow(target, offset + getMaxIndex(source));
     };
@@ -18538,8 +18538,8 @@ var require_stringify = __commonJS({
       } else if (isArray(filter)) {
         objKeys = filter;
       } else {
-        var keys = Object.keys(obj);
-        objKeys = sort ? keys.sort(sort) : keys;
+        var keys2 = Object.keys(obj);
+        objKeys = sort ? keys2.sort(sort) : keys2;
       }
       var encodedPrefix = String(prefix);
       var adjustedPrefix = commaRoundTrip && isArray(obj) && obj.length === 1 ? encodedPrefix + "[]" : encodedPrefix;
@@ -18651,27 +18651,27 @@ var require_stringify = __commonJS({
     };
     module.exports = function(object, opts) {
       var obj = object;
-      var options = normalizeStringifyOptions(opts);
+      var options2 = normalizeStringifyOptions(opts);
       var objKeys;
       var filter;
-      if (typeof options.filter === "function") {
-        filter = options.filter;
+      if (typeof options2.filter === "function") {
+        filter = options2.filter;
         obj = filter("", obj);
-      } else if (isArray(options.filter)) {
-        filter = options.filter.slice();
+      } else if (isArray(options2.filter)) {
+        filter = options2.filter.slice();
         objKeys = filter;
       }
-      var keys = [];
+      var keys2 = [];
       if (typeof obj !== "object" || obj === null) {
         return "";
       }
-      var generateArrayPrefix = arrayPrefixGenerators[options.arrayFormat];
-      var commaRoundTrip = generateArrayPrefix === "comma" && options.commaRoundTrip;
+      var generateArrayPrefix = arrayPrefixGenerators[options2.arrayFormat];
+      var commaRoundTrip = generateArrayPrefix === "comma" && options2.commaRoundTrip;
       if (!objKeys) {
         objKeys = Object.keys(obj);
       }
-      if (options.sort) {
-        objKeys.sort(options.sort);
+      if (options2.sort) {
+        objKeys.sort(options2.sort);
       }
       var sideChannel = getSideChannel();
       for (var i = 0; i < objKeys.length; ++i) {
@@ -18680,40 +18680,40 @@ var require_stringify = __commonJS({
           continue;
         }
         var value = obj[key];
-        if (options.skipNulls && value === null) {
+        if (options2.skipNulls && value === null) {
           continue;
         }
-        var encodedKey = options.encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
-        pushToArray(keys, stringify(
+        var encodedKey = options2.encodeDotInKeys ? String(key).replace(/\./g, "%2E") : String(key);
+        pushToArray(keys2, stringify(
           value,
           encodedKey,
           generateArrayPrefix,
           commaRoundTrip,
-          options.allowEmptyArrays,
-          options.strictNullHandling,
-          options.skipNulls,
-          options.encodeDotInKeys,
-          options.encode ? options.encoder : null,
+          options2.allowEmptyArrays,
+          options2.strictNullHandling,
+          options2.skipNulls,
+          options2.encodeDotInKeys,
+          options2.encode ? options2.encoder : null,
           filter,
-          options.sort,
-          options.allowDots,
-          options.serializeDate,
-          options.format,
-          options.formatter,
-          options.encodeValuesOnly,
-          options.charset,
+          options2.sort,
+          options2.allowDots,
+          options2.serializeDate,
+          options2.format,
+          options2.formatter,
+          options2.encodeValuesOnly,
+          options2.charset,
           sideChannel,
-          options.depth,
+          options2.depth,
           0
         ));
       }
-      var joined = keys.join(options.delimiter);
-      var prefix = options.addQueryPrefix === true ? "?" : "";
-      if (options.charsetSentinel) {
-        if (options.charset === "iso-8859-1") {
-          prefix += "utf8=%26%2310003%3B" + options.delimiter;
+      var joined = keys2.join(options2.delimiter);
+      var prefix = options2.addQueryPrefix === true ? "?" : "";
+      if (options2.charsetSentinel) {
+        if (options2.charset === "iso-8859-1") {
+          prefix += "utf8=%26%2310003%3B" + options2.delimiter;
         } else {
-          prefix += "utf8=%E2%9C%93" + options.delimiter;
+          prefix += "utf8=%E2%9C%93" + options2.delimiter;
         }
       }
       return joined.length > 0 ? prefix + joined : "";
@@ -18741,33 +18741,33 @@ var require_parse = __commonJS({
       var proto = getPrototypeOf(value);
       return proto === Object.prototype || proto === null;
     };
-    var emptyCopyOf = function emptyCopyOf2(value, options) {
+    var emptyCopyOf = function emptyCopyOf2(value, options2) {
       if (isArray(value)) {
         var arr = [];
         arr.length = value.length;
         return arr;
       }
-      return options.plainObjects || getPrototypeOf(value) === null ? { __proto__: null } : {};
+      return options2.plainObjects || getPrototypeOf(value) === null ? { __proto__: null } : {};
     };
-    var copyInput = function copyInput2(input, options) {
+    var copyInput = function copyInput2(input, options2) {
       var copies = getSideChannel();
       var result = {};
       var queue = [{ source: input, target: result }];
       for (var i = 0; i < queue.length; ++i) {
         var source = queue[i].source;
         var target = queue[i].target;
-        var keys = Object.keys(source);
-        for (var j = 0; j < keys.length; ++j) {
-          var value = source[keys[j]];
+        var keys2 = Object.keys(source);
+        for (var j = 0; j < keys2.length; ++j) {
+          var value = source[keys2[j]];
           if (isPlainContainer(value)) {
             if (!copies.has(value)) {
-              var copy = emptyCopyOf(value, options);
+              var copy = emptyCopyOf(value, options2);
               copies.set(value, copy);
               queue[queue.length] = { source: value, target: copy };
             }
-            utils.setProperty(target, keys[j], copies.get(value));
+            utils.setProperty(target, keys2[j], copies.get(value));
           } else {
-            utils.setProperty(target, keys[j], value);
+            utils.setProperty(target, keys2[j], value);
           }
         }
       }
@@ -18823,29 +18823,29 @@ var require_parse = __commonJS({
         return fromCharCode(c);
       });
     };
-    var parseArrayValue = function(val, options, currentArrayLength) {
-      if (val && typeof val === "string" && options.comma && val.indexOf(",") > -1) {
-        if (options.throwOnLimitExceeded) {
+    var parseArrayValue = function(val, options2, currentArrayLength) {
+      if (val && typeof val === "string" && options2.comma && val.indexOf(",") > -1) {
+        if (options2.throwOnLimitExceeded) {
           var commaCount = 0;
           var commaIndex = val.indexOf(",");
           while (commaIndex > -1) {
             commaCount += 1;
-            if (commaCount >= options.arrayLimit) {
-              throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+            if (commaCount >= options2.arrayLimit) {
+              throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
             }
             commaIndex = val.indexOf(",", commaIndex + 1);
           }
         }
         return val.split(",");
       }
-      if (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit && currentArrayLength > 0) {
-        throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+      if (options2.throwOnLimitExceeded && currentArrayLength >= options2.arrayLimit && currentArrayLength > 0) {
+        throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
       }
       return val;
     };
-    var combineDuplicate = function combineDuplicate2(existing, val, own, options) {
+    var combineDuplicate = function combineDuplicate2(existing, val, own, options2) {
       var values = isArray(val) ? val : [val];
-      if (own && isArray(existing) && !utils.isOverflow(val) && existing.length + values.length <= options.arrayLimit) {
+      if (own && isArray(existing) && !utils.isOverflow(val) && existing.length + values.length <= options2.arrayLimit) {
         var offset = existing.length;
         for (var i = 0; i < values.length; ++i) {
           if (has.call(values, i)) {
@@ -18855,7 +18855,7 @@ var require_parse = __commonJS({
         existing.length = offset + values.length;
         return existing;
       }
-      return utils.combine(existing, val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+      return utils.combine(existing, val, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
     };
     var isoSentinel = "utf8=%26%2310003%3b";
     var charsetSentinel = "utf8=%e2%9c%93";
@@ -18886,29 +18886,29 @@ var require_parse = __commonJS({
       }
       return result;
     };
-    var parseValues = function parseQueryStringValues(str, options) {
+    var parseValues = function parseQueryStringValues(str, options2) {
       var obj = { __proto__: null };
       var combined = { __proto__: null };
-      var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, "") : str;
+      var cleanStr = options2.ignoreQueryPrefix ? str.replace(/^\?/, "") : str;
       var rawStr = cleanStr;
       cleanStr = cleanStr.replace(/%5B/gi, "[").replace(/%5D/gi, "]");
-      var limit = options.parameterLimit === Infinity ? void 0 : options.parameterLimit;
-      var splitLimit = options.throwOnLimitExceeded && typeof limit !== "undefined" ? limit + 1 : limit;
-      var parts = cleanStr.split(options.delimiter, splitLimit);
+      var limit = options2.parameterLimit === Infinity ? void 0 : options2.parameterLimit;
+      var splitLimit = options2.throwOnLimitExceeded && typeof limit !== "undefined" ? limit + 1 : limit;
+      var parts = cleanStr.split(options2.delimiter, splitLimit);
       var rawParts;
       var hasLiteralBracketEquals = function(index) {
         if (!rawParts) {
-          rawParts = rawStr.split(options.delimiter, splitLimit);
+          rawParts = rawStr.split(options2.delimiter, splitLimit);
         }
         return rawParts.length !== parts.length || rawParts[index].indexOf("]=") !== -1;
       };
-      if (options.throwOnLimitExceeded && typeof limit !== "undefined" && parts.length > limit) {
+      if (options2.throwOnLimitExceeded && typeof limit !== "undefined" && parts.length > limit) {
         throw new RangeError("Parameter limit exceeded. Only " + limit + " parameter" + (limit === 1 ? "" : "s") + " allowed.");
       }
       var skipIndex = -1;
       var i;
-      var charset = options.charset;
-      if (options.charsetSentinel) {
+      var charset = options2.charset;
+      if (options2.charsetSentinel) {
         for (i = 0; i < parts.length; ++i) {
           if (parts[i].indexOf("utf8=") === 0) {
             var sentinel = parts[i].toLowerCase();
@@ -18935,33 +18935,33 @@ var require_parse = __commonJS({
         var key;
         var val;
         if (pos === -1) {
-          key = options.decoder(part, defaults.decoder, charset, "key");
+          key = options2.decoder(part, defaults.decoder, charset, "key");
           if (key === null) {
             continue;
           }
-          val = options.strictNullHandling ? null : "";
+          val = options2.strictNullHandling ? null : "";
         } else {
-          key = options.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
+          key = options2.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
           if (key === null) {
             continue;
           }
         }
-        if (typeof key === "string" && options.decodeDotInKeys) {
+        if (typeof key === "string" && options2.decodeDotInKeys) {
           key = key.replace(/%2e/g, "%2E");
         }
         if (pos !== -1) {
           val = utils.maybeMap(
             parseArrayValue(
               part.slice(pos + 1),
-              options,
-              isArray(obj[key]) && (options.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
+              options2,
+              isArray(obj[key]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
             ),
             function(encodedVal) {
-              return options.decoder(encodedVal, defaults.decoder, charset, "value");
+              return options2.decoder(encodedVal, defaults.decoder, charset, "value");
             }
           );
         }
-        if (val && options.interpretNumericEntities && charset === "iso-8859-1") {
+        if (val && options2.interpretNumericEntities && charset === "iso-8859-1") {
           val = utils.maybeMap(val, function(value) {
             return value ? interpretNumericEntities(String(value)) : value;
           });
@@ -18969,14 +18969,14 @@ var require_parse = __commonJS({
         if (isEmptyBracketKey) {
           val = isArray(val) ? [val] : val;
         }
-        if (options.comma && isArray(val) && val.length > options.arrayLimit) {
-          val = utils.combine([], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+        if (options2.comma && isArray(val) && val.length > options2.arrayLimit) {
+          val = utils.combine([], val, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
         }
         var existing = has.call(obj, key);
-        if (existing && (options.duplicates === "combine" || isEmptyBracketKey)) {
-          obj[key] = combineDuplicate(obj[key], val, obj[key] === combined[key], options);
+        if (existing && (options2.duplicates === "combine" || isEmptyBracketKey)) {
+          obj[key] = combineDuplicate(obj[key], val, obj[key] === combined[key], options2);
           combined[key] = obj[key];
-        } else if (!existing || options.duplicates === "last") {
+        } else if (!existing || options2.duplicates === "last") {
           obj[key] = val;
         }
       }
@@ -18985,44 +18985,44 @@ var require_parse = __commonJS({
     var stripWrappingBrackets = function stripWrappingBrackets2(key) {
       return key.charAt(0) === "[" && key.charAt(key.length - 1) === "]" ? key.slice(1, -1) : key;
     };
-    var parseObject = function(chain, val, options, valuesParsed) {
+    var parseObject = function(chain, val, options2, valuesParsed) {
       var currentArrayLength = 0;
       if (chain.length > 0 && chain[chain.length - 1] === "[]") {
         var parentKey = chain.slice(0, -1).join("");
         currentArrayLength = Array.isArray(val) && val[parentKey] ? val[parentKey].length : 0;
       }
-      var leaf = valuesParsed ? val : parseArrayValue(val, options, currentArrayLength);
-      if (leaf !== val && isArray(leaf) && leaf.length > options.arrayLimit) {
-        leaf = utils.combine([], leaf, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+      var leaf = valuesParsed ? val : parseArrayValue(val, options2, currentArrayLength);
+      if (leaf !== val && isArray(leaf) && leaf.length > options2.arrayLimit) {
+        leaf = utils.combine([], leaf, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
       }
       for (var i = chain.length - 1; i >= 0; --i) {
         var obj;
         var root = chain[i];
-        if (root === "[]" && options.parseArrays) {
+        if (root === "[]" && options2.parseArrays) {
           if (utils.isOverflow(leaf)) {
             obj = leaf;
           } else {
-            obj = options.allowEmptyArrays && (leaf === "" || options.strictNullHandling && leaf === null) ? [] : utils.isPrimitive(leaf) && options.arrayLimit >= 1 ? [leaf] : utils.combine(
+            obj = options2.allowEmptyArrays && (leaf === "" || options2.strictNullHandling && leaf === null) ? [] : utils.isPrimitive(leaf) && options2.arrayLimit >= 1 ? [leaf] : utils.combine(
               [],
               leaf,
-              options.arrayLimit,
-              options.plainObjects,
-              options.throwOnLimitExceeded
+              options2.arrayLimit,
+              options2.plainObjects,
+              options2.throwOnLimitExceeded
             );
           }
         } else {
-          obj = options.plainObjects ? { __proto__: null } : {};
+          obj = options2.plainObjects ? { __proto__: null } : {};
           var cleanRoot = stripWrappingBrackets(root);
-          var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, ".") : cleanRoot;
+          var decodedRoot = options2.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, ".") : cleanRoot;
           var index = parseInt(decodedRoot, 10);
-          var isValidArrayIndex = !isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options.parseArrays;
-          if (!options.parseArrays && decodedRoot === "") {
+          var isValidArrayIndex = !isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options2.parseArrays;
+          if (!options2.parseArrays && decodedRoot === "") {
             obj[0] = leaf;
-          } else if (isValidArrayIndex && index < options.arrayLimit) {
+          } else if (isValidArrayIndex && index < options2.arrayLimit) {
             obj = [];
             obj[index] = leaf;
-          } else if (isValidArrayIndex && options.throwOnLimitExceeded) {
-            throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
+          } else if (isValidArrayIndex && options2.throwOnLimitExceeded) {
+            throw new RangeError("Array limit exceeded. Only " + options2.arrayLimit + " element" + (options2.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
           } else if (isValidArrayIndex) {
             obj[index] = leaf;
             utils.markOverflow(obj, index);
@@ -19034,11 +19034,11 @@ var require_parse = __commonJS({
       }
       return leaf;
     };
-    var splitKeyIntoSegments = function splitKeyIntoSegments2(originalKey, options) {
-      var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
-      if (options.depth <= 0) {
-        if (!options.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key))) {
-          if (!options.allowPrototypes) {
+    var splitKeyIntoSegments = function splitKeyIntoSegments2(originalKey, options2) {
+      var key = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
+      if (options2.depth <= 0) {
+        if (!options2.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key))) {
+          if (!options2.allowPrototypes) {
             return;
           }
         }
@@ -19048,8 +19048,8 @@ var require_parse = __commonJS({
       var first = key.indexOf("[");
       var parent = first >= 0 ? key.slice(0, first) : key;
       if (parent) {
-        if (!options.plainObjects && has.call(Object.prototype, parent)) {
-          if (!options.allowPrototypes) {
+        if (!options2.plainObjects && has.call(Object.prototype, parent)) {
+          if (!options2.allowPrototypes) {
             return;
           }
         }
@@ -19058,7 +19058,7 @@ var require_parse = __commonJS({
       var n = key.length;
       var open = first;
       var collected = 0;
-      while (open >= 0 && collected < options.depth) {
+      while (open >= 0 && collected < options2.depth) {
         var level = 1;
         var i = open + 1;
         var close = -1;
@@ -19080,7 +19080,7 @@ var require_parse = __commonJS({
         }
         var seg = key.slice(open, close + 1);
         var content = seg.slice(1, -1);
-        if (!options.plainObjects && has.call(Object.prototype, content) && !options.allowPrototypes) {
+        if (!options2.plainObjects && has.call(Object.prototype, content) && !options2.allowPrototypes) {
           return;
         }
         segments[segments.length] = seg;
@@ -19088,25 +19088,25 @@ var require_parse = __commonJS({
         open = key.indexOf("[", close + 1);
       }
       if (open >= 0) {
-        if (options.strictDepth === true) {
-          throw new RangeError("Input depth exceeded depth option of " + options.depth + " and strictDepth is true");
+        if (options2.strictDepth === true) {
+          throw new RangeError("Input depth exceeded depth option of " + options2.depth + " and strictDepth is true");
         }
         segments[segments.length] = "[" + key.slice(open) + "]";
       }
       return segments;
     };
-    var isFlatKey = function isFlatKey2(key, options) {
-      return key !== "" && key !== "__proto__" && key.indexOf("[") === -1 && (!options.allowDots || key.indexOf(".") === -1) && (!options.decodeDotInKeys || key.indexOf("%") === -1) && (options.plainObjects || options.allowPrototypes || !has.call(Object.prototype, key));
+    var isFlatKey = function isFlatKey2(key, options2) {
+      return key !== "" && key !== "__proto__" && key.indexOf("[") === -1 && (!options2.allowDots || key.indexOf(".") === -1) && (!options2.decodeDotInKeys || key.indexOf("%") === -1) && (options2.plainObjects || options2.allowPrototypes || !has.call(Object.prototype, key));
     };
-    var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
+    var parseKeys = function parseQueryStringKeys(givenKey, val, options2, valuesParsed) {
       if (!givenKey) {
         return;
       }
-      var keys = splitKeyIntoSegments(givenKey, options);
-      if (!keys) {
+      var keys2 = splitKeyIntoSegments(givenKey, options2);
+      if (!keys2) {
         return;
       }
-      return parseObject(keys, val, options, valuesParsed);
+      return parseObject(keys2, val, options2, valuesParsed);
     };
     var normalizeParseOptions = function normalizeParseOptions2(opts) {
       if (!opts) {
@@ -19160,24 +19160,24 @@ var require_parse = __commonJS({
       };
     };
     module.exports = function(str, opts) {
-      var options = normalizeParseOptions(opts);
+      var options2 = normalizeParseOptions(opts);
       if (str === "" || str === null || typeof str === "undefined") {
-        return options.plainObjects ? { __proto__: null } : {};
+        return options2.plainObjects ? { __proto__: null } : {};
       }
       var isString = typeof str === "string";
-      var tempObj = isString ? parseValues(str, options) : copyInput(str, options);
-      var obj = options.plainObjects ? { __proto__: null } : {};
+      var tempObj = isString ? parseValues(str, options2) : copyInput(str, options2);
+      var obj = options2.plainObjects ? { __proto__: null } : {};
       var merging = isString ? null : getSideChannel();
-      var keys = Object.keys(tempObj);
-      for (var i = 0; i < keys.length; ++i) {
-        var key = keys[i];
-        if (isString && isFlatKey(key, options)) {
-          obj[key] = has.call(obj, key) ? utils.merge(obj[key], tempObj[key], options) : tempObj[key];
+      var keys2 = Object.keys(tempObj);
+      for (var i = 0; i < keys2.length; ++i) {
+        var key = keys2[i];
+        if (isString && isFlatKey(key, options2)) {
+          obj[key] = has.call(obj, key) ? utils.merge(obj[key], tempObj[key], options2) : tempObj[key];
         } else {
-          obj = utils.merge(obj, parseKeys(key, tempObj[key], options, isString), options, merging);
+          obj = utils.merge(obj, parseKeys(key, tempObj[key], options2, isString), options2, merging);
         }
       }
-      if (options.allowSparse === true) {
+      if (options2.allowSparse === true) {
         return obj;
       }
       return utils.compact(obj);
@@ -19210,12 +19210,12 @@ var require_urlencoded = __commonJS({
     var qs = require_lib2();
     var { normalizeOptions } = require_utils();
     module.exports = urlencoded;
-    function urlencoded(options) {
-      const normalizedOptions = normalizeOptions(options, "application/x-www-form-urlencoded");
+    function urlencoded(options2) {
+      const normalizedOptions = normalizeOptions(options2, "application/x-www-form-urlencoded");
       if (normalizedOptions.defaultCharset !== "utf-8" && normalizedOptions.defaultCharset !== "iso-8859-1") {
         throw new TypeError("option defaultCharset must be either utf-8 or iso-8859-1");
       }
-      const parse = createQueryParser(options);
+      const parse = createQueryParser(options2);
       const readOptions = {
         ...normalizedOptions,
         // assert charset
@@ -19225,12 +19225,12 @@ var require_urlencoded = __commonJS({
         read(req, res, next, parse, debug, readOptions);
       };
     }
-    function createQueryParser(options) {
-      const extended = Boolean(options?.extended);
-      let parameterLimit = options?.parameterLimit !== void 0 ? options?.parameterLimit : 1e3;
-      const charsetSentinel = options?.charsetSentinel;
-      const interpretNumericEntities = options?.interpretNumericEntities;
-      const depth = extended ? options?.depth !== void 0 ? options?.depth : 32 : 0;
+    function createQueryParser(options2) {
+      const extended = Boolean(options2?.extended);
+      let parameterLimit = options2?.parameterLimit !== void 0 ? options2?.parameterLimit : 1e3;
+      const charsetSentinel = options2?.charsetSentinel;
+      const interpretNumericEntities = options2?.interpretNumericEntities;
+      const depth = extended ? options2?.depth !== void 0 ? options2?.depth : 32 : 0;
       if (isNaN(parameterLimit) || parameterLimit < 1) {
         throw new TypeError("option parameterLimit must be a positive number");
       }
@@ -19487,8 +19487,8 @@ var require_finalhandler = __commonJS({
       return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>' + body + "</pre>\n</body>\n</html>\n";
     }
     module.exports = finalhandler;
-    function finalhandler(req, res, options) {
-      var opts = options || {};
+    function finalhandler(req, res, options2) {
+      var opts = options2 || {};
       var env = opts.env || "production";
       var onerror = opts.onerror;
       return function(err) {
@@ -19611,8 +19611,8 @@ var require_view = __commonJS({
     var join2 = path.join;
     var resolve2 = path.resolve;
     module.exports = View;
-    function View(name, options) {
-      var opts = options || {};
+    function View(name, options2) {
+      var opts = options2 || {};
       this.defaultEngine = opts.defaultEngine;
       this.ext = extname2(name);
       this.name = name;
@@ -19650,10 +19650,10 @@ var require_view = __commonJS({
       }
       return path2;
     };
-    View.prototype.render = function render(options, callback) {
+    View.prototype.render = function render(options2, callback) {
       var sync = true;
       debug('render "%s"', this.path);
-      this.engine(this.path, options, function onRender() {
+      this.engine(this.path, options2, function onRender() {
         if (!sync) {
           return callback.apply(this, arguments);
         }
@@ -19708,12 +19708,12 @@ var require_etag = __commonJS({
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash + '"';
     }
-    function etag(entity, options) {
+    function etag(entity, options2) {
       if (entity == null) {
         throw new TypeError("argument entity is required");
       }
       var isStats = isstats(entity);
-      var weak = options && typeof options.weak === "boolean" ? options.weak : isStats;
+      var weak = options2 && typeof options2.weak === "boolean" ? options2.weak : isStats;
       if (!isStats && typeof entity !== "string" && !Buffer.isBuffer(entity)) {
         throw new TypeError("argument entity must be string, Buffer, or fs.Stats");
       }
@@ -20691,10 +20691,10 @@ var require_utils3 = __commonJS({
       parsed.parameters.charset = charset;
       return contentType.format(parsed);
     };
-    function createETagGenerator(options) {
+    function createETagGenerator(options2) {
       return function generateETag(body, encoding) {
         var buf = !Buffer2.isBuffer(body) ? Buffer2.from(body, encoding) : body;
-        return etag(buf, options);
+        return etag(buf, options2);
       };
     }
     function parseExtendedQueryString(str) {
@@ -20865,8 +20865,8 @@ var require_dist2 = __commonJS({
       }
     };
     exports.PathError = PathError;
-    function parse(str, options = {}) {
-      const { encodePath = NOOP_VALUE } = options;
+    function parse(str, options2 = {}) {
+      const { encodePath = NOOP_VALUE } = options2;
       const chars = [...str];
       let index = 0;
       function consumeUntil(end) {
@@ -20945,9 +20945,9 @@ var require_dist2 = __commonJS({
       }
       return new TokenData(consumeUntil(""), str);
     }
-    function compile(path, options = {}) {
-      const { encode = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const data2 = typeof path === "object" ? path : parse(path, options);
+    function compile(path, options2 = {}) {
+      const { encode = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options2;
+      const data2 = typeof path === "object" ? path : parse(path, options2);
       const fn = tokensToFunction(data2.tokens, delimiter, encode);
       return function path2(params = {}) {
         const missing = [];
@@ -21017,10 +21017,10 @@ var require_dist2 = __commonJS({
         return encodeValue(value);
       };
     }
-    function match(path, options = {}) {
-      const { decode = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const { regexp, keys } = pathToRegexp(path, options);
-      const decoders = keys.map((key) => {
+    function match(path, options2 = {}) {
+      const { decode = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options2;
+      const { regexp, keys: keys2 } = pathToRegexp(path, options2);
+      const decoders = keys2.map((key) => {
         if (decode === false)
           return NOOP_VALUE;
         if (key.type === "param")
@@ -21036,16 +21036,16 @@ var require_dist2 = __commonJS({
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
             continue;
-          const key = keys[i - 1];
+          const key = keys2[i - 1];
           const decoder = decoders[i - 1];
           params[key.name] = decoder(m[i]);
         }
         return { path: path2, params };
       };
     }
-    function pathToRegexp(path, options = {}) {
-      const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
-      const keys = [];
+    function pathToRegexp(path, options2 = {}) {
+      const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options2;
+      const keys2 = [];
       let source = "";
       let combinations = 0;
       function process2(path2) {
@@ -21054,14 +21054,14 @@ var require_dist2 = __commonJS({
             process2(p);
           return;
         }
-        const data2 = typeof path2 === "object" ? path2 : parse(path2, options);
+        const data2 = typeof path2 === "object" ? path2 : parse(path2, options2);
         flatten(data2.tokens, 0, [], (tokens) => {
           if (combinations >= 256) {
             throw new PathError("Too many path combinations", data2.originalPath);
           }
           if (combinations > 0)
             source += "|";
-          source += toRegExpSource(tokens, delimiter, keys, data2.originalPath);
+          source += toRegExpSource(tokens, delimiter, keys2, data2.originalPath);
           combinations++;
         });
       }
@@ -21070,7 +21070,7 @@ var require_dist2 = __commonJS({
       if (trailing)
         pattern += "(?:" + escape2(delimiter) + "$)?";
       pattern += end ? "$" : "(?=" + escape2(delimiter) + "|$)";
-      return { regexp: new RegExp(pattern, sensitive ? "" : "i"), keys };
+      return { regexp: new RegExp(pattern, sensitive ? "" : "i"), keys: keys2 };
     }
     function flatten(tokens, index, result, callback) {
       while (index < tokens.length) {
@@ -21085,7 +21085,7 @@ var require_dist2 = __commonJS({
       }
       callback(result);
     }
-    function toRegExpSource(tokens, delimiter, keys, originalPath) {
+    function toRegExpSource(tokens, delimiter, keys2, originalPath) {
       let result = "";
       let backtrack = "";
       let wildcardBacktrack = "";
@@ -21137,7 +21137,7 @@ var require_dist2 = __commonJS({
             wildcardBacktrack = "";
             hasSegmentCapture |= prevCaptureType = 2;
           }
-          keys.push(token);
+          keys2.push(token);
           backtrack = "";
           continue;
         }
@@ -21331,23 +21331,23 @@ var require_layer = __commonJS({
     var TRAILING_SLASH_REGEXP = /\/+$/;
     var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
     module.exports = Layer;
-    function Layer(path, options, fn) {
+    function Layer(path, options2, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path, options, fn);
+        return new Layer(path, options2, fn);
       }
       debug("new %o", path);
-      const opts = options || {};
+      const opts = options2 || {};
       this.handle = fn;
       this.name = fn.name || "<anonymous>";
       this.rawPath = Array.isArray(path) ? path.flat(Infinity) : path;
       this.slash = path === "/" && opts.end === false;
       function matcher(_path) {
         if (_path instanceof RegExp) {
-          const keys = [];
+          const keys2 = [];
           let name = 0;
           let m;
           while (m = MATCHING_GROUP_REGEXP.exec(_path.source)) {
-            keys.push({
+            keys2.push({
               name: m[1] || name++,
               offset: m.index
             });
@@ -21359,7 +21359,7 @@ var require_layer = __commonJS({
             }
             const params = {};
             for (let i = 1; i < match.length; i++) {
-              const key = keys[i - 1];
+              const key = keys2[i - 1];
               const prop = key.name;
               const val = decodeParam(match[i]);
               if (val !== void 0) {
@@ -21680,11 +21680,11 @@ var require_router = __commonJS({
     var methods = METHODS.map((method) => method.toLowerCase());
     module.exports = Router;
     module.exports.Route = Route;
-    function Router(options) {
+    function Router(options2) {
       if (!(this instanceof Router)) {
-        return new Router(options);
+        return new Router(options2);
       }
-      const opts = options || {};
+      const opts = options2 || {};
       function router(req, res, next) {
         router.handle(req, res, next);
       }
@@ -21973,8 +21973,8 @@ var require_router = __commonJS({
       }
       return Object.assign(obj, params);
     }
-    function processParams(params, layer, keys, called, req, res, done) {
-      if (!keys || keys.length === 0) {
+    function processParams(params, layer, keys2, called, req, res, done) {
+      if (!keys2 || keys2.length === 0) {
         return done();
       }
       let i = 0;
@@ -21987,11 +21987,11 @@ var require_router = __commonJS({
         if (err) {
           return done(err);
         }
-        if (i >= keys.length) {
+        if (i >= keys2.length) {
           return done();
         }
         paramIndex = 0;
-        key = keys[i++];
+        key = keys2[i++];
         paramVal = req.params[key];
         paramCallbacks = params[key];
         paramCalled = called[key];
@@ -22048,11 +22048,11 @@ var require_router = __commonJS({
       };
     }
     function sendOptionsResponse(res, methods2) {
-      const options = /* @__PURE__ */ Object.create(null);
+      const options2 = /* @__PURE__ */ Object.create(null);
       for (let i = 0; i < methods2.length; i++) {
-        options[methods2[i]] = true;
+        options2[methods2[i]] = true;
       }
-      const allow = Object.keys(options).sort().join(", ");
+      const allow = Object.keys(options2).sort().join(", ");
       res.setHeader("Allow", allow);
       res.setHeader("Content-Length", Buffer.byteLength(allow));
       res.setHeader("Content-Type", "text/plain");
@@ -22282,14 +22282,14 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.render = function render(name, options, callback) {
+    app2.render = function render(name, options2, callback) {
       var cache = this.cache;
       var done = callback;
       var engines = this.engines;
-      var opts = options || {};
+      var opts = options2 || {};
       var view;
-      if (typeof options === "function") {
-        done = options;
+      if (typeof options2 === "function") {
+        done = options2;
         opts = {};
       }
       var renderOptions = { ...this.locals, ...opts._locals, ...opts };
@@ -22330,9 +22330,9 @@ var require_application = __commonJS({
     function logerror(err) {
       if (this.get("env") !== "test") console.error(err);
     }
-    function tryRender(view, options, callback) {
+    function tryRender(view, options2, callback) {
       try {
-        view.render(options, callback);
+        view.render(options2, callback);
       } catch (err) {
         callback(err);
       }
@@ -22680,9 +22680,9 @@ var require_mediaType = __commonJS({
       } else if (spec.subtype != "*") {
         return null;
       }
-      var keys = Object.keys(spec.params);
-      if (keys.length > 0) {
-        if (keys.every(function(k) {
+      var keys2 = Object.keys(spec.params);
+      if (keys2.length > 0) {
+        if (keys2.every(function(k) {
           return spec.params[k] == "*" || (spec.params[k] || "").toLowerCase() == (p.params[k] || "").toLowerCase();
         })) {
           s |= 1;
@@ -22748,8 +22748,8 @@ var require_negotiator = __commonJS({
       var set = this.encodings(available, opts);
       return set && set[0];
     };
-    Negotiator.prototype.encodings = function encodings(available, options) {
-      var opts = options || {};
+    Negotiator.prototype.encodings = function encodings(available, options2) {
+      var opts = options2 || {};
       return preferredEncodings(this.request.headers["accept-encoding"], available, opts.preferred);
     };
     Negotiator.prototype.language = function language(available) {
@@ -22935,7 +22935,7 @@ var require_range_parser = __commonJS({
   "node_modules/range-parser/index.js"(exports, module) {
     "use strict";
     module.exports = rangeParser;
-    function rangeParser(size, str, options) {
+    function rangeParser(size, str, options2) {
       if (typeof str !== "string") {
         throw new TypeError("argument str must be a string");
       }
@@ -22978,7 +22978,7 @@ var require_range_parser = __commonJS({
       if (ranges.length < 1) {
         return -1;
       }
-      return options && options.combine ? combineRanges(ranges) : ranges;
+      return options2 && options2.combine ? combineRanges(ranges) : ranges;
     }
     function parsePos(str) {
       if (/^\d+$/.test(str)) return Number(str);
@@ -23068,10 +23068,10 @@ var require_request = __commonJS({
     req.acceptsLanguages = function(...languages) {
       return accepts(this).languages(...languages);
     };
-    req.range = function range(size, options) {
+    req.range = function range(size, options2) {
       var range2 = this.get("Range");
       if (!range2) return;
-      return parseRange(size, range2, options);
+      return parseRange(size, range2, options2);
     };
     defineGetter(req, "query", function query() {
       var queryparse = this.app.get("query parser fn");
@@ -23187,9 +23187,9 @@ var require_dist3 = __commonJS({
       C.prototype = /* @__PURE__ */ Object.create(null);
       return C;
     })();
-    function create(filename, options) {
-      const type = options?.type || "attachment";
-      const parameters = createParameters(filename, options?.fallback);
+    function create(filename, options2) {
+      const type = options2?.type || "attachment";
+      const parameters = createParameters(filename, options2?.fallback);
       return format({ type, parameters }, { extended: false });
     }
     var SP = 32;
@@ -23199,10 +23199,10 @@ var require_dist3 = __commonJS({
     var DQUOTE = 34;
     var BSLASH = 92;
     var ASTERISK = 42;
-    function parse(header, options) {
+    function parse(header, options2) {
       const len = header.length;
-      const multipart = options?.multipart === true;
-      const extended = options?.extended !== false;
+      const multipart = options2?.multipart === true;
+      const extended = options2?.extended !== false;
       let index = skipOWS(header, 0, header.length);
       const typeStart = index;
       index = parseToken(header, index, len);
@@ -23379,10 +23379,10 @@ var require_dist3 = __commonJS({
       }
       return end;
     }
-    function format(obj, options) {
+    function format(obj, options2) {
       const { type, parameters } = obj;
-      const multipart = options?.multipart === true;
-      const extended = options?.extended !== false;
+      const multipart = options2?.multipart === true;
+      const extended = options2?.extended !== false;
       if (!type || !TOKEN_REGEXP.test(type)) {
         throw new TypeError("Invalid type: " + type);
       }
@@ -23672,12 +23672,12 @@ var require_send = __commonJS({
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module.exports = send;
-    function send(req, path2, options) {
-      return new SendStream(req, path2, options);
+    function send(req, path2, options2) {
+      return new SendStream(req, path2, options2);
     }
-    function SendStream(req, path2, options) {
+    function SendStream(req, path2, options2) {
       Stream.call(this);
-      var opts = options || {};
+      var opts = options2 || {};
       this.options = opts;
       this.path = path2;
       this.req = req;
@@ -23869,12 +23869,12 @@ var require_send = __commonJS({
     };
     SendStream.prototype.send = function send2(path2, stat) {
       var len = stat.size;
-      var options = this.options;
+      var options2 = this.options;
       var opts = {};
       var res = this.res;
       var req = this.req;
       var ranges = req.headers.range;
-      var offset = options.start || 0;
+      var offset = options2.start || 0;
       if (res.headersSent) {
         this.headersAlreadySent();
         return;
@@ -23893,8 +23893,8 @@ var require_send = __commonJS({
         }
       }
       len = Math.max(0, len - offset);
-      if (options.end !== void 0) {
-        var bytes = options.end - offset + 1;
+      if (options2.end !== void 0) {
+        var bytes = options2.end - offset + 1;
         if (len > bytes) len = bytes;
       }
       if (this._acceptRanges && BYTES_RANGE_REGEXP.test(ranges)) {
@@ -23920,8 +23920,8 @@ var require_send = __commonJS({
           len = ranges[0].end - ranges[0].start + 1;
         }
       }
-      for (var prop in options) {
-        opts[prop] = options[prop];
+      for (var prop in options2) {
+        opts[prop] = options2[prop];
       }
       opts.start = offset;
       opts.end = Math.max(offset, offset + len - 1);
@@ -23980,10 +23980,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream(path2, options) {
+    SendStream.prototype.stream = function stream(path2, options2) {
       var self = this;
       var res = this.res;
-      var stream2 = fs.createReadStream(path2, options);
+      var stream2 = fs.createReadStream(path2, options2);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -24118,9 +24118,9 @@ var require_send = __commonJS({
       return list;
     }
     function setHeaders(res, headers) {
-      var keys = Object.keys(headers);
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
+      var keys2 = Object.keys(headers);
+      for (var i = 0; i < keys2.length; i++) {
+        var key = keys2[i];
         res.setHeader(key, headers[key]);
       }
     }
@@ -24367,20 +24367,20 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path2, options, callback) {
+    res.sendFile = function sendFile(path2, options2, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
-      var opts = options || {};
+      var opts = options2 || {};
       if (!path2) {
         throw new TypeError("path argument is required to res.sendFile");
       }
       if (typeof path2 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
-      if (typeof options === "function") {
-        done = options;
+      if (typeof options2 === "function") {
+        done = options2;
         opts = {};
       }
       if (!opts.root && !pathIsAbsolute(path2)) {
@@ -24397,19 +24397,19 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download(path2, filename, options, callback) {
+    res.download = function download(path2, filename, options2, callback) {
       var done = callback;
       var name = filename;
-      var opts = options || null;
+      var opts = options2 || null;
       if (typeof filename === "function") {
         done = filename;
         name = null;
         opts = null;
-      } else if (typeof options === "function") {
-        done = options;
+      } else if (typeof options2 === "function") {
+        done = options2;
         opts = null;
       }
-      if (typeof filename === "object" && (typeof options === "function" || options === void 0)) {
+      if (typeof filename === "object" && (typeof options2 === "function" || options2 === void 0)) {
         name = null;
         opts = filename;
       }
@@ -24417,9 +24417,9 @@ var require_response = __commonJS({
         "Content-Disposition": contentDisposition.create(basename(name || path2))
       };
       if (opts && opts.headers) {
-        var keys = Object.keys(opts.headers);
-        for (var i = 0; i < keys.length; i++) {
-          var key = keys[i];
+        var keys2 = Object.keys(opts.headers);
+        for (var i = 0; i < keys2.length; i++) {
+          var key = keys2[i];
           if (key.toLowerCase() !== "content-disposition") {
             headers[key] = opts.headers[key];
           }
@@ -24437,10 +24437,10 @@ var require_response = __commonJS({
     res.format = function(obj) {
       var req = this.req;
       var next = req.next;
-      var keys = Object.keys(obj).filter(function(v) {
+      var keys2 = Object.keys(obj).filter(function(v) {
         return v !== "default";
       });
-      var key = keys.length > 0 ? req.accepts(keys) : false;
+      var key = keys2.length > 0 ? req.accepts(keys2) : false;
       this.vary("Accept");
       if (key) {
         this.set("Content-Type", normalizeType(key).value);
@@ -24449,7 +24449,7 @@ var require_response = __commonJS({
         obj.default(req, this, next);
       } else {
         next(createError(406, {
-          types: normalizeTypes(keys).map(function(o) {
+          types: normalizeTypes(keys2).map(function(o) {
             return o.value;
           })
         }));
@@ -24492,13 +24492,13 @@ var require_response = __commonJS({
     res.get = function(field) {
       return this.getHeader(field);
     };
-    res.clearCookie = function clearCookie(name, options) {
-      const opts = { path: "/", ...options, expires: /* @__PURE__ */ new Date(1) };
+    res.clearCookie = function clearCookie(name, options2) {
+      const opts = { path: "/", ...options2, expires: /* @__PURE__ */ new Date(1) };
       delete opts.maxAge;
       return this.cookie(name, "", opts);
     };
-    res.cookie = function(name, value, options) {
-      var opts = { ...options };
+    res.cookie = function(name, value, options2) {
+      var opts = { ...options2 };
       var secret = this.req.secret;
       var signed = opts.signed;
       if (signed && !secret) {
@@ -24566,14 +24566,14 @@ var require_response = __commonJS({
       vary(this, field);
       return this;
     };
-    res.render = function render(view, options, callback) {
+    res.render = function render(view, options2, callback) {
       var app2 = this.req.app;
       var done = callback;
-      var opts = options || {};
+      var opts = options2 || {};
       var req = this.req;
       var self = this;
-      if (typeof options === "function") {
-        done = options;
+      if (typeof options2 === "function") {
+        done = options2;
         opts = {};
       }
       opts._locals = self.locals;
@@ -24583,7 +24583,7 @@ var require_response = __commonJS({
       };
       app2.render(view, opts, done);
     };
-    function sendfile(res2, file, options, callback) {
+    function sendfile(res2, file, options2, callback) {
       var done = false;
       var streaming;
       function onaborted() {
@@ -24636,12 +24636,12 @@ var require_response = __commonJS({
       file.on("file", onfile);
       file.on("stream", onstream);
       onFinished(res2, onfinish);
-      if (options.headers) {
+      if (options2.headers) {
         file.on("headers", function headers(res3) {
-          var obj = options.headers;
-          var keys = Object.keys(obj);
-          for (var i = 0; i < keys.length; i++) {
-            var k = keys[i];
+          var obj = options2.headers;
+          var keys2 = Object.keys(obj);
+          for (var i = 0; i < keys2.length; i++) {
+            var k = keys2[i];
             res3.setHeader(k, obj[k]);
           }
         });
@@ -24681,14 +24681,14 @@ var require_serve_static = __commonJS({
     var send = require_send();
     var url = __require("url");
     module.exports = serveStatic;
-    function serveStatic(root, options) {
+    function serveStatic(root, options2) {
       if (!root) {
         throw new TypeError("root path required");
       }
       if (typeof root !== "string") {
         throw new TypeError("root path must be a string");
       }
-      var opts = Object.create(options || null);
+      var opts = Object.create(options2 || null);
       var fallthrough = opts.fallthrough !== false;
       var redirect = opts.redirect !== false;
       var setHeaders = opts.setHeaders;
@@ -25047,8 +25047,8 @@ var require_permessage_deflate = __commonJS({
        * @param {Object} [options.zlibInflateOptions] Options to pass to zlib on
        *     inflate
        */
-      constructor(options) {
-        this._options = options || {};
+      constructor(options2) {
+        this._options = options2 || {};
         this._threshold = this._options.threshold !== void 0 ? this._options.threshold : 1024;
         this._maxPayload = this._options.maxPayload | 0;
         this._isServer = !!this._options.isServer;
@@ -25629,16 +25629,16 @@ var require_receiver = __commonJS({
        * @param {Boolean} [options.skipUTF8Validation=false] Specifies whether or
        *     not to skip UTF-8 validation for text and close messages
        */
-      constructor(options = {}) {
+      constructor(options2 = {}) {
         super();
-        this._allowSynchronousEvents = options.allowSynchronousEvents !== void 0 ? options.allowSynchronousEvents : true;
-        this._binaryType = options.binaryType || BINARY_TYPES[0];
-        this._extensions = options.extensions || {};
-        this._isServer = !!options.isServer;
-        this._maxBufferedChunks = options.maxBufferedChunks | 0;
-        this._maxFragments = options.maxFragments | 0;
-        this._maxPayload = options.maxPayload | 0;
-        this._skipUTF8Validation = !!options.skipUTF8Validation;
+        this._allowSynchronousEvents = options2.allowSynchronousEvents !== void 0 ? options2.allowSynchronousEvents : true;
+        this._binaryType = options2.binaryType || BINARY_TYPES[0];
+        this._extensions = options2.extensions || {};
+        this._isServer = !!options2.isServer;
+        this._maxBufferedChunks = options2.maxBufferedChunks | 0;
+        this._maxFragments = options2.maxFragments | 0;
+        this._maxPayload = options2.maxPayload | 0;
+        this._skipUTF8Validation = !!options2.skipUTF8Validation;
         this[kWebSocket] = void 0;
         this._bufferedBytes = 0;
         this._buffers = [];
@@ -26307,15 +26307,15 @@ var require_sender = __commonJS({
        * @return {(Buffer|String)[]} The framed data
        * @public
        */
-      static frame(data2, options) {
+      static frame(data2, options2) {
         let mask;
         let merge = false;
         let offset = 2;
         let skipMasking = false;
-        if (options.mask) {
-          mask = options.maskBuffer || maskBuffer;
-          if (options.generateMask) {
-            options.generateMask(mask);
+        if (options2.mask) {
+          mask = options2.maskBuffer || maskBuffer;
+          if (options2.generateMask) {
+            options2.generateMask(mask);
           } else {
             if (randomPoolPointer === RANDOM_POOL_SIZE) {
               if (randomPool === void 0) {
@@ -26334,15 +26334,15 @@ var require_sender = __commonJS({
         }
         let dataLength;
         if (typeof data2 === "string") {
-          if ((!options.mask || skipMasking) && options[kByteLength] !== void 0) {
-            dataLength = options[kByteLength];
+          if ((!options2.mask || skipMasking) && options2[kByteLength] !== void 0) {
+            dataLength = options2[kByteLength];
           } else {
             data2 = Buffer.from(data2);
             dataLength = data2.length;
           }
         } else {
           dataLength = data2.length;
-          merge = options.mask && options.readOnly && !skipMasking;
+          merge = options2.mask && options2.readOnly && !skipMasking;
         }
         let payloadLength = dataLength;
         if (dataLength >= 65536) {
@@ -26353,8 +26353,8 @@ var require_sender = __commonJS({
           payloadLength = 126;
         }
         const target = Buffer.allocUnsafe(merge ? dataLength + offset : offset);
-        target[0] = options.fin ? options.opcode | 128 : options.opcode;
-        if (options.rsv1) target[0] |= 64;
+        target[0] = options2.fin ? options2.opcode | 128 : options2.opcode;
+        if (options2.rsv1) target[0] |= 64;
         target[1] = payloadLength;
         if (payloadLength === 126) {
           target.writeUInt16BE(dataLength, 2);
@@ -26362,7 +26362,7 @@ var require_sender = __commonJS({
           target[2] = target[3] = 0;
           target.writeUIntBE(dataLength, 4, 6);
         }
-        if (!options.mask) {
+        if (!options2.mask) {
           return dataLength ? [target, data2] : [target];
         }
         target[1] |= 128;
@@ -26412,7 +26412,7 @@ var require_sender = __commonJS({
             throw new TypeError("Second argument must be a string or a Uint8Array");
           }
         }
-        const options = {
+        const options2 = {
           [kByteLength]: buf.length,
           fin: true,
           generateMask: this._generateMask,
@@ -26423,9 +26423,9 @@ var require_sender = __commonJS({
           rsv1: false
         };
         if (this._state !== DEFAULT) {
-          this.enqueue([this.dispatch, buf, false, options, cb]);
+          this.enqueue([this.dispatch, buf, false, options2, cb]);
         } else {
-          this.sendFrame(_Sender.frame(buf, options), cb);
+          this.sendFrame(_Sender.frame(buf, options2), cb);
         }
       }
       /**
@@ -26453,7 +26453,7 @@ var require_sender = __commonJS({
         if (byteLength > 125) {
           throw new RangeError("The data size must not be greater than 125 bytes");
         }
-        const options = {
+        const options2 = {
           [kByteLength]: byteLength,
           fin: true,
           generateMask: this._generateMask,
@@ -26465,14 +26465,14 @@ var require_sender = __commonJS({
         };
         if (isBlob(data2)) {
           if (this._state !== DEFAULT) {
-            this.enqueue([this.getBlobData, data2, false, options, cb]);
+            this.enqueue([this.getBlobData, data2, false, options2, cb]);
           } else {
-            this.getBlobData(data2, false, options, cb);
+            this.getBlobData(data2, false, options2, cb);
           }
         } else if (this._state !== DEFAULT) {
-          this.enqueue([this.dispatch, data2, false, options, cb]);
+          this.enqueue([this.dispatch, data2, false, options2, cb]);
         } else {
-          this.sendFrame(_Sender.frame(data2, options), cb);
+          this.sendFrame(_Sender.frame(data2, options2), cb);
         }
       }
       /**
@@ -26500,7 +26500,7 @@ var require_sender = __commonJS({
         if (byteLength > 125) {
           throw new RangeError("The data size must not be greater than 125 bytes");
         }
-        const options = {
+        const options2 = {
           [kByteLength]: byteLength,
           fin: true,
           generateMask: this._generateMask,
@@ -26512,14 +26512,14 @@ var require_sender = __commonJS({
         };
         if (isBlob(data2)) {
           if (this._state !== DEFAULT) {
-            this.enqueue([this.getBlobData, data2, false, options, cb]);
+            this.enqueue([this.getBlobData, data2, false, options2, cb]);
           } else {
-            this.getBlobData(data2, false, options, cb);
+            this.getBlobData(data2, false, options2, cb);
           }
         } else if (this._state !== DEFAULT) {
-          this.enqueue([this.dispatch, data2, false, options, cb]);
+          this.enqueue([this.dispatch, data2, false, options2, cb]);
         } else {
-          this.sendFrame(_Sender.frame(data2, options), cb);
+          this.sendFrame(_Sender.frame(data2, options2), cb);
         }
       }
       /**
@@ -26538,10 +26538,10 @@ var require_sender = __commonJS({
        * @param {Function} [cb] Callback
        * @public
        */
-      send(data2, options, cb) {
+      send(data2, options2, cb) {
         const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
-        let opcode = options.binary ? 2 : 1;
-        let rsv1 = options.compress;
+        let opcode = options2.binary ? 2 : 1;
+        let rsv1 = options2.compress;
         let byteLength;
         let readOnly;
         if (typeof data2 === "string") {
@@ -26565,12 +26565,12 @@ var require_sender = __commonJS({
           rsv1 = false;
           opcode = 0;
         }
-        if (options.fin) this._firstFragment = true;
+        if (options2.fin) this._firstFragment = true;
         const opts = {
           [kByteLength]: byteLength,
-          fin: options.fin,
+          fin: options2.fin,
           generateMask: this._generateMask,
-          mask: options.mask,
+          mask: options2.mask,
           maskBuffer: this._maskBuffer,
           opcode,
           readOnly,
@@ -26611,8 +26611,8 @@ var require_sender = __commonJS({
        * @param {Function} [cb] Callback
        * @private
        */
-      getBlobData(blob, compress2, options, cb) {
-        this._bufferedBytes += options[kByteLength];
+      getBlobData(blob, compress2, options2, cb) {
+        this._bufferedBytes += options2[kByteLength];
         this._state = GET_BLOB_DATA;
         blob.arrayBuffer().then((arrayBuffer) => {
           if (this._socket.destroyed) {
@@ -26622,14 +26622,14 @@ var require_sender = __commonJS({
             process.nextTick(callCallbacks, this, err, cb);
             return;
           }
-          this._bufferedBytes -= options[kByteLength];
+          this._bufferedBytes -= options2[kByteLength];
           const data2 = toBuffer(arrayBuffer);
           if (!compress2) {
             this._state = DEFAULT;
-            this.sendFrame(_Sender.frame(data2, options), cb);
+            this.sendFrame(_Sender.frame(data2, options2), cb);
             this.dequeue();
           } else {
-            this.dispatch(data2, compress2, options, cb);
+            this.dispatch(data2, compress2, options2, cb);
           }
         }).catch((err) => {
           process.nextTick(onError, this, err, cb);
@@ -26658,15 +26658,15 @@ var require_sender = __commonJS({
        * @param {Function} [cb] Callback
        * @private
        */
-      dispatch(data2, compress2, options, cb) {
+      dispatch(data2, compress2, options2, cb) {
         if (!compress2) {
-          this.sendFrame(_Sender.frame(data2, options), cb);
+          this.sendFrame(_Sender.frame(data2, options2), cb);
           return;
         }
         const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
-        this._bufferedBytes += options[kByteLength];
+        this._bufferedBytes += options2[kByteLength];
         this._state = DEFLATING;
-        perMessageDeflate.compress(data2, options.fin, (_, buf) => {
+        perMessageDeflate.compress(data2, options2.fin, (_, buf) => {
           if (this._socket.destroyed) {
             const err = new Error(
               "The socket was closed while data was being compressed"
@@ -26674,10 +26674,10 @@ var require_sender = __commonJS({
             callCallbacks(this, err, cb);
             return;
           }
-          this._bufferedBytes -= options[kByteLength];
+          this._bufferedBytes -= options2[kByteLength];
           this._state = DEFAULT;
-          options.readOnly = false;
-          this.sendFrame(_Sender.frame(buf, options), cb);
+          options2.readOnly = false;
+          this.sendFrame(_Sender.frame(buf, options2), cb);
           this.dequeue();
         });
       }
@@ -26790,11 +26790,11 @@ var require_event_target = __commonJS({
        * @param {Boolean} [options.wasClean=false] Indicates whether or not the
        *     connection was cleanly closed
        */
-      constructor(type, options = {}) {
+      constructor(type, options2 = {}) {
         super(type);
-        this[kCode] = options.code === void 0 ? 0 : options.code;
-        this[kReason] = options.reason === void 0 ? "" : options.reason;
-        this[kWasClean] = options.wasClean === void 0 ? false : options.wasClean;
+        this[kCode] = options2.code === void 0 ? 0 : options2.code;
+        this[kReason] = options2.reason === void 0 ? "" : options2.reason;
+        this[kWasClean] = options2.wasClean === void 0 ? false : options2.wasClean;
       }
       /**
        * @type {Number}
@@ -26828,10 +26828,10 @@ var require_event_target = __commonJS({
        * @param {*} [options.error=null] The error that generated this event
        * @param {String} [options.message=''] The error message
        */
-      constructor(type, options = {}) {
+      constructor(type, options2 = {}) {
         super(type);
-        this[kError] = options.error === void 0 ? null : options.error;
-        this[kMessage] = options.message === void 0 ? "" : options.message;
+        this[kError] = options2.error === void 0 ? null : options2.error;
+        this[kMessage] = options2.message === void 0 ? "" : options2.message;
       }
       /**
        * @type {*}
@@ -26857,9 +26857,9 @@ var require_event_target = __commonJS({
        *     attributes via object members of the same name
        * @param {*} [options.data=null] The message content
        */
-      constructor(type, options = {}) {
+      constructor(type, options2 = {}) {
         super(type);
-        this[kData] = options.data === void 0 ? null : options.data;
+        this[kData] = options2.data === void 0 ? null : options2.data;
       }
       /**
        * @type {*}
@@ -26882,9 +26882,9 @@ var require_event_target = __commonJS({
        *     the listener would be automatically removed when invoked.
        * @public
        */
-      addEventListener(type, handler, options = {}) {
+      addEventListener(type, handler, options2 = {}) {
         for (const listener of this.listeners(type)) {
-          if (!options[kForOnEventAttribute] && listener[kListener] === handler && !listener[kForOnEventAttribute]) {
+          if (!options2[kForOnEventAttribute] && listener[kListener] === handler && !listener[kForOnEventAttribute]) {
             return;
           }
         }
@@ -26925,9 +26925,9 @@ var require_event_target = __commonJS({
         } else {
           return;
         }
-        wrapper[kForOnEventAttribute] = !!options[kForOnEventAttribute];
+        wrapper[kForOnEventAttribute] = !!options2[kForOnEventAttribute];
         wrapper[kListener] = handler;
-        if (options.once) {
+        if (options2.once) {
           this.once(type, wrapper);
         } else {
           this.on(type, wrapper);
@@ -27131,7 +27131,7 @@ var require_websocket = __commonJS({
     var tls = __require("tls");
     var { randomBytes, createHash } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
-    var { URL } = __require("url");
+    var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
     var Receiver2 = require_receiver();
     var Sender2 = require_sender();
@@ -27164,7 +27164,7 @@ var require_websocket = __commonJS({
        * @param {(String|String[])} [protocols] The subprotocols
        * @param {Object} [options] Connection options
        */
-      constructor(address, protocols, options) {
+      constructor(address, protocols, options2) {
         super();
         this._binaryType = BINARY_TYPES[0];
         this._closeCode = 1006;
@@ -27185,38 +27185,38 @@ var require_websocket = __commonJS({
           this._isServer = false;
           this._redirects = 0;
           if (protocols === void 0) {
-            if (!options || options.protocols === void 0) {
+            if (!options2 || options2.protocols === void 0) {
               protocols = [];
-            } else if (Array.isArray(options.protocols)) {
-              protocols = options.protocols;
+            } else if (Array.isArray(options2.protocols)) {
+              protocols = options2.protocols;
             } else {
-              protocols = [options.protocols];
+              protocols = [options2.protocols];
             }
           } else if (!Array.isArray(protocols)) {
             if (typeof protocols === "object" && protocols !== null) {
-              options = protocols;
-              if (options.protocols === void 0) {
+              options2 = protocols;
+              if (options2.protocols === void 0) {
                 protocols = [];
-              } else if (Array.isArray(options.protocols)) {
-                protocols = options.protocols;
+              } else if (Array.isArray(options2.protocols)) {
+                protocols = options2.protocols;
               } else {
-                protocols = [options.protocols];
+                protocols = [options2.protocols];
               }
             } else {
               protocols = [protocols];
             }
           }
-          options = initAsClient(this, address, protocols, options);
+          options2 = initAsClient(this, address, protocols, options2);
         } else {
           this._isServer = true;
         }
-        if (options.autoPong) {
+        if (options2.autoPong) {
           this._autoPong = true;
           this._autoPongComplete = () => autoPongComplete(this);
           this._pendingAutoPongs = 0;
-          this._maxPendingAutoPongs = options.maxPendingAutoPongs | 0;
+          this._maxPendingAutoPongs = options2.maxPendingAutoPongs | 0;
         }
-        this._closeTimeout = options.closeTimeout;
+        this._closeTimeout = options2.closeTimeout;
       }
       /**
        * For historical reasons, the custom "nodebuffer" type is used by the default
@@ -27317,18 +27317,18 @@ var require_websocket = __commonJS({
        *     not to skip UTF-8 validation for text and close messages
        * @private
        */
-      setSocket(socket, head, options) {
+      setSocket(socket, head, options2) {
         const receiver = new Receiver2({
-          allowSynchronousEvents: options.allowSynchronousEvents,
+          allowSynchronousEvents: options2.allowSynchronousEvents,
           binaryType: this.binaryType,
           extensions: this._extensions,
           isServer: this._isServer,
-          maxBufferedChunks: options.maxBufferedChunks,
-          maxFragments: options.maxFragments,
-          maxPayload: options.maxPayload,
-          skipUTF8Validation: options.skipUTF8Validation
+          maxBufferedChunks: options2.maxBufferedChunks,
+          maxFragments: options2.maxFragments,
+          maxPayload: options2.maxPayload,
+          skipUTF8Validation: options2.skipUTF8Validation
         });
-        const sender = new Sender2(socket, this._extensions, options.generateMask);
+        const sender = new Sender2(socket, this._extensions, options2.generateMask);
         this._receiver = receiver;
         this._sender = sender;
         this._socket = socket;
@@ -27506,13 +27506,13 @@ var require_websocket = __commonJS({
        * @param {Function} [cb] Callback which is executed when data is written out
        * @public
        */
-      send(data2, options, cb) {
+      send(data2, options2, cb) {
         if (this.readyState === _WebSocket.CONNECTING) {
           throw new Error("WebSocket is not open: readyState 0 (CONNECTING)");
         }
-        if (typeof options === "function") {
-          cb = options;
-          options = {};
+        if (typeof options2 === "function") {
+          cb = options2;
+          options2 = {};
         }
         if (typeof data2 === "number") data2 = data2.toString();
         if (this.readyState !== _WebSocket.OPEN) {
@@ -27524,7 +27524,7 @@ var require_websocket = __commonJS({
           mask: !this._isServer,
           compress: true,
           fin: true,
-          ...options
+          ...options2
         };
         if (!this._extensions[PerMessageDeflate2.extensionName]) {
           opts.compress = false;
@@ -27618,7 +27618,7 @@ var require_websocket = __commonJS({
     WebSocket2.prototype.addEventListener = addEventListener;
     WebSocket2.prototype.removeEventListener = removeEventListener;
     module.exports = WebSocket2;
-    function initAsClient(websocket, address, protocols, options) {
+    function initAsClient(websocket, address, protocols, options2) {
       const opts = {
         allowSynchronousEvents: true,
         autoPong: true,
@@ -27632,7 +27632,7 @@ var require_websocket = __commonJS({
         perMessageDeflate: true,
         followRedirects: false,
         maxRedirects: 10,
-        ...options,
+        ...options2,
         socketPath: void 0,
         hostname: void 0,
         protocol: void 0,
@@ -27649,17 +27649,17 @@ var require_websocket = __commonJS({
         );
       }
       let parsedUrl;
-      if (address instanceof URL) {
+      if (address instanceof URL2) {
         parsedUrl = address;
       } else {
         try {
-          parsedUrl = new URL(address);
+          parsedUrl = new URL2(address);
         } catch {
           throw new SyntaxError(`Invalid URL: ${address}`);
         }
       }
       if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
-        parsedUrl = new URL(parsedUrl);
+        parsedUrl = new URL2(parsedUrl);
         parsedUrl.protocol = parsedUrl.protocol === "http:" ? "ws:" : "wss:";
       }
       websocket._url = parsedUrl.href;
@@ -27749,11 +27749,11 @@ var require_websocket = __commonJS({
           websocket._originalIpc = isIpcUrl;
           websocket._originalSecure = isSecure;
           websocket._originalHostOrSocketPath = isIpcUrl ? opts.socketPath : parsedUrl.host;
-          const headers = options && options.headers;
-          options = { ...options, headers: {} };
+          const headers = options2 && options2.headers;
+          options2 = { ...options2, headers: {} };
           if (headers) {
             for (const [key2, value] of Object.entries(headers)) {
-              options.headers[key2.toLowerCase()] = value;
+              options2.headers[key2.toLowerCase()] = value;
             }
           }
         } else if (websocket.listenerCount("redirect") === 0) {
@@ -27765,8 +27765,8 @@ var require_websocket = __commonJS({
             opts.auth = void 0;
           }
         }
-        if (opts.auth && !options.headers.authorization) {
-          options.headers.authorization = "Basic " + Buffer.from(opts.auth).toString("base64");
+        if (opts.auth && !options2.headers.authorization) {
+          options2.headers.authorization = "Basic " + Buffer.from(opts.auth).toString("base64");
         }
         try {
           req = websocket._req = request(opts);
@@ -27802,13 +27802,13 @@ var require_websocket = __commonJS({
           req.abort();
           let addr;
           try {
-            addr = new URL(location, address);
+            addr = new URL2(location, address);
           } catch (e) {
             const err = new SyntaxError(`Invalid URL: ${location}`);
             emitErrorAndClose(websocket, err);
             return;
           }
-          initAsClient(websocket, addr, protocols, options);
+          initAsClient(websocket, addr, protocols, options2);
         } else if (!websocket.emit("unexpected-response", req, res)) {
           abortHandshake(
             websocket,
@@ -27899,16 +27899,16 @@ var require_websocket = __commonJS({
       websocket.emit("error", err);
       websocket.emitClose();
     }
-    function netConnect(options) {
-      options.path = options.socketPath;
-      return net.connect(options);
+    function netConnect(options2) {
+      options2.path = options2.socketPath;
+      return net.connect(options2);
     }
-    function tlsConnect(options) {
-      options.path = void 0;
-      if (!options.servername && options.servername !== "") {
-        options.servername = net.isIP(options.host) ? "" : options.host;
+    function tlsConnect(options2) {
+      options2.path = void 0;
+      if (!options2.servername && options2.servername !== "") {
+        options2.servername = net.isIP(options2.host) ? "" : options2.host;
       }
-      return tls.connect(options);
+      return tls.connect(options2);
     }
     function abortHandshake(websocket, stream, message2) {
       websocket._readyState = WebSocket2.CLOSING;
@@ -28082,10 +28082,10 @@ var require_stream = __commonJS({
         this.emit("error", err);
       }
     }
-    function createWebSocketStream2(ws, options) {
+    function createWebSocketStream2(ws, options2) {
       let terminateOnDestroy = true;
       const duplex = new Duplex({
-        ...options,
+        ...options2,
         autoDestroy: false,
         emitClose: false,
         objectMode: false,
@@ -28262,9 +28262,9 @@ var require_websocket_server = __commonJS({
        *     class to use. It must be the `WebSocket` class or class that extends it
        * @param {Function} [callback] A listener for the `listening` event
        */
-      constructor(options, callback) {
+      constructor(options2, callback) {
         super();
-        options = {
+        options2 = {
           allowSynchronousEvents: true,
           autoPong: true,
           maxBufferedChunks: 256 * 1024,
@@ -28285,14 +28285,14 @@ var require_websocket_server = __commonJS({
           path: null,
           port: null,
           WebSocket: WebSocket2,
-          ...options
+          ...options2
         };
-        if (options.port == null && !options.server && !options.noServer || options.port != null && (options.server || options.noServer) || options.server && options.noServer) {
+        if (options2.port == null && !options2.server && !options2.noServer || options2.port != null && (options2.server || options2.noServer) || options2.server && options2.noServer) {
           throw new TypeError(
             'One and only one of the "port", "server", or "noServer" options must be specified'
           );
         }
-        if (options.port != null) {
+        if (options2.port != null) {
           this._server = http.createServer((req, res) => {
             const body = http.STATUS_CODES[426];
             res.writeHead(426, {
@@ -28302,13 +28302,13 @@ var require_websocket_server = __commonJS({
             res.end(body);
           });
           this._server.listen(
-            options.port,
-            options.host,
-            options.backlog,
+            options2.port,
+            options2.host,
+            options2.backlog,
             callback
           );
-        } else if (options.server) {
-          this._server = options.server;
+        } else if (options2.server) {
+          this._server = options2.server;
         }
         if (this._server) {
           const emitConnection = this.emit.bind(this, "connection");
@@ -28320,12 +28320,12 @@ var require_websocket_server = __commonJS({
             }
           });
         }
-        if (options.perMessageDeflate === true) options.perMessageDeflate = {};
-        if (options.clientTracking) {
+        if (options2.perMessageDeflate === true) options2.perMessageDeflate = {};
+        if (options2.clientTracking) {
           this.clients = /* @__PURE__ */ new Set();
           this._shouldEmitClose = false;
         }
-        this.options = options;
+        this.options = options2;
         this._state = RUNNING;
       }
       /**
@@ -30292,48 +30292,143 @@ function resolve(s, dt) {
   else if (s.time <= 0 || !team.some(active)) s.end = "The Silencer wins";
 }
 
-// server/rooms.js
-function remove(r, seat) {
-  r.clients.delete(seat.id);
-  if (r.game && !r.game.end) r.game.end = "Player left \u2014 restart round";
-}
-function message(r, seat, raw, prepareMs) {
+// server/protocol.js
+var flags = ["run", "low", "light", "use", "vault"];
+var inputKeys = ["seq", "x", "z", "yaw", "pitch", "lean", ...flags];
+var keys = /* @__PURE__ */ new Set(["start", "prepare", "ready", ...inputKeys]);
+var axis = (v) => v === -1 || v === 0 || v === 1;
+var flag = (v) => v === true || v === false || v === 0 || v === 1;
+var present = (o, k) => Object.hasOwn(o, k);
+function decodePacket(raw, binary = false) {
+  if (binary) return null;
   let k;
   try {
     k = JSON.parse(raw);
   } catch {
-    return;
+    return null;
   }
-  if (k?.start && r.clients.size >= 2 && (!r.game || r.game.end) && r.clients.values().next().value === seat) {
-    if ([...r.clients.values()].some((c) => !c.ws)) return;
+  if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key) => keys.has(key))) return null;
+  if (present(k, "seq") && (!Number.isSafeInteger(k.seq) || k.seq < 0)) return null;
+  if (flags.some((key) => present(k, key) && !flag(k[key]))) return null;
+  if (present(k, "x") && !axis(k.x) || present(k, "z") && !axis(k.z) || present(k, "lean") && !axis(k.lean) || present(k, "yaw") && (!Number.isFinite(k.yaw) || Math.abs(k.yaw) > 1e6) || present(k, "pitch") && !Number.isFinite(k.pitch)) return null;
+  if (present(k, "start")) {
+    if (k.start !== true || present(k, "ready") || present(k, "prepare") && typeof k.prepare !== "boolean") return null;
+    return { kind: "start", prepare: k.prepare === true };
+  }
+  if (present(k, "prepare")) return null;
+  if (present(k, "ready")) {
+    if (typeof k.ready !== "string" || !k.ready.length || k.ready.length > 64) return null;
+    return { kind: "ready", round: k.ready };
+  }
+  if (!axis(k.x) || !axis(k.z) || !Number.isFinite(k.yaw)) return null;
+  return {
+    kind: "input",
+    seq: k.seq || 0,
+    x: k.x,
+    z: k.z,
+    yaw: k.yaw,
+    pitch: Math.max(-1.54, Math.min(1.3, k.pitch ?? 0)),
+    lean: k.lean || 0,
+    ...Object.fromEntries(flags.map((key) => [key, !!k[key]]))
+  };
+}
+
+// server/limits.js
+function bucket(perSecond, burst, initial = performance.now()) {
+  let tokens = burst, last = initial;
+  return {
+    take(now) {
+      tokens = Math.min(burst, tokens + Math.max(0, now - last) * perSecond / 1e3);
+      last = Math.max(last, now);
+      if (tokens < 1) return false;
+      tokens -= 1;
+      return true;
+    }
+  };
+}
+function upgradeGate({
+  rate = 32,
+  burst = 128,
+  globalRate = 64,
+  globalBurst = 256,
+  maxKeys = 1024,
+  idleMs = 12e4
+} = {}) {
+  const addresses = /* @__PURE__ */ new Map(), global2 = bucket(globalRate, globalBurst);
+  function sweep(now) {
+    for (const [key, row] of addresses)
+      if (now - row.last >= idleMs) addresses.delete(key);
+  }
+  return {
+    allow(address, now = performance.now()) {
+      if (!global2.take(now)) return false;
+      let row = addresses.get(address);
+      if (!row) {
+        if (addresses.size >= maxKeys) sweep(now);
+        if (addresses.size >= maxKeys) return false;
+        addresses.set(address, row = { limit: bucket(rate, burst, now), last: now });
+      }
+      row.last = now;
+      return row.limit.take(now);
+    },
+    sweep,
+    // Aggregate only; no addresses leave this module.
+    get tracked() {
+      return addresses.size;
+    }
+  };
+}
+function allowedOrigin(origin, host, additional = /* @__PURE__ */ new Set()) {
+  if (origin === void 0) return true;
+  if (typeof origin !== "string") return false;
+  try {
+    const url = new URL(origin);
+    return ["http:", "https:"].includes(url.protocol) && origin === url.origin && (url.host.toLowerCase() === String(host || "").toLowerCase() || additional.has(origin));
+  } catch {
+    return false;
+  }
+}
+function rejectUpgrade(socket, status, reason) {
+  socket.on("error", () => socket.destroy());
+  socket.end("HTTP/1.1 " + status + " " + reason + "\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+}
+
+// server/rooms.js
+function remove(r, seat, now = Date.now()) {
+  if (!r.clients.delete(seat.id)) return;
+  if (r.game && !r.game.end) r.game.end = "Player left \u2014 restart round";
+  r.lobbySince = now;
+}
+function message(r, seat, k, prepareMs, counters) {
+  if (k.kind === "start") {
+    if (r.clients.size < 2 || r.game && !r.game.end || r.clients.values().next().value !== seat || [...r.clients.values()].some((c) => !c.ws)) return;
     r.game = start(assign(r, [...r.clients.keys()]));
+    r.lobbySince = null;
     delete r.preparing;
-    if (k.prepare === true) assemble(r, randomUUID(), Date.now() + prepareMs);
+    if (k.prepare) assemble(r, randomUUID(), Date.now() + prepareMs);
     r.loadingUntil = Date.now() + 9e4;
     for (const c of r.clients.values()) {
       c.input = null;
-      c.ack = 0;
+      c.ack = c.lastSeq = 0;
     }
     return;
   }
   if (r.preparing) {
-    if (k?.ready === r.preparing.round) r.preparing.ready.add(seat.id);
+    if (k.kind === "ready" && k.round === r.preparing.round)
+      r.preparing.ready.add(seat.id);
     return;
   }
-  if (!Number.isFinite(k?.yaw) || ![-1, 0, 1].includes(k.x) || ![-1, 0, 1].includes(k.z))
+  if (k.kind !== "input" || !r.game || r.game.end || [...r.clients.values()].some((c) => !c.ws)) return;
+  if (k.seq && k.seq <= seat.lastSeq || !k.seq && seat.lastSeq) {
+    counters.staleInputs++;
     return;
+  }
+  if (k.seq) seat.lastSeq = k.seq;
+  const { kind, ...input } = k;
   seat.input = {
-    seq: Number.isSafeInteger(k.seq) ? k.seq : 0,
-    x: k.x,
-    z: k.z,
-    yaw: k.yaw,
-    pitch: Number.isFinite(k.pitch) ? Math.max(-1.54, Math.min(1.3, k.pitch)) : 0,
-    lean: [-1, 1].includes(k.lean) ? k.lean : 0,
-    low: !!k.low,
-    run: !!k.run,
-    light: !!k.light,
-    use: !!(k.use || seat.input?.use),
-    vault: !!(k.vault || seat.input?.vault)
+    ...input,
+    use: !!(input.use || seat.input?.use),
+    vault: !!(input.vault || seat.input?.vault)
   };
   seat.last = Date.now();
 }
@@ -30353,84 +30448,172 @@ function simulate(r, now) {
   }
   resolve(s, 0.04);
 }
-function attachRooms(server2, { grace = 15e3, prepareMs = 9e4 } = {}) {
-  const rooms = /* @__PURE__ */ new Map();
+function attachRooms(server2, {
+  grace = 15e3,
+  prepareMs = 9e4,
+  maxRooms = 64,
+  maxSeats = maxRooms * 6,
+  transportReserve = 16,
+  lobbyIdleMs = 18e5,
+  inputRate = 80,
+  inputBurst = 120,
+  invalidLimit = 8,
+  slowMs = 1e4,
+  upgradeOptions = {},
+  origins = /* @__PURE__ */ new Set(),
+  allowOtherUpgrades = false
+} = {}) {
+  const rooms2 = /* @__PURE__ */ new Map(), gate = upgradeGate(upgradeOptions);
+  const counters = {
+    rejectedUpgrades: 0,
+    rejectedJoins: 0,
+    invalidMessages: 0,
+    staleInputs: 0,
+    rateKicks: 0,
+    invalidKicks: 0,
+    expiredRooms: 0,
+    slowPeers: 0
+  };
   let seq = 0;
-  const wss = new import_websocket_server.default({ noServer: true, maxPayload: 512 });
+  const wss = new import_websocket_server.default({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
+  const occupied = () => [...rooms2.values()].reduce((sum, r) => sum + r.clients.size, 0);
+  function reject(ws, code, reason) {
+    counters.rejectedJoins++;
+    ws.close(code, reason);
+  }
+  function kick(r, seat, ws, code, reason) {
+    seat.ws = null;
+    seat.input = null;
+    remove(r, seat);
+    ws.close(code, reason);
+  }
   server2.on("upgrade", (req, socket, head) => {
-    if (!req.url.startsWith("/room/")) return;
-    wss.handleUpgrade(
-      req,
-      socket,
-      head,
-      (ws) => wss.emit("connection", ws, req)
-    );
+    if (!req.url?.startsWith("/room/")) {
+      if (!allowOtherUpgrades) rejectUpgrade(socket, 404, "Not Found");
+      return;
+    }
+    const deny = (status, reason) => {
+      counters.rejectedUpgrades++;
+      rejectUpgrade(socket, status, reason);
+    };
+    if (!gate.allow(req.socket.remoteAddress || "unknown")) return deny(429, "Too Many Requests");
+    if (!allowedOrigin(req.headers.origin, req.headers.host, origins)) return deny(403, "Forbidden");
+    if (wss.clients.size >= maxSeats + transportReserve) return deny(503, "Service Unavailable");
+    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
   });
   wss.on("connection", (ws, req) => {
     ws.on("error", () => ws.terminate());
-    const [code, query] = req.url.slice(6).split("?");
-    const create = query === "create=1";
-    if (!/^[A-Z0-9]{6}$/.test(code)) return ws.close(4e3, "Invalid code");
-    if (create && rooms.has(code))
-      return ws.close(4002, "Room code in use. Create a new room.");
-    if (!create && !rooms.has(code))
-      return ws.close(4003, "Room not found. Check the invite code.");
-    const r = rooms.get(code) || { clients: /* @__PURE__ */ new Map() };
+    const path = /^\/room\/([A-Z0-9]{6})(\?create=1)?$/.exec(req.url);
+    if (!path) return reject(ws, 4e3, "Invalid code or request");
+    const [, code, query] = path, create = !!query;
+    const existing = rooms2.get(code);
+    if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
+    if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
+    if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
+    if (create && rooms2.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
+    const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now() };
     let seat;
     if (ws.protocol) {
-      seat = [...r.clients.values()].find(
-        (c) => "resume." + c.token === ws.protocol
-      );
+      seat = [...r.clients.values()].find((c) => "resume." + c.token === ws.protocol);
       if (!seat || seat.until < Date.now() || !r.game || r.game.end)
-        return ws.close(4005, "Reconnect window ended.");
+        return reject(ws, 4005, "Reconnect window ended.");
       const old = seat.ws;
       seat.ws = null;
       old?.terminate();
     } else {
       if (r.clients.size >= 6 || r.game && !r.game.end)
-        return ws.close(4001, "Room full or playing");
-      seat = { id: ++seq, ack: 0, token: randomUUID() };
+        return reject(ws, 4001, "Room full or playing");
+      if (occupied() >= maxSeats) return reject(ws, 4007, "Host player limit reached. Try again later.");
+      seat = {
+        id: ++seq,
+        ack: 0,
+        lastSeq: 0,
+        token: randomUUID(),
+        limit: bucket(inputRate, inputBurst),
+        badPackets: 0
+      };
       r.clients.set(seat.id, seat);
-      rooms.set(code, r);
+      r.lobbySince = Date.now();
+      rooms2.set(code, r);
     }
-    Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now() });
-    ws.on("pong", () => seat.pong = Date.now());
-    ws.on("message", (raw) => {
-      if (seat.ws !== ws) return;
+    Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now(), slowSince: null });
+    function consume() {
+      if (seat.ws !== ws) return false;
+      if (!seat.limit.take(performance.now())) {
+        counters.rateKicks++;
+        kick(r, seat, ws, 4008, "Input rate exceeded. Rejoin the room.");
+        return false;
+      }
+      return true;
+    }
+    ws.on("pong", () => {
+      if (consume()) seat.pong = Date.now();
+    });
+    ws.on("ping", (data2) => {
+      if (consume()) ws.pong(data2);
+    });
+    ws.on("message", (raw, binary) => {
+      if (!consume()) return;
+      const packet = decodePacket(raw, binary);
+      if (!packet) {
+        counters.invalidMessages++;
+        if (++seat.badPackets >= invalidLimit) {
+          counters.invalidKicks++;
+          kick(r, seat, ws, 4009, "Invalid input. Rejoin the room.");
+        }
+        return;
+      }
+      seat.badPackets = 0;
       seat.pong = Date.now();
-      message(r, seat, raw, prepareMs);
+      message(r, seat, packet, prepareMs, counters);
     });
     ws.on("close", (status) => {
-      if (seat.ws !== ws) return;
+      if (seat.ws !== ws || rooms2.get(code) !== r) return;
       seat.ws = null;
       seat.input = null;
       if (status !== 4004 && r.game && !r.game.end) {
         seat.until = Date.now() + grace;
         for (const c of r.clients.values()) c.input = null;
       } else remove(r, seat);
-      if (!r.clients.size) rooms.delete(code);
+      if (!r.clients.size) rooms2.delete(code);
     });
   });
   const heartbeat = setInterval(() => {
-    for (const r of rooms.values())
+    gate.sweep(performance.now());
+    const now = Date.now();
+    for (const r of rooms2.values())
       for (const c of r.clients.values()) {
-        if (!c.ws) continue;
-        if (Date.now() - c.pong > (Date.now() < r.loadingUntil ? 3e4 : 9e3))
+        if (c.ws?.readyState !== 1) continue;
+        if (now - c.pong > (now < r.loadingUntil ? 3e4 : 9e3))
           c.ws.terminate();
         else c.ws.ping();
       }
   }, 3e3);
   const tick = setInterval(() => {
     const now = Date.now();
-    for (const [code, r] of rooms) {
+    for (const [code, r] of rooms2) {
       for (const c of r.clients.values())
-        if (!c.ws && now >= c.until) remove(r, c);
+        if (!c.ws && now >= c.until) remove(r, c, now);
       if (r.game?.end) {
-        for (const c of r.clients.values()) if (!c.ws) remove(r, c);
+        for (const c of r.clients.values()) if (!c.ws) remove(r, c, now);
       }
       if (!r.clients.size) {
-        rooms.delete(code);
+        rooms2.delete(code);
         continue;
+      }
+      if (!r.game || r.game.end) {
+        r.lobbySince ??= now;
+        if (now - r.lobbySince >= lobbyIdleMs) {
+          rooms2.delete(code);
+          counters.expiredRooms++;
+          for (const c of r.clients.values()) {
+            const ws = c.ws;
+            c.ws = null;
+            ws?.close(4006, "Room expired. Create a new room.");
+          }
+          r.clients.clear();
+          continue;
+        }
       }
       const paused = [...r.clients.values()].some((c) => !c.ws);
       const loading = assemblyTick(r, now, paused);
@@ -30439,8 +30622,16 @@ function attachRooms(server2, { grace = 15e3, prepareMs = 9e4 } = {}) {
       const prefix = shared.slice(0, -1) + ",";
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
-        if (!c.ws || c.ws.readyState !== 1 || c.ws.bufferedAmount >= 32768)
+        if (c.ws?.readyState !== 1) continue;
+        if (c.ws.bufferedAmount >= 32768) {
+          c.slowSince ??= now;
+          if (now - c.slowSince >= slowMs) {
+            counters.slowPeers++;
+            c.ws.terminate();
+          }
           continue;
+        }
+        c.slowSince = null;
         const personal = JSON.stringify({ id: c.id, host: host === c, ack: c.ack, token: c.token });
         c.ws.send(prefix + personal.slice(1));
       }
@@ -30449,7 +30640,57 @@ function attachRooms(server2, { grace = 15e3, prepareMs = 9e4 } = {}) {
   server2.once("close", () => {
     clearInterval(tick);
     clearInterval(heartbeat);
+    for (const ws of wss.clients) ws.terminate();
+    wss.close();
+    rooms2.clear();
   });
+  return {
+    stats() {
+      const groups = [...rooms2.values()];
+      const seats = groups.flatMap((r) => [...r.clients.values()]);
+      return {
+        ok: true,
+        rooms: groups.length,
+        activeRounds: groups.filter((r) => r.game && !r.game.end).length,
+        seats: seats.length,
+        reservedSeats: seats.filter((c) => !c.ws).length,
+        sockets: wss.clients.size,
+        limits: { rooms: maxRooms, seats: maxSeats },
+        acceptingNewRooms: groups.length < maxRooms && seats.length < maxSeats,
+        counters: { ...counters }
+      };
+    }
+  };
+}
+
+// server/config.js
+function integer(env, key, fallback, min, max) {
+  if (env[key] === void 0) return fallback;
+  const value = Number(env[key]);
+  if (!/^\d+$/.test(env[key]) || !Number.isSafeInteger(value) || value < min || value > max)
+    throw new Error(key + " must be an integer from " + min + " to " + max);
+  return value;
+}
+function serverOptions(env = process.env) {
+  const maxRooms = integer(env, "NOIR_MAX_ROOMS", 64, 1, 512);
+  const maxSeats = integer(env, "NOIR_MAX_SEATS", maxRooms * 6, 2, maxRooms * 6);
+  const origins = new Set((env.NOIR_ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean));
+  for (const origin of origins) {
+    let url;
+    try {
+      url = new URL(origin);
+    } catch {
+    }
+    if (!url || !["http:", "https:"].includes(url.protocol) || origin !== url.origin)
+      throw new Error("NOIR_ALLOWED_ORIGINS must contain exact HTTP(S) origins");
+  }
+  return {
+    maxRooms,
+    maxSeats,
+    origins,
+    lobbyIdleMs: integer(env, "NOIR_LOBBY_IDLE_MS", 18e5, 1e3, 864e5),
+    detailedHealth: integer(env, "NOIR_HEALTH_DETAIL", 0, 0, 1) === 1
+  };
 }
 
 // server/index.js
@@ -30457,8 +30698,16 @@ import { existsSync } from "node:fs";
 var app = (0, import_express.default)();
 var server = createServer(app);
 var dev = process.argv.includes("--dev");
+var options = serverOptions();
+server.headersTimeout = 1e4;
+server.requestTimeout = 3e4;
+server.keepAliveTimeout = 5e3;
+server.maxHeadersCount = 64;
+var rooms = attachRooms(server, { ...options, allowOtherUpgrades: dev });
 app.disable("x-powered-by");
-app.get("/health", (_, res) => res.json({ ok: true }));
+app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
+if (options.detailedHealth)
+  app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {
   const { createServer: createVite } = await import("vite");
   const vite = await createVite({
@@ -30471,7 +30720,6 @@ if (dev) {
   app.use(transfers("dist"));
   app.use(import_express.default.static("dist"));
 }
-attachRooms(server);
 var port = Number(process.env.PORT || 3e3);
 server.listen(
   port,

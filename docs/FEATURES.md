@@ -2,6 +2,7 @@
 
 | Feature | Owner | Verification |
 | --- | --- | --- |
+| Room server hardening | server/rooms.js, protocol.js, limits.js, config.js | serverHardening.test.js, smoke.js, stress.js |
 | Controller, touch layout and frame pacing | gamepad.js, controls.js, quality.js | inputs.spec.js, tuning.test.js |
 | Player preferences and sound | settings.js, Settings.jsx, mixer.js, sound.js, ambience.js | options.test.js, settings.spec.js |
 | Inspection aim and captions | controls.js, grip.js, Play.jsx, styles.css | inspectionAim.test.js, app.spec.js |

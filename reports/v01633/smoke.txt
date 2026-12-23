@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.33 test:rooms
+> node tests/smoke.js
+
+All clients received bounded aim pitch
+All six clients saw every torch switch, yaw and pitch across four patterns
+Shared sprint trail and vault impact reached all six clients
+All six clients received the same reception bell strike
+All six clients saw pickup, listening and replacement of the receiver
+All six clients synced the kitchen door, sliding cupboard and delayed alarm
+All six clients received the lift press, floor transfer and generator check
+Six clients synced roles, sprint, stamina, running vault, landing and disconnect

@@ -1,0 +1,18 @@
+✔ 5 seats wait for all rigs, reject stale readiness and discard early inputs (3290.993906ms)
+✔ 6 seats wait for all rigs, reject stale readiness and discard early inputs (3152.145203ms)
+✔ stalled preparation returns everyone to lobby (443.294273ms)
+✔ a dropped player pauses the clock, resumes the same slot, or expires (1551.530667ms)
+✔ 2 seats share each role and spawn once per cycle (3.742857ms)
+✔ 3 seats share each role and spawn once per cycle (0.686261ms)
+✔ 4 seats share each role and spawn once per cycle (0.427624ms)
+✔ 5 seats share each role and spawn once per cycle (0.660272ms)
+✔ 6 seats share each role and spawn once per cycle (0.774271ms)
+✔ replacement seats reset the roster and exclude departed players (0.361635ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7793.437415
