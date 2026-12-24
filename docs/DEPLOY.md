@@ -44,6 +44,16 @@ Schedule downtime before restarting: the game deliberately keeps active match st
 
 To stop: `docker compose -f deploy/compose.yaml down` (do not add `-v` during routine shutdown).
 
+## Alternative: Render
+
+[render.yaml](../render.yaml) describes one paid Docker web service. Render terminates HTTPS and forwards WebSockets, so Caddy is not used. This configuration has not yet been exercised on a live Render deployment.
+
+1. In the Render Dashboard create a Blueprint from this repository. It asks for `NOIR_PUBLIC_ORIGIN` and `NOIR_ACCESS_KEY`. Generate the key with `openssl rand -hex 32`.
+2. The expected origin is `https://noir-hollow-hotel.onrender.com`. Render may add a suffix if the name is taken. If the assigned address differs, correct `NOIR_PUBLIC_ORIGIN` and redeploy; until then the game answers 421. Use the custom domain instead if you add one. Only one origin works at a time.
+3. Move the service into your chosen Render project in the Dashboard if needed, then run the live checks in section 3.
+
+Keep one instance. Automatic deploys are off because a restart ends active rounds and sign-in sessions; deploy manually between sessions. Connection and sign-in rate limits use the TCP peer address, so players arriving through Render's proxy may share one allowance. The room and seat ceilings are starting values, not a measured capacity for the plan.
+
 ## Alternative: native TLS
 
 Given an existing certificate and private key (PEM, matching the public origin), use the source server after `npm ci && npm run build` or the bundled launcher. Supply the following environment variables via a protected service manager configuration:

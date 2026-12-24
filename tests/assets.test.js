@@ -1,6 +1,7 @@
 import { Raycaster, Vector3 } from "three";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { checkAssets } from "../plugins/asset-check.js";
 import { placements } from "../shared/placements.js";
 import { prop } from "../src/engine/props.js";
@@ -77,4 +78,9 @@ test("gallery luggage and both utility cells sit on solid supports at their cont
       }
     }
   }
+});
+
+test("the page declares a bundled icon so browsers do not request a missing favicon", () => {
+  const icon = readFileSync("index.html", "utf8").match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
+  assert.ok(icon && existsSync("public" + icon), String(icon));
 });
