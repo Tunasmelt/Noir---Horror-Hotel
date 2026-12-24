@@ -1,0 +1,13 @@
+Chromium 158.0.8127.0 | WebGL 2 | 0.16.39
+  ✓  1 tests/bots.spec.js:2:1 › bot match config opens a real local match and keeps training controls hidden (23.2s)
+  ✓  2 tests/bots.spec.js:22:1 › host fills empty multiplayer seats and guests see the synchronized setting (17.6s)
+  ✓  3 tests/debrief.spec.js:9:1 › finished lobby renders anonymous debrief on phone and exports original round totals (343ms)
+  ✓  4 tests/debrief.spec.js:48:1 › offline log can load a round export without adding duplicates or accepting malformed data (165ms)
+  ✓  5 tests/debrief.spec.js:66:1 › winning debrief uses the shared extraction result and is available to a guest (172ms)
+  ✓  6 tests/debrief.spec.js:87:1 › live room departure reaches the host debrief even during preparation (377ms)
+  ✓  7 tests/localLobby.spec.js:2:1 › loopback host explains LAN joins and a phone-sized guest joins by code (473ms)
+  ✓  8 tests/showcase.spec.js:2:1 › capture production lobby and AI gameplay for release review (9.0s)
+  8 passed (52.9s)
+  ✓  1 tests/hosted.spec.js:7:1 › HTTPS gate signs in two isolated browsers, preserves the invite and signs out (1.2s)
+  ✓  2 tests/hosted.spec.js:32:1 › operator login stays separate from the game and controls real rooms (957ms)
+  2 passed (3.9s)

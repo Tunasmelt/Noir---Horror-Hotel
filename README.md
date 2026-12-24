@@ -4,15 +4,17 @@
 
 One Silencer hunts a team of investigators through the Hollow Hotel. Find three records, transmit from the rooftop and get a majority out through the courtyard before the clock runs down.
 
-[![Watch the NOIR gameplay reel](previews/gameplay/title.jpg)](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/gameplay/NOIR.mp4)
+![NOIR lobby with the Silencer in the hotel corridor](previews/v01639/lobby.jpg)
 
-**[Watch gameplay · 23 seconds](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/gameplay/NOIR.mp4)** · [Bot controls](docs/BOTS.md) · [Private server](docs/SERVER.md) · [Administration](docs/ADMIN.md)
+## Watch gameplay
 
-| Collect evidence | Search for cover | Vault through reception |
-| --- | --- | --- |
-| ![An investigator recovers a file in Room 102](previews/gameplay/evidence.jpg) | ![A wardrobe search](previews/gameplay/search.jpg) | ![An investigator vaults the reception desk](previews/gameplay/reception.jpg) |
+| [Investigator · Kitchen pursuit](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/v01639/investigator.mp4) | [Silencer · Reception patrol](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/v01639/silencer.mp4) |
+| --- | --- |
+| [![The Silencer approaches the kitchen doorway](previews/v01639/pursuit.jpg)](previews/v01639/investigator.mp4) | [![First-person view behind the reception desk](previews/v01639/reception.jpg)](previews/v01639/silencer.mp4) |
 
-The silent reel and images use recorded gameplay from [the walkthrough](previews/NOIR-Walkthrough-v0.16.30.mp4) and [observer footage](previews/NOIR-Observer-v0.16.31.mp4). They predate the latest interface and AI.
+Both silent clips show the 0.16.39 production build running in Chromium with five Hard bots. [Kitchen screenshot](previews/v01639/kitchen.jpg) · [Private room](previews/v01639/room.jpg) · [Phone layout](previews/v01639/mobile.jpg) · [Recording and test notes](docs/CAPTURE.md)
+
+[Bot controls](docs/BOTS.md) · [Private server](docs/SERVER.md) · [Administration](docs/ADMIN.md)
 
 ## Run from source
 

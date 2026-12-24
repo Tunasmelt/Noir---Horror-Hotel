@@ -1,0 +1,36 @@
+✔ sight respects facing, reduced light, flashlight, concealment and floors (9.712363ms)
+✔ bell and delayed timer are localized once and expire without cross-floor cues (1.261214ms)
+✔ escape lane gains distance on a traversable segment (5.475597ms)
+✔ restricted snapshots preserve the roster without settled hide coordinates, notes or spot (0.43641ms)
+✔ integrity strikes decay and occasional duplicate inputs are tolerated (0.284706ms)
+✔ bot configuration has one human, unique roles, bounded seats and a real match clock (10.589047ms)
+✔ investigator bots complete records, lifts, radio and majority escape with 1–5 bots (890.367898ms)
+✔ bot Silencer captures a stationary lone investigator with the normal contact action (31.703635ms)
+✔ a teammate bot rescues the human with a real assist and injury state (28.135483ms)
+✔ navigation stays on a level, opens ordinary doors and avoids the desk (6.905208ms)
+✔ difficulty changes behavior rather than movement or objective rules (139.511038ms)
+✔ shared controller completes a six-seat mixed roster with server-style actor IDs (208.505103ms)
+✔ bot configuration is an exact typed control packet; operators can disable bot capacity (1.563988ms)
+✔ one through six humans can start six-seat mixed rounds; human-only mode and host ownership are preserved (1621.701813ms)
+✔ mixed preparation waits only for humans; bots move authoritatively and pause for reconnect and operator (7570.826055ms)
+✔ bot capacity is global, released after end, and never consumes human transport seats (282.285464ms)
+✔ stable mixed rosters rotate every human through each role on rematch (564.377761ms)
+✔ packet validation rejects malformed values, injected state and binary data (1.975259ms)
+✔ token buckets refill monotonically, and address table is capped and expires (0.367113ms)
+✔ origin verification and operator settings validate exact values (0.698962ms)
+✔ room and seat caps include disconnected reservations while valid resume succeeds (206.841062ms)
+✔ origin and upgrade limits reject before a room is admitted (53.957531ms)
+✔ idle lobby expires and its code can be reused; active round survives idle deadline (1649.893184ms)
+✔ host-only start, stale sequence rejection and malformed packet kick isolate other room (498.305002ms)
+✔ sustained packet burst releases the offending seat without a reconnect reservation (214.899518ms)
+✔ client ping frames share the seat packet budget (47.417089ms)
+✔ valid traffic cannot erase rolling invalid input strikes (47.029375ms)
+✔ sustained replay is removed without awarding a win (170.331327ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10190.696707

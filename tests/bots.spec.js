@@ -25,7 +25,8 @@ test("host fills empty multiplayer seats and guests see the synchronized setting
   const fill=page.getByLabel("Fill empty seats with bots");
   await expect(fill).not.toBeChecked();
   await expect(page.getByRole("button",{name:"Start round"})).toBeDisabled();
-  await fill.check();
+  await fill.click();
+  await expect(fill).toBeChecked();
   await expect(page.getByText(/1 human \+ 5 AI/)).toBeVisible();
   await page.getByLabel("Multiplayer bot difficulty").selectOption("easy");
   const code=new URL(page.url()).hash.slice(1);
