@@ -33,9 +33,9 @@ var __commonJS = (cb, mod) => function __require2() {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key2 of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key2) && key2 !== except)
-        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+    for (let key3 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key3) && key3 !== except)
+        __defProp(to, key3, { get: () => from[key3], enumerable: !(desc = __getOwnPropDesc(from, key3)) || desc.enumerable });
   }
   return to;
 };
@@ -176,8 +176,8 @@ var require_common = __commonJS({
       createDebug.enabled = enabled;
       createDebug.humanize = require_ms();
       createDebug.destroy = destroy;
-      Object.keys(env).forEach((key2) => {
-        createDebug[key2] = env[key2];
+      Object.keys(env).forEach((key3) => {
+        createDebug[key3] = env[key3];
       });
       createDebug.names = [];
       createDebug.skips = [];
@@ -612,13 +612,13 @@ var require_node = __commonJS({
       }
     } catch (error) {
     }
-    exports.inspectOpts = Object.keys(process.env).filter((key2) => {
-      return /^debug_/i.test(key2);
-    }).reduce((obj, key2) => {
-      const prop = key2.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+    exports.inspectOpts = Object.keys(process.env).filter((key3) => {
+      return /^debug_/i.test(key3);
+    }).reduce((obj, key3) => {
+      const prop = key3.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
         return k.toUpperCase();
       });
-      let val = process.env[key2];
+      let val = process.env[key3];
       if (/^(yes|on|true|enabled)$/i.test(val)) {
         val = true;
       } else if (/^(no|off|false|disabled)$/i.test(val)) {
@@ -817,11 +817,11 @@ var require_depd = __commonJS({
           break;
         }
       }
-      var key2 = caller ? depSite.join(":") + "__" + caller.join(":") : void 0;
-      if (key2 !== void 0 && key2 in this._warned) {
+      var key3 = caller ? depSite.join(":") + "__" + caller.join(":") : void 0;
+      if (key3 !== void 0 && key3 in this._warned) {
         return;
       }
-      this._warned[key2] = true;
+      this._warned[key3] = true;
       var msg = message2;
       if (!msg) {
         msg = callSite === depSite || !callSite.name ? defaultMessage(depSite) : defaultMessage(callSite);
@@ -1275,9 +1275,9 @@ var require_http_errors = __commonJS({
         err.expose = status < 500;
         err.status = err.statusCode = status;
       }
-      for (var key2 in props) {
-        if (key2 !== "status" && key2 !== "statusCode") {
-          err[key2] = props[key2];
+      for (var key3 in props) {
+        if (key3 !== "status" && key3 !== "statusCode") {
+          err[key3] = props[key3];
         }
       }
       return err;
@@ -1483,17 +1483,17 @@ var require_safer = __commonJS({
     var buffer = __require("buffer");
     var Buffer2 = buffer.Buffer;
     var safer = {};
-    var key2;
-    for (key2 in buffer) {
-      if (!buffer.hasOwnProperty(key2)) continue;
-      if (key2 === "SlowBuffer" || key2 === "Buffer") continue;
-      safer[key2] = buffer[key2];
+    var key3;
+    for (key3 in buffer) {
+      if (!buffer.hasOwnProperty(key3)) continue;
+      if (key3 === "SlowBuffer" || key3 === "Buffer") continue;
+      safer[key3] = buffer[key3];
     }
     var Safer = safer.Buffer = {};
-    for (key2 in Buffer2) {
-      if (!Buffer2.hasOwnProperty(key2)) continue;
-      if (key2 === "allocUnsafe" || key2 === "allocUnsafeSlow") continue;
-      Safer[key2] = Buffer2[key2];
+    for (key3 in Buffer2) {
+      if (!Buffer2.hasOwnProperty(key3)) continue;
+      if (key3 === "allocUnsafe" || key3 === "allocUnsafeSlow") continue;
+      Safer[key3] = Buffer2[key3];
     }
     safer.Buffer.prototype = Buffer2.prototype;
     if (!Safer.from || Safer.from === Uint8Array.from) {
@@ -1596,9 +1596,9 @@ var require_merge_exports = __commonJS({
     "use strict";
     var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
-      for (var key2 in module2) {
-        if (hasOwn(module2, key2)) {
-          target[key2] = module2[key2];
+      for (var key3 in module2) {
+        if (hasOwn(module2, key3)) {
+          target[key3] = module2[key3];
         }
       }
     }
@@ -5192,8 +5192,8 @@ var require_lib = __commonJS({
             enc = codecDef;
             break;
           case "object":
-            for (var key2 in codecDef) {
-              codecOptions[key2] = codecDef[key2];
+            for (var key3 in codecDef) {
+              codecOptions[key3] = codecDef[key3];
             }
             if (!codecOptions.encodingName) {
               codecOptions.encodingName = enc;
@@ -5723,7 +5723,7 @@ var require_dist = __commonJS({
             continue parameter;
           if (code === EQ) {
             const keyEnd = trailingOWS(header, keyStart, index);
-            const key2 = header.slice(keyStart, keyEnd).toLowerCase();
+            const key3 = header.slice(keyStart, keyEnd).toLowerCase();
             index = skipOWS(header, index + 1, len);
             if (index < len && header.charCodeAt(index) === DQUOTE) {
               index++;
@@ -5732,8 +5732,8 @@ var require_dist = __commonJS({
                 const code2 = header.charCodeAt(index++);
                 if (code2 === DQUOTE) {
                   index = skipValue(header, index, len, stopChar);
-                  if (parameters[key2] === void 0)
-                    parameters[key2] = value;
+                  if (parameters[key3] === void 0)
+                    parameters[key3] = value;
                   break;
                 }
                 if (code2 === BSLASH && index < len) {
@@ -5746,9 +5746,9 @@ var require_dist = __commonJS({
             }
             const valueStart = index;
             index = skipValue(header, index, len, stopChar);
-            if (parameters[key2] === void 0) {
+            if (parameters[key3] === void 0) {
               const valueEnd = trailingOWS(header, valueStart, index);
-              parameters[key2] = header.slice(valueStart, valueEnd);
+              parameters[key3] = header.slice(valueStart, valueEnd);
             }
             continue parameter;
           }
@@ -15759,9 +15759,9 @@ var require_json = __commonJS({
     function normalizeJsonSyntaxError(error, obj) {
       const keys2 = Object.getOwnPropertyNames(error);
       for (let i = 0; i < keys2.length; i++) {
-        const key2 = keys2[i];
-        if (key2 !== "stack" && key2 !== "message") {
-          delete error[key2];
+        const key3 = keys2[i];
+        if (key3 !== "stack" && key3 !== "message") {
+          delete error[key3];
         }
       }
       error.stack = obj.stack.replace(error.message, obj.message);
@@ -16216,9 +16216,9 @@ var require_object_inspect = __commonJS({
             mapParts.push(inspect(mapStep.value[0], obj, true) + " => " + inspect(mapStep.value[1], obj));
           }
         } else if (mapForEach) {
-          mapForEach.call(obj, function(value, key2) {
+          mapForEach.call(obj, function(value, key3) {
             if (mapParts.length < maxCollectionLength) {
-              mapParts.push(inspect(key2, obj, true) + " => " + inspect(value, obj));
+              mapParts.push(inspect(key3, obj, true) + " => " + inspect(value, obj));
             }
           });
         }
@@ -16367,11 +16367,11 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
-    var hasOwn = Object.prototype.hasOwnProperty || function(key2) {
-      return key2 in this;
+    var hasOwn = Object.prototype.hasOwnProperty || function(key3) {
+      return key3 in this;
     };
-    function has(obj, key2) {
-      return hasOwn.call(obj, key2);
+    function has(obj, key3) {
+      return hasOwn.call(obj, key3);
     }
     function toStr(obj) {
       return objectToString.call(obj);
@@ -16389,8 +16389,8 @@ var require_object_inspect = __commonJS({
       var getter = typedArrayLengths[toStr(obj)];
       return getter ? getter.call(obj) : obj.length;
     }
-    function getterOf(obj, key2) {
-      var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key2) : null;
+    function getterOf(obj, key3) {
+      var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key3) : null;
       return descriptor && typeof descriptor.get === "function" ? descriptor.get : null;
     }
     function moreItems(count) {
@@ -16701,22 +16701,22 @@ var require_object_inspect = __commonJS({
           symMap["$" + syms[k]] = syms[k];
         }
       }
-      for (var key2 in obj) {
-        if (!has(obj, key2)) {
+      for (var key3 in obj) {
+        if (!has(obj, key3)) {
           continue;
         }
-        if (isArr && String(Number(key2)) === key2 && key2 < obj.length) {
+        if (isArr && String(Number(key3)) === key3 && key3 < obj.length) {
           continue;
         }
-        if (typedLength !== null && String(Number(key2)) === key2 && key2 < typedLength) {
+        if (typedLength !== null && String(Number(key3)) === key3 && key3 < typedLength) {
           continue;
         }
-        if (hasShammedSymbols && symMap["$" + key2] instanceof Symbol) {
+        if (hasShammedSymbols && symMap["$" + key3] instanceof Symbol) {
           continue;
-        } else if ($test.call(/[^\w$]/, key2)) {
-          xs.push(inspect(key2, obj) + ": " + inspect(obj[key2], obj));
+        } else if ($test.call(/[^\w$]/, key3)) {
+          xs.push(inspect(key3, obj) + ": " + inspect(obj[key3], obj));
         } else {
-          xs.push(key2 + ": " + inspect(obj[key2], obj));
+          xs.push(key3 + ": " + inspect(obj[key3], obj));
         }
       }
       if (typeof gOPS === "function") {
@@ -16737,11 +16737,11 @@ var require_side_channel_list = __commonJS({
     "use strict";
     var inspect = require_object_inspect();
     var $TypeError = require_type();
-    var listGetNode = function(list, key2, isDelete) {
+    var listGetNode = function(list, key3, isDelete) {
       var prev = list;
       var curr;
       for (; (curr = prev.next) != null; prev = curr) {
-        if (curr.key === key2) {
+        if (curr.key === key3) {
           prev.next = curr.next;
           if (!isDelete) {
             curr.next = /** @type {NonNullable<typeof list.next>} */
@@ -16752,60 +16752,60 @@ var require_side_channel_list = __commonJS({
         }
       }
     };
-    var listGet = function(objects, key2) {
+    var listGet = function(objects, key3) {
       if (!objects) {
         return void 0;
       }
-      var node = listGetNode(objects, key2);
+      var node = listGetNode(objects, key3);
       return node && node.value;
     };
-    var listSet = function(objects, key2, value) {
-      var node = listGetNode(objects, key2);
+    var listSet = function(objects, key3, value) {
+      var node = listGetNode(objects, key3);
       if (node) {
         node.value = value;
       } else {
         objects.next = /** @type {import('./list.d.ts').ListNode<typeof value, typeof key>} */
         {
           // eslint-disable-line no-param-reassign, no-extra-parens
-          key: key2,
+          key: key3,
           next: objects.next,
           value
         };
       }
     };
-    var listHas = function(objects, key2) {
+    var listHas = function(objects, key3) {
       if (!objects) {
         return false;
       }
-      return !!listGetNode(objects, key2);
+      return !!listGetNode(objects, key3);
     };
-    var listDelete = function(objects, key2) {
+    var listDelete = function(objects, key3) {
       if (objects) {
-        return listGetNode(objects, key2, true);
+        return listGetNode(objects, key3, true);
       }
     };
     module.exports = function getSideChannelList() {
       var $o;
       var channel = {
-        assert: function(key2) {
-          if (!channel.has(key2)) {
-            throw new $TypeError("Side channel does not contain " + inspect(key2));
+        assert: function(key3) {
+          if (!channel.has(key3)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key3));
           }
         },
-        "delete": function(key2) {
-          var deletedNode = listDelete($o, key2);
+        "delete": function(key3) {
+          var deletedNode = listDelete($o, key3);
           if (deletedNode && $o && !$o.next) {
             $o = void 0;
           }
           return !!deletedNode;
         },
-        get: function(key2) {
-          return listGet($o, key2);
+        get: function(key3) {
+          return listGet($o, key3);
         },
-        has: function(key2) {
-          return listHas($o, key2);
+        has: function(key3) {
+          return listHas($o, key3);
         },
-        set: function(key2, value) {
+        set: function(key3, value) {
           if (!$o) {
             $o = {
               next: void 0
@@ -16814,7 +16814,7 @@ var require_side_channel_list = __commonJS({
           listSet(
             /** @type {NonNullable<typeof $o>} */
             $o,
-            key2,
+            key3,
             value
           );
         }
@@ -17660,14 +17660,14 @@ var require_side_channel_map = __commonJS({
     function getSideChannelMap() {
       var $m;
       var channel = {
-        assert: function(key2) {
-          if (!channel.has(key2)) {
-            throw new $TypeError("Side channel does not contain " + inspect(key2));
+        assert: function(key3) {
+          if (!channel.has(key3)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key3));
           }
         },
-        "delete": function(key2) {
+        "delete": function(key3) {
           if ($m) {
-            var result = $mapDelete($m, key2);
+            var result = $mapDelete($m, key3);
             if ($mapSize($m) === 0) {
               $m = void 0;
             }
@@ -17675,22 +17675,22 @@ var require_side_channel_map = __commonJS({
           }
           return false;
         },
-        get: function(key2) {
+        get: function(key3) {
           if ($m) {
-            return $mapGet($m, key2);
+            return $mapGet($m, key3);
           }
         },
-        has: function(key2) {
+        has: function(key3) {
           if ($m) {
-            return $mapHas($m, key2);
+            return $mapHas($m, key3);
           }
           return false;
         },
-        set: function(key2, value) {
+        set: function(key3, value) {
           if (!$m) {
             $m = new $Map();
           }
-          $mapSet($m, key2, value);
+          $mapSet($m, key3, value);
         }
       };
       return channel;
@@ -17718,50 +17718,50 @@ var require_side_channel_weakmap = __commonJS({
         var $wm;
         var $m;
         var channel = {
-          assert: function(key2) {
-            if (!channel.has(key2)) {
-              throw new $TypeError("Side channel does not contain " + inspect(key2));
+          assert: function(key3) {
+            if (!channel.has(key3)) {
+              throw new $TypeError("Side channel does not contain " + inspect(key3));
             }
           },
-          "delete": function(key2) {
-            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
+          "delete": function(key3) {
+            if ($WeakMap && key3 && (typeof key3 === "object" || typeof key3 === "function")) {
               if ($wm) {
-                return $weakMapDelete($wm, key2);
+                return $weakMapDelete($wm, key3);
               }
             } else if (getSideChannelMap) {
               if ($m) {
-                return $m["delete"](key2);
+                return $m["delete"](key3);
               }
             }
             return false;
           },
-          get: function(key2) {
-            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
+          get: function(key3) {
+            if ($WeakMap && key3 && (typeof key3 === "object" || typeof key3 === "function")) {
               if ($wm) {
-                return $weakMapGet($wm, key2);
+                return $weakMapGet($wm, key3);
               }
             }
-            return $m && $m.get(key2);
+            return $m && $m.get(key3);
           },
-          has: function(key2) {
-            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
+          has: function(key3) {
+            if ($WeakMap && key3 && (typeof key3 === "object" || typeof key3 === "function")) {
               if ($wm) {
-                return $weakMapHas($wm, key2);
+                return $weakMapHas($wm, key3);
               }
             }
-            return !!$m && $m.has(key2);
+            return !!$m && $m.has(key3);
           },
-          set: function(key2, value) {
-            if ($WeakMap && key2 && (typeof key2 === "object" || typeof key2 === "function")) {
+          set: function(key3, value) {
+            if ($WeakMap && key3 && (typeof key3 === "object" || typeof key3 === "function")) {
               if (!$wm) {
                 $wm = new $WeakMap();
               }
-              $weakMapSet($wm, key2, value);
+              $weakMapSet($wm, key3, value);
             } else if (getSideChannelMap) {
               if (!$m) {
                 $m = getSideChannelMap();
               }
-              $m.set(key2, value);
+              $m.set(key3, value);
             }
           }
         };
@@ -17784,26 +17784,26 @@ var require_side_channel = __commonJS({
     module.exports = function getSideChannel() {
       var $channelData;
       var channel = {
-        assert: function(key2) {
-          if (!channel.has(key2)) {
-            var keyDesc = key2 && Object(key2) === key2 ? "the given object key" : inspect(key2);
+        assert: function(key3) {
+          if (!channel.has(key3)) {
+            var keyDesc = key3 && Object(key3) === key3 ? "the given object key" : inspect(key3);
             throw new $TypeError("Side channel does not contain " + keyDesc);
           }
         },
-        "delete": function(key2) {
-          return !!$channelData && $channelData["delete"](key2);
+        "delete": function(key3) {
+          return !!$channelData && $channelData["delete"](key3);
         },
-        get: function(key2) {
-          return $channelData && $channelData.get(key2);
+        get: function(key3) {
+          return $channelData && $channelData.get(key3);
         },
-        has: function(key2) {
-          return !!$channelData && $channelData.has(key2);
+        has: function(key3) {
+          return !!$channelData && $channelData.has(key3);
         },
-        set: function(key2, value) {
+        set: function(key3, value) {
           if (!$channelData) {
             $channelData = makeChannel();
           }
-          $channelData.set(key2, value);
+          $channelData.set(key3, value);
         }
       };
       return channel;
@@ -17881,9 +17881,9 @@ var require_utils2 = __commonJS({
     var markNamedOverflow = function markNamedOverflow2(obj) {
       namedOverflowChannel.set(obj, true);
     };
-    var isIndexKey = function isIndexKey2(key2) {
-      var index = parseInt(key2, 10);
-      return String(index) === key2 && index >= 0;
+    var isIndexKey = function isIndexKey2(key3) {
+      var index = parseInt(key3, 10);
+      return String(index) === key3 && index >= 0;
     };
     var hexTable = (function() {
       var array = [];
@@ -17929,16 +17929,16 @@ var require_utils2 = __commonJS({
       }
       return obj;
     };
-    var setProperty = function setProperty2(obj, key2, value) {
-      if (key2 === "__proto__" && defineProperty) {
-        defineProperty(obj, key2, {
+    var setProperty = function setProperty2(obj, key3, value) {
+      if (key3 === "__proto__" && defineProperty) {
+        defineProperty(obj, key3, {
           configurable: true,
           enumerable: true,
           value,
           writable: true
         });
       } else {
-        obj[key2] = value;
+        obj[key3] = value;
       }
     };
     var maxNumericIndex = function maxNumericIndex2(obj, min) {
@@ -17977,23 +17977,23 @@ var require_utils2 = __commonJS({
     var mergeIntoOverflow = function mergeIntoOverflow2(merge2, target, source, options2, merging) {
       var keys2 = Object.keys(source);
       for (var i = 0; i < keys2.length; i++) {
-        var key2 = keys2[i];
-        var item2 = source[key2];
-        if (has.call(target, key2)) {
-          var targetItem = target[key2];
+        var key3 = keys2[i];
+        var item2 = source[key3];
+        if (has.call(target, key3)) {
+          var targetItem = target[key3];
           if (targetItem && typeof targetItem === "object" && item2 && typeof item2 === "object") {
-            setProperty(target, key2, merge2(targetItem, item2, options2, merging));
+            setProperty(target, key3, merge2(targetItem, item2, options2, merging));
           } else {
             var next = getMaxIndex(target) + 1;
             target[next] = item2;
             setMaxIndex(target, next);
           }
         } else {
-          setProperty(target, key2, item2);
-          if (!isIndexKey(key2)) {
+          setProperty(target, key3, item2);
+          if (!isIndexKey(key3)) {
             markNamedOverflow(target);
-          } else if (parseInt(key2, 10) > getMaxIndex(target)) {
-            setMaxIndex(target, parseInt(key2, 10));
+          } else if (parseInt(key3, 10) > getMaxIndex(target)) {
+            setMaxIndex(target, parseInt(key3, 10));
           }
         }
       }
@@ -18118,25 +18118,25 @@ var require_utils2 = __commonJS({
         }
         return target;
       }
-      return Object.keys(source).reduce(function(acc, key2) {
-        var value = source[key2];
-        if (has.call(acc, key2)) {
-          setProperty(acc, key2, merge2(acc[key2], value, options2, merging));
+      return Object.keys(source).reduce(function(acc, key3) {
+        var value = source[key3];
+        if (has.call(acc, key3)) {
+          setProperty(acc, key3, merge2(acc[key3], value, options2, merging));
         } else {
-          setProperty(acc, key2, value);
+          setProperty(acc, key3, value);
         }
         if (isOverflow(source) && !isOverflow(acc)) {
           markOverflow(acc, maxNumericIndex(acc, getMaxIndex(source)));
         }
         if (isOverflow(acc)) {
           markNamedOverflow(acc);
-          if (isIndexKey(key2) && parseInt(key2, 10) > getMaxIndex(acc)) {
-            setMaxIndex(acc, parseInt(key2, 10));
+          if (isIndexKey(key3) && parseInt(key3, 10) > getMaxIndex(acc)) {
+            setMaxIndex(acc, parseInt(key3, 10));
           }
         }
         if (isConflict(acc)) {
-          var conflictKey = parseInt(key2, 10);
-          if (String(conflictKey) === key2 && conflictKey > getConflictIndex(acc)) {
+          var conflictKey = parseInt(key3, 10);
+          if (String(conflictKey) === key3 && conflictKey > getConflictIndex(acc)) {
             markConflict(acc, conflictKey);
           }
         }
@@ -18144,8 +18144,8 @@ var require_utils2 = __commonJS({
       }, mergeTarget);
     };
     var assign2 = function assignSingleSource(target, source) {
-      return Object.keys(source).reduce(function(acc, key2) {
-        setProperty(acc, key2, source[key2]);
+      return Object.keys(source).reduce(function(acc, key3) {
+        setProperty(acc, key3, source[key3]);
         return acc;
       }, target);
     };
@@ -18306,10 +18306,10 @@ var require_utils2 = __commonJS({
         var obj = item2.obj[item2.prop];
         var keys2 = Object.keys(obj);
         for (var j = 0; j < keys2.length; ++j) {
-          var key2 = keys2[j];
-          var val = obj[key2];
+          var key3 = keys2[j];
+          var val = obj[key3];
           if (typeof val === "object" && val !== null && !refs.has(val)) {
-            queue[queue.length] = { obj, prop: key2 };
+            queue[queue.length] = { obj, prop: key3 };
             refs.set(val, true);
           }
         }
@@ -18409,8 +18409,8 @@ var require_stringify = __commonJS({
         return prefix + "[]";
       },
       comma: "comma",
-      indices: function indices(prefix, key2) {
-        return prefix + "[" + key2 + "]";
+      indices: function indices(prefix, key3) {
+        return prefix + "[" + key3 + "]";
       },
       repeat: function repeat(prefix) {
         return prefix;
@@ -18548,12 +18548,12 @@ var require_stringify = __commonJS({
       }
       sideChannel.set(object, { depth: currentDepth, step: step2 });
       for (var j = 0; j < objKeys.length; ++j) {
-        var key2 = objKeys[j];
-        var value = typeof key2 === "object" && key2 && typeof key2.value !== "undefined" ? key2.value : obj[key2];
-        if (key2 == null || skipNulls && value === null) {
+        var key3 = objKeys[j];
+        var value = typeof key3 === "object" && key3 && typeof key3.value !== "undefined" ? key3.value : obj[key3];
+        if (key3 == null || skipNulls && value === null) {
           continue;
         }
-        var encodedKey = allowDots && encodeDotInKeys ? String(key2).replace(/\./g, "%2E") : String(key2);
+        var encodedKey = allowDots && encodeDotInKeys ? String(key3).replace(/\./g, "%2E") : String(key3);
         var keyPrefix = isArray(obj) ? typeof generateArrayPrefix === "function" ? generateArrayPrefix(adjustedPrefix, encodedKey) : adjustedPrefix : adjustedPrefix + (allowDots ? "." + encodedKey : "[" + encodedKey + "]");
         pushToArray(values, stringify2(
           value,
@@ -18675,15 +18675,15 @@ var require_stringify = __commonJS({
       }
       var sideChannel = getSideChannel();
       for (var i = 0; i < objKeys.length; ++i) {
-        var key2 = objKeys[i];
-        if (typeof key2 === "undefined" || key2 === null) {
+        var key3 = objKeys[i];
+        if (typeof key3 === "undefined" || key3 === null) {
           continue;
         }
-        var value = obj[key2];
+        var value = obj[key3];
         if (options2.skipNulls && value === null) {
           continue;
         }
-        var encodedKey = options2.encodeDotInKeys ? String(key2).replace(/\./g, "%2E") : String(key2);
+        var encodedKey = options2.encodeDotInKeys ? String(key3).replace(/\./g, "%2E") : String(key3);
         pushToArray(keys2, stringify(
           value,
           encodedKey,
@@ -18859,11 +18859,11 @@ var require_parse = __commonJS({
     };
     var isoSentinel = "utf8=%26%2310003%3b";
     var charsetSentinel = "utf8=%e2%9c%93";
-    var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key2) {
+    var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key3) {
       var result = "";
       var depth = 0;
-      for (var i = 0; i < key2.length; i += 1) {
-        var cu = key2.charCodeAt(i);
+      for (var i = 0; i < key3.length; i += 1) {
+        var cu = key3.charCodeAt(i);
         if (cu === 91) {
           depth += 1;
           result += "[";
@@ -18872,16 +18872,16 @@ var require_parse = __commonJS({
             depth -= 1;
           }
           result += "]";
-        } else if (cu === 46 && depth === 0 && i + 1 < key2.length && key2.charCodeAt(i + 1) !== 46 && key2.charCodeAt(i + 1) !== 91) {
+        } else if (cu === 46 && depth === 0 && i + 1 < key3.length && key3.charCodeAt(i + 1) !== 46 && key3.charCodeAt(i + 1) !== 91) {
           var start2 = i + 1;
           var j = start2;
-          while (j < key2.length && key2.charCodeAt(j) !== 46 && key2.charCodeAt(j) !== 91) {
+          while (j < key3.length && key3.charCodeAt(j) !== 46 && key3.charCodeAt(j) !== 91) {
             j += 1;
           }
-          result += "[" + key2.slice(start2, j) + "]";
+          result += "[" + key3.slice(start2, j) + "]";
           i = j - 1;
         } else {
-          result += key2.charAt(i);
+          result += key3.charAt(i);
         }
       }
       return result;
@@ -18932,29 +18932,29 @@ var require_parse = __commonJS({
         var pos = bracketEqualsPos === -1 || bracketEqualsPos + 1 === equalsPos || part.lastIndexOf("[", equalsPos) === -1 && !hasLiteralBracketEquals(i) ? equalsPos : bracketEqualsPos + 1;
         var keyEnd = pos === -1 ? part.length : pos;
         var isEmptyBracketKey = keyEnd > 1 && part.slice(keyEnd - 2, keyEnd) === "[]";
-        var key2;
+        var key3;
         var val;
         if (pos === -1) {
-          key2 = options2.decoder(part, defaults.decoder, charset, "key");
-          if (key2 === null) {
+          key3 = options2.decoder(part, defaults.decoder, charset, "key");
+          if (key3 === null) {
             continue;
           }
           val = options2.strictNullHandling ? null : "";
         } else {
-          key2 = options2.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
-          if (key2 === null) {
+          key3 = options2.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
+          if (key3 === null) {
             continue;
           }
         }
-        if (typeof key2 === "string" && options2.decodeDotInKeys) {
-          key2 = key2.replace(/%2e/g, "%2E");
+        if (typeof key3 === "string" && options2.decodeDotInKeys) {
+          key3 = key3.replace(/%2e/g, "%2E");
         }
         if (pos !== -1) {
           val = utils.maybeMap(
             parseArrayValue(
               part.slice(pos + 1),
               options2,
-              isArray(obj[key2]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key2].length : 0
+              isArray(obj[key3]) && (options2.duplicates === "combine" || isEmptyBracketKey) ? obj[key3].length : 0
             ),
             function(encodedVal) {
               return options2.decoder(encodedVal, defaults.decoder, charset, "value");
@@ -18972,18 +18972,18 @@ var require_parse = __commonJS({
         if (options2.comma && isArray(val) && val.length > options2.arrayLimit) {
           val = utils.combine([], val, options2.arrayLimit, options2.plainObjects, options2.throwOnLimitExceeded);
         }
-        var existing = has.call(obj, key2);
+        var existing = has.call(obj, key3);
         if (existing && (options2.duplicates === "combine" || isEmptyBracketKey)) {
-          obj[key2] = combineDuplicate(obj[key2], val, obj[key2] === combined[key2], options2);
-          combined[key2] = obj[key2];
+          obj[key3] = combineDuplicate(obj[key3], val, obj[key3] === combined[key3], options2);
+          combined[key3] = obj[key3];
         } else if (!existing || options2.duplicates === "last") {
-          obj[key2] = val;
+          obj[key3] = val;
         }
       }
       return obj;
     };
-    var stripWrappingBrackets = function stripWrappingBrackets2(key2) {
-      return key2.charAt(0) === "[" && key2.charAt(key2.length - 1) === "]" ? key2.slice(1, -1) : key2;
+    var stripWrappingBrackets = function stripWrappingBrackets2(key3) {
+      return key3.charAt(0) === "[" && key3.charAt(key3.length - 1) === "]" ? key3.slice(1, -1) : key3;
     };
     var parseObject = function(chain, val, options2, valuesParsed) {
       var currentArrayLength = 0;
@@ -19035,18 +19035,18 @@ var require_parse = __commonJS({
       return leaf;
     };
     var splitKeyIntoSegments = function splitKeyIntoSegments2(originalKey, options2) {
-      var key2 = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
+      var key3 = options2.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
       if (options2.depth <= 0) {
-        if (!options2.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key2))) {
+        if (!options2.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key3))) {
           if (!options2.allowPrototypes) {
             return;
           }
         }
-        return [key2];
+        return [key3];
       }
       var segments = [];
-      var first = key2.indexOf("[");
-      var parent = first >= 0 ? key2.slice(0, first) : key2;
+      var first = key3.indexOf("[");
+      var parent = first >= 0 ? key3.slice(0, first) : key3;
       if (parent) {
         if (!options2.plainObjects && has.call(Object.prototype, parent)) {
           if (!options2.allowPrototypes) {
@@ -19055,7 +19055,7 @@ var require_parse = __commonJS({
         }
         segments[segments.length] = parent;
       }
-      var n = key2.length;
+      var n = key3.length;
       var open = first;
       var collected = 0;
       while (open >= 0 && collected < options2.depth) {
@@ -19063,7 +19063,7 @@ var require_parse = __commonJS({
         var i = open + 1;
         var close = -1;
         while (i < n && close < 0) {
-          var cu = key2.charCodeAt(i);
+          var cu = key3.charCodeAt(i);
           if (cu === 91) {
             level2 += 1;
           } else if (cu === 93) {
@@ -19075,28 +19075,28 @@ var require_parse = __commonJS({
           i += 1;
         }
         if (close < 0) {
-          segments[segments.length] = "[" + key2.slice(open) + "]";
+          segments[segments.length] = "[" + key3.slice(open) + "]";
           return segments;
         }
-        var seg = key2.slice(open, close + 1);
+        var seg = key3.slice(open, close + 1);
         var content = seg.slice(1, -1);
         if (!options2.plainObjects && has.call(Object.prototype, content) && !options2.allowPrototypes) {
           return;
         }
         segments[segments.length] = seg;
         collected += 1;
-        open = key2.indexOf("[", close + 1);
+        open = key3.indexOf("[", close + 1);
       }
       if (open >= 0) {
         if (options2.strictDepth === true) {
           throw new RangeError("Input depth exceeded depth option of " + options2.depth + " and strictDepth is true");
         }
-        segments[segments.length] = "[" + key2.slice(open) + "]";
+        segments[segments.length] = "[" + key3.slice(open) + "]";
       }
       return segments;
     };
-    var isFlatKey = function isFlatKey2(key2, options2) {
-      return key2 !== "" && key2 !== "__proto__" && key2.indexOf("[") === -1 && (!options2.allowDots || key2.indexOf(".") === -1) && (!options2.decodeDotInKeys || key2.indexOf("%") === -1) && (options2.plainObjects || options2.allowPrototypes || !has.call(Object.prototype, key2));
+    var isFlatKey = function isFlatKey2(key3, options2) {
+      return key3 !== "" && key3 !== "__proto__" && key3.indexOf("[") === -1 && (!options2.allowDots || key3.indexOf(".") === -1) && (!options2.decodeDotInKeys || key3.indexOf("%") === -1) && (options2.plainObjects || options2.allowPrototypes || !has.call(Object.prototype, key3));
     };
     var parseKeys = function parseQueryStringKeys(givenKey, val, options2, valuesParsed) {
       if (!givenKey) {
@@ -19170,11 +19170,11 @@ var require_parse = __commonJS({
       var merging = isString ? null : getSideChannel();
       var keys2 = Object.keys(tempObj);
       for (var i = 0; i < keys2.length; ++i) {
-        var key2 = keys2[i];
-        if (isString && isFlatKey(key2, options2)) {
-          obj[key2] = has.call(obj, key2) ? utils.merge(obj[key2], tempObj[key2], options2) : tempObj[key2];
+        var key3 = keys2[i];
+        if (isString && isFlatKey(key3, options2)) {
+          obj[key3] = has.call(obj, key3) ? utils.merge(obj[key3], tempObj[key3], options2) : tempObj[key3];
         } else {
-          obj = utils.merge(obj, parseKeys(key2, tempObj[key2], options2, isString), options2, merging);
+          obj = utils.merge(obj, parseKeys(key3, tempObj[key3], options2, isString), options2, merging);
         }
       }
       if (options2.allowSparse === true) {
@@ -19574,8 +19574,8 @@ var require_finalhandler = __commonJS({
         res.removeHeader("Content-Encoding");
         res.removeHeader("Content-Language");
         res.removeHeader("Content-Range");
-        for (const [key2, value] of Object.entries(headers2 ?? {})) {
-          res.setHeader(key2, value);
+        for (const [key3, value] of Object.entries(headers2 ?? {})) {
+          res.setHeader(key3, value);
         }
         res.setHeader("Content-Security-Policy", "default-src 'none'");
         res.setHeader("X-Content-Type-Options", "nosniff");
@@ -20613,12 +20613,12 @@ var require_utils3 = __commonJS({
           index = str.lastIndexOf(";", splitIndex - 1) + 1;
           continue;
         }
-        var key2 = str.slice(index, splitIndex).trim();
+        var key3 = str.slice(index, splitIndex).trim();
         var value = str.slice(splitIndex + 1, endIndex).trim();
-        if (key2 === "q") {
+        if (key3 === "q") {
           ret.quality = parseFloat(value);
         } else {
-          ret.params[key2] = value;
+          ret.params[key3] = value;
         }
         index = endIndex + 1;
       }
@@ -21020,10 +21020,10 @@ var require_dist2 = __commonJS({
     function match(path, options2 = {}) {
       const { decode = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options2;
       const { regexp, keys: keys2 } = pathToRegexp(path, options2);
-      const decoders = keys2.map((key2) => {
+      const decoders = keys2.map((key3) => {
         if (decode === false)
           return NOOP_VALUE;
-        if (key2.type === "param")
+        if (key3.type === "param")
           return decode;
         return (value) => value.split(delimiter).map(decode);
       });
@@ -21036,9 +21036,9 @@ var require_dist2 = __commonJS({
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
             continue;
-          const key2 = keys2[i - 1];
+          const key3 = keys2[i - 1];
           const decoder = decoders[i - 1];
-          params[key2.name] = decoder(m[i]);
+          params[key3.name] = decoder(m[i]);
         }
         return { path: path2, params };
       };
@@ -21359,8 +21359,8 @@ var require_layer = __commonJS({
             }
             const params = {};
             for (let i = 1; i < match.length; i++) {
-              const key2 = keys2[i - 1];
-              const prop = key2.name;
+              const key3 = keys2[i - 1];
+              const prop = key3.name;
               const val = decodeParam(match[i]);
               if (val !== void 0) {
                 params[prop] = val;
@@ -21979,7 +21979,7 @@ var require_router = __commonJS({
       }
       let i = 0;
       let paramIndex = 0;
-      let key2;
+      let key3;
       let paramVal;
       let paramCallbacks;
       let paramCalled;
@@ -21991,18 +21991,18 @@ var require_router = __commonJS({
           return done();
         }
         paramIndex = 0;
-        key2 = keys2[i++];
-        paramVal = req.params[key2];
-        paramCallbacks = params[key2];
-        paramCalled = called[key2];
+        key3 = keys2[i++];
+        paramVal = req.params[key3];
+        paramCallbacks = params[key3];
+        paramCalled = called[key3];
         if (paramVal === void 0 || !paramCallbacks) {
           return param();
         }
         if (paramCalled && (paramCalled.match === paramVal || paramCalled.error && paramCalled.error !== "route")) {
-          req.params[key2] = paramCalled.value;
+          req.params[key3] = paramCalled.value;
           return param(paramCalled.error);
         }
-        called[key2] = paramCalled = {
+        called[key3] = paramCalled = {
           error: null,
           match: paramVal,
           value: paramVal
@@ -22011,7 +22011,7 @@ var require_router = __commonJS({
       }
       function paramCallback(err) {
         const fn = paramCallbacks[paramIndex++];
-        paramCalled.value = req.params[key2];
+        paramCalled.value = req.params[key3];
         if (err) {
           paramCalled.error = err;
           param(err);
@@ -22025,11 +22025,11 @@ var require_router = __commonJS({
             layer,
             handler: fn,
             route: req[matchedRoute],
-            param: key2
-          }, paramCallback, paramVal, key2);
+            param: key3
+          }, paramCallback, paramVal, key3);
           return;
         }
-        callParam(fn, req, res, paramCallback, paramVal, key2);
+        callParam(fn, req, res, paramCallback, paramVal, key3);
       }
       param();
     }
@@ -23218,7 +23218,7 @@ var require_dist3 = __commonJS({
             continue parameter;
           if (char === EQ) {
             const keyEnd = trailingOWS(header, keyStart, index);
-            const key2 = header.slice(keyStart, keyEnd).toLowerCase();
+            const key3 = header.slice(keyStart, keyEnd).toLowerCase();
             index = skipOWS(header, index + 1, len);
             if (index < len && header.charCodeAt(index) === DQUOTE) {
               index++;
@@ -23228,8 +23228,8 @@ var require_dist3 = __commonJS({
                   const code = header.charCodeAt(index++);
                   if (code === DQUOTE) {
                     index = parseToken(header, index, len);
-                    if (parameters[key2] === void 0)
-                      parameters[key2] = value2;
+                    if (parameters[key3] === void 0)
+                      parameters[key3] = value2;
                     break;
                   }
                   if (code === /* % */
@@ -23261,8 +23261,8 @@ var require_dist3 = __commonJS({
                   const code = header.charCodeAt(index++);
                   if (code === DQUOTE) {
                     index = parseToken(header, index, len);
-                    if (parameters[key2] === void 0)
-                      parameters[key2] = value2;
+                    if (parameters[key3] === void 0)
+                      parameters[key3] = value2;
                     break;
                   }
                   if (code === BSLASH && index < len) {
@@ -23278,10 +23278,10 @@ var require_dist3 = __commonJS({
             index = parseToken(header, index, len);
             const valueEnd = trailingOWS(header, valueStart, index);
             const value = header.slice(valueStart, valueEnd);
-            if (parameters[key2] === void 0) {
-              parameters[key2] = value;
-              if (extended && key2.charCodeAt(key2.length - 1) === ASTERISK) {
-                const normalizedKey = key2.slice(0, -1);
+            if (parameters[key3] === void 0) {
+              parameters[key3] = value;
+              if (extended && key3.charCodeAt(key3.length - 1) === ASTERISK) {
+                const normalizedKey = key3.slice(0, -1);
                 const decoded = decodeExtended(value);
                 if (decoded !== void 0)
                   parameters[normalizedKey] = decoded;
@@ -23513,8 +23513,8 @@ var require_cookie = __commonJS({
         }
         var keyStartIdx = startIndex(str, index, eqIdx);
         var keyEndIdx = endIndex(str, eqIdx, keyStartIdx);
-        var key2 = str.slice(keyStartIdx, keyEndIdx);
-        if (!__hasOwnProperty.call(obj, key2)) {
+        var key3 = str.slice(keyStartIdx, keyEndIdx);
+        if (!__hasOwnProperty.call(obj, key3)) {
           var valStartIdx = startIndex(str, eqIdx + 1, endIdx);
           var valEndIdx = endIndex(str, endIdx, valStartIdx);
           if (str.charCodeAt(valStartIdx) === 34 && str.charCodeAt(valEndIdx - 1) === 34) {
@@ -23522,7 +23522,7 @@ var require_cookie = __commonJS({
             valEndIdx--;
           }
           var val = str.slice(valStartIdx, valEndIdx);
-          obj[key2] = tryDecode(val, dec);
+          obj[key3] = tryDecode(val, dec);
         }
         index = endIdx + 1;
       } while (index < len);
@@ -24120,8 +24120,8 @@ var require_send = __commonJS({
     function setHeaders(res, headers2) {
       var keys2 = Object.keys(headers2);
       for (var i = 0; i < keys2.length; i++) {
-        var key2 = keys2[i];
-        res.setHeader(key2, headers2[key2]);
+        var key3 = keys2[i];
+        res.setHeader(key3, headers2[key3]);
       }
     }
   }
@@ -24419,9 +24419,9 @@ var require_response = __commonJS({
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
         for (var i = 0; i < keys2.length; i++) {
-          var key2 = keys2[i];
-          if (key2.toLowerCase() !== "content-disposition") {
-            headers2[key2] = opts.headers[key2];
+          var key3 = keys2[i];
+          if (key3.toLowerCase() !== "content-disposition") {
+            headers2[key3] = opts.headers[key3];
           }
         }
       }
@@ -24440,11 +24440,11 @@ var require_response = __commonJS({
       var keys2 = Object.keys(obj).filter(function(v) {
         return v !== "default";
       });
-      var key2 = keys2.length > 0 ? req.accepts(keys2) : false;
+      var key3 = keys2.length > 0 ? req.accepts(keys2) : false;
       this.vary("Accept");
-      if (key2) {
-        this.set("Content-Type", normalizeType(key2).value);
-        obj[key2](req, this, next);
+      if (key3) {
+        this.set("Content-Type", normalizeType(key3).value);
+        obj[key3](req, this, next);
       } else if (obj.default) {
         obj.default(req, this, next);
       } else {
@@ -24483,8 +24483,8 @@ var require_response = __commonJS({
         }
         this.setHeader(field, value);
       } else {
-        for (var key2 in field) {
-          this.set(key2, field[key2]);
+        for (var key3 in field) {
+          this.set(key3, field[key3]);
         }
       }
       return this;
@@ -25191,42 +25191,42 @@ var require_permessage_deflate = __commonJS({
        */
       normalizeParams(configurations) {
         configurations.forEach((params) => {
-          Object.keys(params).forEach((key2) => {
-            let value = params[key2];
+          Object.keys(params).forEach((key3) => {
+            let value = params[key3];
             if (value.length > 1) {
-              throw new Error(`Parameter "${key2}" must have only a single value`);
+              throw new Error(`Parameter "${key3}" must have only a single value`);
             }
             value = value[0];
-            if (key2 === "client_max_window_bits") {
+            if (key3 === "client_max_window_bits") {
               if (value !== true) {
                 if (!windowBitsRegex.test(value)) {
                   throw new TypeError(
-                    `Invalid value for parameter "${key2}": ${value}`
+                    `Invalid value for parameter "${key3}": ${value}`
                   );
                 }
                 value = +value;
               } else if (!this._isServer) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key3}": ${value}`
                 );
               }
-            } else if (key2 === "server_max_window_bits") {
+            } else if (key3 === "server_max_window_bits") {
               if (!windowBitsRegex.test(value)) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key3}": ${value}`
                 );
               }
               value = +value;
-            } else if (key2 === "client_no_context_takeover" || key2 === "server_no_context_takeover") {
+            } else if (key3 === "client_no_context_takeover" || key3 === "server_no_context_takeover") {
               if (value !== true) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key3}": ${value}`
                 );
               }
             } else {
-              throw new Error(`Unknown parameter "${key2}"`);
+              throw new Error(`Unknown parameter "${key3}"`);
             }
-            params[key2] = value;
+            params[key3] = value;
           });
         });
         return configurations;
@@ -25274,8 +25274,8 @@ var require_permessage_deflate = __commonJS({
       _decompress(data2, fin, callback) {
         const endpoint = this._isServer ? "client" : "server";
         if (!this._inflate) {
-          const key2 = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
+          const key3 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key3] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key3];
           this._inflate = zlib.createInflateRaw({
             ...this._options.zlibInflateOptions,
             windowBits
@@ -25323,8 +25323,8 @@ var require_permessage_deflate = __commonJS({
       _compress(data2, fin, callback) {
         const endpoint = this._isServer ? "server" : "client";
         if (!this._deflate) {
-          const key2 = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
+          const key3 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key3] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key3];
           this._deflate = zlib.createDeflateRaw({
             ...this._options.zlibDeflateOptions,
             windowBits
@@ -27683,7 +27683,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key2 = randomBytes3(16).toString("base64");
+      const key3 = randomBytes3(16).toString("base64");
       const request2 = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -27694,7 +27694,7 @@ var require_websocket = __commonJS({
       opts.headers = {
         ...opts.headers,
         "Sec-WebSocket-Version": opts.protocolVersion,
-        "Sec-WebSocket-Key": key2,
+        "Sec-WebSocket-Key": key3,
         Connection: "Upgrade",
         Upgrade: "websocket"
       };
@@ -27752,8 +27752,8 @@ var require_websocket = __commonJS({
           const headers2 = options2 && options2.headers;
           options2 = { ...options2, headers: {} };
           if (headers2) {
-            for (const [key3, value] of Object.entries(headers2)) {
-              options2.headers[key3.toLowerCase()] = value;
+            for (const [key4, value] of Object.entries(headers2)) {
+              options2.headers[key4.toLowerCase()] = value;
             }
           }
         } else if (websocket.listenerCount("redirect") === 0) {
@@ -27826,7 +27826,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest3 = createHash3("sha1").update(key2 + GUID).digest("base64");
+        const digest3 = createHash3("sha1").update(key3 + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest3) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -28413,7 +28413,7 @@ var require_websocket_server = __commonJS({
        */
       handleUpgrade(req, socket, head, cb) {
         socket.on("error", socketOnError);
-        const key2 = req.headers["sec-websocket-key"];
+        const key3 = req.headers["sec-websocket-key"];
         const upgrade = req.headers.upgrade;
         const version = req.headers["sec-websocket-version"];
         if (req.method !== "GET") {
@@ -28426,7 +28426,7 @@ var require_websocket_server = __commonJS({
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message2);
           return;
         }
-        if (key2 === void 0 || !keyRegex.test(key2)) {
+        if (key3 === void 0 || !keyRegex.test(key3)) {
           const message2 = "Missing or invalid Sec-WebSocket-Key header";
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message2);
           return;
@@ -28486,7 +28486,7 @@ var require_websocket_server = __commonJS({
               }
               this.completeUpgrade(
                 extensions,
-                key2,
+                key3,
                 protocols,
                 req,
                 socket,
@@ -28498,7 +28498,7 @@ var require_websocket_server = __commonJS({
           }
           if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
         }
-        this.completeUpgrade(extensions, key2, protocols, req, socket, head, cb);
+        this.completeUpgrade(extensions, key3, protocols, req, socket, head, cb);
       }
       /**
        * Upgrade the connection to WebSocket.
@@ -28513,7 +28513,7 @@ var require_websocket_server = __commonJS({
        * @throws {Error} If called more than once with the same socket
        * @private
        */
-      completeUpgrade(extensions, key2, protocols, req, socket, head, cb) {
+      completeUpgrade(extensions, key3, protocols, req, socket, head, cb) {
         if (!socket.readable || !socket.writable) return socket.destroy();
         if (socket[kWebSocket]) {
           throw new Error(
@@ -28521,7 +28521,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest3 = createHash3("sha1").update(key2 + GUID).digest("base64");
+        const digest3 = createHash3("sha1").update(key3 + GUID).digest("base64");
         const headers2 = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -29716,10 +29716,10 @@ function openFixture(s, id) {
 }
 function advanceFixtures(s, dt) {
   if (s.timer) s.timer.remaining = Math.max(0, s.timer.remaining - dt);
-  for (const [key2, value] of Object.entries(s.fixtures || {})) {
+  for (const [key3, value] of Object.entries(s.fixtures || {})) {
     value.age += dt;
-    if (value.age >= (key2.startsWith("ward") ? 0.8 : key2 === "pantry" ? 6 : 2.7))
-      delete s.fixtures[key2];
+    if (value.age >= (key3.startsWith("ward") ? 0.8 : key3 === "pantry" ? 6 : 2.7))
+      delete s.fixtures[key3];
   }
   for (const p of s.players) {
     const g = p.gesture, id = g?.fixture;
@@ -29755,6 +29755,19 @@ var margin = 0.39;
 var bounds = { main: [-13.5, 16, -21.5, 19.5], roof: [30.5, 49.5, -9.5, 5.5], basement: [-46.5, -33.5, -14.5, 5.5] };
 var grids = /* @__PURE__ */ new Map();
 var obstacles = [...walls, ...solid2];
+var bins = /* @__PURE__ */ new Map();
+var cell = (v) => Math.floor(v / 2);
+var key = (x, z) => x * 256 + z;
+for (const box of obstacles) {
+  const [x, z, w, h] = box;
+  for (let i = cell(x - w / 2 - margin); i <= cell(x + w / 2 + margin); i++)
+    for (let j = cell(z - h / 2 - margin); j <= cell(z + h / 2 + margin); j++) {
+      const k = key(i, j);
+      if (!bins.has(k)) bins.set(k, []);
+      bins.get(k).push(box);
+    }
+}
+var empty = [];
 function inside(x, z, floor) {
   if (floor !== "main") return true;
   if (z > 10) return Math.abs(x) <= 6.5;
@@ -29762,7 +29775,7 @@ function inside(x, z, floor) {
 }
 function staticFree(x, z, floor) {
   const [a, b, c, d] = bounds[floor];
-  return x >= a && x <= b && z >= c && z <= d && inside(x, z, floor) && !obstacles.some(([cx, cz, w, h]) => Math.abs(x - cx) < w / 2 + margin && Math.abs(z - cz) < h / 2 + margin);
+  return x >= a && x <= b && z >= c && z <= d && inside(x, z, floor) && !(bins.get(key(cell(x), cell(z))) || empty).some(([cx, cz, w, h]) => Math.abs(x - cx) < w / 2 + margin && Math.abs(z - cz) < h / 2 + margin);
 }
 function grid(floor) {
   if (grids.has(floor)) return grids.get(floor);
@@ -29771,21 +29784,21 @@ function grid(floor) {
     if (staticFree(x, z, floor)) {
       const id = nodes.length;
       nodes.push({ x, z, id });
-      index.set(x + "," + z, id);
+      index.set(key(x / step, z / step), id);
     }
   const edges = nodes.map((p) => {
     const out = [];
     for (const dx of [-step, 0, step]) for (const dz of [-step, 0, step]) {
       if (!dx && !dz) continue;
-      const id = index.get(p.x + dx + "," + (p.z + dz));
+      const id = index.get(key((p.x + dx) / step, (p.z + dz) / step));
       if (id === void 0) continue;
-      if (dx && dz && (!index.has(p.x + dx + "," + p.z) || !index.has(p.x + "," + (p.z + dz)))) continue;
+      if (dx && dz && (!index.has(key((p.x + dx) / step, p.z / step)) || !index.has(key(p.x / step, (p.z + dz) / step)))) continue;
       if (!staticFree(p.x + dx / 2, p.z + dz / 2, floor)) continue;
       out.push([id, Math.hypot(dx, dz)]);
     }
     return out;
   });
-  const result = { nodes, edges };
+  const result = { nodes, edges, index };
   grids.set(floor, result);
   return result;
 }
@@ -29802,15 +29815,18 @@ function routeClear(s, a, b) {
   }
   return true;
 }
-function nearest(nodes, p, free) {
+function nearest(nodes, index, p, free) {
   let best = -1, d = Infinity;
-  for (const n of nodes) {
-    const cost = (p.x - n.x) ** 2 + (p.z - n.z) ** 2;
-    if (cost < d && free(n)) {
-      best = n.id;
-      d = cost;
+  for (let i = Math.ceil((p.x - 1.65) / step); i <= Math.floor((p.x + 1.65) / step); i++)
+    for (let j = Math.ceil((p.z - 1.65) / step); j <= Math.floor((p.z + 1.65) / step); j++) {
+      const id = index.get(key(i, j));
+      if (id === void 0) continue;
+      const n = nodes[id], cost = (p.x - n.x) ** 2 + (p.z - n.z) ** 2;
+      if (cost < d && dist(n, p) < 1.65 && free(n)) {
+        best = id;
+        d = cost;
+      }
     }
-  }
   return best;
 }
 function push(heap, v) {
@@ -29842,8 +29858,16 @@ function botRoute(s, p, goal2) {
   const floor = level(p);
   if (level(goal2) !== floor) return [];
   if (routeClear(s, p, goal2)) return [{ x: goal2.x, z: goal2.z }];
-  const { nodes, edges } = grid(floor), free = (n) => dynamicFree(s, n.x, n.z);
-  const from = nearest(nodes, p, (n) => free(n) && dist(n, p) < 1.65), to = nearest(nodes, goal2, (n) => free(n) && dist(n, goal2) < 1.65);
+  const { nodes, edges, index } = grid(floor);
+  const weights = new Int8Array(nodes.length);
+  function weight(n) {
+    if (weights[n.id]) return weights[n.id];
+    if (!dynamicFree(s, n.x, n.z)) return weights[n.id] = -1;
+    const crowded = s.players.some((q) => q.id !== p.id && !q.out && q.hidden == null && dist(n, q) < 0.66);
+    return weights[n.id] = crowded ? 3 : 1;
+  }
+  const free = (n) => weight(n) > 0;
+  const from = nearest(nodes, index, p, free), to = nearest(nodes, index, goal2, free);
   if (from < 0 || to < 0) return [];
   const cost = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), heap = [];
   cost[from] = 0;
@@ -29855,7 +29879,7 @@ function botRoute(s, p, goal2) {
     for (const [next, d] of edges[id]) {
       const n = nodes[next];
       if (!free(n)) continue;
-      const crowd = s.players.some((q) => q.id !== p.id && !q.out && q.hidden == null && dist(n, q) < 0.66) ? 2 : 0;
+      const crowd = weights[next] - 1;
       const nextCost = base + d + crowd;
       if (nextCost >= cost[next]) continue;
       cost[next] = nextCost;
@@ -30241,8 +30265,8 @@ function pickup(s, p, dt) {
   const g = p.gesture;
   if (!g || g.collected) return;
   if (g.cell) {
-    const cell = cells.find((c) => c.id === g.cell);
-    if (!active(p) || p.hidden != null || p.camera || p.vault || !canTake(s, p, cell))
+    const cell2 = cells.find((c) => c.id === g.cell);
+    if (!active(p) || p.hidden != null || p.camera || p.vault || !canTake(s, p, cell2))
       delete p.gesture;
     else if (g.remaining - dt <= durations.collect * 0.6) {
       s.taken.push(g.cell);
@@ -30583,10 +30607,10 @@ function investigator(s, p, mind, dt) {
   if (stranded && !danger && s.players.filter((q) => q.bot && !q.hunter && active(q)).sort((a, b) => a.id - b.id)[0]?.id === p.id)
     return { target: liftGoal(p, level(stranded)) };
   if (p.battery < 13 && !danger) {
-    const cell = cells.filter((c) => !s.taken.includes(c.id) && sameLevel(p, c) && dist(p, c) < 4).sort((a, b) => dist(p, a) - dist(p, b))[0];
-    if (cell) {
-      const x = cell.x + 0.78 * Math.sin(cell.yaw), z = cell.z + 0.78 * Math.cos(cell.yaw);
-      return { target: goal(x, z, "Take battery", aim({ x, z }, cell), "cell-" + cell.id) };
+    const cell2 = cells.filter((c) => !s.taken.includes(c.id) && sameLevel(p, c) && dist(p, c) < 4).sort((a, b) => dist(p, a) - dist(p, b))[0];
+    if (cell2) {
+      const x = cell2.x + 0.78 * Math.sin(cell2.yaw), z = cell2.z + 0.78 * Math.cos(cell2.yaw);
+      return { target: goal(x, z, "Take battery", aim({ x, z }, cell2), "cell-" + cell2.id) };
     }
   }
   if (s.sent) {
@@ -30759,13 +30783,13 @@ function decodePacket(raw, binary = false) {
   } catch {
     return null;
   }
-  if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key2) => keys.has(key2))) return null;
+  if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key3) => keys.has(key3))) return null;
   if (present(k, "fillBots") || present(k, "difficulty")) {
     if (Object.keys(k).length !== 2 || typeof k.fillBots !== "boolean" || !["easy", "normal", "hard"].includes(k.difficulty)) return null;
     return { kind: "bots", fillBots: k.fillBots, difficulty: k.difficulty };
   }
   if (present(k, "seq") && (!Number.isSafeInteger(k.seq) || k.seq < 0)) return null;
-  if (flags.some((key2) => present(k, key2) && !flag(k[key2]))) return null;
+  if (flags.some((key3) => present(k, key3) && !flag(k[key3]))) return null;
   if (present(k, "x") && !axis(k.x) || present(k, "z") && !axis(k.z) || present(k, "lean") && !axis(k.lean) || present(k, "yaw") && (!Number.isFinite(k.yaw) || Math.abs(k.yaw) > 1e6) || present(k, "pitch") && !Number.isFinite(k.pitch)) return null;
   if (present(k, "start")) {
     if (k.start !== true || present(k, "ready") || present(k, "prepare") && typeof k.prepare !== "boolean") return null;
@@ -30785,7 +30809,7 @@ function decodePacket(raw, binary = false) {
     yaw: k.yaw,
     pitch: Math.max(-1.54, Math.min(1.3, k.pitch ?? 0)),
     lean: k.lean || 0,
-    ...Object.fromEntries(flags.map((key2) => [key2, !!k[key2]]))
+    ...Object.fromEntries(flags.map((key3) => [key3, !!k[key3]]))
   };
 }
 
@@ -30812,8 +30836,8 @@ function upgradeGate({
 } = {}) {
   const addresses = /* @__PURE__ */ new Map(), global2 = bucket(globalRate, globalBurst);
   function sweep(now) {
-    for (const [key2, row] of addresses)
-      if (now - row.last >= idleMs) addresses.delete(key2);
+    for (const [key3, row] of addresses)
+      if (now - row.last >= idleMs) addresses.delete(key3);
   }
   return {
     allow(address, now = performance.now()) {
@@ -31262,11 +31286,11 @@ function attachRooms(server2, {
 }
 
 // server/config.js
-function integer(env, key2, fallback, min, max) {
-  if (env[key2] === void 0) return fallback;
-  const value = Number(env[key2]);
-  if (!/^\d+$/.test(env[key2]) || !Number.isSafeInteger(value) || value < min || value > max)
-    throw new Error(key2 + " must be an integer from " + min + " to " + max);
+function integer(env, key3, fallback, min, max) {
+  if (env[key3] === void 0) return fallback;
+  const value = Number(env[key3]);
+  if (!/^\d+$/.test(env[key3]) || !Number.isSafeInteger(value) || value < min || value > max)
+    throw new Error(key3 + " must be an integer from " + min + " to " + max);
   return value;
 }
 function serverOptions(env = process.env) {
@@ -31462,10 +31486,10 @@ function accessOptions(env = process.env) {
     throw Error("NOIR_PUBLIC_ORIGIN must be an exact HTTPS origin");
   if (direct === void 0 === (file === void 0))
     throw Error("Set exactly one of NOIR_ACCESS_KEY or NOIR_ACCESS_KEY_FILE");
-  const key2 = direct ?? readFileSync2(file, "utf8").replace(/\r?\n$/, "");
-  if (key2.length < 32 || key2.length > 512)
+  const key3 = direct ?? readFileSync2(file, "utf8").replace(/\r?\n$/, "");
+  if (key3.length < 32 || key3.length > 512)
     throw Error("NOIR access key must be 32\u2013512 characters; generate a random secret");
-  return { origin, key: key2 };
+  return { origin, key: key3 };
 }
 function loginPage(nonce) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOIR \xB7 Private access</title>
@@ -31476,13 +31500,13 @@ function loginPage(nonce) {
 }
 function createAccess({
   origin,
-  key: key2,
+  key: key3,
   ttlMs = 12 * 60 * 60 * 1e3,
   maxSessions = 2048,
   now = Date.now,
   attempts = { rate: 1, burst: 20, globalRate: 2, globalBurst: 40 }
 }) {
-  const host = new URL(origin).host, secret = digest2(key2), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
+  const host = new URL(origin).host, secret = digest2(key3), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
   const correctHost = (req) => String(req.headers.host || "").toLowerCase() === host;
   const correctOrigin = (req) => correctHost(req) && req.headers.origin === origin;
   const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session;
@@ -31553,10 +31577,10 @@ var options = serverOptions();
 var accessConfig = accessOptions();
 var adminConfig = adminOptions(process.env, accessConfig);
 var cert = process.env.NOIR_TLS_CERT_FILE;
-var key = process.env.NOIR_TLS_KEY_FILE;
-if (Boolean(cert) !== Boolean(key) || cert && !accessConfig)
+var key2 = process.env.NOIR_TLS_KEY_FILE;
+if (Boolean(cert) !== Boolean(key2) || cert && !accessConfig)
   throw Error("Direct TLS requires both certificate and key files and hosted access");
-var server = cert ? createSecureServer({ cert: readFileSync3(cert), key: readFileSync3(key), minVersion: "TLSv1.2" }, app) : createServer(app);
+var server = cert ? createSecureServer({ cert: readFileSync3(cert), key: readFileSync3(key2), minVersion: "TLSv1.2" }, app) : createServer(app);
 server.headersTimeout = 1e4;
 server.requestTimeout = 3e4;
 server.keepAliveTimeout = 5e3;

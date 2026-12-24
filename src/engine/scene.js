@@ -67,7 +67,8 @@ export function createScene(
   const diagnostics =
     record || new URLSearchParams(location.search).get("stats") === "1";
   function resize() {
-    const base = lite ? Math.min(1, 1000 / Math.max(innerWidth, innerHeight)) : 1;
+    const limit = lite ? 1000 : !fixed && settings().adaptive ? 1920 : Infinity;
+    const base = Math.min(1, limit / Math.max(innerWidth, innerHeight));
     const scale = fixed ? 1 : Math.min(settings().resolution / 100,
       settings().adaptive ? budget.scale : 1);
     renderer.setPixelRatio(base * scale);

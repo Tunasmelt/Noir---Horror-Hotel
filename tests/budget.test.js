@@ -60,3 +60,20 @@ test("two windows of sustained severe load reach the minimum before a third wind
   feed(b,16,7);
   assert.equal(b.scale,.72);
 });
+test("emergency scale requires sustained overload at the normal minimum", () => {
+  const b = frameBudget(true);
+  feed(b, 150, 3);
+  assert.equal(b.scale, .6);
+  feed(b, 150, 3);
+  assert.equal(b.scale, .45);
+  feed(b, 20, 6);
+  assert.equal(b.scale, .6);
+  b.sample(2000);
+  b.sample(2000);
+  b.reset();
+  b.sample(2000);
+  assert.equal(b.scale, .6);
+  b.sample(2000);
+  b.sample(2000);
+  assert.equal(b.scale, .45);
+});

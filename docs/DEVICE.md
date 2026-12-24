@@ -8,7 +8,10 @@ Install Node 22.12 or newer on the host. From the extracted NOIR-React directory
 
 The optional line under Stamina shows the recent frame rate, the 90th percentile of the time between rendered frames in milliseconds and the drawing buffer dimensions in pixels. It includes delays in browser scheduling. It measures neither server ping nor touch latency. A 33 ms frame interval is approximately 30 fps.
 
-The initial Lite image is at most 1,000 pixels along its long edge. Each timing window lasts at least 1.5 seconds and includes at least four frames. Two consecutive windows above 37 ms at the 90th percentile drop one level. Four below 23 ms recover one. The normal scales are 100%, 90%, 80% and 72%. If the 90th percentile still exceeds 85 ms for three windows at 72%, Lite can drop to 60%. Four windows below 34 ms return it to 72%. At 60% the drawing buffer has about 64% fewer pixels than at full scale. This is a reduction in pixel work only. Models, collisions, touch hit areas, server timing and HUD text retain their original scale. Full uses fixed resolution. Orientation changes and returning to a visible tab clear the sampling window.
+New players start in Lite, capped at 1,000 pixels along the long edge. Adaptive Full caps that edge at 1,920 pixels. Each timing window needs at least 1.5 seconds and four frames. Two windows above 37 ms at the 90th percentile drop one step through 100%, 90%, 80% and 72%. Three windows above 65 ms at 72% drop to 60%. Two windows with medians of at least 100 ms jump to 60%. If this persists and the latest median reaches 120 ms, the next step is 45%. Three consecutive frames longer than 1.5 seconds also trigger 45%. Recovery takes four fast windows per step. Orientation and visibility changes reset sampling. HUD text, collision geometry and server timing keep their original scale.
+
+After `npm run build`, run `node tools/frame-check.mjs auto lite` with Playwright Chromium installed or set `CHROMIUM_PATH` to its executable. The probe uses port 3526 on loopback. Compare the same browser and viewport on an idle machine. It measures 34 animation intervals after six warm-up frames. Run `node tools/bot-cost.mjs` separately for one cold and three warm five-bot rounds.
+
 
 ## Repeatable route
 

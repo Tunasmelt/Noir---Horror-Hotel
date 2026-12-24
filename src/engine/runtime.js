@@ -237,7 +237,8 @@ export function run(
   const shouldDraw=drawClock();
   function step(now) {
     if (disposed) return;
-    const dt = Math.min(0.1, (now - last) / 1000);
+    const elapsed = Math.max(0, (now - last) / 1000);
+    const dt = Math.min(0.1, elapsed);
     last = now;
     if (online && !receive()) return;
     // A paused match has no new poses. Keep the existing frame and let
@@ -250,7 +251,9 @@ export function run(
       const k = input.read(dt);
       if (botMode) {
         pendingBotUse ||= k.use;pendingBotVault ||= k.vault;
-        botTime+=dt;
+        // Let local rounds keep real time through 100–240 ms frames.
+        // Bound catch-up to six steps after a stall or tab suspension.
+        botTime += Math.min(.24, elapsed);
         // Fixed 25 Hz, same rules as a private room. Queued button presses
         // survive frames shorter than a simulation tick and execute only once.
         while(botTime>=.04&&!s.end){

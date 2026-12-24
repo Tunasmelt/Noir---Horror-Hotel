@@ -5,7 +5,9 @@ export function liteMode() {
   const preference = new URLSearchParams(location.search).get("quality");
   if (["lite", "full"].includes(preference)) return preference === "lite";
   if(settings().quality!=="auto")return settings().quality==="lite";
-  return matchMedia("(pointer: coarse)").matches || navigator.deviceMemory <= 4;
+  // Memory and pointer type are poor predictors of fragment throughput.
+  // Start with one remote shadow and allow players to opt into Full.
+  return true;
 }
 export function setLite(value) {
   override = value;
@@ -14,15 +16,15 @@ export function setLite(value) {
 
 // Presentation only. Never feed timing adjustments back into simulation.
 export function frameBudget(adaptive) {
-  const tiers = [1, 0.9, 0.8, 0.72, 0.6];
-  let severe = 0, tier = 0,
+  const tiers = [1, 0.9, 0.8, 0.72, 0.6, 0.45];
+  let stalls = 0, severe = 0, tier = 0,
     slow = 0,
     fast = 0,
     elapsed = 0,
     stats;
   const frames = [];
   function reset() {
-    severe = slow = fast = elapsed = frames.length = 0;
+    stalls = severe = slow = fast = elapsed = frames.length = 0;
     stats = undefined;
   }
   return {
@@ -34,7 +36,19 @@ export function frameBudget(adaptive) {
       return stats;
     },
     sample(ms) {
-      if (!(ms > 0) || ms > 1500) {
+      if (ms > 1500 && Number.isFinite(ms)) {
+        // One suspension is noise. Repeated multi-second frames need relief.
+        if (++stalls >= 3 && adaptive && tier < 5) {
+          reset();
+          tier = 5;
+          return true;
+        }
+        severe = slow = fast = elapsed = frames.length = 0;
+        stats = undefined;
+        return false;
+      }
+      stalls = 0;
+      if (!(ms > 0) || !Number.isFinite(ms)) {
         reset();
         return false;
       }
@@ -52,15 +66,15 @@ export function frameBudget(adaptive) {
       if (!adaptive) return false;
       // Severe sustained stalls need a quicker response than one tier
       // per three seconds. Use the median so a shader compile cannot trigger it.
-      severe = medianFrame >= 160 ? severe+1 : 0;
-      slow = p90 > (tier >= 3 ? 85 : 37) ? slow + 1 : 0;
-      fast = p90 < (tier === 4 ? 34 : 23) ? fast + 1 : 0;
-      const next = severe>=2 ? 4 :
-        slow >= (tier === 3 ? 3 : 2)
-          ? Math.min(tiers.length - 1, tier + 1)
-          : fast >= 4
-            ? Math.max(0, tier - 1)
-            : tier;
+      severe = medianFrame >= 100 ? severe+1 : 0;
+      slow = p90 > (tier >= 3 ? 65 : 37) ? slow + 1 : 0;
+      fast = p90 < (tier >= 4 ? 34 : 23) ? fast + 1 : 0;
+      // Reserve the lowest tier for persistent overload even at 60%.
+      let next = tier;
+      if (fast >= 4) next = Math.max(0, tier - 1);
+      else if (tier === 4 && severe >= 2 && medianFrame >= 120) next = 5;
+      else if (tier < 4 && severe >= 2) next = 4;
+      else if (tier < 4 && slow >= (tier === 3 ? 3 : 2)) next++;
       if (next === tier) return false;
       tier = next;
       severe = slow = fast = 0;
