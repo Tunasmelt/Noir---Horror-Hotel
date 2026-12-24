@@ -2,6 +2,8 @@
 
 | Feature | Owner | Verification |
 | --- | --- | --- |
+| Local bot matches | shared/bots.js, botNav.js, runtime.js, Play.jsx, main.jsx | bots.test.js, bots.spec.js |
+| Password-protected admin console | server/admin.js, adminPage.js, rooms.js | admin.test.js, hosted.js, hosted.spec.js |
 | Automated release qualification | .github/workflows/qualification.yml, tests/portable-room.js, tests/stress.js | npm run test:rooms:auto, test:routes, test:stress |
 | Animation continuity and clearance | snapshots.js, actors.js, ik.js, secondary.js, interactionClearance.js | animationPolish.test.js, contact-report.js |
 | Private hosted access and TLS | server/access.js, index.js, rooms.js, deploy/ | access.test.js, hosted.js, hosted.spec.js |

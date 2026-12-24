@@ -1,3 +1,4 @@
+import {RoundDebrief} from "./RoundDebrief.jsx";
 import {Settings} from "./Settings.jsx";
 import {subscribe,settings,change,keyName} from "./settings.js";
 import {useSyncExternalStore} from "react";
@@ -19,7 +20,7 @@ const buttons = {
   KeyC: "Low",
   Space: "Vault",
 };
-export default function Play({ session, leave, saveReport }) {
+export default function Play({ session, leave, saveReport, botConfig, rematch }) {
   const {muted,keys,touch,forcePad,touchOpacity,touchSize}=useSyncExternalStore(subscribe,settings);
   const audible=!muted, key=id=>keyName(keys[id]);
   const canvas = useRef(),
@@ -40,6 +41,7 @@ export default function Play({ session, leave, saveReport }) {
         fail,
         setStage,
         saveReport,
+        botConfig,
       );
     } catch (e) {
       fail(e);
@@ -48,7 +50,7 @@ export default function Play({ session, leave, saveReport }) {
       game.current?.dispose();
       game.current = null;
     };
-  }, [session, saveReport]);
+  }, [session, saveReport, botConfig]);
   const entered = !!hud;
   useEffect(() => {
     if (entered) canvas.current?.focus({ preventScroll: true });
@@ -63,7 +65,7 @@ export default function Play({ session, leave, saveReport }) {
         tabIndex={-1}
       />
       <nav>
-        {!session && !!hud && (
+        {!session && !botConfig && !!hud && (
           <>
             <select
               aria-label="Practice location"
@@ -128,14 +130,14 @@ export default function Play({ session, leave, saveReport }) {
               <div className="lampReadout">Light {hud.light ? "on" : "off"} · {hud.battery}%</div>
             ) : <>
             <small>
-              {session ? hud.role : "Practice"}　/　{hud.room}
+              {session || botConfig ? hud.role : "Practice"}　/　{hud.room}
             </small>
             <strong>
               {hud.objective}
               {!hud.trial && " · " + hud.count + "/3"}
             </strong>
             <div>
-              {session &&
+              {(session || botConfig) &&
                 Math.floor(hud.time / 60) +
                   ":" +
                   String(hud.time % 60).padStart(2, "0") +
@@ -208,7 +210,14 @@ export default function Play({ session, leave, saveReport }) {
               </span>
             )}
           </footer>
-          <div className="pad">
+          {hud.botResult && (
+            <section className="botEnd" role="dialog" aria-label="Bot match result">
+              <RoundDebrief debrief={hud.botResult}/>
+              <button className="gold" onClick={rematch}>Play again</button>
+              <button onClick={leave}>Return to lobby</button>
+            </section>
+          )}
+          <div className="pad" hidden={!!hud.botResult}>
             {touch.map((code) => (
               <button
                 key={code}

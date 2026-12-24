@@ -18,7 +18,7 @@
 
 ## Round debrief
 
-useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates compatible v0.16.32–0.16.36 round reports before prefilling its manual form.
+useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates compatible v0.16.32–0.16.37 round reports before prefilling its manual form.
 
 ## Local inspection
 
@@ -125,3 +125,5 @@ interactionClearance.js builds a nearby, height-aware set of visual proxies from
 ## Inspection exchange
 
 inspectionExchange.js owns a private two-stage exchange between the flashlight and the mirrored right support wrist. Both sides are below the frustum at the midpoint. The full support transform uses the current item and left grip while inspecting; on release it is retained in camera space and gradually lowered independently of the left hand. contact.js captures mirrored finger targets and interpolates from relaxed authored rotations. The flashlight prop, sleeve and pressure shader follow the chosen mode. Reduced motion switches directly; paired/plant/cover contacts and hard camera cuts reset the exchange. A short pending hold can pause the private carry before inspection confirmation; only a confirmed item remains visible, and the shared battery, light, action and inventory state remain untouched.
+
+Local bot mode uses shared/bots.js and botNav.js with the normal 25 Hz movement, contact and match resolver. The runtime renders the same cast and HUD, without a socket. server/admin.js mounts the isolated password gate before player access and static serving; adminPage.js contains the server-rendered dashboard, and rooms.js exposes bounded operator methods.

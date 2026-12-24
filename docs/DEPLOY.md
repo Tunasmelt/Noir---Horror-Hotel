@@ -61,6 +61,8 @@ The origin must match the actual public address including non-standard port if a
 
 See [qualification and operator handoff](QUALIFICATION.md) for repeatable CI, resource measurements, rollback and key rotation.
 
+The optional [administrator console](ADMIN.md) uses its own password and session; enable it through deploy/admin.compose.yaml only if needed.
+
 ## Local verification commands
 
 ```sh

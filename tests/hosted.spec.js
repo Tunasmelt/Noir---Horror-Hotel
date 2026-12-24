@@ -28,3 +28,26 @@ test("HTTPS gate signs in two isolated browsers, preserves the invite and signs 
     expect((await guest.cookies()).some(c=>c.name==="__Host-noir")).toBe(false);
   }finally{await guest.close();}
 });
+
+test("operator login stays separate from the game and controls real rooms",async({page,browser})=>{
+  await page.goto("/admin");
+  await page.getByLabel("Administrator password").fill("incorrect");
+  await page.getByRole("button",{name:"Sign in"}).click();
+  await expect(page.getByRole("status")).toContainText("Access denied");
+  await page.getByLabel("Administrator password").fill("synthetic-operator-test-only-9876543210987654");
+  await page.getByRole("button",{name:"Sign in"}).click();
+  await expect(page.getByRole("heading",{name:"NOIR Administration"})).toBeVisible();
+  const guest=await browser.newContext({ignoreHTTPSErrors:true});
+  try{
+    const p=await guest.newPage();await p.goto(new URL("/",page.url()).href);await login(p);
+    await p.getByText("Create private room").click();await expect(p.getByText(/1\/6 players/)).toBeVisible();
+    await page.getByRole("button",{name:"Refresh"}).click();
+    const code=new URL(p.url()).hash.slice(1);
+    await expect(page.getByText(code,{exact:true})).toBeVisible();
+    page.once("dialog",d=>d.accept());
+    await page.getByRole("button",{name:"Close room"}).click();
+    await expect(p.getByRole("alert")).toContainText("Room closed by the host operator");
+    await page.getByRole("button",{name:"Sign out"}).click();
+    await expect(page.getByLabel("Administrator password")).toBeVisible();
+  }finally{await guest.close();}
+});

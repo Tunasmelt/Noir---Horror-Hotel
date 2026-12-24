@@ -10,3 +10,4 @@ playwright-report
 *.log
 play.mjs
 deploy/access-key.txt
+deploy/admin-password.txt

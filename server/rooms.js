@@ -9,7 +9,7 @@ import { bucket, upgradeGate, allowedOrigin, rejectUpgrade } from "./limits.js";
 
 function remove(r, seat, now = Date.now()) {
   if (!r.clients.delete(seat.id)) return;
-  if (r.game && !r.game.end) r.game.end = "Player left — restart round";
+  if (r.game && !r.game.end) {r.game.end = "Player left — restart round";r.adminPaused=false;}
   r.lobbySince = now;
 }
 
@@ -20,6 +20,7 @@ function message(r, seat, k, prepareMs, counters) {
         [...r.clients.values()].some(c => !c.ws)) return;
     r.game = start(assign(r, [...r.clients.keys()]));
     r.lobbySince = null;
+    r.adminPaused = false;
     delete r.preparing;
     if (k.prepare) assemble(r, randomUUID(), Date.now() + prepareMs);
     // Allow cold graphics preparation while preserving immediate close handling.
@@ -35,7 +36,7 @@ function message(r, seat, k, prepareMs, counters) {
       r.preparing.ready.add(seat.id);
     return;
   }
-  if (k.kind !== "input" || !r.game || r.game.end ||
+  if (k.kind !== "input" || !r.game || r.game.end || r.adminPaused ||
       [...r.clients.values()].some(c => !c.ws)) return;
   if (k.seq && k.seq <= seat.lastSeq || !k.seq && seat.lastSeq) {
     counters.staleInputs++;
@@ -78,7 +79,7 @@ export function attachRooms(server, {
   const rooms = new Map(), gate = upgradeGate(upgradeOptions);
   const counters = { rejectedUpgrades: 0, rejectedJoins: 0, invalidMessages: 0,
     staleInputs: 0, rateKicks: 0, invalidKicks: 0, expiredRooms: 0, slowPeers: 0 };
-  let seq = 0, closing = false;
+  let seq = 0, closing = false, admissionPaused = false;
   const wss = new WebSocketServer({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms.values()].reduce((sum, r) => sum + r.clients.size, 0);
   function reject(ws, code, reason) {
@@ -119,6 +120,7 @@ export function attachRooms(server, {
     if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
     if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
+    if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
     const r = existing || { clients: new Map(), lobbySince: Date.now() };
     let seat;
@@ -223,12 +225,12 @@ export function attachRooms(server, {
           continue;
         }
       }
-      const paused = [...r.clients.values()].some(c => !c.ws);
+      const paused = !!r.adminPaused || [...r.clients.values()].some(c => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
       // Serialize common state exactly once. Private acknowledgement and token
       // fields are appended independently for each admitted client.
-      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, loading });
+      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
       const prefix = shared.slice(0, -1) + ",";
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
@@ -271,6 +273,53 @@ export function attachRooms(server, {
         ws.close(4013, "Server restarting. Reload and rejoin.");
       })));
     },
+    // Private operator surface. No session tokens, addresses or raw
+    // gameplay coordinates are exposed. These operations use the same
+    // removal and end-state semantics as player departure.
+    adminRooms() {
+      return [...rooms.entries()].map(([code,r])=>({
+        code, state: r.game?.end ? "Ended" : r.adminPaused ? "Paused by operator" : r.preparing ? "Preparing" :
+          r.game ? ([...r.clients.values()].some(c=>!c.ws)?"Reconnecting":"Playing") : "Lobby",
+        time: r.game&&!r.game.end ? Math.ceil(r.game.time) : null,
+        result:r.game?.end||null, paused:!!r.adminPaused, records:r.game?.found.length??0, sent:!!r.game?.sent,
+        seats:[...r.clients.values()].map(c=>({
+          id:c.id,connected:!!c.ws,host:r.clients.values().next().value===c,
+          role:r.game?.players.find(p=>p.id===c.id)?.role||null
+        }))
+      }));
+    },
+    adminAction(command) {
+      const {action,code,seat,paused}=command;
+      if(action==="admission"){admissionPaused=paused;return true;}
+      const r=rooms.get(code);if(!r)return false;
+      if(action==="pause"){
+        if(!r.game||r.game.end)return false;
+        r.adminPaused=paused;
+        for(const c of r.clients.values())c.input=null;
+        return true;
+      }
+      if(action==="end"){
+        if(!r.game||r.game.end)return false;
+        r.game.end="Round interrupted by operator";r.adminPaused=false;delete r.preparing;r.lobbySince=Date.now();
+        for(const c of r.clients.values())c.input=null;
+        return true;
+      }
+      if(action==="kick"){
+        const c=r.clients.get(seat);if(!c)return false;
+        if(c.ws)kick(r,c,c.ws,4014,"Removed by the host operator.");
+        else remove(r,c);
+        if(!r.clients.size)rooms.delete(code);
+        return true;
+      }
+      if(action==="close"){
+        rooms.delete(code);
+        for(const c of r.clients.values()){
+          const ws=c.ws;c.ws=null;c.input=null;ws?.close(4014,"Room closed by the host operator.");
+        }
+        r.clients.clear();return true;
+      }
+      return false;
+    },
     stats() {
       const groups = [...rooms.values()];
       const seats = groups.flatMap(r => [...r.clients.values()]);
@@ -278,7 +327,8 @@ export function attachRooms(server, {
         activeRounds: groups.filter(r => r.game && !r.game.end).length,
         seats: seats.length, reservedSeats: seats.filter(c => !c.ws).length,
         sockets: wss.clients.size, limits: { rooms: maxRooms, seats: maxSeats },
-        acceptingNewRooms: !closing && groups.length < maxRooms && seats.length < maxSeats,
+        acceptingNewRooms: !closing && !admissionPaused && groups.length < maxRooms && seats.length < maxSeats,
+        admissionPaused,
         counters: { ...counters } };
     },
   };

@@ -22,6 +22,8 @@ function App() {
   const [record, setRecord] = useState(false),
     [report, setReport] = useState(null);
   const [screen, setScreen] = useState("home");
+  const [botConfig,setBotConfig]=useState({side:"investigator",bots:5,difficulty:"normal"});
+  const [botSetup,setBotSetup]=useState(false),[botRound,setBotRound]=useState(0);
   const [code, setCode] = useState(() =>
     location.hash
       .slice(1)
@@ -71,7 +73,10 @@ function App() {
         ) : (
           <>
             <Play
+              key={screen==="bots"?"bots-"+botRound:"play"}
               session={session}
+              botConfig={screen==="bots"?botConfig:null}
+              rematch={()=>setBotRound(n=>n+1)}
               leave={back}
               saveReport={record ? setReport : null}
             />
@@ -79,7 +84,7 @@ function App() {
               <div role="status" className="message pause">
                 {room.disconnected
                   ? "Reconnecting to hotel…"
-                  : "Round paused · Waiting for a player"}
+                  : room.operatorPaused ? "Round paused · Host operator" : "Round paused · Waiting for a player"}
               </div>
             )}
           </>
@@ -176,6 +181,21 @@ function App() {
             {error && <p role="alert">{error}</p>}
             {hosted && <button className="text" disabled={signingOut} onClick={signOut}>Sign out</button>}
             {!room && copy && <p role="status">{copy}</p>}
+            <button className="botEntry" onClick={()=>setBotSetup(v=>!v)} aria-expanded={botSetup}>
+              Play with bots <span>Solo full match</span>
+            </button>
+            {botSetup && <section className="botSetup" aria-label="Bot match setup">
+              <label>Play as<select aria-label="Bot match role" value={botConfig.side} onChange={e=>setBotConfig(v=>({...v,side:e.target.value}))}>
+                <option value="investigator">Investigator · Detective</option><option value="silencer">Silencer</option>
+              </select></label>
+              <label>AI players<select aria-label="Bot count" value={botConfig.bots} onChange={e=>setBotConfig(v=>({...v,bots:+e.target.value}))}>
+                {[1,2,3,4,5].map(n=><option key={n} value={n}>{n} bot{n===1?"":"s"} · {n+1} total players</option>)}
+              </select></label>
+              <label>Difficulty<select aria-label="Bot difficulty" value={botConfig.difficulty} onChange={e=>setBotConfig(v=>({...v,difficulty:e.target.value}))}>
+                <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option>
+              </select></label>
+              <button className="gold" onClick={()=>{setBotRound(n=>n+1);setScreen("bots");}}>Start bot match</button>
+            </section>}
             <div className="extras">
               <button onClick={() => setScreen("practice")}>
                 Solo practice

@@ -1,0 +1,8 @@
+Release: 0.16.37
+Node tests run with existing locked installed dependencies; no fresh dependency install.
+The Chromium launcher exists but its actual executable is unavailable. Playwright cases were listed, not run.
+No new live hosting, domain, certificate, Docker or external security audit.
+The source and portable servers were tested over loopback native TLS.
+v24.24.0
+Total: 51 tests in 14 files
+Total: 2 tests in 1 file

@@ -1,0 +1,10 @@
+# Optional extension. Combine with deploy/compose.yaml, never run alone.
+services:
+  noir:
+    environment:
+      NOIR_ADMIN_PASSWORD_FILE: /run/secrets/noir_admin_password
+    secrets:
+      - noir_admin_password
+secrets:
+  noir_admin_password:
+    file: ./admin-password.txt

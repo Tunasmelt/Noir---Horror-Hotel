@@ -16308,8 +16308,8 @@ var require_object_inspect = __commonJS({
       return String(obj);
     };
     function wrapQuotes(s, defaultStyle, opts) {
-      var style = opts.quoteStyle || defaultStyle;
-      var quoteChar = quotes[style];
+      var style2 = opts.quoteStyle || defaultStyle;
+      var quoteChar = quotes[style2];
       return quoteChar + s + quoteChar;
     }
     function quote(s) {
@@ -27129,7 +27129,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
-    var { randomBytes: randomBytes2, createHash: createHash2 } = __require("crypto");
+    var { randomBytes: randomBytes3, createHash: createHash3 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -27683,7 +27683,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key2 = randomBytes2(16).toString("base64");
+      const key2 = randomBytes3(16).toString("base64");
       const request = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -27826,8 +27826,8 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest2 = createHash2("sha1").update(key2 + GUID).digest("base64");
-        if (res.headers["sec-websocket-accept"] !== digest2) {
+        const digest3 = createHash3("sha1").update(key2 + GUID).digest("base64");
+        if (res.headers["sec-websocket-accept"] !== digest3) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
         }
@@ -28211,7 +28211,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash: createHash2 } = __require("crypto");
+    var { createHash: createHash3 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -28521,12 +28521,12 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest2 = createHash2("sha1").update(key2 + GUID).digest("base64");
+        const digest3 = createHash3("sha1").update(key2 + GUID).digest("base64");
         const headers2 = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${digest2}`
+          `Sec-WebSocket-Accept: ${digest3}`
         ];
         const ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
@@ -30397,7 +30397,10 @@ function rejectUpgrade(socket, status, reason) {
 // server/rooms.js
 function remove(r, seat, now = Date.now()) {
   if (!r.clients.delete(seat.id)) return;
-  if (r.game && !r.game.end) r.game.end = "Player left \u2014 restart round";
+  if (r.game && !r.game.end) {
+    r.game.end = "Player left \u2014 restart round";
+    r.adminPaused = false;
+  }
   r.lobbySince = now;
 }
 function message(r, seat, k, prepareMs, counters) {
@@ -30405,6 +30408,7 @@ function message(r, seat, k, prepareMs, counters) {
     if (r.clients.size < 2 || r.game && !r.game.end || r.clients.values().next().value !== seat || [...r.clients.values()].some((c) => !c.ws)) return;
     r.game = start(assign(r, [...r.clients.keys()]));
     r.lobbySince = null;
+    r.adminPaused = false;
     delete r.preparing;
     if (k.prepare) assemble(r, randomUUID(), Date.now() + prepareMs);
     r.loadingUntil = Date.now() + 9e4;
@@ -30419,7 +30423,7 @@ function message(r, seat, k, prepareMs, counters) {
       r.preparing.ready.add(seat.id);
     return;
   }
-  if (k.kind !== "input" || !r.game || r.game.end || [...r.clients.values()].some((c) => !c.ws)) return;
+  if (k.kind !== "input" || !r.game || r.game.end || r.adminPaused || [...r.clients.values()].some((c) => !c.ws)) return;
   if (k.seq && k.seq <= seat.lastSeq || !k.seq && seat.lastSeq) {
     counters.staleInputs++;
     return;
@@ -30476,7 +30480,7 @@ function attachRooms(server2, {
     expiredRooms: 0,
     slowPeers: 0
   };
-  let seq = 0, closing = false;
+  let seq = 0, closing = false, admissionPaused = false;
   const wss = new import_websocket_server.default({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms2.values()].reduce((sum, r) => sum + r.clients.size, 0);
   function reject(ws, code, reason) {
@@ -30515,6 +30519,7 @@ function attachRooms(server2, {
     if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
     if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
+    if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms2.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
     const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now() };
     let seat;
@@ -30629,10 +30634,10 @@ function attachRooms(server2, {
           continue;
         }
       }
-      const paused = [...r.clients.values()].some((c) => !c.ws);
+      const paused = !!r.adminPaused || [...r.clients.values()].some((c) => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
-      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, loading });
+      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
       const prefix = shared.slice(0, -1) + ",";
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
@@ -30680,6 +30685,70 @@ function attachRooms(server2, {
         ws.close(4013, "Server restarting. Reload and rejoin.");
       })));
     },
+    // Private operator surface. No session tokens, addresses or raw
+    // gameplay coordinates are exposed. These operations use the same
+    // removal and end-state semantics as player departure.
+    adminRooms() {
+      return [...rooms2.entries()].map(([code, r]) => ({
+        code,
+        state: r.game?.end ? "Ended" : r.adminPaused ? "Paused by operator" : r.preparing ? "Preparing" : r.game ? [...r.clients.values()].some((c) => !c.ws) ? "Reconnecting" : "Playing" : "Lobby",
+        time: r.game && !r.game.end ? Math.ceil(r.game.time) : null,
+        result: r.game?.end || null,
+        paused: !!r.adminPaused,
+        records: r.game?.found.length ?? 0,
+        sent: !!r.game?.sent,
+        seats: [...r.clients.values()].map((c) => ({
+          id: c.id,
+          connected: !!c.ws,
+          host: r.clients.values().next().value === c,
+          role: r.game?.players.find((p) => p.id === c.id)?.role || null
+        }))
+      }));
+    },
+    adminAction(command) {
+      const { action: action2, code, seat, paused } = command;
+      if (action2 === "admission") {
+        admissionPaused = paused;
+        return true;
+      }
+      const r = rooms2.get(code);
+      if (!r) return false;
+      if (action2 === "pause") {
+        if (!r.game || r.game.end) return false;
+        r.adminPaused = paused;
+        for (const c of r.clients.values()) c.input = null;
+        return true;
+      }
+      if (action2 === "end") {
+        if (!r.game || r.game.end) return false;
+        r.game.end = "Round interrupted by operator";
+        r.adminPaused = false;
+        delete r.preparing;
+        r.lobbySince = Date.now();
+        for (const c of r.clients.values()) c.input = null;
+        return true;
+      }
+      if (action2 === "kick") {
+        const c = r.clients.get(seat);
+        if (!c) return false;
+        if (c.ws) kick(r, c, c.ws, 4014, "Removed by the host operator.");
+        else remove(r, c);
+        if (!r.clients.size) rooms2.delete(code);
+        return true;
+      }
+      if (action2 === "close") {
+        rooms2.delete(code);
+        for (const c of r.clients.values()) {
+          const ws = c.ws;
+          c.ws = null;
+          c.input = null;
+          ws?.close(4014, "Room closed by the host operator.");
+        }
+        r.clients.clear();
+        return true;
+      }
+      return false;
+    },
     stats() {
       const groups = [...rooms2.values()];
       const seats = groups.flatMap((r) => [...r.clients.values()]);
@@ -30691,7 +30760,8 @@ function attachRooms(server2, {
         reservedSeats: seats.filter((c) => !c.ws).length,
         sockets: wss.clients.size,
         limits: { rooms: maxRooms, seats: maxSeats },
-        acceptingNewRooms: !closing && groups.length < maxRooms && seats.length < maxSeats,
+        acceptingNewRooms: !closing && !admissionPaused && groups.length < maxRooms && seats.length < maxSeats,
+        admissionPaused,
         counters: { ...counters }
       };
     }
@@ -30728,11 +30798,157 @@ function serverOptions(env = process.env) {
   };
 }
 
-// server/access.js
+// server/admin.js
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
-var cookieName = "__Host-noir";
+
+// server/adminPage.js
+var style = `
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101214;color:#e6dfd1;font:14px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:28px 24px 52px}h1,h2{margin:0;font-family:Georgia,serif;font-weight:400}h1{font-size:32px;letter-spacing:.07em}h2{font-size:23px}p{color:#aaa69d}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid #3f3a31}.eyebrow{color:#b8a16f;letter-spacing:.17em;font-size:11px;text-transform:uppercase}button,input{font:inherit;border:1px solid #625940;border-radius:5px;padding:10px 13px;background:#202326;color:#f5eddd}button{cursor:pointer;min-height:42px}button:hover{background:#343129}button:disabled{opacity:.5;cursor:wait}button.primary{background:#c9ae75;color:#151516;border-color:#c9ae75;font-weight:650}button.danger{color:#efb3a6;border-color:#85534c}.login{width:min(100%,410px);margin:13svh auto;background:#181b1e;padding:28px;border:1px solid #4c473b;border-radius:8px}.login label{display:block;margin:20px 0 7px}.login input,.login button{width:100%}.login button{margin-top:14px}.status{min-height:22px;color:#e3c584}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}.metric,.card{background:#191c1f;border:1px solid #353735;border-radius:8px;padding:16px}.metric span,.muted{color:#aaa69d}.metric strong{font-size:27px;display:block;letter-spacing:-.03em}.sectionHead{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:22px 0 10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.room{margin-bottom:10px}.roomHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.roomCode{font-size:18px;letter-spacing:.1em;font-weight:650}.state{padding:3px 8px;border:1px solid #4f584e;background:#23302b;color:#b8dbb9;border-radius:99px;font-size:12px}.seats{margin:12px 0 0;padding:0;list-style:none}.seat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #353735}.seat button{min-height:34px;padding:5px 10px}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px}.details dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0}.details dt,.log{color:#aaa69d}.details dd{margin:0;font-variant-numeric:tabular-nums}#audit{list-style:none;margin:0;padding:0}#audit li{border-bottom:1px solid #353735;padding:8px 0;overflow-wrap:anywhere}a{color:#d7bc82}#notice{min-height:24px}#refreshInfo{font-size:12px;color:#a6a093}@media(max-width:680px){main{padding:18px 12px}.summary{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}header{align-items:flex-start}h1{font-size:25px}.actions button{flex-grow:1}.roomCode{font-size:16px}}`;
+function page(title, nonce, body, script) {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style nonce="${nonce}">${style}</style>${body}<script nonce="${nonce}">${script}</script></html>`;
+}
+function adminLogin(nonce) {
+  return page(
+    "NOIR \xB7 Operator login",
+    nonce,
+    `<main><section class="login"><div class="eyebrow">The Hollow Hotel \xB7 Operator</div><h1>Admin access</h1><p>Enter the separate server administrator password.</p><form id="login"><label for="password">Administrator password</label><input id="password" type="password" maxlength="512" autocomplete="current-password" required autofocus><button class="primary">Sign in</button><p id="notice" class="status" role="status" aria-live="polite"></p></form><a href="/">Return to game</a></section></main>`,
+    `const form=document.getElementById("login"),password=document.getElementById("password"),notice=document.getElementById("notice"),button=form.querySelector("button");form.addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;notice.textContent="Checking\u2026";try{const response=await fetch("/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password.value})});password.value="";if(response.ok){location.replace("/admin");return}notice.textContent=response.status===429?"Too many attempts. Wait before retrying.":"Access denied."}catch{notice.textContent="Connection failed."}finally{button.disabled=false}});`
+  );
+}
+function adminDashboard(nonce) {
+  return page(
+    "NOIR \xB7 Operations",
+    nonce,
+    `<main><header><div><div class="eyebrow">The Hollow Hotel \xB7 Operator console</div><h1>NOIR Administration</h1></div><div class="actions"><a href="/">Game lobby</a><button id="logout">Sign out</button></div></header>
+<section class="summary" aria-label="Server overview"><div class="metric"><span>Rooms</span><strong id="rooms">\u2014</strong></div><div class="metric"><span>Active rounds</span><strong id="rounds">\u2014</strong></div><div class="metric"><span>Connected seats</span><strong id="players">\u2014</strong></div><div class="metric"><span>Uptime</span><strong id="uptime">\u2014</strong></div></section>
+<div class="card"><div class="roomHead"><div><strong>New room admission</strong><div class="muted" id="admissionStatus">Checking\u2026</div></div><div class="actions"><button id="admission" disabled>Pause new rooms</button><button id="refresh">Refresh</button></div></div><p id="notice" class="status" role="status" aria-live="polite"></p><div id="refreshInfo"></div></div>
+<div class="sectionHead"><h2>Rooms and seats</h2><span id="roomCount" class="muted"></span></div><section id="roomList" aria-label="Active room list"></section>
+<div class="sectionHead"><h2>Health and security</h2></div><section class="details"><div class="card"><strong>Process</strong><dl id="process"></dl></div><div class="card"><strong>Connection counters</strong><dl id="counters"></dl></div></section>
+<div class="sectionHead"><h2>Operator activity</h2></div><div class="card"><ul id="audit"></ul><p class="muted">Recent actions are kept in memory only. No access keys, tokens or network addresses are displayed.</p></div></main>`,
+    `const $=id=>document.getElementById(id),notice=$("notice");let paused=false,busy=false,last=null;function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}function button(text,cls,fn){const b=el("button",text,cls);b.type="button";b.addEventListener("click",fn);return b}function fmt(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0")}function dl(node,values){node.replaceChildren();for(const [k,v] of values){node.append(el("dt",k),el("dd",String(v)))}}async function call(url,body){const options={cache:"no-store"};if(body!==undefined){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body)}const response=await fetch(url,options);if(response.status===401){location.replace("/admin");throw Error("Session expired")}if(!response.ok)throw Error(response.status===409?"Room state changed. Refresh and retry.":"Request failed ("+response.status+")");return response.status===204?null:response.json()}async function perform(data,prompt){if(busy||!confirm(prompt))return;busy=true;$("admission").disabled=true;try{await call("/admin/api/action",data);notice.textContent="Action completed.";await refresh(true)}catch(e){notice.textContent=e.message}finally{busy=false;$("admission").disabled=false}}function render(data){const s=data.stats;paused=s.admissionPaused;$("rooms").textContent=s.rooms+" / "+s.limits.rooms;$("rounds").textContent=s.activeRounds;$("players").textContent=(s.seats-s.reservedSeats)+" / "+s.limits.seats;$("uptime").textContent=fmt(data.process.uptime);$("admissionStatus").textContent=paused?"New room creation paused \xB7 Existing rooms remain available":s.acceptingNewRooms?"Accepting new rooms":"Room or seat limit reached";$("admission").textContent=paused?"Resume new rooms":"Pause new rooms";$("admission").disabled=busy;$("roomCount").textContent=data.rooms.length+" rooms";const list=$("roomList");list.replaceChildren();if(!data.rooms.length)list.append(el("p","No rooms currently connected.","card"));for(const r of data.rooms){const card=el("article",null,"card room"),head=el("div",null,"roomHead"),identity=el("div"),actions=el("div",null,"actions");identity.append(el("span",r.code,"roomCode"),document.createTextNode(" "),el("span",r.state,"state"));head.append(identity,actions);if(r.state!=="Lobby"&&r.state!=="Ended"){actions.append(button(r.paused?"Resume round":"Pause round","",()=>perform({action:"pause",code:r.code,paused:!r.paused},r.paused?"Resume this round?":"Pause the match clock and player controls?")));actions.append(button("End round","danger",()=>perform({action:"end",code:r.code},"Interrupt this round? No winner will be awarded.")))}actions.append(button("Close room","danger",()=>perform({action:"close",code:r.code},"Close "+r.code+" and disconnect every seat?")));card.append(head,el("p",r.seats.length+" seats \xB7 "+r.records+"/3 records \xB7 Radio "+(r.sent?"sent":"not sent")+(r.time==null?"":" \xB7 "+fmt(r.time))+(r.result?" \xB7 "+r.result:""),"muted"));const seats=el("ul",null,"seats");for(const s of r.seats){const li=el("li",null,"seat");li.append(el("span",(s.role||"Seat "+s.id)+(s.host?" \xB7 Host":"")+(s.connected?" \xB7 Connected":" \xB7 Reserved")),button("Remove","danger",()=>perform({action:"kick",code:r.code,seat:s.id},"Remove this seat? An active round will be interrupted.")));seats.append(li)}card.append(seats);list.append(card)}dl($("process"),[["Version",data.process.version],["Resident memory",data.process.rssMiB+" MiB"],["Heap used",data.process.heapMiB+" MiB"],["Sockets",s.sockets],["Reserved seats",s.reservedSeats]]);dl($("counters"),Object.entries(s.counters));const log=$("audit");log.replaceChildren();if(!data.audit.length)log.append(el("li","No operator actions yet.","log"));for(const a of data.audit)log.append(el("li",new Date(a.at).toLocaleString()+" \xB7 "+a.action+(a.code?" \xB7 "+a.code:"")+(a.seat?" \xB7 seat "+a.seat:""),"log"));$("refreshInfo").textContent="Updated "+new Date().toLocaleTimeString()}async function refresh(force=false){if(!force&&(busy||document.activeElement?.closest("#roomList")))return;try{const data=await call("/admin/api/status");const key=JSON.stringify(data);if(key!==last){last=key;render(data)}}catch(e){notice.textContent=e.message}}$("admission").onclick=()=>perform({action:"admission",paused:!paused},paused?"Allow new rooms again?":"Pause creation of new rooms? Existing rooms are not disconnected.");$("refresh").onclick=()=>refresh(true);$("logout").onclick=async()=>{try{await call("/admin/logout",{});location.replace("/admin")}catch(e){notice.textContent=e.message}};refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);`
+  );
+}
+
+// server/admin.js
 var digest = (value) => createHash("sha256").update(value).digest();
+var localHosts = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "[::1]"]);
+var loopback = (address) => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(address);
+function adminOptions(env = process.env, access2 = null) {
+  const direct = env.NOIR_ADMIN_PASSWORD, file = env.NOIR_ADMIN_PASSWORD_FILE;
+  if (direct === void 0 && file === void 0) return null;
+  if (direct !== void 0 && file !== void 0) throw Error("Set exactly one admin password or password file");
+  const password = direct ?? readFileSync(file, "utf8").replace(/\r?\n$/, "");
+  if (password.length < 24 || password.length > 512) throw Error("Admin password must be 24\u2013512 characters; generate a random secret");
+  if (access2 && password === access2.key) throw Error("Admin password must differ from the player access key");
+  return { password, origin: access2?.origin || null };
+}
+function validCommand(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return false;
+  const keys2 = Object.keys(x).sort().join(",");
+  if (x.action === "admission") return keys2 === "action,paused" && typeof x.paused === "boolean";
+  if (typeof x.code !== "string" || !/^[A-Z0-9]{6}$/.test(x.code)) return false;
+  if (x.action === "pause") return keys2 === "action,code,paused" && typeof x.paused === "boolean";
+  if (x.action === "kick") return keys2 === "action,code,seat" && Number.isSafeInteger(x.seat) && x.seat > 0;
+  return (x.action === "end" || x.action === "close") && keys2 === "action,code";
+}
+function mountAdmin(app2, config, rooms2, jsonParser, {
+  now = Date.now,
+  ttlMs = 4 * 60 * 60 * 1e3,
+  maxSessions = 16,
+  attempts = { rate: 0.2, burst: 5, globalRate: 1, globalBurst: 15 },
+  version = "0.16.37"
+} = {}) {
+  const secure = !!config?.origin, name = secure ? "__Secure-noir-admin" : "noir-admin-local", cookieAttrs = "Path=/admin; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
+  const sessions = /* @__PURE__ */ new Map(), audit = [], gate = upgradeGate(attempts), secret = config ? digest(config.password) : null;
+  function origin(req) {
+    if (!config) return null;
+    if (secure) return String(req.headers.host || "").toLowerCase() === new URL(config.origin).host.toLowerCase() ? config.origin : null;
+    if (!loopback(req.socket.remoteAddress) || ["forwarded", "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto"].some((k) => req.headers[k])) return null;
+    try {
+      const u = new URL("http://" + req.headers.host);
+      if (localHosts.has(u.hostname) && u.host === String(req.headers.host).toLowerCase() && u.pathname === "/" && !u.username && !u.password) return u.origin;
+    } catch {
+    }
+    return null;
+  }
+  function sweep() {
+    for (const [token, s] of sessions) if (s.expires <= now()) sessions.delete(token);
+  }
+  function lookup(req) {
+    const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(name + "="));
+    if (matches.length !== 1) return null;
+    const token = matches[0].slice(name.length + 1);
+    if (!/^[a-f0-9]{64}$/.test(token)) return null;
+    sweep();
+    return sessions.get(token) || null;
+  }
+  function secured(req, res, next) {
+    res.set("Cache-Control", "no-store");
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Referrer-Policy", "no-referrer");
+    res.set("X-Frame-Options", "DENY");
+    if (!origin(req)) return res.sendStatus(404);
+    next();
+  }
+  const sameOrigin = (req, res, next) => req.headers.origin === origin(req) ? next() : res.sendStatus(403);
+  const authorized = (req, res, next) => lookup(req) ? next() : res.sendStatus(401);
+  const json = (req, res, next) => req.is("application/json") ? next() : res.sendStatus(415);
+  app2.use("/admin", secured);
+  app2.get("/admin", (req, res) => {
+    const nonce = randomBytes(18).toString("base64");
+    res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
+    res.type("html").send(lookup(req) ? adminDashboard(nonce) : adminLogin(nonce));
+  });
+  app2.post("/admin/login", sameOrigin, (req, res, next) => {
+    gate.sweep(performance.now());
+    if (!gate.allow(req.socket.remoteAddress || "unknown")) return res.sendStatus(429);
+    next();
+  }, json, jsonParser, (req, res) => {
+    const password = req.body?.password;
+    if (typeof password !== "string" || Object.keys(req.body).length !== 1 || password.length > 512 || !timingSafeEqual(digest(password), secret)) return res.sendStatus(401);
+    sweep();
+    const previous = lookup(req);
+    if (previous) sessions.delete(previous.token);
+    if (sessions.size >= maxSessions) return res.sendStatus(503);
+    const token = randomBytes(32).toString("hex");
+    sessions.set(token, { token, expires: now() + ttlMs });
+    res.set("Set-Cookie", `${name}=${token}; ${cookieAttrs}; Max-Age=${Math.ceil(ttlMs / 1e3)}`).sendStatus(204);
+  });
+  app2.post("/admin/logout", sameOrigin, authorized, (req, res) => {
+    sessions.delete(lookup(req).token);
+    res.set("Set-Cookie", `${name}=; ${cookieAttrs}; Max-Age=0`).sendStatus(204);
+  });
+  app2.get("/admin/api/status", authorized, (req, res) => {
+    const memory = process.memoryUsage();
+    res.json({
+      stats: rooms2.stats(),
+      rooms: rooms2.adminRooms(),
+      audit,
+      process: {
+        version,
+        uptime: Math.floor(process.uptime()),
+        rssMiB: +(memory.rss / 1048576).toFixed(1),
+        heapMiB: +(memory.heapUsed / 1048576).toFixed(1)
+      }
+    });
+  });
+  app2.post("/admin/api/action", sameOrigin, authorized, json, jsonParser, (req, res) => {
+    if (!validCommand(req.body)) return res.sendStatus(400);
+    if (!rooms2.adminAction(req.body)) return res.sendStatus(409);
+    const { action: action2, code, seat, paused } = req.body;
+    audit.unshift({ at: now(), action: action2 === "admission" ? paused ? "Pause new rooms" : "Resume new rooms" : action2 === "pause" ? paused ? "Pause round" : "Resume round" : action2, code, seat });
+    if (audit.length > 100) audit.pop();
+    res.sendStatus(204);
+  });
+  app2.use("/admin", (_, res) => res.sendStatus(404));
+}
+
+// server/access.js
+import { createHash as createHash2, randomBytes as randomBytes2, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+import { readFileSync as readFileSync2 } from "node:fs";
+var cookieName = "__Host-noir";
+var digest2 = (value) => createHash2("sha256").update(value).digest();
 var headers = "Path=/; Secure; HttpOnly; SameSite=Lax";
 var tokenFrom = (req) => {
   const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(cookieName + "="));
@@ -30752,7 +30968,7 @@ function accessOptions(env = process.env) {
     throw Error("NOIR_PUBLIC_ORIGIN must be an exact HTTPS origin");
   if (direct === void 0 === (file === void 0))
     throw Error("Set exactly one of NOIR_ACCESS_KEY or NOIR_ACCESS_KEY_FILE");
-  const key2 = direct ?? readFileSync(file, "utf8").replace(/\r?\n$/, "");
+  const key2 = direct ?? readFileSync2(file, "utf8").replace(/\r?\n$/, "");
   if (key2.length < 32 || key2.length > 512)
     throw Error("NOIR access key must be 32\u2013512 characters; generate a random secret");
   return { origin, key: key2 };
@@ -30772,7 +30988,7 @@ function createAccess({
   now = Date.now,
   attempts = { rate: 1, burst: 20, globalRate: 2, globalBurst: 40 }
 }) {
-  const host = new URL(origin).host, secret = digest(key2), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
+  const host = new URL(origin).host, secret = digest2(key2), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
   const correctHost = (req) => String(req.headers.host || "").toLowerCase() === host;
   const correctOrigin = (req) => correctHost(req) && req.headers.origin === origin;
   const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session;
@@ -30804,12 +31020,12 @@ function createAccess({
         if (!req.is("application/json")) return res.sendStatus(415);
         next();
       }, jsonParser, (req, res) => {
-        if (typeof req.body?.key !== "string" || req.body.key.length > 512 || !timingSafeEqual(digest(req.body.key), secret)) return res.sendStatus(401);
+        if (typeof req.body?.key !== "string" || req.body.key.length > 512 || !timingSafeEqual2(digest2(req.body.key), secret)) return res.sendStatus(401);
         sweep();
         let session = lookup(req);
         if (!session) {
           if (sessions.size >= maxSessions) return res.sendStatus(503);
-          const token = randomBytes(32).toString("hex");
+          const token = randomBytes2(32).toString("hex");
           session = { token, expires: now() + ttlMs };
           sessions.set(token, session);
         }
@@ -30825,7 +31041,7 @@ function createAccess({
       app2.use((req, res, next) => {
         if (lookup(req)) return next();
         if (req.method === "GET" && req.path === "/") {
-          const nonce = randomBytes(18).toString("base64");
+          const nonce = randomBytes2(18).toString("base64");
           res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
           return res.type("html").send(loginPage(nonce));
         }
@@ -30836,16 +31052,17 @@ function createAccess({
 }
 
 // server/index.js
-import { existsSync, readFileSync as readFileSync2 } from "node:fs";
+import { existsSync, readFileSync as readFileSync3 } from "node:fs";
 var app = (0, import_express.default)();
 var dev = process.argv.includes("--dev");
 var options = serverOptions();
 var accessConfig = accessOptions();
+var adminConfig = adminOptions(process.env, accessConfig);
 var cert = process.env.NOIR_TLS_CERT_FILE;
 var key = process.env.NOIR_TLS_KEY_FILE;
 if (Boolean(cert) !== Boolean(key) || cert && !accessConfig)
   throw Error("Direct TLS requires both certificate and key files and hosted access");
-var server = cert ? createSecureServer({ cert: readFileSync2(cert), key: readFileSync2(key), minVersion: "TLSv1.2" }, app) : createServer(app);
+var server = cert ? createSecureServer({ cert: readFileSync3(cert), key: readFileSync3(key), minVersion: "TLSv1.2" }, app) : createServer(app);
 server.headersTimeout = 1e4;
 server.requestTimeout = 3e4;
 server.keepAliveTimeout = 5e3;
@@ -30855,6 +31072,7 @@ var access = accessConfig && createAccess(accessConfig);
 var rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev });
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
+mountAdmin(app, adminConfig, rooms, import_express.default.json({ limit: "2kb", strict: true }));
 if (access) access.mount(app, import_express.default.json({ limit: "1kb", strict: true }));
 app.get("/access/status", (_, res) => res.set("Cache-Control", "no-store").json({ enabled: !!access }));
 if (options.detailedHealth)

@@ -82,6 +82,7 @@ export function useRoom() {
           end: next.s?.end,
           debrief: completedRound(next.s, next.id),
           paused: next.paused,
+          operatorPaused:next.operatorPaused===true,
         };
         const key = JSON.stringify(status);
         if (key !== session.key) {
@@ -93,7 +94,7 @@ export function useRoom() {
       };
       socket.onclose = (e) => {
         if (!current()) return;
-        if ((e.code >= 4000 && e.code < 4010) || e.code === 4012 || e.code === 4013)
+        if ((e.code >= 4000 && e.code < 4010) || [4012,4013,4014,4015].includes(e.code))
           return fail(e.reason || "Room closed.");
         if (!session.data?.s || session.data.s.end)
           return fail("Connection lost. Rejoin the room.");

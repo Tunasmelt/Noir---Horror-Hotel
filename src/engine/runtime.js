@@ -1,3 +1,4 @@
+import { createBotMatch } from "../../shared/bots.js";
 import { BUILD_VERSION } from "../buildVersion.js";
 import {settings,motionPreference} from "../settings.js";
 import { outcome } from "./outcome.js";
@@ -31,11 +32,15 @@ export function run(
   fail,
   stage = () => {},
   saveReport,
+  botConfig,
 ) {
-  const online = !!session;
+  const online = !!session, botMode = !online && !!botConfig;
+  const match = online || botMode;
+  const bot = botMode ? createBotMatch(botConfig) : null;
+  let pendingBotUse=false,pendingBotVault=false,botTime=0;
   const quality = liteMode() ? "Lite" : "Full";
   const meter = saveReport ? profile() : null;
-  const world = createScene(canvas, online, fail, undefined, !!meter);
+  const world = createScene(canvas, match, fail, undefined, !!meter);
   const audio = sound();
   let s,
     p,
@@ -67,12 +72,13 @@ export function run(
     return p && !s.end;
   }
   if (online) receive();
+  else if(botMode){ s=bot.state;p=bot.human; }
   else {
     s = start([0, 1]);
     s.players = [(p = s.players[1])];
     s.nextFault = -1;
   }
-  const input = controls(canvas, online, p?.yaw || 0);
+  const input = controls(canvas, match, p?.yaw || 0);
   let practice, best, drill, savedHands;
   const trialIndex = views.findIndex(([name]) => name === "Chase trial");
   function jump(i) {
@@ -164,7 +170,7 @@ export function run(
     input.reset(a, b);
     canvas.focus();
   }
-  if (!online) jump(0);
+  if (!match) jump(0);
   let sentOn;
   const started = performance.now();
   function launch(now) {
@@ -242,7 +248,17 @@ export function run(
     }
     if (!online && !s.end) {
       const k = input.read(dt);
-      if (
+      if (botMode) {
+        pendingBotUse ||= k.use;pendingBotVault ||= k.vault;
+        botTime+=dt;
+        // Fixed 25 Hz, same rules as a private room. Queued button presses
+        // survive frames shorter than a simulation tick and execute only once.
+        while(botTime>=.04&&!s.end){
+          bot.tick({...k,use:pendingBotUse,vault:pendingBotVault},.04);
+          pendingBotUse=pendingBotVault=false;
+          botTime-=.04;
+        }
+      } else if (
         s.drill &&
         k.use &&
         p.actionSeq &&
@@ -343,7 +359,8 @@ export function run(
             ? "Recovering"
             : "",
       time: Math.ceil(s.time),
-      objective: objective(s, p),
+      objective: s.end&&botMode?s.end:objective(s,p),
+      botResult: botMode&&s.end?{schema:"noir-round-v1",mode:"bots",build:BUILD_VERSION,players:s.players.length,round:outcome(s)}:null,
       examining: item?.active ? item.kind : null,
       memo: item?.active ? item.gesture.record : null,
       passage:
@@ -368,7 +385,7 @@ export function run(
         partnerStatus ||
         (exerciseDone ? s.drill + " complete · E to retry" : null) ||
         (s.end
-          ? "Escaped · Choose a location to continue"
+          ? botMode ? "Round complete" : "Escaped · Choose a location to continue"
           : p.caught
             ? "Captured · Await rescue"
             : p.out
@@ -384,6 +401,7 @@ export function run(
       previous = key;
       publish(hud);
     }
+    if(botMode&&s.end){input.block(true);if(document.pointerLockElement===canvas)document.exitPointerLock?.();return;}
     frame = requestAnimationFrame(step);
   }
   return {
@@ -391,7 +409,7 @@ export function run(
     audio,
     jump,
     appearance(role) {
-      if (!online) p.appearance = role;
+      if (!match) p.appearance = role;
     },
     retry() {
       if (s.trial) jump(trialIndex);
@@ -414,11 +432,11 @@ export function run(
             ...report,
             version: BUILD_VERSION,
             gpu: world.gpu.read(),
-            round: online ? outcome(session.data.s || s) : undefined,
+            round: online ? outcome(session.data.s || s) : botMode ? outcome(s) : undefined,
             quality,
-            mode: online ? "Private room" : "Practice",
+            mode: online ? "Private room" : botMode ? "Bots" : "Practice",
             role: p?.role,
-            seats: online ? s.players.length : 1,
+            seats: match ? s.players.length : 1,
             preparedMs: Number(canvas.dataset.preparedMs),
           });
       }

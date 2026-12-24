@@ -1,0 +1,20 @@
+import {test,expect} from "@playwright/test";
+test("bot match config opens a real local match and keeps training controls hidden",async({page})=>{
+  await page.goto("/?quality=lite");
+  await page.getByRole("button",{name:/Play with bots/}).click();
+  await page.getByLabel("Bot match role").selectOption("investigator");
+  await page.getByLabel("Bot count").selectOption("1");
+  await page.getByLabel("Bot difficulty").selectOption("easy");
+  await page.getByRole("button",{name:"Start bot match"}).click();
+  await expect(page.locator('canvas[aria-label="Hollow Hotel"]')).toBeVisible();
+  await expect(page.getByText(/Detective.*Gallery corridor/)).toBeVisible();
+  await expect(page.getByLabel("Practice location")).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Blackout"})).toHaveCount(0);
+  await expect(page.getByRole("dialog",{name:"Bot match result"})).toBeVisible({timeout:90000});
+  await expect(page.getByRole("heading",{name:"The Silencer wins"})).toBeVisible();
+  await page.getByRole("button",{name:"Play again"}).click();
+  await expect(page.locator('canvas[aria-label="Hollow Hotel"]')).toBeVisible();
+  await expect(page.getByRole("dialog",{name:"Bot match result"})).toHaveCount(0);
+  await page.getByRole("button",{name:"Leave",exact:true}).click();
+  await expect(page.getByRole("button",{name:/Play with bots/})).toBeVisible();
+});

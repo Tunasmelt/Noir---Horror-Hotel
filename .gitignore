@@ -9,3 +9,4 @@ exports/
 previews/frames/
 
 /deploy/access-key.txt
+/deploy/admin-password.txt

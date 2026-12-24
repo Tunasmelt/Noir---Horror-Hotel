@@ -1,0 +1,5 @@
+✔ administrator config is disabled by default, rejects weak or reused secrets (4.12664ms)
+✔ disabled and unauthorized routes reveal no protected dashboard or data (156.058811ms)
+✔ hosted administrator and player sessions are separate; expiry, throttling and CSRF are enforced (36.945617ms)
+✔ authenticated operator manages real WebSocket rooms without revealing tokens or granting wins (632.751172ms)
+✔ origin verification and operator settings validate exact values (2.262189ms)
