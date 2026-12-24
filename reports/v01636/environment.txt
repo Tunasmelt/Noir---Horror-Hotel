@@ -1,0 +1,1 @@
+Offline npm ci failed with ENOTCACHED for yallist@3.1.1. Existing locked dependencies reused. Chromium launcher exists but its native executable is missing. Docker unavailable. Playwright listed 1 hosted case and 50 historical cases; no browser tests executed.

@@ -8,7 +8,7 @@ label{display:flex;flex-direction:column}input,select,button{background:#242421;
 button{background:#ecc785;color:#19170e;font-weight:bold;cursor:pointer}button:disabled{opacity:.45}
 p,li{color:#c6c0b3}li{padding:5px}output{display:block;margin:22px 0}small{letter-spacing:2px}
 </style>
-<small>NOIR &nbsp; / &nbsp; 0.16.35</small><h1>Group playtest</h1>
+<small>NOIR &nbsp; / &nbsp; 0.16.36</small><h1>Group playtest</h1>
 <p>One host records each round once. Rotate the Silencer and keep the group size constant for a fair comparison. Entries stay in memory until you close or refresh this page. Download before leaving. Omit player names and room codes.</p>
 <label>Load a round report (optional)<input id="importRound" type="file" accept=".json,application/json"></label>
 <p id="importStatus" role="status"></p>
@@ -34,7 +34,7 @@ el('importRound').onchange=async e=>{
  try{
   if(file.size>65536)throw Error('Too large');
   const data=JSON.parse(await file.text()), r=data?.round;
-  if(data?.schema!=='noir-round-v1'||!['0.16.32','0.16.33','0.16.34','0.16.35'].includes(data.build)||!r||
+  if(data?.schema!=='noir-round-v1'||!['0.16.32','0.16.33','0.16.34','0.16.35','0.16.36'].includes(data.build)||!r||
    !Object.hasOwn(resultNames,r.result)||!integer(data.players,2,6)||
    !integer(r.elapsedSeconds,0,900)||r.investigators!==data.players-1||
    !integer(r.escaped,0,r.investigators)||!integer(r.records,0,3)||
@@ -61,7 +61,7 @@ el('entry').onsubmit=e=>{
 };
 el('undo').onclick=()=>{rows.pop();render()};
 el('save').onclick=()=>{
- const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({build:'0.16.35',rounds:rows},null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({build:'0.16.36',rounds:rows},null,2)],{type:'application/json'}));
  link.download='NOIR-group.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 };render();
 </script></html>

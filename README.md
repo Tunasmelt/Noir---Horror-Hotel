@@ -1,6 +1,6 @@
 # NOIR · The Hollow Hotel
 
-**0.16.35 · React 19, Vite, Three.js and Node.js**
+**0.16.36 · React 19, Vite, Three.js and Node.js**
 
 ![Held dossier in Room 102](reports/v01629/full-record.png)
 
@@ -8,9 +8,13 @@
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.36 · Release qualification
+
+Clean-install build, browser and container jobs are defined in the [qualification workflow](.github/workflows/qualification.yml). Run local scripted objective routes, six-client smoke and annotated multi-room resource tests as described in [QUALIFICATION.md](docs/QUALIFICATION.md). [Release review](docs/REVIEW.md).
+
 ## Playtest 0.16.35 · Animation continuity and contact polish
 
-Remote action clocks no longer rewind when buffered packets catch up; cached character rigs reset on re-entry. Foot planting, tight-pose garment motion and decorative wrist arcs have been refined. [Release review](docs/REVIEW.md) · [Contact measurements](reports/v01635).
+Remote action clocks no longer rewind when buffered packets catch up; cached character rigs reset on re-entry. Foot planting, tight-pose garment motion and decorative wrist arcs have been refined. [Release review](docs/REVIEW-v01635.md) · [Contact measurements](reports/v01635).
 
 ## Playtest 0.16.34 · Authenticated internet-ready hosting
 

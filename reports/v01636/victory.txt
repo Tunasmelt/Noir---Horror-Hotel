@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 test:victory
+> node tests/victory-room.js
+
+PASS | two-seat Silencer victory, identical debrief, host-only rematch, rotated roles

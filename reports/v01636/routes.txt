@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 test:routes
+> node tests/route-room.js
+
+{"pursuit":false,"seats":5,"route":"arcade","firstGate":"west","events":[["Open door","Gallery corridor",1.24],["Collect record","Room 102",5.04],["Collect record","Room 101",11.04],["Collect record","Security",22.48],["Open door","Security",25.64],["Lift to Roof","Reception",28.24],["Transmit","Rooftop",31.4],["Lift to Reception","Rooftop",34.6],["Escape","Courtyard",44.92],["Escape","Courtyard",49],["Escape","Courtyard",53.2]],"seconds":53.24,"debriefConsistent":true,"rematchClean":true}
+{"pursuit":false,"seats":6,"route":"suite","firstGate":"east","events":[["Open door","Gallery corridor",1.24],["Collect record","Room 102",5.04],["Collect record","Room 101",11.04],["Collect record","Security",29.04],["Open door","Security",32.2],["Lift to Roof","Reception",34.8],["Transmit","Rooftop",37.96],["Lift to Reception","Rooftop",41.16],["Escape","Courtyard",51.48],["Escape","Courtyard",55.56],["Escape","Courtyard",59.76]],"seconds":59.8,"debriefConsistent":true,"rematchClean":true}

@@ -1,13 +1,31 @@
 // Independent server process, real sockets. All clients are local and scripted.
-import { spawn } from "node:child_process";
+import { spawn, execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { once } from "node:events";
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import assert from "node:assert/strict";
 import WebSocket from "ws";
-const port = Number(process.env.STRESS_PORT || 3498);
+function integer(key, fallback, min, max) {
+  const raw = process.env[key];
+  const n = raw === undefined ? fallback : Number(raw);
+  assert.ok((raw === undefined || /^\d+$/.test(raw)) && Number.isInteger(n) &&
+    n >= min && n <= max, key + " must be an integer from " + min + " to " + max);
+  return n;
+}
+const port = integer("STRESS_PORT", 3498, 1024, 65535);
+const roomCount = integer("STRESS_ROOMS", 8, 2, 16);
+const duration = integer("STRESS_SECONDS", process.env.SOAK === "1" ? 61 : 18, 15, 600);
+const minHz=integer("STRESS_MIN_HZ",0,0,25);
+const exec = promisify(execFile);
+// Always use a disposable loopback instance, never a public game or real credentials.
+const env = {...process.env};
+for (const key of Object.keys(env)) if (key.startsWith("NOIR_")) delete env[key];
+Object.assign(env,{PORT:String(port),NOIR_BIND_HOST:"127.0.0.1",NOIR_HEALTH_DETAIL:"1",
+  NOIR_MAX_ROOMS:String(roomCount),NOIR_MAX_SEATS:String(roomCount*6)});
+
 const server = spawn(process.execPath, ["server/index.js"], {
-  env: { ...process.env, PORT: String(port) },
+  env,
   stdio: ["ignore", "pipe", "inherit"],
 });
 const actions = [],
@@ -17,10 +35,25 @@ const actions = [],
 let isolation = true,
   valid = true,
   packets = 0,
-  bytes = 0;
+  bytes = 0, inputBytes=0;
+const resources=[];
+let sampling=false;
+async function resourceSample(){
+  if(sampling)return;
+  sampling=true;
+  try{
+    // ps CPU is lifetime average for this child; RSS is resident KiB.
+    const {stdout}=await exec("ps",["-p",String(server.pid),"-o","pcpu=,rss="],{timeout:1000});
+    const [cpu,rss]=stdout.trim().split(/\s+/).map(Number);
+    if(Number.isFinite(cpu)&&Number.isFinite(rss)&&rss>0)resources.push({cpu,rss});
+  }catch{}finally{sampling=false;}
+}
+let startError;server.on("error",error=>{startError=error;});
+server.on("exit",(code,signal)=>{startError=Error("Stress child exited: "+(signal||code));});
 async function wait(check, stage) {
   const end = Date.now() + 15000;
   while (!check()) {
+    if(startError)throw startError;
     assert.ok(Date.now() < end, stage);
     await sleep(15);
   }
@@ -86,6 +119,7 @@ async function connect(c, resume = false) {
     }
   });
   await once(ws, "open");
+  ws.on("error",error=>{startError=error;});
 }
 async function group(n) {
   const room = { code: randomUUID().slice(0, 6).toUpperCase(), members: [] };
@@ -100,6 +134,7 @@ async function group(n) {
   return room;
 }
 function stats(a) {
+  assert.ok(a.length,"no timing samples");
   a.sort((a, b) => a - b);
   return {
     samples: a.length,
@@ -109,16 +144,25 @@ function stats(a) {
     max: +a.at(-1).toFixed(1),
   };
 }
-let loop;
+let loop, resourceLoop;
 try {
-  await once(server.stdout, "data");
+  let listening=false;
+  server.stdout.on("data",buf=>{if(buf.toString().includes("NOIR listening"))listening=true;});
+  await wait(()=>listening,"server startup");
+  const healthURL="http://127.0.0.1:"+port+"/health/rooms";
   const rooms = await Promise.all(
-    Array.from({ length: 8 }, (_, j) => group(5 + (j % 2))),
+    Array.from({ length: roomCount }, (_, j) => group(5 + (j % 2))),
   );
   for (const r of rooms)
     r.members[0].ws.send(JSON.stringify({ start: true, prepare: true }));
   await wait(() => clients.every((c) => c.data.s?.time < 900), "countdown");
-  const begin = performance.now();
+  const begin = performance.now(), initialClock=rooms[1].members[0].data.s.time;
+  const initialHealth=await fetch(healthURL,{signal:AbortSignal.timeout(5000)}).then(r=>{assert.ok(r.ok);return r.json();});
+  assert.equal(initialHealth.rooms,roomCount);
+  assert.equal(initialHealth.seats,clients.length);
+  assert.equal(initialHealth.activeRounds,roomCount);
+  await resourceSample();
+  resourceLoop=setInterval(resourceSample,2000);
   loop = setInterval(() => {
     for (const c of clients) {
       if (c.ws.readyState !== 1 || c.data.paused) continue;
@@ -126,8 +170,7 @@ try {
         t = seq + c.index * 11;
       c.sent.set(seq, performance.now());
       c.sent.delete(seq - 60);
-      c.ws.send(
-        JSON.stringify({
+      const packet=JSON.stringify({
           seq,
           x: t % 64 < 32 ? 1 : -1,
           z: -1,
@@ -137,8 +180,9 @@ try {
           light: t % 80 < 40,
           use: t % 53 === 0,
           vault: t % 73 === 0,
-        }),
-      );
+        });
+      inputBytes+=Buffer.byteLength(packet);
+      c.ws.send(packet);
     }
   }, 40);
   await sleep(6000);
@@ -155,7 +199,7 @@ try {
   await connect(peer, true);
   await wait(() => !host.data.paused && peer.data.s.time < held, "resume");
   assert.equal(peer.data.id, peer.id);
-  await sleep(process.env.SOAK === "1" ? 54000 : 11000);
+  await sleep(Math.max(0,duration*1000-(performance.now()-begin)));
   clearInterval(loop);
   await wait(
     () => clients.every((c) => c.ack === c.seq),
@@ -165,24 +209,41 @@ try {
   assert.ok(valid, "player state");
   assert.ok(clients.every((c) => c.moved && !c.data.s.end));
   const elapsed = (performance.now() - begin) / 1000;
+  clearInterval(resourceLoop);await resourceSample();
+  const health=await fetch(healthURL,{signal:AbortSignal.timeout(5000)}).then(r=>{assert.ok(r.ok);return r.json();});
+  assert.equal(health.rooms,roomCount);
+  assert.equal(health.seats,clients.length);
+  assert.equal(health.reservedSeats,0);
+  assert.equal(health.activeRounds,roomCount);
+  for(const key of ["rateKicks","invalidKicks","slowPeers","rejectedJoins","rejectedUpgrades"])
+    assert.equal(health.counters[key],0,key);
+  const hz=(initialClock-control.data.s.time)*25/elapsed;
+  assert.ok(hz>=minHz,"unaffected room tick rate below configured floor");
   console.log(
     JSON.stringify(
       {
         rooms: rooms.length,
         clients: clients.length,
+        requestedSeconds:duration,
         seconds: +elapsed.toFixed(2),
         inputs: clients.reduce((n, c) => n + c.seq, 0),
         packets,
         bytes,
+        inputBytes,
+        snapshotPayloadMbps:+(bytes*8/elapsed/1e6).toFixed(3),
+        inputPayloadMbps:+(inputBytes*8/elapsed/1e6).toFixed(3),
+        serverProcess: resources.length ? {
+          samples:resources.length,
+          lifetimeAverageCpuPercentLast:resources.at(-1).cpu,
+          peakResidentMiB:+(Math.max(...resources.map(r=>r.rss))/1024).toFixed(1)
+        } : null,
+        roomCounters:health.counters,
         isolation,
         valid,
         rejoined: true,
         allMoved: true,
         lastInputsAcknowledged: true,
-        unaffectedRoomHz: +(
-          ((900 - control.data.s.time) * 25) /
-          elapsed
-        ).toFixed(2),
+        unaffectedRoomHz: +hz.toFixed(2),
         snapshotGapMs: stats(gaps),
         inputToAckMs: stats(actions),
         pendingAtRejoinMs: interrupted.map(ms => +ms.toFixed(1)),
@@ -193,6 +254,7 @@ try {
   );
 } finally {
   clearInterval(loop);
+  clearInterval(resourceLoop);
   for (const c of clients) c.ws.terminate();
   server.kill();
 }

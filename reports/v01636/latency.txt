@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 test:latency
+> node tests/latency.js
+
+PASS | injected RTT 0 ms | per-leg jitter 0 ms | all seats prepared | six-seat torch consensus 34 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 80 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 144 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 160 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 241 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow
+PASS | injected RTT 240 ms | per-leg jitter ±12 ms | all seats prepared | six-seat torch consensus 279 ms | blocked sprint, occupied landing denied, clear retry, reach, capture, stow

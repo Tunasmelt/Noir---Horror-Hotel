@@ -1,0 +1,35 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 portable
+> npm run build && node tools/portable.js
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+[plugin noir-asset-check] Verified 14 prop exports
+transforming...
+✓ 176 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                      0.61 kB │ gzip:   0.37 kB
+dist/assets/index--qghELcL.css      16.78 kB │ gzip:   5.00 kB
+dist/assets/dispose-i8gbZibM.js      0.36 kB │ gzip:   0.25 kB
+dist/assets/Benchmark-DYW-6OcB.js    2.43 kB │ gzip:   1.37 kB
+dist/assets/Objects-C5aP9yJY.js      3.73 kB │ gzip:   1.86 kB
+dist/assets/Gallery-Ce3NGJCV.js      4.22 kB │ gzip:   2.15 kB
+dist/assets/props-Cw7Bl2FX.js        9.58 kB │ gzip:   4.09 kB
+dist/assets/Play-BswETX25.js        37.86 kB │ gzip:  16.49 kB
+dist/assets/shadow-CeHq9xBz.js      43.90 kB │ gzip:  18.48 kB
+dist/assets/index-Bg8HbPQA.js       50.38 kB │ gzip:  20.18 kB
+dist/assets/profile-BdSenc2Q.js    144.13 kB │ gzip:  61.33 kB
+dist/assets/react-Ba2pW2BV.js      221.71 kB │ gzip:  68.98 kB
+dist/assets/three-BVIWfre8.js      672.31 kB │ gzip: 168.98 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 12.56s

@@ -1,27 +1,31 @@
-# NOIR 0.16.35 · Animation continuity and contact polish
+# NOIR 0.16.36 · Release qualification and operator handoff
 
-This build retains the private multiplayer server and existing match rules from [0.16.34](REVIEW-v01634.md). Changes are presentation-side and do not change map collision, authoritative interaction timing, speed, stamina, role abilities or the network protocol.
+This revision retains the hotel, gameplay, assets, graphics and private room protocol from [0.16.35](REVIEW-v01635.md). Its focus is proving the intended private game works from a fresh checkout, through the full match lifecycle and across multi-room load, without claiming human balance or public readiness.
 
-## Changes
+## Implementation
 
-- Observer gestures no longer rewind when the delayed sample window catches up with a newly started action. Fixture, telephone, radio, breaker, timer, bell, panel, paired and item-award gestures share their current authoritative event clock. Buffered cosmetic gestures remain interpolated with monotonic progress. Cover releases and role/teleport discontinuities bypass stale samples.
-- Cached remote character rigs clear blend state, foot locks, steering, gait, breathing, effort, facial and cloth state, and lamp tuck on re-entry, identity change or a discontinuous move. Ordinary continuous animation retains smoothing.
-- Walk/sprint share stance locks, with a wider bounded horizontal correction envelope. A tight-posture envelope reduces secondary cloth/accessory movement in confined actions, while decorative free-wrist arcs now respect the existing conservative furniture clearance proxies without changing calibrated pickup or paired contact.
+- A repeatable GitHub Actions qualification workflow defines clean-install, simulation, browser, container and optional development-tool jobs. It builds the production client, checks the generated portable server, runs both game outcomes, and separates Chromium and container results from the local Node suite.
+- A disposable portable-room runner starts a local server, checks readiness and runs the six-client room exercise without requiring a second terminal or real access credentials.
+- The full five/six-seat objective route now checks identical anonymized debriefs and a prepared rematch with rotated roles and reset objective/capture/energy state. The two-seat victory runner uses normal sequenced input through actual sockets to capture the last investigator, report the Silencer win and exercise host-only restart.
+- The stress runner supports two to sixteen rooms and 15–600 seconds of active load, reports application payload throughput and sampled process resources where available, checks aggregate health counters and accepts an optional simulation-frequency floor. It always launches a separate loopback-only server and strips hosted access configuration.
+- [Qualification and operator handoff](QUALIFICATION.md) documents reproducible tests, capacity measurement, rollback and key rotation, alongside the [release checklist](RELEASE-CHECKLIST.md). The group log accepts compatible 0.16.32–0.16.36 reports.
 
-## Measurements
+## Local verification
 
-The deterministic contact report sums the travel of planted-foot intervals across six roles and three gait clips, not the slip of a single step. The raw 7,281 mm input total is unchanged; corrected travel falls from 1,701 mm in 0.16.34 to 976 mm (43% less residual travel). Representative corrected results: Medic Sprint 165 → 122 mm, Hacker Walk 367 → 279 mm, Journalist Sprint 114 → 70 mm, Detective Sneak 78 → 0 mm. This is not a claim of perfect foot locking.
+- All 370 deterministic Node tests passed. The automatic portable smoke runner passed with six clients.
+- Production Vite build and portable generation passed; the generated portable server and third-party notice are unchanged. Existing large Three.js chunk warning remains.
+- Sixteen deterministic balance routes passed, including the two variants of the courtyard pursuit across both first gates and both seat counts.
+- Four real loopback five/six-player routes passed: 53.24/59.80 seconds simulated without pursuit and 67.64/74.20 seconds with a scripted capture. Each reached three records, rooftop transmission, three escapes, identical debriefs and a clean rematch. These are not human win-rate measurements.
+- The two-seat capture victory, matching debrief and host-only rematch passed.
+- Native TLS tests passed with six authenticated WSS clients each against source and portable server. All four latency scenarios passed (0/80/160/240 ms injected RTT; 279 ms torch consensus at 240 ms).
+- Isolated loopback load passed the 22 Hz floor: eight rooms, 44 clients, 61.03 seconds, 65,586 inputs and 65,671 snapshots; all final acknowledgements, no rejected or kicked clients, isolated rooms and successful pause/resume. Unaffected-room rate 24.45 Hz; input-to-ack median 31.7 ms, p95 46.3 ms; peak sampled server RSS 74.8 MiB and lifetime-average CPU 20.9% of one logical core. Application-payload throughput 26.04 Mbit/s outbound snapshots and 1.11 Mbit/s inbound inputs.
+- A second 61-second test with competing local regression workloads passed functional invariants but ran at 17.81 Hz; it did not meet the intended capacity threshold. This demonstrates why capacity must be measured on the intended host, not assumed from admission limits.
+- Optional hotel development tools verified 37 placements, 14 props and collision/approach checks using previously installed locked dependencies.
 
-The focused regression compares a previously sprinting cached rig to a freshly initialized rig on re-entry, across all twelve role/quality combinations: both feet, head, both hands, lamp and garment state. The compared joint positions are within the 5 mm test tolerance. It also checks monotonic gesture timing, cover/role cuts and the new motion-envelope/arc bounds.
-
-## Verification
-
-- All 370 Node tests passed, including six new animation polish regressions.
-- Production Vite build and portable launcher generation passed (existing large Three.js chunk warning). The launcher contains only the server and is byte-identical to 0.16.34; rebuilt client assets are generated in the ignored dist directory.
-- Six-player LAN smoke passed against the portable server, including sprint, vault and interactions across floors.
-- Injected-latency six-client scenarios passed at 0, 80, 160 and 240 ms RTT, with torch consensus at 287 ms in the 240 ms case.
-- Actual Full/Lite shoe placement passed 10,368 scans, with minimum reported floor clearance +1.57 mm across tested walk, sprint, crouch and limp.
+See the release reports in [reports/v01636](../reports/v01636).
 
 ## Remaining qualification
 
-The original baked animation assets are unchanged. Raw sprint clips still have the previously measured small floor dip (around 3 mm); the existing first-person runtime floor correction addresses the tested local cases. The expanded IK reach envelope and clearance proxies are not a skin-mesh collision solver; residual foot drift, extreme wrist/finger/garment intersections and the subjective visual feel of transitions still need live visual review. Chromium is unavailable in this environment, so no new browser screenshots, video or human-device checks were performed. Private HTTPS deployment, real internet sessions, full-match endurance and five/six-person human balance testing remain open (see [release checklist](RELEASE-CHECKLIST.md)).
+The automated workflow is a definition of gates, not evidence of a successful runner. The offline clean-install attempt still fails on an uncached yallist 3.1.1 package, and the unchanged locked dependencies from the previous build were reused locally. The Chromium launcher exists but its executable is missing; the hosted and 50 historical Playwright cases were listed, not executed. Docker and Caddy are unavailable in this environment. The previous animation review's visual limitations remain.
+
+No live host, domain, public certificate, deployed proxy or independent network pair has been provisioned. Full 15-minute human matches, hardware rendering/input/audio tests, real TLS/proxy load, measured production capacity and long operational endurance remain open. Accounts, public matchmaking, persistent progression, voice chat, horizontal scaling and visibility-aware anti-cheat are separate scope decisions, not prerequisites for the private-room design.

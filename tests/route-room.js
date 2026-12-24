@@ -1,3 +1,4 @@
+import { completedRound } from "../src/roundDebrief.js";
 import { itinerary } from "./itinerary.js";
 import { attachRooms } from "../server/rooms.js";
 import { createServer } from "node:http";
@@ -14,7 +15,7 @@ async function walk(count, detour, sign) {
   const code = randomUUID().slice(0, 6).toUpperCase(),
     clients = [],
     route = itinerary(detour, sign, process.env.NOIR_PURSUIT === "1");
-  const timeout = Date.now() + 92000;
+  const timeout = Date.now() + 120000;
   try {
     for (let i = 0; i < count; i++) {
       const c = new WebSocket(
@@ -58,6 +59,42 @@ async function walk(count, detour, sign) {
         previous.players.map((p) => p.out),
       );
     }
+    const debrief=completedRound(previous,host.state.id);
+    assert.equal(debrief.round.escaped,3);
+    assert.equal(debrief.round.records,3);
+    assert.equal(debrief.round.transmitted,true);
+    for(const c of clients){
+      assert.deepEqual(completedRound(c.state.s,c.state.id),debrief);
+      const text=JSON.stringify(debrief);
+      assert.ok(!text.includes(c.state.token));
+      assert.deepEqual(Object.keys(debrief).sort(),["build","players","round","schema"]);
+      assert.deepEqual(Object.keys(debrief.round).sort(),["captures","elapsedSeconds","escaped","investigators","records","rescues","result","transmitted"]);
+    }
+    // A finished match must not leak objectives, captures or roles into a
+    // rematch. The same connected seats receive a new authoritative state.
+    const priorRoles=new Map(previous.players.map(p=>[p.id,p.role]));
+    host.send(JSON.stringify({start:true,prepare:true}));
+    let readyRound;
+    await wait(()=>{
+      if(!clients.every(c=>c.state.loading?.round && !c.state.s?.end))return false;
+      readyRound=clients[0].state.loading.round;
+      return clients.every(c=>c.state.loading.round===readyRound);
+    });
+    for(const c of clients)c.send(JSON.stringify({ready:readyRound}));
+    await wait(()=>clients.every(c=>!c.state.loading && !c.state.s?.end && c.state.s?.time>899));
+    for(const c of clients){
+      const {s,id,ack}=c.state;
+      assert.equal(ack,0);
+      assert.equal(s.found.length,0);
+      assert.equal(s.taken.length,0);
+      assert.equal(s.sent,false);
+      assert.equal(s.dark,0);
+      assert.ok(s.players.every(p=>priorRoles.has(p.id)&&priorRoles.get(p.id)!==p.role));
+      assert.ok(s.players.every(p=>!p.caught&&!p.out&&p.energy===100&&p.battery>99.9));
+      assert.equal(completedRound(s,id),null);
+    }
+    result.debriefConsistent=true;
+    result.rematchClean=true;
     console.log(JSON.stringify(result));
   } finally {
     for (const c of clients) c.close(4004, "Leave");

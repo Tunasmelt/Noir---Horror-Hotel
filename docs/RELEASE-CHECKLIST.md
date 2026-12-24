@@ -10,6 +10,7 @@ The builds and room server are complete for the intended private two-to-six-play
 - [x] Hosted HTTPS/WSS access, shared group key, secure expiring sessions, logout and session-bound reconnect.
 - [x] Production build and portable server. Local LAN mode remains supported.
 - [x] Deployment configuration, operator documentation and privacy-conscious health metrics.
+- [x] Repeatable clean-install, browser, container, route/rematch and load qualification workflow defined.
 - [ ] Automated hosted browser and full historical browser checks on a machine with Chromium.
 - [ ] Fresh dependency install and container build on a network that can pull npm packages and images.
 
@@ -21,7 +22,8 @@ The builds and room server are complete for the intended private two-to-six-play
 - [ ] Verify invalid access, revocation, reconnect, failed join and restart notice over the real deployment.
 - [ ] Measure host CPU, RAM, bandwidth, latency and error rates; set capacity below measured saturation.
 - [ ] Exercise multiple full 15-minute rounds and a longer multi-room endurance session.
-- [ ] Record rollback, key rotation and support procedures for the host.
+- [x] Document rollback, key rotation and capacity procedures for the host ([QUALIFICATION.md](QUALIFICATION.md)).
+- [ ] Rehearse rollback and key rotation on the actual deployment.
 
 ## Human game gate
 

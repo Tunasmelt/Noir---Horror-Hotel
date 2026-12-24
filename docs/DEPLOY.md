@@ -59,6 +59,8 @@ PORT=3443
 
 The origin must match the actual public address including non-standard port if applicable. Arrange traffic forwarding from the public address to the listener, or explicitly bind the intended interface; set filesystem permissions and manage certificate renewal/restart yourself. For your own TLS-terminating reverse proxy omit the two TLS-file variables, keep Node on a private interface, preserve the original HTTPS Host header and forward WebSocket upgrades. Use an explicit HTTPS origin. Do not assume forwarded headers are trusted identity.
 
+See [qualification and operator handoff](QUALIFICATION.md) for repeatable CI, resource measurements, rollback and key rotation.
+
 ## Local verification commands
 
 ```sh
@@ -67,6 +69,9 @@ npm run portable
 npm test
 npm run test:hosted
 npm run test:latency
+npm run test:rooms:auto
+npm run test:routes
+NOIR_PURSUIT=1 npm run test:routes
 SOAK=1 npm run test:stress
 npx playwright install chromium
 npm run test:hosted:browser

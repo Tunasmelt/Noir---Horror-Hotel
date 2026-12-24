@@ -1,6 +1,6 @@
 {
   "name": "noir-hollow-hotel",
-  "version": "0.16.35",
+  "version": "0.16.36",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,9 @@
     "build": "vite build",
     "test": "node --test tests/*.test.js",
     "test:rooms": "node tests/smoke.js",
+    "test:rooms:auto": "node tests/portable-room.js",
+    "test:routes": "node tests/route-room.js",
+    "test:victory": "node tests/victory-room.js",
     "test:latency": "node tests/latency.js",
     "test:stress": "node tests/stress.js",
     "test:balance": "node tests/balance.js",

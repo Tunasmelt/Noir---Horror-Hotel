@@ -1,4 +1,4 @@
-# NOIR · Private room server (0.16.35)
+# NOIR · Private room server (0.16.36)
 
 Run `npm ci && npm run build && npm start`, or use the regenerated portable `node play.mjs` launcher with the bundled client. Node 22.12+ is required. The server is authoritative for simulation and serves HTTP and WebSocket traffic from one process. Invite codes are for trusted playtests, not authentication. The optional hosted access gate authenticates the group before admitting a seat. See [deployment](DEPLOY.md).
 

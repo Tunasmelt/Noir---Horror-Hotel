@@ -1,0 +1,83 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.36 test:stress
+> node tests/stress.js
+
+{
+  "rooms": 8,
+  "clients": 44,
+  "requestedSeconds": 61,
+  "seconds": 61.02,
+  "inputs": 48501,
+  "packets": 47892,
+  "bytes": 142614988,
+  "inputBytes": 6250759,
+  "snapshotPayloadMbps": 18.698,
+  "inputPayloadMbps": 0.82,
+  "serverProcess": {
+    "samples": 31,
+    "lifetimeAverageCpuPercentLast": 79.5,
+    "peakResidentMiB": 77.5
+  },
+  "roomCounters": {
+    "rejectedUpgrades": 0,
+    "rejectedJoins": 0,
+    "invalidMessages": 0,
+    "staleInputs": 0,
+    "rateKicks": 0,
+    "invalidKicks": 0,
+    "expiredRooms": 0,
+    "slowPeers": 0
+  },
+  "isolation": true,
+  "valid": true,
+  "rejoined": true,
+  "allMoved": true,
+  "lastInputsAcknowledged": true,
+  "unaffectedRoomHz": 17.81,
+  "snapshotGapMs": {
+    "samples": 47775,
+    "p50": 44.1,
+    "p95": 151.2,
+    "p99": 315,
+    "max": 871
+  },
+  "inputToAckMs": {
+    "samples": 37107,
+    "p50": 49.5,
+    "p95": 156.4,
+    "p99": 286.4,
+    "max": 773.8
+  },
+  "pendingAtRejoinMs": [
+    3948.8,
+    3858.7,
+    3717.8,
+    3634.8,
+    3499,
+    3369.3,
+    3279.6,
+    2768.3,
+    2743.7,
+    2314.6,
+    2241.9,
+    2227.3,
+    2175.5,
+    2118.5,
+    2020.7,
+    2014.6,
+    1962.8,
+    1897.3,
+    1806.9,
+    1733.5,
+    1688.8,
+    1650.9,
+    1608.6,
+    1505.7,
+    1433.4,
+    1390.1,
+    1289.6,
+    1113.7,
+    1106.5
+  ]
+}
