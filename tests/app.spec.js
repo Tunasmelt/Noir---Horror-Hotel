@@ -49,6 +49,10 @@ test("invite a second player, start, move and leave", async ({
   page,
   context,
 }) => {
+  // Two software-rendered clients share one runner here. A slow runner used up
+  // the default 150 seconds during the last checks. Each check keeps its
+  // own 45-second limit, so a missing result still fails.
+  test.setTimeout(300000);
   await page.addInitScript(() => {
     const Base = window.WebSocket;
     window.WebSocket = class extends Base {
