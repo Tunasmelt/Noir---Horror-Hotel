@@ -1,16 +1,34 @@
 # NOIR · The Hollow Hotel
 
-**0.16.38 · React 19, Vite, Three.js and Node.js**
+**0.16.39 · React 19, Vite, Three.js and Node.js**
 
-![Held dossier in Room 102](reports/v01629/full-record.png)
+One Silencer hunts a team of investigators through the Hollow Hotel. Find three records, transmit from the rooftop and get a majority out through the courtyard before the clock runs down.
+
+[![Watch the NOIR gameplay reel](previews/gameplay/title.jpg)](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/gameplay/NOIR.mp4)
+
+**[Watch gameplay · 23 seconds](https://github.com/Tunasmelt/Noir---Horror-Hotel/raw/refs/heads/main/previews/gameplay/NOIR.mp4)** · [Bot controls](docs/BOTS.md) · [Private server](docs/SERVER.md) · [Administration](docs/ADMIN.md)
+
+| Collect evidence | Search for cover | Vault through reception |
+| --- | --- | --- |
+| ![An investigator recovers a file in Room 102](previews/gameplay/evidence.jpg) | ![A wardrobe search](previews/gameplay/search.jpg) | ![An investigator vaults the reception desk](previews/gameplay/reception.jpg) |
+
+The silent reel and images use recorded gameplay from [the walkthrough](previews/NOIR-Walkthrough-v0.16.30.mp4) and [observer footage](previews/NOIR-Observer-v0.16.31.mp4). They predate the latest interface and AI.
+
+## Run from source
+
+With Node 22.12 or newer, run `npm ci`, `npm run build` and `npm start`. Open http://localhost:3000 on the host computer.
 
 ## Play the bundled game
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.39 · Hotel awareness and fair play
+
+The Silencer investigates sound cues. Investigators choose escape lanes under pursuit and can switch courtyard gates. Multiplayer adds rolling input checks and a restricted view of concealed investigators. The lobby now shows human and AI occupancy. [Release review](docs/REVIEW.md) · [Anti-cheat scope](docs/FAIR-PLAY.md)
+
 ## Playtest 0.16.38 · Multiplayer bot fill
 
-Create or join a private room. The host can enable **Fill empty seats with bots** and choose difficulty. At round start the server fills the six-seat roster with AI, while existing human-only rooms remain unchanged. Reconnect reservations are protected. [Bot mode](docs/BOTS.md) · [Release review](docs/REVIEW.md).
+Create or join a private room. The host can enable **Fill empty seats with bots** and choose difficulty. At round start the server fills the six-seat roster with AI, while existing human-only rooms remain unchanged. Reconnect reservations are protected. [Bot mode](docs/BOTS.md) · [Release review](docs/REVIEW-v01638.md).
 
 ## Playtest 0.16.37 · Bots and administrator console
 

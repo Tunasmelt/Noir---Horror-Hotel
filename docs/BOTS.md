@@ -22,3 +22,10 @@ The graph is a deterministic geometric route planner, not a learned model. Bots 
 6. Mixed debriefs include anonymous bot count and `mode: "mixed"`; the human-only group playtest log rejects these reports.
 
 The operator dashboard distinguishes AI from connected and reserved human seats. The separate global AI ceiling (`NOIR_MAX_BOTS`, default 30 or five times the room limit if smaller) prevents unlimited simultaneous route planning, independent of human transport capacity. When insufficient capacity exists, the round stays in the lobby with an explanation. Set the ceiling to zero to disable server bot fill. Measure the intended host before increasing it.
+
+
+## Hotel awareness
+
+The Silencer checks direction, sight lines and distance. In a blackout an unlit investigator is harder to see. A near sprint is audible even outside the view cone. The reception bell and ringing pantry timer can distract a patrol. Each cue has a brief investigation window and targets the sound source, so a player can use the delayed alarm as a decoy. A current pursuit has priority.
+
+When a moving Silencer closes in, investigators sample twelve short escape directions, exclude blocked lanes and occupied destinations, and favor routes that break sight. They can remember the opposite gate when they see a guard near extraction. Crossing the shutter collision threshold triggers a route refresh. These choices use ordinary collision and interaction rules in both solo and multiplayer.

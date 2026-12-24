@@ -1,0 +1,24 @@
+✔ sight respects facing, reduced light, flashlight, concealment and floors (9.241164ms)
+✔ bell and delayed timer are localized once and expire without cross-floor cues (1.128635ms)
+✔ escape lane gains distance on a traversable segment (3.466879ms)
+✔ restricted snapshots preserve the roster without settled hide coordinates, notes or spot (0.305389ms)
+✔ integrity strikes decay and occasional duplicate inputs are tolerated (0.172238ms)
+✔ packet validation rejects malformed values, injected state and binary data (1.962268ms)
+✔ token buckets refill monotonically, and address table is capped and expires (0.337487ms)
+✔ origin verification and operator settings validate exact values (0.688855ms)
+✔ room and seat caps include disconnected reservations while valid resume succeeds (207.052193ms)
+✔ origin and upgrade limits reject before a room is admitted (52.993249ms)
+✔ idle lobby expires and its code can be reused; active round survives idle deadline (1607.614128ms)
+✔ host-only start, stale sequence rejection and malformed packet kick isolate other room (488.254464ms)
+✔ sustained packet burst releases the offending seat without a reconnect reservation (202.752624ms)
+✔ client ping frames share the seat packet budget (48.857846ms)
+✔ valid traffic cannot erase rolling invalid input strikes (47.50945ms)
+✔ sustained replay is removed without awarding a win (170.38973ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2982.025673

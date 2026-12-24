@@ -1,3 +1,4 @@
+import { integrityGuard, hunterView } from "./antiCheat.js";
 import { assign } from "./rotation.js";
 import { assemble, assemblyTick } from "./assembly.js";
 import { WebSocketServer } from "ws";
@@ -61,7 +62,7 @@ function message(r, seat, k, prepareMs, counters, remainingBots) {
       [...r.clients.values()].some(c => !c.ws)) return;
   if (k.seq && k.seq <= seat.lastSeq || !k.seq && seat.lastSeq) {
     counters.staleInputs++;
-    return;
+    return "replay";
   }
   if (k.seq) seat.lastSeq = k.seq;
   const { kind, ...input } = k;
@@ -100,7 +101,7 @@ export function attachRooms(server, {
 } = {}) {
   const rooms = new Map(), gate = upgradeGate(upgradeOptions);
   const counters = { rejectedUpgrades: 0, rejectedJoins: 0, invalidMessages: 0,
-    staleInputs: 0, rateKicks: 0, invalidKicks: 0, expiredRooms: 0, slowPeers: 0 };
+    staleInputs: 0, rateKicks: 0, invalidKicks: 0, integrityKicks: 0, replayKicks: 0, expiredRooms: 0, slowPeers: 0 };
   let seq = 0, closing = false, admissionPaused = false;
   const wss = new WebSocketServer({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms.values()].reduce((sum, r) => sum + r.clients.size, 0);
@@ -159,7 +160,7 @@ export function attachRooms(server, {
         return reject(ws, 4001, "Room full or playing");
       if (occupied() >= maxSeats) return reject(ws, 4007, "Host player limit reached. Try again later.");
       seat = { id: ++seq, ack: 0, lastSeq: 0, token: randomUUID(),
-        limit: bucket(inputRate, inputBurst), badPackets: 0, session };
+        limit: bucket(inputRate, inputBurst), guard: integrityGuard(invalidLimit), session };
       r.clients.set(seat.id, seat);
       r.startError=null;
       r.lobbySince = Date.now();
@@ -184,17 +185,15 @@ export function attachRooms(server, {
     ws.on("message", (raw, binary) => {
       if (!consume()) return;
       const packet = decodePacket(raw, binary);
-      if (!packet) {
-        counters.invalidMessages++;
-        if (++seat.badPackets >= invalidLimit) {
-          counters.invalidKicks++;
-          kick(r, seat, ws, 4009, "Invalid input. Rejoin the room.");
-        }
-        return;
+      if (!packet) counters.invalidMessages++;
+      else seat.pong=Date.now();
+      const reason=packet?message(r,seat,packet,prepareMs,counters,()=>maxBots-usedBots()):"invalid";
+      if(reason && seat.guard(reason)){
+        counters.integrityKicks++;
+        if(reason==="replay")counters.replayKicks++;
+        else counters.invalidKicks++;
+        kick(r,seat,ws,4009,"Repeated invalid or replayed inputs. Rejoin the room.");
       }
-      seat.badPackets = 0;
-      seat.pong = Date.now();
-      message(r, seat, packet, prepareMs, counters, ()=>maxBots-usedBots());
     });
     ws.on("close", (status) => {
       if (seat.ws !== ws || rooms.get(code) !== r) return;
@@ -252,10 +251,13 @@ export function attachRooms(server, {
       const paused = !!r.adminPaused || [...r.clients.values()].some(c => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
-      // Serialize common state exactly once. Private acknowledgement and token
+      // Serialize one common view and at most one restricted view. Private acknowledgement and token
       // fields are appended independently for each admitted client.
-      const shared = JSON.stringify({ count: r.clients.size, fillBots:r.fillBots, difficulty:r.difficulty, startError:r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
-      const prefix = shared.slice(0, -1) + ",";
+      const packet = { count: r.clients.size, fillBots:r.fillBots, difficulty:r.difficulty, startError:r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading };
+      const prefix = JSON.stringify(packet).slice(0,-1)+",";
+      const hunter=r.game?.players[0];
+      const restricted=hunter&&!hunter.bot&&!r.game.end
+        ? JSON.stringify({...packet,s:hunterView(r.game)}).slice(0,-1)+",":prefix;
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
@@ -273,7 +275,7 @@ export function attachRooms(server, {
         }
         c.slowSince = null;
         const personal = JSON.stringify({ id: c.id, host: host === c, ack: c.ack, token: c.token });
-        c.ws.send(prefix + personal.slice(1));
+        c.ws.send((c.id===hunter?.id?restricted:prefix) + personal.slice(1));
       }
     }
   }, 40);

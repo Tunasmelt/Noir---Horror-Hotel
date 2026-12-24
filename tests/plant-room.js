@@ -31,7 +31,7 @@ async function play(count) {
     }
   };
   const all = (fn, label) =>
-    wait(() => peers.every((c) => c.state?.s && fn(c.state.s)), label);
+    wait(() => peers.every((c) => c.state?.s && fn(c.state.s,c.state.id)), label);
   try {
     for (let i = 0; i < count; i++) {
       const ws = new WebSocket(
@@ -111,7 +111,7 @@ async function play(count) {
     );
     use(runner, 0);
     await all(
-      (s) => s.players[runner].hidden === 7 && !s.players[runner].cover,
+      (s,id) => s.players[runner].hidden === (id===s.players[0].id?-1:7) && !s.players[runner].cover,
       "hide",
     );
     await go(order[3], [-40, 1.82], [-42, 2.35]);

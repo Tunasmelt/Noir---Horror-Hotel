@@ -108,7 +108,7 @@ function App() {
       <header>
         <span className="mark">◇</span> THE HOLLOW HOTEL
       </header>
-      <section>
+      <section className="frontDesk">
         <h1>NOIR</h1>
         {room ? (
           <div className="waiting">
@@ -116,6 +116,9 @@ function App() {
               {room.connecting ? "Connecting…" : room.end || "Private room"}
             </small>
             <h2>{room.code}</h2>
+            {!room.connecting && <div className="seatStrip" aria-hidden="true">
+              {Array.from({length:6},(_,i)=><i key={i} className={i<room.count?"human":room.fillBots?"ai":""}/>)}
+            </div>}
             {!room.connecting && (
               <>
                 <p role="status">
@@ -161,8 +164,8 @@ function App() {
               <br />
               Get the evidence out before time runs out.
             </p>
-            <button className="gold" onClick={() => join(generate(), true)}>
-              Create private room <span>2–6 players</span>
+            <button className="gold createRoom" onClick={() => join(generate(), true)}>
+              Create private room <span>Up to 6 players</span>
             </button>
             <form
               onSubmit={(e) => {
@@ -192,7 +195,7 @@ function App() {
             {hosted && <button className="text" disabled={signingOut} onClick={signOut}>Sign out</button>}
             {!room && copy && <p role="status">{copy}</p>}
             <button className="botEntry" onClick={()=>setBotSetup(v=>!v)} aria-expanded={botSetup}>
-              Play with bots <span>Solo full match</span>
+              Play with bots <span>Solo match</span>
             </button>
             {botSetup && <section className="botSetup" aria-label="Bot match setup">
               <label>Play as<select aria-label="Bot match role" value={botConfig.side} onChange={e=>setBotConfig(v=>({...v,side:e.target.value}))}>

@@ -22318,7 +22318,7 @@ var require_application = __commonJS({
       }
       tryRender(view, renderOptions, done);
     };
-    app2.listen = function listen() {
+    app2.listen = function listen2() {
       var server2 = http.createServer(this);
       var args = slice.call(arguments);
       if (typeof args[args.length - 1] === "function") {
@@ -28651,6 +28651,40 @@ var import_express = __toESM(require_express2(), 1);
 import { createServer } from "node:http";
 import { createServer as createSecureServer } from "node:https";
 
+// server/antiCheat.js
+function integrityGuard(limit = 8) {
+  const events = [];
+  return (reason, now = performance.now()) => {
+    while (events.length && now - events[0].at >= 1e4) events.shift();
+    events.push({ at: now, weight: reason === "replay" ? 1 : 3 });
+    return events.reduce((sum, e) => sum + e.weight, 0) >= limit * 3;
+  };
+}
+function hunterView(s) {
+  if (!s || s.end) return s;
+  return { ...s, players: s.players.map((p) => {
+    if (p.hunter) return p;
+    if (p.hidden != null && !p.cover) return {
+      id: p.id,
+      role: p.role,
+      hunter: false,
+      bot: p.bot,
+      hidden: -1,
+      x: 0,
+      z: 0,
+      yaw: 0,
+      pitch: 0,
+      light: false,
+      motion: "Idle",
+      stride: 0,
+      captures: p.captures,
+      rescues: p.rescues
+    };
+    const { note, noteTime, ...actor } = p;
+    return actor;
+  }) };
+}
+
 // server/rotation.js
 function assign(room, ids, random = Math.random) {
   let order = room.rotation;
@@ -28713,39 +28747,6 @@ var import_websocket_server = __toESM(require_websocket_server(), 1);
 // server/rooms.js
 import { randomUUID } from "node:crypto";
 
-// shared/guests.js
-var guests = [
-  [-11, -8, "LARK", "RIGHT LIFT", "The right lift leads to the rooftop radio"],
-  [
-    -11,
-    2,
-    "FINCH",
-    "LEFT LIFT",
-    "Take the left lift to the basement generator"
-  ],
-  [
-    -11.05,
-    -21.03,
-    "HERON",
-    "STAFF PASSAGE",
-    "Security has a shutter beside the roof lift"
-  ],
-  [
-    -2.88,
-    -21.03,
-    "SWIFT",
-    "EAST ROUTE",
-    "Go east through the salon and laundry to reach Security"
-  ]
-].map(([x, z, name, title, clue], i) => ({
-  x,
-  z,
-  name,
-  title,
-  clue,
-  number: 101 + i
-}));
-
 // shared/sky.js
 var banks = [32.1, 47.9];
 var beds = [-2.96, 2.96];
@@ -28789,6 +28790,39 @@ var plantSolid = [
   ...lockers.map(({ x, z }) => [x, z - 0.69, 2.05, 1.13]),
   [-40, 5.71, 2.57, 0.28]
 ];
+
+// shared/guests.js
+var guests = [
+  [-11, -8, "LARK", "RIGHT LIFT", "The right lift leads to the rooftop radio"],
+  [
+    -11,
+    2,
+    "FINCH",
+    "LEFT LIFT",
+    "Take the left lift to the basement generator"
+  ],
+  [
+    -11.05,
+    -21.03,
+    "HERON",
+    "STAFF PASSAGE",
+    "Security has a shutter beside the roof lift"
+  ],
+  [
+    -2.88,
+    -21.03,
+    "SWIFT",
+    "EAST ROUTE",
+    "Go east through the salon and laundry to reach Security"
+  ]
+].map(([x, z, name, title, clue], i) => ({
+  x,
+  z,
+  name,
+  title,
+  clue,
+  number: 101 + i
+}));
 
 // shared/north.js
 var northRooms = [
@@ -29575,6 +29609,40 @@ solid2.push(
   ...placements.filter((p) => p.footprint).map((p) => [p.x, p.z, ...p.footprint])
 );
 
+// shared/levels.js
+function level({ x }) {
+  return x > 25 ? "roof" : x < -25 ? "basement" : "main";
+}
+var sameLevel = (a, b) => level(a) === level(b);
+
+// shared/bell.js
+var item = placements.find((q) => q.model === "bell");
+var bell = { x: item.x, y: item.y + 0.197 * item.scale, z: item.z };
+var lip = { x: bell.x, z: -6.03 };
+function atBell(s, p) {
+  const dx = bell.x - p.x, dz = bell.z - p.z;
+  return p.z > lip.z && dist(p, bell) < 1.58 && -Math.sin(p.yaw) * dx - Math.cos(p.yaw) * dz > Math.cos(0.24) * Math.hypot(dx, dz) && visible(s, p, lip);
+}
+function strike(s, p) {
+  if (s.bell?.remaining > 0 || p.out || p.caught || p.hidden != null || p.vault || p.camera || !atBell(s, p))
+    return false;
+  s.bell = { remaining: 4, seq: (s.bell?.seq || 0) + 1 };
+  return true;
+}
+function bellMix(s, ear, yaw) {
+  if (!(s.bell?.remaining > 2.5) || ear.out) return;
+  const d = dist(ear, bell);
+  if (d > 18) return;
+  const clear2 = visible(s, ear, lip);
+  const pan = ((bell.x - ear.x) * Math.cos(yaw) - (bell.z - ear.z) * Math.sin(yaw)) / Math.max(1, d);
+  return {
+    finish: "bell",
+    pan,
+    volume: (clear2 ? 0.55 : 0.21) / (1 + 0.018 * d * d),
+    cutoff: clear2 ? 6700 : 1550
+  };
+}
+
 // shared/battery.js
 function canHoldLamp(p) {
   return !(p.caught || p.out || p.hidden != null || p.cover || p.camera || p.vault || p.gesture?.kind === "assist" || p.motion === "Crawl" || p.motion === "Prone");
@@ -29679,6 +29747,176 @@ function advanceFixtures(s, dt) {
       p.noteTime = 2.4;
     }
   }
+}
+
+// shared/botNav.js
+var step = 0.5;
+var margin = 0.39;
+var bounds = { main: [-13.5, 16, -21.5, 19.5], roof: [30.5, 49.5, -9.5, 5.5], basement: [-46.5, -33.5, -14.5, 5.5] };
+var grids = /* @__PURE__ */ new Map();
+var obstacles = [...walls, ...solid2];
+function inside(x, z, floor) {
+  if (floor !== "main") return true;
+  if (z > 10) return Math.abs(x) <= 6.5;
+  return x <= 13.5 || z < -10 && x <= 16;
+}
+function staticFree(x, z, floor) {
+  const [a, b, c, d] = bounds[floor];
+  return x >= a && x <= b && z >= c && z <= d && inside(x, z, floor) && !obstacles.some(([cx, cz, w, h]) => Math.abs(x - cx) < w / 2 + margin && Math.abs(z - cz) < h / 2 + margin);
+}
+function grid(floor) {
+  if (grids.has(floor)) return grids.get(floor);
+  const [a, b, c, d] = bounds[floor], nodes = [], index = /* @__PURE__ */ new Map();
+  for (let x = a; x <= b; x += step) for (let z = c; z <= d; z += step)
+    if (staticFree(x, z, floor)) {
+      const id = nodes.length;
+      nodes.push({ x, z, id });
+      index.set(x + "," + z, id);
+    }
+  const edges = nodes.map((p) => {
+    const out = [];
+    for (const dx of [-step, 0, step]) for (const dz of [-step, 0, step]) {
+      if (!dx && !dz) continue;
+      const id = index.get(p.x + dx + "," + (p.z + dz));
+      if (id === void 0) continue;
+      if (dx && dz && (!index.has(p.x + dx + "," + p.z) || !index.has(p.x + "," + (p.z + dz)))) continue;
+      if (!staticFree(p.x + dx / 2, p.z + dz / 2, floor)) continue;
+      out.push([id, Math.hypot(dx, dz)]);
+    }
+    return out;
+  });
+  const result = { nodes, edges };
+  grids.set(floor, result);
+  return result;
+}
+function dynamicFree(s, x, z) {
+  return !shutterBlocks(s, x, z, margin) && !doors.some((_, i) => s.open[i] && !s.swings?.[i] && panelHit(s, i, x, z, margin));
+}
+function routeClear(s, a, b) {
+  const floor = level(a);
+  if (level(b) !== floor) return false;
+  const n = Math.max(1, Math.ceil(dist(a, b) / 0.17));
+  for (let i = 1; i <= n; i++) {
+    const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n;
+    if (!staticFree(x, z, floor) || !dynamicFree(s, x, z)) return false;
+  }
+  return true;
+}
+function nearest(nodes, p, free) {
+  let best = -1, d = Infinity;
+  for (const n of nodes) {
+    const cost = (p.x - n.x) ** 2 + (p.z - n.z) ** 2;
+    if (cost < d && free(n)) {
+      best = n.id;
+      d = cost;
+    }
+  }
+  return best;
+}
+function push(heap, v) {
+  let i = heap.length;
+  heap.push(v);
+  while (i) {
+    const p = i - 1 >> 1;
+    if (heap[p][0] <= v[0]) break;
+    heap[i] = heap[p];
+    i = p;
+  }
+  heap[i] = v;
+}
+function pop(heap) {
+  const top = heap[0], last = heap.pop();
+  if (!heap.length) return top;
+  let i = 0;
+  while (i * 2 + 1 < heap.length) {
+    let c = i * 2 + 1;
+    if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
+    if (heap[c][0] >= last[0]) break;
+    heap[i] = heap[c];
+    i = c;
+  }
+  heap[i] = last;
+  return top;
+}
+function botRoute(s, p, goal2) {
+  const floor = level(p);
+  if (level(goal2) !== floor) return [];
+  if (routeClear(s, p, goal2)) return [{ x: goal2.x, z: goal2.z }];
+  const { nodes, edges } = grid(floor), free = (n) => dynamicFree(s, n.x, n.z);
+  const from = nearest(nodes, p, (n) => free(n) && dist(n, p) < 1.65), to = nearest(nodes, goal2, (n) => free(n) && dist(n, goal2) < 1.65);
+  if (from < 0 || to < 0) return [];
+  const cost = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), heap = [];
+  cost[from] = 0;
+  push(heap, [dist(nodes[from], nodes[to]), from, 0]);
+  while (heap.length) {
+    const [, id, base] = pop(heap);
+    if (base !== cost[id]) continue;
+    if (id === to) break;
+    for (const [next, d] of edges[id]) {
+      const n = nodes[next];
+      if (!free(n)) continue;
+      const crowd = s.players.some((q) => q.id !== p.id && !q.out && q.hidden == null && dist(n, q) < 0.66) ? 2 : 0;
+      const nextCost = base + d + crowd;
+      if (nextCost >= cost[next]) continue;
+      cost[next] = nextCost;
+      parent[next] = id;
+      push(heap, [nextCost + dist(n, nodes[to]), next, nextCost]);
+    }
+  }
+  if (!Number.isFinite(cost[to])) return [];
+  const path = [];
+  for (let i = to; i !== -1; i = parent[i]) path.push(nodes[i]);
+  path.reverse();
+  const out = [];
+  let at = p;
+  for (let i = 0; i < path.length; ) {
+    let j = i;
+    while (j + 1 < path.length && routeClear(s, at, path[j + 1])) j++;
+    out.push(path[j]);
+    at = path[j];
+    i = j + 1;
+  }
+  if (routeClear(s, at, goal2)) out.push({ x: goal2.x, z: goal2.z });
+  return out;
+}
+
+// shared/awareness.js
+function detects(s, p, q, range) {
+  if (!sameLevel(p, q) || q.hidden != null || q.cover || q.out || q.caught) return false;
+  const d = dist(p, q);
+  if (d < 1.6) return visible(s, p, q);
+  const facing2 = ((p.x - q.x) * Math.sin(p.yaw) + (p.z - q.z) * Math.cos(p.yaw)) / d;
+  return facing2 > -0.18 && d < range * (s.dark > 0 && !q.light ? 0.43 : q.low && !q.light ? 0.68 : 1) && visible(s, p, q);
+}
+function listen(s, p, mind, dt) {
+  mind.listenTime = Math.max(0, (mind.listenTime || 0) - dt);
+  if (s.bell && mind.bell !== s.bell.seq && sameLevel(p, bell) && bellMix(s, p, p.yaw)) {
+    mind.bell = s.bell.seq;
+    mind.sound = { x: bell.x, z: -5.5, tag: "bell" };
+    mind.listenTime = 6;
+  }
+  if (s.timer?.remaining <= 8 && s.timer.remaining > 6.4 && mind.timer !== s.timer.seq && sameLevel(p, pantry) && dist(p, pantry) <= 18) {
+    mind.timer = s.timer.seq;
+    mind.sound = { x: pantry.x - 0.95, z: pantry.z, tag: "timer" };
+    mind.listenTime = 8;
+  }
+  if (mind.listenTime > 0 && sameLevel(p, mind.sound) && dist(p, mind.sound) > 0.65) return mind.sound;
+  mind.listenTime = 0;
+}
+function escapeLane(s, p, threat) {
+  let best, score = dist(p, threat) + 0.35;
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6;
+    const q = { x: p.x + 2.4 * Math.cos(angle), z: p.z + 2.4 * Math.sin(angle), tag: "evade" };
+    const distance = dist(q, threat);
+    if (distance <= dist(p, threat) || !routeClear(s, p, q) || s.players.some((a) => a !== p && !a.out && a.hidden == null && dist(a, q) < 0.8)) continue;
+    const value = distance + (visible(s, threat, q) ? 0 : 3);
+    if (value > score) {
+      best = q;
+      score = value;
+    }
+  }
+  return best;
 }
 
 // shared/gestures.js
@@ -29868,21 +30106,6 @@ function reactions(s, dt) {
       }
     }
   }
-}
-
-// shared/bell.js
-var item = placements.find((q) => q.model === "bell");
-var bell = { x: item.x, y: item.y + 0.197 * item.scale, z: item.z };
-var lip = { x: bell.x, z: -6.03 };
-function atBell(s, p) {
-  const dx = bell.x - p.x, dz = bell.z - p.z;
-  return p.z > lip.z && dist(p, bell) < 1.58 && -Math.sin(p.yaw) * dx - Math.cos(p.yaw) * dz > Math.cos(0.24) * Math.hypot(dx, dz) && visible(s, p, lip);
-}
-function strike(s, p) {
-  if (s.bell?.remaining > 0 || p.out || p.caught || p.hidden != null || p.vault || p.camera || !atBell(s, p))
-    return false;
-  s.bell = { remaining: 4, seq: (s.bell?.seq || 0) + 1 };
-  return true;
 }
 
 // shared/injury.js
@@ -30293,143 +30516,6 @@ function move(s, p, k, dt) {
   }
 }
 
-// shared/levels.js
-function level({ x }) {
-  return x > 25 ? "roof" : x < -25 ? "basement" : "main";
-}
-var sameLevel = (a, b) => level(a) === level(b);
-
-// shared/botNav.js
-var step = 0.5;
-var margin = 0.39;
-var bounds = { main: [-13.5, 16, -21.5, 19.5], roof: [30.5, 49.5, -9.5, 5.5], basement: [-46.5, -33.5, -14.5, 5.5] };
-var grids = /* @__PURE__ */ new Map();
-var obstacles = [...walls, ...solid2];
-function inside(x, z, floor) {
-  if (floor !== "main") return true;
-  if (z > 10) return Math.abs(x) <= 6.5;
-  return x <= 13.5 || z < -10 && x <= 16;
-}
-function staticFree(x, z, floor) {
-  const [a, b, c, d] = bounds[floor];
-  return x >= a && x <= b && z >= c && z <= d && inside(x, z, floor) && !obstacles.some(([cx, cz, w, h]) => Math.abs(x - cx) < w / 2 + margin && Math.abs(z - cz) < h / 2 + margin);
-}
-function grid(floor) {
-  if (grids.has(floor)) return grids.get(floor);
-  const [a, b, c, d] = bounds[floor], nodes = [], index = /* @__PURE__ */ new Map();
-  for (let x = a; x <= b; x += step) for (let z = c; z <= d; z += step)
-    if (staticFree(x, z, floor)) {
-      const id = nodes.length;
-      nodes.push({ x, z, id });
-      index.set(x + "," + z, id);
-    }
-  const edges = nodes.map((p) => {
-    const out = [];
-    for (const dx of [-step, 0, step]) for (const dz of [-step, 0, step]) {
-      if (!dx && !dz) continue;
-      const id = index.get(p.x + dx + "," + (p.z + dz));
-      if (id === void 0) continue;
-      if (dx && dz && (!index.has(p.x + dx + "," + p.z) || !index.has(p.x + "," + (p.z + dz)))) continue;
-      if (!staticFree(p.x + dx / 2, p.z + dz / 2, floor)) continue;
-      out.push([id, Math.hypot(dx, dz)]);
-    }
-    return out;
-  });
-  const result = { nodes, edges };
-  grids.set(floor, result);
-  return result;
-}
-function dynamicFree(s, x, z) {
-  return !shutterBlocks(s, x, z, margin) && !doors.some((_, i) => s.open[i] && !s.swings?.[i] && panelHit(s, i, x, z, margin));
-}
-function routeClear(s, a, b) {
-  const floor = level(a);
-  if (level(b) !== floor) return false;
-  const n = Math.max(1, Math.ceil(dist(a, b) / 0.17));
-  for (let i = 1; i <= n; i++) {
-    const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n;
-    if (!staticFree(x, z, floor) || !dynamicFree(s, x, z)) return false;
-  }
-  return true;
-}
-function nearest(nodes, p, free) {
-  let best = -1, d = Infinity;
-  for (const n of nodes) {
-    const cost = (p.x - n.x) ** 2 + (p.z - n.z) ** 2;
-    if (cost < d && free(n)) {
-      best = n.id;
-      d = cost;
-    }
-  }
-  return best;
-}
-function push(heap, v) {
-  let i = heap.length;
-  heap.push(v);
-  while (i) {
-    const p = i - 1 >> 1;
-    if (heap[p][0] <= v[0]) break;
-    heap[i] = heap[p];
-    i = p;
-  }
-  heap[i] = v;
-}
-function pop(heap) {
-  const top = heap[0], last = heap.pop();
-  if (!heap.length) return top;
-  let i = 0;
-  while (i * 2 + 1 < heap.length) {
-    let c = i * 2 + 1;
-    if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
-    if (heap[c][0] >= last[0]) break;
-    heap[i] = heap[c];
-    i = c;
-  }
-  heap[i] = last;
-  return top;
-}
-function botRoute(s, p, goal2) {
-  const floor = level(p);
-  if (level(goal2) !== floor) return [];
-  if (routeClear(s, p, goal2)) return [{ x: goal2.x, z: goal2.z }];
-  const { nodes, edges } = grid(floor), free = (n) => dynamicFree(s, n.x, n.z);
-  const from = nearest(nodes, p, (n) => free(n) && dist(n, p) < 1.65), to = nearest(nodes, goal2, (n) => free(n) && dist(n, goal2) < 1.65);
-  if (from < 0 || to < 0) return [];
-  const cost = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), heap = [];
-  cost[from] = 0;
-  push(heap, [dist(nodes[from], nodes[to]), from, 0]);
-  while (heap.length) {
-    const [, id, base] = pop(heap);
-    if (base !== cost[id]) continue;
-    if (id === to) break;
-    for (const [next, d] of edges[id]) {
-      const n = nodes[next];
-      if (!free(n)) continue;
-      const crowd = s.players.some((q) => q.id !== p.id && !q.out && q.hidden == null && dist(n, q) < 0.66) ? 2 : 0;
-      const nextCost = base + d + crowd;
-      if (nextCost >= cost[next]) continue;
-      cost[next] = nextCost;
-      parent[next] = id;
-      push(heap, [nextCost + dist(n, nodes[to]), next, nextCost]);
-    }
-  }
-  if (!Number.isFinite(cost[to])) return [];
-  const path = [];
-  for (let i = to; i !== -1; i = parent[i]) path.push(nodes[i]);
-  path.reverse();
-  const out = [];
-  let at = p;
-  for (let i = 0; i < path.length; ) {
-    let j = i;
-    while (j + 1 < path.length && routeClear(s, at, path[j + 1])) j++;
-    out.push(path[j]);
-    at = path[j];
-    i = j + 1;
-  }
-  if (routeClear(s, at, goal2)) out.push({ x: goal2.x, z: goal2.z });
-  return out;
-}
-
 // shared/bots.js
 var difficulties = {
   easy: { sight: 8, think: 0.55, run: 0, memory: 2, pause: 2.5 },
@@ -30476,9 +30562,16 @@ function targetAction(s, p, q, label) {
   const yaw = aim(p, q);
   return sameLevel(p, q) && dist(p, q) < 1.49 ? offer(s, p, label, yaw) : void 0;
 }
-function investigator(s, p, mind) {
+function investigator(s, p, mind, dt) {
   const teammates = s.players.filter((q) => !q.hunter && !q.out && q.id !== p.id);
   const hunter2 = s.players[0], danger = active(hunter2) && sameLevel(p, hunter2) && dist(p, hunter2) < 4 && visible(s, p, hunter2);
+  mind.evade = Math.max(0, (mind.evade || 0) - dt);
+  if (danger && ["Walk", "Sprint"].includes(hunter2.motion) && !mind.evade && !(s.sent && p.z > 16)) {
+    mind.lane = escapeLane(s, p, hunter2);
+    mind.evade = 0.85;
+  }
+  if (mind.evade && mind.lane && sameLevel(p, mind.lane) && dist(p, mind.lane) > 0.3)
+    return { target: mind.lane, run: true };
   const rescued = teammates.filter((q) => q.caught && sameLevel(q, p)).sort((a, b) => dist(p, a) - dist(p, b))[0];
   const nearestRescuer = rescued && s.players.filter((q) => q.bot && !q.hunter && active(q) && sameLevel(q, rescued)).sort((a, b) => dist(a, rescued) - dist(b, rescued))[0];
   if (rescued && nearestRescuer?.id === p.id && !danger) {
@@ -30498,7 +30591,10 @@ function investigator(s, p, mind) {
   }
   if (s.sent) {
     if (level(p) !== "main") return { target: liftGoal(p, "main") };
-    const sign = p.id % 2 ? -1 : 1;
+    let sign = p.id % 2 ? -1 : 1;
+    if (level(hunter2) === "main" && hunter2.z > 14 && p.z > 10 && p.z < 16 && visible(s, p, hunter2))
+      mind.exit = hunter2.x > 0 ? -1 : 1;
+    sign = mind.exit ?? sign;
     return { target: goal(4 * sign, 18.64, "Escape", Math.PI, "escape"), run: danger };
   }
   if (s.found.length >= 3) {
@@ -30514,7 +30610,8 @@ function investigator(s, p, mind) {
 }
 function hunter(s, p, mind, ai, dt) {
   const team = s.players.filter((q) => !q.hunter && active(q));
-  const seen = team.filter((q) => sameLevel(p, q) && q.hidden == null && !q.cover && (dist(p, q) < ai.sight && visible(s, p, q) || q.motion === "Sprint" && dist(p, q) < 7)).sort((a, b) => dist(p, a) - dist(p, b))[0];
+  const sound = listen(s, p, mind, dt);
+  const seen = team.filter((q) => sameLevel(p, q) && q.hidden == null && !q.cover && (detects(s, p, q, ai.sight) || q.motion === "Sprint" && dist(p, q) < 7)).sort((a, b) => dist(p, a) - dist(p, b))[0];
   if (seen) {
     if (mind.seen !== seen.id) mind.reaction = ai.think;
     mind.seen = seen.id;
@@ -30537,6 +30634,7 @@ function hunter(s, p, mind, ai, dt) {
     return { target: { ...mind.known, tag: "chase" }, run: !!ai.run && p.energy > 32 };
   }
   mind.seen = null;
+  if (sound && !s.sent) return { target: sound, run: false };
   if (level(p) === "roof" && !s.sent) {
     mind.visitedRoof = true;
     mind.roofPatrol = (mind.roofPatrol || 0) + dt;
@@ -30580,8 +30678,10 @@ function steerBot(s, p, mind, plan, ai, dt) {
   mind.last = { x: p.x, z: p.z };
   mind.stuck = moved < 0.015 ? (mind.stuck || 0) + dt : 0;
   mind.replan = (mind.replan || 0) - dt;
-  const changed = mind.tag !== target.tag || !mind.goal || dist(mind.goal, target) > 0.7 || mind.floor !== level(p);
+  const barrier = (s.shutter?.drop || 0) > 0.16;
+  const changed = barrier !== mind.barrier || mind.tag !== target.tag || !mind.goal || dist(mind.goal, target) > 0.7 || mind.floor !== level(p);
   if (changed || !mind.path?.length || mind.replan <= 0 || mind.stuck > 0.65) {
+    mind.barrier = barrier;
     mind.goal = { x: target.x, z: target.z };
     mind.tag = target.tag;
     mind.floor = level(p);
@@ -30627,14 +30727,14 @@ function createBotController(s, difficulty = "normal") {
     else if (p.hidden != null) control = request(p, "Leave hiding place");
     else if (p.camera) control = request(p, "Leave camera");
     else {
-      const plan = p.hunter ? hunter(s, p, mind, ai, dt) : investigator(s, p, mind);
+      const plan = p.hunter ? hunter(s, p, mind, ai, dt) : investigator(s, p, mind, dt);
       const tag = plan?.target?.tag;
-      if (!p.hunter && tag && mind.task !== tag) {
+      if (!p.hunter && tag && tag !== "evade" && mind.task !== tag) {
         mind.task = tag;
         mind.wait = Math.max(mind.wait || 0, ai.pause);
       }
       mind.wait = Math.max(0, (mind.wait || 0) - dt);
-      control = mind.wait > 0 && !plan?.use ? input(p) : steerBot(s, p, mind, plan, ai, dt);
+      control = mind.wait > 0 && !plan?.use && tag !== "evade" ? input(p) : steerBot(s, p, mind, plan, ai, dt);
     }
     move(s, p, control, dt);
     if (control.use) {
@@ -30800,7 +30900,7 @@ function message(r, seat, k, prepareMs, counters, remainingBots) {
   if (k.kind !== "input" || !r.game || r.game.end || r.adminPaused || [...r.clients.values()].some((c) => !c.ws)) return;
   if (k.seq && k.seq <= seat.lastSeq || !k.seq && seat.lastSeq) {
     counters.staleInputs++;
-    return;
+    return "replay";
   }
   if (k.seq) seat.lastSeq = k.seq;
   const { kind, ...input2 } = k;
@@ -30856,6 +30956,8 @@ function attachRooms(server2, {
     staleInputs: 0,
     rateKicks: 0,
     invalidKicks: 0,
+    integrityKicks: 0,
+    replayKicks: 0,
     expiredRooms: 0,
     slowPeers: 0
   };
@@ -30920,7 +31022,7 @@ function attachRooms(server2, {
         lastSeq: 0,
         token: randomUUID(),
         limit: bucket(inputRate, inputBurst),
-        badPackets: 0,
+        guard: integrityGuard(invalidLimit),
         session
       };
       r.clients.set(seat.id, seat);
@@ -30951,17 +31053,15 @@ function attachRooms(server2, {
     ws.on("message", (raw, binary) => {
       if (!consume()) return;
       const packet = decodePacket(raw, binary);
-      if (!packet) {
-        counters.invalidMessages++;
-        if (++seat.badPackets >= invalidLimit) {
-          counters.invalidKicks++;
-          kick(r, seat, ws, 4009, "Invalid input. Rejoin the room.");
-        }
-        return;
+      if (!packet) counters.invalidMessages++;
+      else seat.pong = Date.now();
+      const reason = packet ? message(r, seat, packet, prepareMs, counters, () => maxBots - usedBots()) : "invalid";
+      if (reason && seat.guard(reason)) {
+        counters.integrityKicks++;
+        if (reason === "replay") counters.replayKicks++;
+        else counters.invalidKicks++;
+        kick(r, seat, ws, 4009, "Repeated invalid or replayed inputs. Rejoin the room.");
       }
-      seat.badPackets = 0;
-      seat.pong = Date.now();
-      message(r, seat, packet, prepareMs, counters, () => maxBots - usedBots());
     });
     ws.on("close", (status) => {
       if (seat.ws !== ws || rooms2.get(code) !== r) return;
@@ -31018,8 +31118,10 @@ function attachRooms(server2, {
       const paused = !!r.adminPaused || [...r.clients.values()].some((c) => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
-      const shared = JSON.stringify({ count: r.clients.size, fillBots: r.fillBots, difficulty: r.difficulty, startError: r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
-      const prefix = shared.slice(0, -1) + ",";
+      const packet = { count: r.clients.size, fillBots: r.fillBots, difficulty: r.difficulty, startError: r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading };
+      const prefix = JSON.stringify(packet).slice(0, -1) + ",";
+      const hunter2 = r.game?.players[0];
+      const restricted = hunter2 && !hunter2.bot && !r.game.end ? JSON.stringify({ ...packet, s: hunterView(r.game) }).slice(0, -1) + "," : prefix;
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
@@ -31037,7 +31139,7 @@ function attachRooms(server2, {
         }
         c.slowSince = null;
         const personal = JSON.stringify({ id: c.id, host: host === c, ack: c.ack, token: c.token });
-        c.ws.send(prefix + personal.slice(1));
+        c.ws.send((c.id === hunter2?.id ? restricted : prefix) + personal.slice(1));
       }
     }
   }, 40);
@@ -31249,7 +31351,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
   ttlMs = 4 * 60 * 60 * 1e3,
   maxSessions = 16,
   attempts = { rate: 0.2, burst: 5, globalRate: 1, globalBurst: 15 },
-  version = "0.16.38"
+  version = "0.16.39"
 } = {}) {
   const secure = !!config?.origin, name = secure ? "__Secure-noir-admin" : "noir-admin-local", cookieAttrs = "Path=/admin; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
   const sessions = /* @__PURE__ */ new Map(), audit = [], gate = upgradeGate(attempts), secret = config ? digest(config.password) : null;

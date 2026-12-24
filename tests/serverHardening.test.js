@@ -217,3 +217,20 @@ test("client ping frames share the seat packet budget", {timeout:8000},async t=>
   assert.equal((await closed)[0],4008);
   assert.equal(h.manager.stats().counters.rateKicks,1);
 });
+
+test("valid traffic cannot erase rolling invalid input strikes",async t=>{
+ const h=await harness(t,{invalidLimit:3});
+ const w=await h.open("/room/GUARD1?create=1"),closed=once(w,"close");
+ for(let i=0;i<3;i++){w.send(input());w.send(input({position:[1,2]}));}
+ assert.equal((await closed)[0],4009);
+ assert.equal(h.manager.stats().counters.integrityKicks,1);
+});
+test("sustained replay is removed without awarding a win",async t=>{
+ const h=await harness(t,{invalidLimit:3});
+ const a=await h.open("/room/GUARD2?create=1"),b=await h.open("/room/GUARD2");
+ a.send('{"start":true}');await h.wait(()=>b.state.s);
+ const closed=once(b,"close");for(let i=0;i<10;i++)b.send(input({seq:1}));
+ assert.equal((await closed)[0],4009);await h.wait(()=>a.state.s.end);
+ assert.match(a.state.s.end,/Player left/);
+ assert.equal(h.manager.stats().counters.replayKicks,1);
+});

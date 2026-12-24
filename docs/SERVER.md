@@ -1,4 +1,4 @@
-# NOIR · Private room server (0.16.38)
+# NOIR · Private room server (0.16.39)
 
 Run `npm ci && npm run build && npm start`, or use the regenerated portable `node play.mjs` launcher with the bundled client. Node 22.12+ is required. The server is authoritative for simulation and serves HTTP and WebSocket traffic from one process. Invite codes are for trusted playtests, not authentication. The optional hosted access gate authenticates the group before admitting a seat. See [deployment](DEPLOY.md).
 
@@ -18,7 +18,7 @@ Capacity is an admission ceiling, not a performance rating. Reconnecting seats r
 
 The room endpoint accepts only six-character uppercase alphanumeric room codes and an optional exact create query. Browser requests must originate from the same Host or an explicitly allowed origin. Native clients without Origin remain supported. Origin checks do not authenticate players. Rate limits apply to the TCP peer address, not forwarded headers: 32 upgrades/sec per peer (128 burst), 64/sec globally (256 burst). The address table is bounded and expires idle entries. The peer behind a reverse proxy may be shared by all players; limits must be considered when planning deployment.
 
-Packets are text JSON, at most 512 bytes. Only defined control/input fields and bounded value types are accepted. The exact host-only lobby control packet is `{"fillBots":true,"difficulty":"normal"}` (or false, with easy/normal/hard difficulty); it never accepts client-controlled actor IDs. The server ignores stale sequenced inputs and does not apply movement during preparation, pause or ended rounds. Each seat has 80 packets/sec (120 burst), including ping/pong control frames. Eight consecutive malformed messages or exceeding the rate removes the offending seat without a reconnect reservation. Slow consumers skip snapshots at 32 KiB buffered and are terminated after ten seconds of continuous backpressure.
+Packets are text JSON, at most 512 bytes. Only defined control/input fields and bounded value types are accepted. The exact host-only lobby control packet is `{"fillBots":true,"difficulty":"normal"}` (or false, with easy/normal/hard difficulty); it never accepts client-controlled actor IDs. The server ignores stale sequenced inputs and does not apply movement during preparation, pause or ended rounds. Each seat has 80 packets/sec (120 burst), including ping/pong control frames. The [rolling integrity check](FAIR-PLAY.md) removes seats for sustained malformed or replayed traffic. A separate transport limit removes excessive senders. Slow consumers skip snapshots at 32 KiB buffered and are terminated after ten seconds of continuous backpressure.
 
 ## Optional administration
 

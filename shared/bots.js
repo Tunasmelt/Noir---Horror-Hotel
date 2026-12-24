@@ -1,3 +1,4 @@
+import {detects,listen,escapeLane} from "./awareness.js";
 import { start, active, action, resolve } from "./match.js";
 import { move } from "./movement.js";
 import { items, doors, dist, visible, hiding } from "./world.js";
@@ -35,9 +36,17 @@ function targetAction(s,p,q,label){
   const yaw=aim(p,q);
   return (sameLevel(p,q)&&dist(p,q)<1.49)?offer(s,p,label,yaw):undefined;
 }
-function investigator(s,p,mind){
+function investigator(s,p,mind,dt){
   const teammates=s.players.filter(q=>!q.hunter&&!q.out&&q.id!==p.id);
   const hunter=s.players[0], danger=active(hunter)&&sameLevel(p,hunter)&&dist(p,hunter)<4&&visible(s,p,hunter);
+  mind.evade=Math.max(0,(mind.evade||0)-dt);
+  if(danger&&["Walk","Sprint"].includes(hunter.motion)&&!mind.evade&&
+     !(s.sent&&p.z>16)){
+    mind.lane=escapeLane(s,p,hunter);
+    mind.evade=.85;
+  }
+  if(mind.evade&&mind.lane&&sameLevel(p,mind.lane)&&dist(p,mind.lane)>.3)
+    return {target:mind.lane,run:true};
   const rescued=teammates.filter(q=>q.caught&&sameLevel(q,p)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
   const nearestRescuer=rescued&&s.players.filter(q=>q.bot&&!q.hunter&&active(q)&&sameLevel(q,rescued))
     .sort((a,b)=>dist(a,rescued)-dist(b,rescued))[0];
@@ -57,7 +66,10 @@ function investigator(s,p,mind){
   }
   if(s.sent){
     if(level(p)!=="main")return {target:liftGoal(p,"main")};
-    const sign=p.id%2? -1:1;
+    let sign=p.id%2? -1:1;
+    if(level(hunter)==="main"&&hunter.z>14&&p.z>10&&p.z<16&&visible(s,p,hunter))
+      mind.exit= hunter.x>0?-1:1;
+    sign=mind.exit??sign;
     return {target:goal(4*sign,18.64,"Escape",Math.PI,"escape"),run:danger};
   }
   if(s.found.length>=3){
@@ -73,8 +85,9 @@ function investigator(s,p,mind){
 }
 function hunter(s,p,mind,ai,dt){
   const team=s.players.filter(q=>!q.hunter&&active(q));
+  const sound=listen(s,p,mind,dt);
   const seen=team.filter(q=>sameLevel(p,q)&&q.hidden==null&&!q.cover&&
-    ((dist(p,q)<ai.sight&&visible(s,p,q))||(q.motion==="Sprint"&&dist(p,q)<7)))
+    (detects(s,p,q,ai.sight)||(q.motion==="Sprint"&&dist(p,q)<7)))
     .sort((a,b)=>dist(p,a)-dist(p,b))[0];
   if(seen){
     if(mind.seen!==seen.id)mind.reaction=ai.think;
@@ -95,6 +108,7 @@ function hunter(s,p,mind,ai,dt){
     return {target:{...mind.known,tag:"chase"},run:!!ai.run&&p.energy>32};
   }
   mind.seen=null;
+  if(sound&&!s.sent)return {target:sound,run:false};
   if(level(p)==="roof"&&!s.sent){
     mind.visitedRoof=true;
     mind.roofPatrol=(mind.roofPatrol||0)+dt;
@@ -133,8 +147,10 @@ function steerBot(s,p,mind,plan,ai,dt){
   mind.last={x:p.x,z:p.z};
   mind.stuck=moved<.015?(mind.stuck||0)+dt:0;
   mind.replan=(mind.replan||0)-dt;
-  const changed=mind.tag!==target.tag||!mind.goal||dist(mind.goal,target)>.7||mind.floor!==level(p);
+  const barrier=(s.shutter?.drop||0)>.16;
+  const changed=barrier!==mind.barrier||mind.tag!==target.tag||!mind.goal||dist(mind.goal,target)>.7||mind.floor!==level(p);
   if(changed||!mind.path?.length||mind.replan<=0||mind.stuck>.65){
+    mind.barrier=barrier;
     mind.goal={x:target.x,z:target.z};
     mind.tag=target.tag;mind.floor=level(p);
     mind.path=botRoute(s,p,target);
@@ -178,14 +194,14 @@ export function createBotController(s,difficulty="normal"){
     else if(p.hidden!=null)control=request(p,"Leave hiding place");
     else if(p.camera)control=request(p,"Leave camera");
     else {
-      const plan=p.hunter?hunter(s,p,mind,ai,dt):investigator(s,p,mind);
+      const plan=p.hunter?hunter(s,p,mind,ai,dt):investigator(s,p,mind,dt);
       const tag=plan?.target?.tag;
-      if(!p.hunter&&tag&&mind.task!==tag){
+      if(!p.hunter&&tag&&tag!=="evade"&&mind.task!==tag){
         mind.task=tag;
         mind.wait=Math.max(mind.wait||0,ai.pause);
       }
       mind.wait=Math.max(0,(mind.wait||0)-dt);
-      control=mind.wait>0&&!plan?.use?input(p):steerBot(s,p,mind,plan,ai,dt);
+      control=mind.wait>0&&!plan?.use&&tag!=="evade"?input(p):steerBot(s,p,mind,plan,ai,dt);
     }
     move(s,p,control,dt);
     if(control.use){

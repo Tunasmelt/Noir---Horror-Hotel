@@ -1,0 +1,2 @@
+{"count":5,"minimumSpacing":"1.12","events":["all arrived","boiler loop","locker","power cut","workshop exit","restart","return to reception"]}
+{"count":6,"minimumSpacing":"1.12","events":["all arrived","boiler loop","locker","power cut","workshop exit","restart","return to reception"]}
