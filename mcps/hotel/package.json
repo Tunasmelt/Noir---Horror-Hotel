@@ -1,1 +1,1 @@
-{"name":"noir-hotel-tools","private":true,"type":"module","scripts":{"test":"node verify.js"},"dependencies":{"@modelcontextprotocol/sdk":"^1.32.2","zod":"^3.25.76"}}
+{"name":"noir-hotel-tools","private":true,"type":"module","scripts":{"test":"node verify.js"},"dependencies":{"@modelcontextprotocol/sdk":"^1.32.2","zod":"^4.6.7"}}
