@@ -163,38 +163,52 @@ function steerBot(s,p,mind,plan,ai,dt){
   }
   return input(p,{z:-1,yaw:aim(p,next),run:!!plan.run&&p.energy>32&&dist(p,next)>1.2});
 }
+// Reused by local matches and authoritative rooms. Only the caller supplies
+// the roster; controller memory never enters snapshots or reconnect tokens.
+export function createBotController(s,difficulty="normal"){
+  const ai=Object.hasOwn(difficulties,difficulty)?difficulties[difficulty]:difficulties.normal;
+  const minds=new Map(s.players.filter(p=>p.bot).map((p,i)=>[
+    p.id,{wait:p.hunter?3+ai.pause:1+(s.botMatch?p.id:i+1)*.55}
+  ]));
+  return function stepBot(p,dt=.04){
+    if(!active(p)||!minds.has(p.id))return;
+    const mind=minds.get(p.id);
+    let control;
+    if(p.gesture||p.vault||p.cover)control=input(p);
+    else if(p.hidden!=null)control=request(p,"Leave hiding place");
+    else if(p.camera)control=request(p,"Leave camera");
+    else {
+      const plan=p.hunter?hunter(s,p,mind,ai,dt):investigator(s,p,mind);
+      const tag=plan?.target?.tag;
+      if(!p.hunter&&tag&&mind.task!==tag){
+        mind.task=tag;
+        mind.wait=Math.max(mind.wait||0,ai.pause);
+      }
+      mind.wait=Math.max(0,(mind.wait||0)-dt);
+      control=mind.wait>0&&!plan?.use?input(p):steerBot(s,p,mind,plan,ai,dt);
+    }
+    move(s,p,control,dt);
+    if(control.use){
+      const choice=action(s,p);
+      if(choice&&choice[0]===control.expected)choice[1]();
+    }
+  };
+}
 export function createBotMatch({side="investigator",bots=5,difficulty="normal"}={}){
   const count=Number.isInteger(bots)?Math.max(1,Math.min(5,bots)):5;
-  const ai=difficulties[difficulty]||difficulties.normal;
   const s=start(Array.from({length:count+1},(_,i)=>i));
-  const human=s.players[side==="silencer"?0:1],minds=new Map();
-  for(const p of s.players)if(p!==human){p.bot=true;minds.set(p.id,{wait:p.hunter?3+ai.pause:1+p.id*.55});}
+  const human=s.players[side==="silencer"?0:1];
+  for(const p of s.players)if(p!==human)p.bot=true;
   s.botMatch=true;
+  const stepBot=createBotController(s,difficulty);
   function tick(k,dt=.04){
     if(s.end)return;
     for(const p of s.players){
       if(!active(p))continue;
-      let control=k;
-      if(p!==human){
-        const mind=minds.get(p.id);
-        if(p.gesture||p.vault||p.cover)control=input(p);
-        else if(p.hidden!=null)control=request(p,"Leave hiding place");
-        else if(p.camera)control=request(p,"Leave camera");
-        else {
-          const plan=p.hunter?hunter(s,p,mind,ai,dt):investigator(s,p,mind);
-          const tag=plan?.target?.tag;
-          if(!p.hunter&&tag&&mind.task!==tag){
-            mind.task=tag;
-            mind.wait=Math.max(mind.wait||0,ai.pause);
-          }
-          mind.wait=Math.max(0,(mind.wait||0)-dt);
-          control=mind.wait>0&&!plan?.use?input(p):steerBot(s,p,mind,plan,ai,dt);
-        }
-      }
-      move(s,p,control,dt);
-      if(control.use){
-        const choice=action(s,p);
-        if(choice&&(!control.expected||choice[0]===control.expected))choice[1]();
+      if(p.bot)stepBot(p,dt);
+      else {
+        move(s,p,k,dt);
+        if(k.use)action(s,p)?.[1]();
       }
     }
     resolve(s,dt);

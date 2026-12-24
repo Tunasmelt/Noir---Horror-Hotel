@@ -130,7 +130,7 @@ export default function Play({ session, leave, saveReport, botConfig, rematch })
               <div className="lampReadout">Light {hud.light ? "on" : "off"} · {hud.battery}%</div>
             ) : <>
             <small>
-              {session || botConfig ? hud.role : "Practice"}　/　{hud.room}
+              {session || botConfig ? hud.role : "Practice"}　/　{hud.room}{hud.roomBots>0?" · "+hud.roomBots+" AI":""}
             </small>
             <strong>
               {hud.objective}

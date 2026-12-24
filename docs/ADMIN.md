@@ -54,6 +54,7 @@ Use the real `NOIR_DOMAIN` and existing group access file as in DEPLOY.md. Both 
 ## Dashboard features
 
 - Server overview: rooms, active rounds, connected and reserved seats, admission limits, uptime, process resident/heap memory and connection counters.
+- Active AI actor count and capacity, with clearly marked bot roles (bots have no connected or reserved socket seat).
 - Room list: code, preparation/playing/paused/reconnecting/ended status, remaining time, records/radio state and ephemeral seat roles/host indicators.
 - Pause/resume a round: freezes the simulation and clears queued player inputs; reconnect reservations still expire normally.
 - End a round: interrupts it without awarding either side a win; connected seats can start a new round.

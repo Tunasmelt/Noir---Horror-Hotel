@@ -1,4 +1,4 @@
-# Private release playtest · 0.16.37
+# Private release playtest · 0.16.38
 
 Use START.txt to host on a trusted local network, or the hosted HTTPS address and group access key from [the deployment guide](DEPLOY.md). When testing an internet deployment, include players on at least two independent networks. One person should host and another should join from a physical phone. The first objective is a full round with five or six people. Switch roles for the second round. A human session is still needed to assess balance.
 
@@ -8,6 +8,8 @@ Use START.txt to host on a trusted local network, or the hosted HTTPS address an
 - In Evidence practice, hold Use and turn the dossier with another finger. Rotate the phone while holding it. Check that the note, both thumbs, lamp status and release instructions are legible. Release and verify one record and the original practice location.
 - Repeat in Battery practice with reduced motion enabled. Expect 72% with the lamp off. Then try sprinting during a hold and check the lamp returns.
 - Check sounds with the device muted, then unmuted. Check the game audio button separately.
+
+For a separate mixed-mode functional check, enable Fill empty seats with bots, confirm the displayed human/AI split, start with one or more humans, and observe AI movement and objectives. Mixed reports are not accepted into the human balance log.
 
 ## During the round
 

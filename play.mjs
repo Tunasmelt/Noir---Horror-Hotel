@@ -18417,9 +18417,9 @@ var require_stringify = __commonJS({
       }
     };
     var isArray = Array.isArray;
-    var push = Array.prototype.push;
+    var push2 = Array.prototype.push;
     var pushToArray = function(arr, valueOrArray) {
-      push.apply(arr, isArray(valueOrArray) ? valueOrArray : [valueOrArray]);
+      push2.apply(arr, isArray(valueOrArray) ? valueOrArray : [valueOrArray]);
     };
     var toISO = Date.prototype.toISOString;
     var arrayJoin = Array.prototype.join;
@@ -18495,10 +18495,10 @@ var require_stringify = __commonJS({
         throw new RangeError("Input depth exceeded depth option of " + depth);
       }
       var ancestor = cannotCycle(object, filter) ? void 0 : sideChannel.get(object);
-      var step = 0;
+      var step2 = 0;
       if (ancestor && ancestor.depth > 0) {
-        step = currentDepth - ancestor.depth;
-        if (ancestor.step === step) {
+        step2 = currentDepth - ancestor.depth;
+        if (ancestor.step === step2) {
           throw new RangeError("Cyclic object value");
         }
       }
@@ -18546,7 +18546,7 @@ var require_stringify = __commonJS({
       if (allowEmptyArrays && isArray(obj) && obj.length === 0 && Object.keys(obj).length === 0) {
         return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults.encoder, charset, "key", format) : adjustedPrefix) + "[]";
       }
-      sideChannel.set(object, { depth: currentDepth, step });
+      sideChannel.set(object, { depth: currentDepth, step: step2 });
       for (var j = 0; j < objKeys.length; ++j) {
         var key2 = objKeys[j];
         var value = typeof key2 === "object" && key2 && typeof key2.value !== "undefined" ? key2.value : obj[key2];
@@ -18749,10 +18749,10 @@ var require_parse = __commonJS({
       }
       return options2.plainObjects || getPrototypeOf(value) === null ? { __proto__: null } : {};
     };
-    var copyInput = function copyInput2(input, options2) {
+    var copyInput = function copyInput2(input2, options2) {
       var copies = getSideChannel();
       var result = {};
-      var queue = [{ source: input, target: result }];
+      var queue = [{ source: input2, target: result }];
       for (var i = 0; i < queue.length; ++i) {
         var source = queue[i].source;
         var target = queue[i].target;
@@ -19059,16 +19059,16 @@ var require_parse = __commonJS({
       var open = first;
       var collected = 0;
       while (open >= 0 && collected < options2.depth) {
-        var level = 1;
+        var level2 = 1;
         var i = open + 1;
         var close = -1;
         while (i < n && close < 0) {
           var cu = key2.charCodeAt(i);
           if (cu === 91) {
-            level += 1;
+            level2 += 1;
           } else if (cu === 93) {
-            level -= 1;
-            if (level === 0) {
+            level2 -= 1;
+            if (level2 === 0) {
               close = i;
             }
           }
@@ -21027,8 +21027,8 @@ var require_dist2 = __commonJS({
           return decode;
         return (value) => value.split(delimiter).map(decode);
       });
-      return function match2(input) {
-        const m = regexp.exec(input);
+      return function match2(input2) {
+        const m = regexp.exec(input2);
         if (!m)
           return false;
         const path2 = m[0];
@@ -22731,11 +22731,11 @@ var require_negotiator = __commonJS({
     var preferredMediaTypes = require_mediaType();
     module.exports = Negotiator;
     module.exports.Negotiator = Negotiator;
-    function Negotiator(request) {
+    function Negotiator(request2) {
       if (!(this instanceof Negotiator)) {
-        return new Negotiator(request);
+        return new Negotiator(request2);
       }
-      this.request = request;
+      this.request = request2;
     }
     Negotiator.prototype.charset = function charset(available) {
       var set = this.charsets(available);
@@ -23469,10 +23469,10 @@ var require_cookie_signature = __commonJS({
       if (null == secret) throw new TypeError("Secret key must be provided.");
       return val + "." + crypto.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
-    exports.unsign = function(input, secret) {
-      if ("string" != typeof input) throw new TypeError("Signed cookie string must be provided.");
+    exports.unsign = function(input2, secret) {
+      if ("string" != typeof input2) throw new TypeError("Signed cookie string must be provided.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      var tentativeValue = input.slice(0, input.lastIndexOf(".")), expectedInput = exports.sign(tentativeValue, secret), expectedBuffer = Buffer.from(expectedInput), inputBuffer = Buffer.from(input);
+      var tentativeValue = input2.slice(0, input2.lastIndexOf(".")), expectedInput = exports.sign(tentativeValue, secret), expectedBuffer = Buffer.from(expectedInput), inputBuffer = Buffer.from(input2);
       return expectedBuffer.length === inputBuffer.length && crypto.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
     };
   }
@@ -26971,7 +26971,7 @@ var require_extension = __commonJS({
   "node_modules/ws/lib/extension.js"(exports, module) {
     "use strict";
     var { tokenChars } = require_validation();
-    function push(dest, name, elem) {
+    function push2(dest, name, elem) {
       if (dest[name] === void 0) dest[name] = [elem];
       else dest[name].push(elem);
     }
@@ -27001,7 +27001,7 @@ var require_extension = __commonJS({
             if (end === -1) end = i;
             const name = header.slice(start2, end);
             if (code === 44) {
-              push(offers, name, params);
+              push2(offers, name, params);
               params = /* @__PURE__ */ Object.create(null);
             } else {
               extensionName = name;
@@ -27020,9 +27020,9 @@ var require_extension = __commonJS({
               throw new SyntaxError(`Unexpected character at index ${i}`);
             }
             if (end === -1) end = i;
-            push(params, header.slice(start2, end), true);
+            push2(params, header.slice(start2, end), true);
             if (code === 44) {
-              push(offers, extensionName, params);
+              push2(offers, extensionName, params);
               params = /* @__PURE__ */ Object.create(null);
               extensionName = void 0;
             }
@@ -27068,9 +27068,9 @@ var require_extension = __commonJS({
               value = value.replace(/\\/g, "");
               mustUnescape = false;
             }
-            push(params, paramName, value);
+            push2(params, paramName, value);
             if (code === 44) {
-              push(offers, extensionName, params);
+              push2(offers, extensionName, params);
               params = /* @__PURE__ */ Object.create(null);
               extensionName = void 0;
             }
@@ -27087,16 +27087,16 @@ var require_extension = __commonJS({
       if (end === -1) end = i;
       const token = header.slice(start2, end);
       if (extensionName === void 0) {
-        push(offers, token, params);
+        push2(offers, token, params);
       } else {
         if (paramName === void 0) {
-          push(params, token, true);
+          push2(params, token, true);
         } else if (mustUnescape) {
-          push(params, paramName, token.replace(/\\/g, ""));
+          push2(params, paramName, token.replace(/\\/g, ""));
         } else {
-          push(params, paramName, token);
+          push2(params, paramName, token);
         }
-        push(offers, extensionName, params);
+        push2(offers, extensionName, params);
       }
       return offers;
     }
@@ -27684,7 +27684,7 @@ var require_websocket = __commonJS({
       }
       const defaultPort = isSecure ? 443 : 80;
       const key2 = randomBytes3(16).toString("base64");
-      const request = isSecure ? https.request : http.request;
+      const request2 = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
       opts.createConnection = opts.createConnection || (isSecure ? tlsConnect : netConnect);
@@ -27769,7 +27769,7 @@ var require_websocket = __commonJS({
           options2.headers.authorization = "Basic " + Buffer.from(opts.auth).toString("base64");
         }
         try {
-          req = websocket._req = request(opts);
+          req = websocket._req = request2(opts);
         } catch (err) {
           if (websocket._redirects === 0) throw err;
           emitErrorAndClose(websocket, err);
@@ -27779,7 +27779,7 @@ var require_websocket = __commonJS({
           websocket.emit("redirect", websocket.url, req);
         }
       } else {
-        req = websocket._req = request(opts);
+        req = websocket._req = request2(opts);
       }
       if (opts.timeout) {
         req.on("timeout", () => {
@@ -28713,6 +28713,83 @@ var import_websocket_server = __toESM(require_websocket_server(), 1);
 // server/rooms.js
 import { randomUUID } from "node:crypto";
 
+// shared/guests.js
+var guests = [
+  [-11, -8, "LARK", "RIGHT LIFT", "The right lift leads to the rooftop radio"],
+  [
+    -11,
+    2,
+    "FINCH",
+    "LEFT LIFT",
+    "Take the left lift to the basement generator"
+  ],
+  [
+    -11.05,
+    -21.03,
+    "HERON",
+    "STAFF PASSAGE",
+    "Security has a shutter beside the roof lift"
+  ],
+  [
+    -2.88,
+    -21.03,
+    "SWIFT",
+    "EAST ROUTE",
+    "Go east through the salon and laundry to reach Security"
+  ]
+].map(([x, z, name, title, clue], i) => ({
+  x,
+  z,
+  name,
+  title,
+  clue,
+  number: 101 + i
+}));
+
+// shared/sky.js
+var banks = [32.1, 47.9];
+var beds = [-2.96, 2.96];
+var exteriorSolids = [
+  ...banks.map((x) => [x, -3.8, 1.65, 3.6]),
+  ...banks.flatMap((x) => [1.8, -6.38].map((z) => [x, z, 0.11, 0.11])),
+  ...beds.map((x) => [x, 15, 0.7, 2.6]),
+  ...[-1, 1].flatMap((d) => [
+    [40 + d * 1.94, -5.14, 0.24, 0.24],
+    [5.91 * d, 12.22, 0.14, 0.14],
+    [5.91 * d, 17.67, 0.14, 0.14],
+    [2.504 * d, 19.6, 0.44, 0.56],
+    [5.496 * d, 19.6, 0.44, 0.56],
+    [4 * d, 19.63, 2.65, 0.45]
+  ])
+];
+
+// shared/plant.js
+var plantWalls = [
+  [-47, -4.5, 0.3, 21.3],
+  [-33, -4.5, 0.3, 21.3],
+  [-40, -15, 14, 0.3],
+  [-40, 6, 14, 0.3],
+  [-46.5, -6, 1, 0.3],
+  [-40, -6, 8, 0.3],
+  [-33.5, -6, 1, 0.3],
+  [-40, -14.25, 0.3, 1.5],
+  [-40, -10.25, 0.3, 2.5],
+  [-40, -6.5, 0.3, 1]
+];
+var lockers = [-45.38, -34.62].map((x) => ({
+  x,
+  z: -13.47,
+  name: "locker"
+}));
+var boiler = [-43.67, -10.3, 2.24, 2.26];
+var bench = [-36.5, -10.3, 2.85, 1.44];
+var plantSolid = [
+  boiler,
+  bench,
+  ...lockers.map(({ x, z }) => [x, z - 0.69, 2.05, 1.13]),
+  [-40, 5.71, 2.57, 0.28]
+];
+
 // shared/north.js
 var northRooms = [
   "North Arcade",
@@ -28790,32 +28867,22 @@ var runners = [
   [4.7, -17.4, 4.36, 3.95]
 ];
 
-// shared/floor.js
-function floorAt({ x, z }) {
-  if (x < -40 && z < -6) return "metal";
-  if (x > 14 && x < 17 && z < -10) return "metal";
-  if (z < -10 && Math.abs(x) <= 14.2) {
-    if (z < -14 && x >= 8) return "tile";
-    return runners.some(
-      ([cx, cz, w, d]) => Math.abs(x - cx) < w / 2 && Math.abs(z - cz) < d / 2
-    ) ? "carpet" : "wood";
-  }
-  if (x > 25)
-    return Math.abs(x - 40) < 8 && Math.abs(z + 8) < 0.75 || Math.abs(x - 40) < 1.05 && Math.abs(z) < 3.8 ? "metal" : "stone";
-  if (x < -25 || z > 10) return "stone";
-  if (Math.abs(x - 9) < 4.805 && Math.abs(z - 5) < 4.815) return "tile";
-  if (Math.abs(x) < 1.34 && Math.abs(z - 1.98) < 7.925) return "carpet";
-  if (Math.abs(x + 9.77) < 2.775 && (Math.abs(z - 6.42) < 2.155 || Math.abs(z + 3.58) < 2.155))
-    return "carpet";
-  return "wood";
-}
-var footing = {
-  carpet: { gain: 0.61, length: 1, bob: 0.82 },
-  wood: { gain: 1, length: 1, bob: 1 },
-  tile: { gain: 1.1, length: 0.968, bob: 0.95 },
-  stone: { gain: 1.04, length: 0.94, bob: 0.91 },
-  metal: { gain: 1.21, length: 0.97, bob: 1.04 }
+// shared/foyer.js
+var opening = { x: 4, z: -8.2, width: 2, height: 2.52 };
+var panels = {
+  frontShutter: { x: 3.68, y: 1.27, z: -6.77, nx: -1 },
+  backShutter: { x: 4.32, y: 1.27, z: -6.77, nx: 1 },
+  gallery: { x: -3.414, y: 1.27, z: -1.65, nx: 1 }
 };
+var settees = [-1, 1].map((side) => [3.425 * side, 8.85, 0.81, 1.86]);
+var halfWall = [
+  [4, -9.6, 0.3, 0.8],
+  [4, -6.6, 0.3, 1.2]
+];
+var nearGate = (x, z, r) => Math.abs(x - opening.x) < 0.12 + r && Math.abs(z - opening.z) < opening.width / 2 + r;
+function shutterBlocks(s, x, z, r) {
+  return (s?.shutter?.drop || 0) > (r === 0 ? 0.33 : 0.16) && nearGate(x, z, r);
+}
 
 // shared/placements.js
 var data = [
@@ -28879,100 +28946,6 @@ function recordPoint(item2, index) {
     y: index === 3 ? 1.328 : index === 2 ? 1.34 : 1.24,
     z: item2.z - (index === 3 ? 0.5 : 0.86)
   };
-}
-
-// shared/sky.js
-var banks = [32.1, 47.9];
-var beds = [-2.96, 2.96];
-var exteriorSolids = [
-  ...banks.map((x) => [x, -3.8, 1.65, 3.6]),
-  ...banks.flatMap((x) => [1.8, -6.38].map((z) => [x, z, 0.11, 0.11])),
-  ...beds.map((x) => [x, 15, 0.7, 2.6]),
-  ...[-1, 1].flatMap((d) => [
-    [40 + d * 1.94, -5.14, 0.24, 0.24],
-    [5.91 * d, 12.22, 0.14, 0.14],
-    [5.91 * d, 17.67, 0.14, 0.14],
-    [2.504 * d, 19.6, 0.44, 0.56],
-    [5.496 * d, 19.6, 0.44, 0.56],
-    [4 * d, 19.63, 2.65, 0.45]
-  ])
-];
-
-// shared/plant.js
-var plantWalls = [
-  [-47, -4.5, 0.3, 21.3],
-  [-33, -4.5, 0.3, 21.3],
-  [-40, -15, 14, 0.3],
-  [-40, 6, 14, 0.3],
-  [-46.5, -6, 1, 0.3],
-  [-40, -6, 8, 0.3],
-  [-33.5, -6, 1, 0.3],
-  [-40, -14.25, 0.3, 1.5],
-  [-40, -10.25, 0.3, 2.5],
-  [-40, -6.5, 0.3, 1]
-];
-var lockers = [-45.38, -34.62].map((x) => ({
-  x,
-  z: -13.47,
-  name: "locker"
-}));
-var boiler = [-43.67, -10.3, 2.24, 2.26];
-var bench = [-36.5, -10.3, 2.85, 1.44];
-var plantSolid = [
-  boiler,
-  bench,
-  ...lockers.map(({ x, z }) => [x, z - 0.69, 2.05, 1.13]),
-  [-40, 5.71, 2.57, 0.28]
-];
-
-// shared/guests.js
-var guests = [
-  [-11, -8, "LARK", "RIGHT LIFT", "The right lift leads to the rooftop radio"],
-  [
-    -11,
-    2,
-    "FINCH",
-    "LEFT LIFT",
-    "Take the left lift to the basement generator"
-  ],
-  [
-    -11.05,
-    -21.03,
-    "HERON",
-    "STAFF PASSAGE",
-    "Security has a shutter beside the roof lift"
-  ],
-  [
-    -2.88,
-    -21.03,
-    "SWIFT",
-    "EAST ROUTE",
-    "Go east through the salon and laundry to reach Security"
-  ]
-].map(([x, z, name, title, clue], i) => ({
-  x,
-  z,
-  name,
-  title,
-  clue,
-  number: 101 + i
-}));
-
-// shared/foyer.js
-var opening = { x: 4, z: -8.2, width: 2, height: 2.52 };
-var panels = {
-  frontShutter: { x: 3.68, y: 1.27, z: -6.77, nx: -1 },
-  backShutter: { x: 4.32, y: 1.27, z: -6.77, nx: 1 },
-  gallery: { x: -3.414, y: 1.27, z: -1.65, nx: 1 }
-};
-var settees = [-1, 1].map((side) => [3.425 * side, 8.85, 0.81, 1.86]);
-var halfWall = [
-  [4, -9.6, 0.3, 0.8],
-  [4, -6.6, 0.3, 1.2]
-];
-var nearGate = (x, z, r) => Math.abs(x - opening.x) < 0.12 + r && Math.abs(z - opening.z) < opening.width / 2 + r;
-function shutterBlocks(s, x, z, r) {
-  return (s?.shutter?.drop || 0) > (r === 0 ? 0.33 : 0.16) && nearGate(x, z, r);
 }
 
 // shared/serviceWing.js
@@ -29227,18 +29200,18 @@ function arrival(s, p, x, z) {
   if (clear(s, p, x, z)) return { x, z };
   for (const r of [0.66, 1.04, 1.36])
     for (let i = 0; i < 12; i++) {
-      const theta = i * Math.PI / 6, goal = { x: x + r * Math.cos(theta), z: z + r * Math.sin(theta) };
-      if (clear(s, p, goal.x, goal.z) && visible(s, { x, z }, goal))
-        return goal;
+      const theta = i * Math.PI / 6, goal2 = { x: x + r * Math.cos(theta), z: z + r * Math.sin(theta) };
+      if (clear(s, p, goal2.x, goal2.z) && visible(s, { x, z }, goal2))
+        return goal2;
     }
 }
 function liftArrival(s, p, x, z) {
   const forward = Math.abs(x) > 25 ? -1 : 1;
   for (const depth of [0, 1.12]) {
     for (const offset of [0, 1.24, -1.24]) {
-      const goal = { x: x + offset, z: z + forward * depth };
-      if (clear(s, p, goal.x, goal.z) && visible(s, { x, z }, goal))
-        return goal;
+      const goal2 = { x: x + offset, z: z + forward * depth };
+      if (clear(s, p, goal2.x, goal2.z) && visible(s, { x, z }, goal2))
+        return goal2;
     }
   }
   return arrival(s, p, x, z);
@@ -29629,87 +29602,6 @@ function availableCell(s, p) {
   );
 }
 
-// shared/pace.js
-function sprintDistance(p, run, dt) {
-  const start2 = p.boost || 0, end = run ? 1 : 0;
-  const duration = run ? 0.32 : 0.16;
-  const changing = Math.min(dt, Math.abs(end - start2) * duration);
-  p.boost = changing === dt ? Math.max(0, Math.min(1, start2 + (run ? 1 : -1) * dt / duration)) : end;
-  const area = (start2 + p.boost) * 0.5 * changing + end * (dt - changing);
-  return 3.3 * dt + 2.4 * area;
-}
-function steer(p, x, z, dt) {
-  const last = p.heading;
-  p.heading = { x, z, dx: x, dz: z };
-  if (!p.boost || !last) return { x, z };
-  const dot = Math.max(-1, Math.min(1, last.x * x + last.z * z));
-  p.boost *= (1 + dot) * 0.5;
-  const tau = 0.061;
-  const decay = Math.exp(-dt / tau);
-  const average = dt ? (1 - decay) * tau / dt : 1;
-  const sx = last.dx - x, sz = last.dz - z;
-  p.heading.dx = x + sx * decay;
-  p.heading.dz = z + sz * decay;
-  return { x: x + sx * average, z: z + sz * average };
-}
-
-// shared/gait.js
-var strideLength = {
-  Walk: 0.76,
-  Sprint: 1.27,
-  Sneak: 0.63,
-  Limp: 0.66,
-  Crawl: 0.44
-};
-
-// shared/movement.js
-function move(s, p, k, dt) {
-  if (p.hidden != null || p.camera || p.cover) {
-    p.boost = 0;
-    delete p.queuedVault;
-    recover(p, dt);
-    p.light = false;
-    p.motion = p.camera ? "Idle" : "Crouch";
-    return;
-  }
-  p.yaw = k.yaw;
-  p.pitch = k.pitch ?? 0;
-  p.lean = k.lean || 0;
-  p.low = k.low;
-  if (vault(s, p, k, dt)) {
-    lamp(p, k.light, dt);
-    if (p.vault) p.boost = 0;
-    return;
-  }
-  const len = Math.hypot(k.x, k.z);
-  const run = len && !p.injured && !p.low && k.run && !p.tired;
-  p.motion = p.injured && p.low ? "Prone" : p.low ? "Crouch" : "Idle";
-  lamp(p, k.light, dt);
-  if (!len || p.low || p.injured || p.tired) p.boost = 0;
-  if (!len) return recover(p, dt);
-  const ox = p.x, oz = p.z;
-  const c = Math.cos(p.yaw), a = Math.sin(p.yaw);
-  const heading = steer(
-    p,
-    (k.x * c + k.z * a) / len,
-    (k.z * c - k.x * a) / len,
-    dt
-  );
-  const distance = p.injured ? (p.low ? 0.82 : 1.94) * dt : p.low ? 1.7 * dt : sprintDistance(p, run, dt);
-  const travel = distance * (p.hunter ? 1.09 : 1);
-  walk(s, p, heading.x * travel, heading.z * travel);
-  if (p.x !== ox || p.z !== oz) {
-    if (run) spend(p, dt * 20);
-    else recover(p, dt);
-    p.motion = p.injured ? p.low ? "Crawl" : "Limp" : p.low ? "Sneak" : run ? "Sprint" : "Walk";
-    p.stride = (p.stride || 0) + Math.hypot(p.x - ox, p.z - oz) / (strideLength[p.motion] * footing[floorAt({ x: (p.x + ox) / 2, z: (p.z + oz) / 2 })].length);
-    p.direction = Math.atan2(p.x - ox, p.z - oz);
-  } else {
-    p.boost = 0;
-    recover(p, dt);
-  }
-}
-
 // shared/fixtures.js
 var pantry = { x: 12.04, y: 0.813, z: 7.71 };
 var drawerAnchor = (i) => ({
@@ -29718,8 +29610,8 @@ var drawerAnchor = (i) => ({
   z: drawers[i].z + 8e-3
 });
 function canReach(s, p, id) {
-  const point = id === "pantry" ? pantry : drawerAnchor(+id.at(-1));
-  return dist(p, point) < 1.53 && visible(s, p, point) && facing(p, point);
+  const point2 = id === "pantry" ? pantry : drawerAnchor(+id.at(-1));
+  return dist(p, point2) < 1.53 && visible(s, p, point2) && facing(p, point2);
 }
 function wardrobe(j) {
   const h = hiding[j];
@@ -30148,7 +30040,7 @@ function pickup(s, p, dt) {
 function action(s, p) {
   const choice = choose(s, p);
   if (!choice) return;
-  const [label, perform, point, prop] = choice;
+  const [label, perform, point2, prop] = choice;
   return [
     label,
     () => {
@@ -30179,7 +30071,7 @@ function action(s, p) {
         if (prop.fixture.startsWith("ward")) openFixture(s, prop.fixture);
       }
       p.gesture.seq = p.actionSeq = (p.actionSeq || 0) + 1;
-      if (point) p.gesture.target = point;
+      if (point2) p.gesture.target = point2;
       if (prop?.door != null) animateDoor(s, p, prop.door, p.gesture.remaining);
       if (prop?.cell) p.gesture.cell = prop.cell;
       if (prop?.record != null) p.gesture.record = prop.record;
@@ -30206,8 +30098,8 @@ function choose(s, p) {
   if (target && !p.hunter && s.sent) {
     const gate = exits.find(near);
     if (gate) {
-      const aim = alignment(p, gate, dist(p, gate));
-      if (aim > 0.88 && aim > alignment(p, target, dist(p, target)) + 0.08)
+      const aim2 = alignment(p, gate, dist(p, gate));
+      if (aim2 > 0.88 && aim2 > alignment(p, target, dist(p, target)) + 0.08)
         return ["Escape", () => p.out = true];
     }
   }
@@ -30293,10 +30185,469 @@ function resolve(s, dt) {
   else if (s.time <= 0 || !team.some(active)) s.end = "The Silencer wins";
 }
 
+// shared/floor.js
+function floorAt({ x, z }) {
+  if (x < -40 && z < -6) return "metal";
+  if (x > 14 && x < 17 && z < -10) return "metal";
+  if (z < -10 && Math.abs(x) <= 14.2) {
+    if (z < -14 && x >= 8) return "tile";
+    return runners.some(
+      ([cx, cz, w, d]) => Math.abs(x - cx) < w / 2 && Math.abs(z - cz) < d / 2
+    ) ? "carpet" : "wood";
+  }
+  if (x > 25)
+    return Math.abs(x - 40) < 8 && Math.abs(z + 8) < 0.75 || Math.abs(x - 40) < 1.05 && Math.abs(z) < 3.8 ? "metal" : "stone";
+  if (x < -25 || z > 10) return "stone";
+  if (Math.abs(x - 9) < 4.805 && Math.abs(z - 5) < 4.815) return "tile";
+  if (Math.abs(x) < 1.34 && Math.abs(z - 1.98) < 7.925) return "carpet";
+  if (Math.abs(x + 9.77) < 2.775 && (Math.abs(z - 6.42) < 2.155 || Math.abs(z + 3.58) < 2.155))
+    return "carpet";
+  return "wood";
+}
+var footing = {
+  carpet: { gain: 0.61, length: 1, bob: 0.82 },
+  wood: { gain: 1, length: 1, bob: 1 },
+  tile: { gain: 1.1, length: 0.968, bob: 0.95 },
+  stone: { gain: 1.04, length: 0.94, bob: 0.91 },
+  metal: { gain: 1.21, length: 0.97, bob: 1.04 }
+};
+
+// shared/pace.js
+function sprintDistance(p, run, dt) {
+  const start2 = p.boost || 0, end = run ? 1 : 0;
+  const duration = run ? 0.32 : 0.16;
+  const changing = Math.min(dt, Math.abs(end - start2) * duration);
+  p.boost = changing === dt ? Math.max(0, Math.min(1, start2 + (run ? 1 : -1) * dt / duration)) : end;
+  const area = (start2 + p.boost) * 0.5 * changing + end * (dt - changing);
+  return 3.3 * dt + 2.4 * area;
+}
+function steer(p, x, z, dt) {
+  const last = p.heading;
+  p.heading = { x, z, dx: x, dz: z };
+  if (!p.boost || !last) return { x, z };
+  const dot = Math.max(-1, Math.min(1, last.x * x + last.z * z));
+  p.boost *= (1 + dot) * 0.5;
+  const tau = 0.061;
+  const decay = Math.exp(-dt / tau);
+  const average = dt ? (1 - decay) * tau / dt : 1;
+  const sx = last.dx - x, sz = last.dz - z;
+  p.heading.dx = x + sx * decay;
+  p.heading.dz = z + sz * decay;
+  return { x: x + sx * average, z: z + sz * average };
+}
+
+// shared/gait.js
+var strideLength = {
+  Walk: 0.76,
+  Sprint: 1.27,
+  Sneak: 0.63,
+  Limp: 0.66,
+  Crawl: 0.44
+};
+
+// shared/movement.js
+function move(s, p, k, dt) {
+  if (p.hidden != null || p.camera || p.cover) {
+    p.boost = 0;
+    delete p.queuedVault;
+    recover(p, dt);
+    p.light = false;
+    p.motion = p.camera ? "Idle" : "Crouch";
+    return;
+  }
+  p.yaw = k.yaw;
+  p.pitch = k.pitch ?? 0;
+  p.lean = k.lean || 0;
+  p.low = k.low;
+  if (vault(s, p, k, dt)) {
+    lamp(p, k.light, dt);
+    if (p.vault) p.boost = 0;
+    return;
+  }
+  const len = Math.hypot(k.x, k.z);
+  const run = len && !p.injured && !p.low && k.run && !p.tired;
+  p.motion = p.injured && p.low ? "Prone" : p.low ? "Crouch" : "Idle";
+  lamp(p, k.light, dt);
+  if (!len || p.low || p.injured || p.tired) p.boost = 0;
+  if (!len) return recover(p, dt);
+  const ox = p.x, oz = p.z;
+  const c = Math.cos(p.yaw), a = Math.sin(p.yaw);
+  const heading = steer(
+    p,
+    (k.x * c + k.z * a) / len,
+    (k.z * c - k.x * a) / len,
+    dt
+  );
+  const distance = p.injured ? (p.low ? 0.82 : 1.94) * dt : p.low ? 1.7 * dt : sprintDistance(p, run, dt);
+  const travel = distance * (p.hunter ? 1.09 : 1);
+  walk(s, p, heading.x * travel, heading.z * travel);
+  if (p.x !== ox || p.z !== oz) {
+    if (run) spend(p, dt * 20);
+    else recover(p, dt);
+    p.motion = p.injured ? p.low ? "Crawl" : "Limp" : p.low ? "Sneak" : run ? "Sprint" : "Walk";
+    p.stride = (p.stride || 0) + Math.hypot(p.x - ox, p.z - oz) / (strideLength[p.motion] * footing[floorAt({ x: (p.x + ox) / 2, z: (p.z + oz) / 2 })].length);
+    p.direction = Math.atan2(p.x - ox, p.z - oz);
+  } else {
+    p.boost = 0;
+    recover(p, dt);
+  }
+}
+
+// shared/levels.js
+function level({ x }) {
+  return x > 25 ? "roof" : x < -25 ? "basement" : "main";
+}
+var sameLevel = (a, b) => level(a) === level(b);
+
+// shared/botNav.js
+var step = 0.5;
+var margin = 0.39;
+var bounds = { main: [-13.5, 16, -21.5, 19.5], roof: [30.5, 49.5, -9.5, 5.5], basement: [-46.5, -33.5, -14.5, 5.5] };
+var grids = /* @__PURE__ */ new Map();
+var obstacles = [...walls, ...solid2];
+function inside(x, z, floor) {
+  if (floor !== "main") return true;
+  if (z > 10) return Math.abs(x) <= 6.5;
+  return x <= 13.5 || z < -10 && x <= 16;
+}
+function staticFree(x, z, floor) {
+  const [a, b, c, d] = bounds[floor];
+  return x >= a && x <= b && z >= c && z <= d && inside(x, z, floor) && !obstacles.some(([cx, cz, w, h]) => Math.abs(x - cx) < w / 2 + margin && Math.abs(z - cz) < h / 2 + margin);
+}
+function grid(floor) {
+  if (grids.has(floor)) return grids.get(floor);
+  const [a, b, c, d] = bounds[floor], nodes = [], index = /* @__PURE__ */ new Map();
+  for (let x = a; x <= b; x += step) for (let z = c; z <= d; z += step)
+    if (staticFree(x, z, floor)) {
+      const id = nodes.length;
+      nodes.push({ x, z, id });
+      index.set(x + "," + z, id);
+    }
+  const edges = nodes.map((p) => {
+    const out = [];
+    for (const dx of [-step, 0, step]) for (const dz of [-step, 0, step]) {
+      if (!dx && !dz) continue;
+      const id = index.get(p.x + dx + "," + (p.z + dz));
+      if (id === void 0) continue;
+      if (dx && dz && (!index.has(p.x + dx + "," + p.z) || !index.has(p.x + "," + (p.z + dz)))) continue;
+      if (!staticFree(p.x + dx / 2, p.z + dz / 2, floor)) continue;
+      out.push([id, Math.hypot(dx, dz)]);
+    }
+    return out;
+  });
+  const result = { nodes, edges };
+  grids.set(floor, result);
+  return result;
+}
+function dynamicFree(s, x, z) {
+  return !shutterBlocks(s, x, z, margin) && !doors.some((_, i) => s.open[i] && !s.swings?.[i] && panelHit(s, i, x, z, margin));
+}
+function routeClear(s, a, b) {
+  const floor = level(a);
+  if (level(b) !== floor) return false;
+  const n = Math.max(1, Math.ceil(dist(a, b) / 0.17));
+  for (let i = 1; i <= n; i++) {
+    const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n;
+    if (!staticFree(x, z, floor) || !dynamicFree(s, x, z)) return false;
+  }
+  return true;
+}
+function nearest(nodes, p, free) {
+  let best = -1, d = Infinity;
+  for (const n of nodes) {
+    const cost = (p.x - n.x) ** 2 + (p.z - n.z) ** 2;
+    if (cost < d && free(n)) {
+      best = n.id;
+      d = cost;
+    }
+  }
+  return best;
+}
+function push(heap, v) {
+  let i = heap.length;
+  heap.push(v);
+  while (i) {
+    const p = i - 1 >> 1;
+    if (heap[p][0] <= v[0]) break;
+    heap[i] = heap[p];
+    i = p;
+  }
+  heap[i] = v;
+}
+function pop(heap) {
+  const top = heap[0], last = heap.pop();
+  if (!heap.length) return top;
+  let i = 0;
+  while (i * 2 + 1 < heap.length) {
+    let c = i * 2 + 1;
+    if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
+    if (heap[c][0] >= last[0]) break;
+    heap[i] = heap[c];
+    i = c;
+  }
+  heap[i] = last;
+  return top;
+}
+function botRoute(s, p, goal2) {
+  const floor = level(p);
+  if (level(goal2) !== floor) return [];
+  if (routeClear(s, p, goal2)) return [{ x: goal2.x, z: goal2.z }];
+  const { nodes, edges } = grid(floor), free = (n) => dynamicFree(s, n.x, n.z);
+  const from = nearest(nodes, p, (n) => free(n) && dist(n, p) < 1.65), to = nearest(nodes, goal2, (n) => free(n) && dist(n, goal2) < 1.65);
+  if (from < 0 || to < 0) return [];
+  const cost = new Float64Array(nodes.length).fill(Infinity), parent = new Int32Array(nodes.length).fill(-1), heap = [];
+  cost[from] = 0;
+  push(heap, [dist(nodes[from], nodes[to]), from, 0]);
+  while (heap.length) {
+    const [, id, base] = pop(heap);
+    if (base !== cost[id]) continue;
+    if (id === to) break;
+    for (const [next, d] of edges[id]) {
+      const n = nodes[next];
+      if (!free(n)) continue;
+      const crowd = s.players.some((q) => q.id !== p.id && !q.out && q.hidden == null && dist(n, q) < 0.66) ? 2 : 0;
+      const nextCost = base + d + crowd;
+      if (nextCost >= cost[next]) continue;
+      cost[next] = nextCost;
+      parent[next] = id;
+      push(heap, [nextCost + dist(n, nodes[to]), next, nextCost]);
+    }
+  }
+  if (!Number.isFinite(cost[to])) return [];
+  const path = [];
+  for (let i = to; i !== -1; i = parent[i]) path.push(nodes[i]);
+  path.reverse();
+  const out = [];
+  let at = p;
+  for (let i = 0; i < path.length; ) {
+    let j = i;
+    while (j + 1 < path.length && routeClear(s, at, path[j + 1])) j++;
+    out.push(path[j]);
+    at = path[j];
+    i = j + 1;
+  }
+  if (routeClear(s, at, goal2)) out.push({ x: goal2.x, z: goal2.z });
+  return out;
+}
+
+// shared/bots.js
+var difficulties = {
+  easy: { sight: 8, think: 0.55, run: 0, memory: 2, pause: 2.5 },
+  normal: { sight: 12, think: 0.32, run: 1, memory: 3, pause: 1.3 },
+  hard: { sight: 16, think: 0.14, run: 1, memory: 4.5, pause: 0.5 }
+};
+var aim = (p, q) => Math.atan2(p.x - q.x, p.z - q.z);
+var point = (x, z) => ({ x, z });
+var records = [1, 0, 2, 3].map((i) => ({ i, ...items[i], z: items[i].z + 0.5 }));
+var eastLift = point(2.77, -8.25);
+var westLift = point(-2.77, -8.25);
+var roofReturn = point(40, 4.25);
+var basementReturn = point(-40, 4.25);
+var radio = point(40, -3.21);
+var patrol = [
+  point(2.7, -8),
+  point(2.56, -3.5),
+  point(0, 5),
+  point(-2.8, 6.2),
+  point(-7.5, 5),
+  point(-8, -6.5),
+  point(-8, -12.7),
+  point(6.5, -12.7),
+  point(6.5, -6.5),
+  point(2.7, -4.2),
+  point(0, 8.8),
+  point(0, 11)
+];
+var input = (p, extra = {}) => ({ x: 0, z: 0, yaw: p.yaw, pitch: 0, light: p.battery > 3, ...extra });
+var request = (p, label, yaw = p.yaw) => input(p, { yaw, use: true, expected: label });
+function offer(s, p, label, yaw) {
+  if (action(s, { ...p, yaw })?.[0] === label) return request(p, label, yaw);
+}
+function goal(x, z, label, yaw, tag = label) {
+  return { x, z, label, yaw, tag };
+}
+function liftGoal(p, destination) {
+  if (level(p) === "roof") return goal(roofReturn.x, roofReturn.z, "Lift to Reception", Math.PI, "roof-return");
+  if (level(p) === "basement") return goal(basementReturn.x, basementReturn.z, "Lift to Reception", Math.PI, "basement-return");
+  if (destination === "roof") return goal(eastLift.x, eastLift.z, "Lift to Roof", -0.27, "roof-lift");
+  if (destination === "basement") return goal(westLift.x, westLift.z, "Lift to Basement", -0.27, "basement-lift");
+}
+function targetAction(s, p, q, label) {
+  const yaw = aim(p, q);
+  return sameLevel(p, q) && dist(p, q) < 1.49 ? offer(s, p, label, yaw) : void 0;
+}
+function investigator(s, p, mind) {
+  const teammates = s.players.filter((q) => !q.hunter && !q.out && q.id !== p.id);
+  const hunter2 = s.players[0], danger = active(hunter2) && sameLevel(p, hunter2) && dist(p, hunter2) < 4 && visible(s, p, hunter2);
+  const rescued = teammates.filter((q) => q.caught && sameLevel(q, p)).sort((a, b) => dist(p, a) - dist(p, b))[0];
+  const nearestRescuer = rescued && s.players.filter((q) => q.bot && !q.hunter && active(q) && sameLevel(q, rescued)).sort((a, b) => dist(a, rescued) - dist(b, rescued))[0];
+  if (rescued && nearestRescuer?.id === p.id && !danger) {
+    const use = targetAction(s, p, rescued, "Rescue");
+    if (use) return { use };
+    return { target: goal(rescued.x, rescued.z, "Rescue", aim(p, rescued), "rescue-" + rescued.id), run: true };
+  }
+  const stranded = teammates.find((q) => q.caught && !sameLevel(q, p) && !s.players.some((b) => b.bot && !b.hunter && active(b) && sameLevel(b, q)));
+  if (stranded && !danger && s.players.filter((q) => q.bot && !q.hunter && active(q)).sort((a, b) => a.id - b.id)[0]?.id === p.id)
+    return { target: liftGoal(p, level(stranded)) };
+  if (p.battery < 13 && !danger) {
+    const cell = cells.filter((c) => !s.taken.includes(c.id) && sameLevel(p, c) && dist(p, c) < 4).sort((a, b) => dist(p, a) - dist(p, b))[0];
+    if (cell) {
+      const x = cell.x + 0.78 * Math.sin(cell.yaw), z = cell.z + 0.78 * Math.cos(cell.yaw);
+      return { target: goal(x, z, "Take battery", aim({ x, z }, cell), "cell-" + cell.id) };
+    }
+  }
+  if (s.sent) {
+    if (level(p) !== "main") return { target: liftGoal(p, "main") };
+    const sign = p.id % 2 ? -1 : 1;
+    return { target: goal(4 * sign, 18.64, "Escape", Math.PI, "escape"), run: danger };
+  }
+  if (s.found.length >= 3) {
+    if (level(p) === "roof") return { target: goal(radio.x, radio.z, "Transmit", 0, "radio") };
+    return { target: liftGoal(p, "roof"), run: danger };
+  }
+  if (level(p) !== "main") return { target: liftGoal(p, "main") };
+  const available = records.filter((r2) => !s.found.includes(r2.i));
+  const bots = s.players.filter((q) => q.bot && !q.hunter && active(q));
+  const index = bots.findIndex((q) => q.id === p.id);
+  const r = available[Math.max(0, index) % available.length];
+  if (r) return { target: goal(r.x, r.z, "Collect record", 0, "record-" + r.i), run: danger };
+}
+function hunter(s, p, mind, ai, dt) {
+  const team = s.players.filter((q) => !q.hunter && active(q));
+  const seen = team.filter((q) => sameLevel(p, q) && q.hidden == null && !q.cover && (dist(p, q) < ai.sight && visible(s, p, q) || q.motion === "Sprint" && dist(p, q) < 7)).sort((a, b) => dist(p, a) - dist(p, b))[0];
+  if (seen) {
+    if (mind.seen !== seen.id) mind.reaction = ai.think;
+    mind.seen = seen.id;
+    mind.known = { x: seen.x, z: seen.z };
+    mind.memory = ai.memory;
+  } else mind.memory = Math.max(0, (mind.memory || 0) - dt);
+  mind.reaction = Math.max(0, (mind.reaction || 0) - dt);
+  if (seen && mind.reaction <= 0) {
+    const use = targetAction(s, p, seen, "Capture");
+    if (use) return { use };
+  }
+  if (mind.memory > 0 && mind.known && sameLevel(p, mind.known)) {
+    if (!seen) {
+      const spot = hiding.find((q) => dist(q, mind.known) < 1.8 && dist(q, p) < 1.5);
+      if (spot) {
+        const label = action(s, { ...p, yaw: aim(p, spot) })?.[0];
+        if (label?.startsWith("Search ")) return { use: request(p, label, aim(p, spot)) };
+      }
+    }
+    return { target: { ...mind.known, tag: "chase" }, run: !!ai.run && p.energy > 32 };
+  }
+  mind.seen = null;
+  if (level(p) === "roof" && !s.sent) {
+    mind.visitedRoof = true;
+    mind.roofPatrol = (mind.roofPatrol || 0) + dt;
+    if (mind.roofPatrol < 7) return { target: { ...radio, tag: "roof-guard" }, run: false };
+  }
+  if (level(p) !== "main") return { target: liftGoal(p, "main") };
+  if (s.sent) {
+    const gate = point(p.id % 2 ? -4 : 4, 17.4);
+    let g = mind.patrol % 2 ? point(-gate.x, 17.4) : gate;
+    if (dist(p, g) < 0.45) {
+      mind.patrol = (mind.patrol || 0) + 1;
+      g = mind.patrol % 2 ? point(-gate.x, 17.4) : gate;
+    }
+    return { target: { ...g, tag: "gate-" + mind.patrol } };
+  }
+  if (s.found.length >= 3 && !mind.visitedRoof) {
+    mind.roofAttempt = (mind.roofAttempt || 0) + dt;
+    if ((mind.roofAttempt || 0) < 15) return { target: liftGoal(p, "roof") };
+    mind.visitedRoof = true;
+  }
+  let target = patrol[(mind.patrol || 0) % patrol.length];
+  if (dist(p, target) < 0.45) {
+    mind.patrol = (mind.patrol || 0) + 1;
+    target = patrol[mind.patrol % patrol.length];
+  }
+  return { target: { ...target, tag: "patrol-" + (mind.patrol || 0) }, run: false };
+}
+function steerBot(s, p, mind, plan, ai, dt) {
+  if (plan?.use) return plan.use;
+  const target = plan?.target;
+  if (!target) return input(p);
+  if (p.gesture) return input(p);
+  if (target.label) {
+    const yaw = target.label === "Capture" || target.label === "Rescue" ? aim(p, target) : target.yaw;
+    if (dist(p, target) < 0.7) {
+      const use = offer(s, p, target.label, yaw);
+      if (use) return use;
+    }
+  }
+  const moved = mind.last ? dist(p, mind.last) : 1;
+  mind.last = { x: p.x, z: p.z };
+  mind.stuck = moved < 0.015 ? (mind.stuck || 0) + dt : 0;
+  mind.replan = (mind.replan || 0) - dt;
+  const changed = mind.tag !== target.tag || !mind.goal || dist(mind.goal, target) > 0.7 || mind.floor !== level(p);
+  if (changed || !mind.path?.length || mind.replan <= 0 || mind.stuck > 0.65) {
+    mind.goal = { x: target.x, z: target.z };
+    mind.tag = target.tag;
+    mind.floor = level(p);
+    mind.path = botRoute(s, p, target);
+    mind.replan = changed ? 0.8 : 1.2;
+    if (mind.stuck > 0.65) mind.stuck = 0;
+  }
+  while (mind.path?.length && dist(p, mind.path[0]) < 0.22) mind.path.shift();
+  const next = mind.path?.[0] || target;
+  if (dist(p, target) < 0.22) return input(p, { yaw: target.yaw ?? p.yaw });
+  for (let i = 0; i < doors.length; i++) {
+    if (s.open[i]) continue;
+    const [x, z] = doors[i], door = { x, z };
+    if (dist(p, door) > 1.65) continue;
+    const n = Math.max(1, Math.ceil(Math.min(2, dist(p, next)) / 0.15)), d = dist(p, next);
+    if (d < 0.01) continue;
+    let crosses = false;
+    for (let j = 1; j <= n; j++) {
+      const u = Math.min(1, j * 0.15 / d);
+      if (panelHit(s, i, p.x + (next.x - p.x) * u, p.z + (next.z - p.z) * u, 0.37)) {
+        crosses = true;
+        break;
+      }
+    }
+    if (crosses) {
+      const use = offer(s, p, "Open door", aim(p, door));
+      if (use) return use;
+    }
+  }
+  return input(p, { z: -1, yaw: aim(p, next), run: !!plan.run && p.energy > 32 && dist(p, next) > 1.2 });
+}
+function createBotController(s, difficulty = "normal") {
+  const ai = Object.hasOwn(difficulties, difficulty) ? difficulties[difficulty] : difficulties.normal;
+  const minds = new Map(s.players.filter((p) => p.bot).map((p, i) => [
+    p.id,
+    { wait: p.hunter ? 3 + ai.pause : 1 + (s.botMatch ? p.id : i + 1) * 0.55 }
+  ]));
+  return function stepBot(p, dt = 0.04) {
+    if (!active(p) || !minds.has(p.id)) return;
+    const mind = minds.get(p.id);
+    let control;
+    if (p.gesture || p.vault || p.cover) control = input(p);
+    else if (p.hidden != null) control = request(p, "Leave hiding place");
+    else if (p.camera) control = request(p, "Leave camera");
+    else {
+      const plan = p.hunter ? hunter(s, p, mind, ai, dt) : investigator(s, p, mind);
+      const tag = plan?.target?.tag;
+      if (!p.hunter && tag && mind.task !== tag) {
+        mind.task = tag;
+        mind.wait = Math.max(mind.wait || 0, ai.pause);
+      }
+      mind.wait = Math.max(0, (mind.wait || 0) - dt);
+      control = mind.wait > 0 && !plan?.use ? input(p) : steerBot(s, p, mind, plan, ai, dt);
+    }
+    move(s, p, control, dt);
+    if (control.use) {
+      const choice = action(s, p);
+      if (choice && choice[0] === control.expected) choice[1]();
+    }
+  };
+}
+
 // server/protocol.js
 var flags = ["run", "low", "light", "use", "vault"];
 var inputKeys = ["seq", "x", "z", "yaw", "pitch", "lean", ...flags];
-var keys = /* @__PURE__ */ new Set(["start", "prepare", "ready", ...inputKeys]);
+var keys = /* @__PURE__ */ new Set(["start", "prepare", "ready", "fillBots", "difficulty", ...inputKeys]);
 var axis = (v) => v === -1 || v === 0 || v === 1;
 var flag = (v) => v === true || v === false || v === 0 || v === 1;
 var present = (o, k) => Object.hasOwn(o, k);
@@ -30309,6 +30660,10 @@ function decodePacket(raw, binary = false) {
     return null;
   }
   if (!k || typeof k !== "object" || Array.isArray(k) || !Object.keys(k).every((key2) => keys.has(key2))) return null;
+  if (present(k, "fillBots") || present(k, "difficulty")) {
+    if (Object.keys(k).length !== 2 || typeof k.fillBots !== "boolean" || !["easy", "normal", "hard"].includes(k.difficulty)) return null;
+    return { kind: "bots", fillBots: k.fillBots, difficulty: k.difficulty };
+  }
   if (present(k, "seq") && (!Number.isSafeInteger(k.seq) || k.seq < 0)) return null;
   if (flags.some((key2) => present(k, key2) && !flag(k[key2]))) return null;
   if (present(k, "x") && !axis(k.x) || present(k, "z") && !axis(k.z) || present(k, "lean") && !axis(k.lean) || present(k, "yaw") && (!Number.isFinite(k.yaw) || Math.abs(k.yaw) > 1e6) || present(k, "pitch") && !Number.isFinite(k.pitch)) return null;
@@ -30402,11 +30757,30 @@ function remove(r, seat, now = Date.now()) {
     r.adminPaused = false;
   }
   r.lobbySince = now;
+  r.startError = null;
 }
-function message(r, seat, k, prepareMs, counters) {
+var botCount = (r) => r.game && !r.game.end ? r.game.players.filter((p) => p.bot).length : 0;
+function message(r, seat, k, prepareMs, counters, remainingBots) {
+  if (k.kind === "bots") {
+    if (r.clients.values().next().value !== seat || r.game && !r.game.end) return;
+    r.fillBots = k.fillBots;
+    r.difficulty = k.difficulty;
+    r.startError = null;
+    return;
+  }
   if (k.kind === "start") {
-    if (r.clients.size < 2 || r.game && !r.game.end || r.clients.values().next().value !== seat || [...r.clients.values()].some((c) => !c.ws)) return;
-    r.game = start(assign(r, [...r.clients.keys()]));
+    if (!r.fillBots && r.clients.size < 2 || r.game && !r.game.end || r.clients.values().next().value !== seat || [...r.clients.values()].some((c) => !c.ws)) return;
+    const count = r.fillBots ? 6 - r.clients.size : 0;
+    if (count > remainingBots()) {
+      r.startError = "Not enough AI capacity. Wait for another round to end or turn off bot fill.";
+      return;
+    }
+    r.startError = null;
+    const ids = [...r.clients.keys(), ...Array.from({ length: count }, (_, i) => -1 - i)];
+    r.game = start(assign(r, ids));
+    for (const p of r.game.players) if (p.id < 0) p.bot = true;
+    r.botStep = count ? createBotController(r.game, r.difficulty) : null;
+    if (count) r.game.botDifficulty = r.difficulty;
     r.lobbySince = null;
     r.adminPaused = false;
     delete r.preparing;
@@ -30429,17 +30803,21 @@ function message(r, seat, k, prepareMs, counters) {
     return;
   }
   if (k.seq) seat.lastSeq = k.seq;
-  const { kind, ...input } = k;
+  const { kind, ...input2 } = k;
   seat.input = {
-    ...input,
-    use: !!(input.use || seat.input?.use),
-    vault: !!(input.vault || seat.input?.vault)
+    ...input2,
+    use: !!(input2.use || seat.input?.use),
+    vault: !!(input2.vault || seat.input?.vault)
   };
   seat.last = Date.now();
 }
 function simulate(r, now) {
   const s = r.game;
   for (const p of s.players) {
+    if (p.bot) {
+      r.botStep(p, 0.04);
+      continue;
+    }
     const seat = r.clients.get(p.id), k = seat.input;
     if (k) seat.ack = k.seq;
     if (!active(p) || !k || !p.vault && now - seat.last > 400) {
@@ -30458,6 +30836,7 @@ function attachRooms(server2, {
   prepareMs = 9e4,
   maxRooms = 64,
   maxSeats = maxRooms * 6,
+  maxBots = Math.min(30, maxRooms * 5),
   transportReserve = 16,
   lobbyIdleMs = 18e5,
   inputRate = 80,
@@ -30483,6 +30862,7 @@ function attachRooms(server2, {
   let seq = 0, closing = false, admissionPaused = false;
   const wss = new import_websocket_server.default({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms2.values()].reduce((sum, r) => sum + r.clients.size, 0);
+  const usedBots = () => [...rooms2.values()].reduce((sum, r) => sum + botCount(r), 0);
   function reject(ws, code, reason) {
     counters.rejectedJoins++;
     ws.close(code, reason);
@@ -30521,7 +30901,7 @@ function attachRooms(server2, {
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
     if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms2.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
-    const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now() };
+    const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now(), fillBots: false, difficulty: "normal" };
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find((c) => "resume." + c.token === ws.protocol);
@@ -30544,6 +30924,7 @@ function attachRooms(server2, {
         session
       };
       r.clients.set(seat.id, seat);
+      r.startError = null;
       r.lobbySince = Date.now();
       rooms2.set(code, r);
     }
@@ -30580,7 +30961,7 @@ function attachRooms(server2, {
       }
       seat.badPackets = 0;
       seat.pong = Date.now();
-      message(r, seat, packet, prepareMs, counters);
+      message(r, seat, packet, prepareMs, counters, () => maxBots - usedBots());
     });
     ws.on("close", (status) => {
       if (seat.ws !== ws || rooms2.get(code) !== r) return;
@@ -30637,7 +31018,7 @@ function attachRooms(server2, {
       const paused = !!r.adminPaused || [...r.clients.values()].some((c) => !c.ws);
       const loading = assemblyTick(r, now, paused);
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
-      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
+      const shared = JSON.stringify({ count: r.clients.size, fillBots: r.fillBots, difficulty: r.difficulty, startError: r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
       const prefix = shared.slice(0, -1) + ",";
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
@@ -30697,12 +31078,21 @@ function attachRooms(server2, {
         paused: !!r.adminPaused,
         records: r.game?.found.length ?? 0,
         sent: !!r.game?.sent,
+        fillBots: r.fillBots,
+        difficulty: r.difficulty,
+        bots: botCount(r),
         seats: [...r.clients.values()].map((c) => ({
           id: c.id,
           connected: !!c.ws,
           host: r.clients.values().next().value === c,
           role: r.game?.players.find((p) => p.id === c.id)?.role || null
-        }))
+        })).concat(r.game && !r.game.end ? r.game.players.filter((p) => p.bot).map((p) => ({
+          id: p.id,
+          role: p.role,
+          bot: true,
+          connected: false,
+          host: false
+        })) : [])
       }));
     },
     adminAction(command) {
@@ -30757,9 +31147,10 @@ function attachRooms(server2, {
         rooms: groups.length,
         activeRounds: groups.filter((r) => r.game && !r.game.end).length,
         seats: seats.length,
+        bots: usedBots(),
         reservedSeats: seats.filter((c) => !c.ws).length,
         sockets: wss.clients.size,
-        limits: { rooms: maxRooms, seats: maxSeats },
+        limits: { rooms: maxRooms, seats: maxSeats, bots: maxBots },
         acceptingNewRooms: !closing && !admissionPaused && groups.length < maxRooms && seats.length < maxSeats,
         admissionPaused,
         counters: { ...counters }
@@ -30793,6 +31184,7 @@ function serverOptions(env = process.env) {
     maxRooms,
     maxSeats,
     origins,
+    maxBots: integer(env, "NOIR_MAX_BOTS", Math.min(30, maxRooms * 5), 0, maxRooms * 5),
     lobbyIdleMs: integer(env, "NOIR_LOBBY_IDLE_MS", 18e5, 1e3, 864e5),
     detailedHealth: integer(env, "NOIR_HEALTH_DETAIL", 0, 0, 1) === 1
   };
@@ -30826,7 +31218,7 @@ function adminDashboard(nonce) {
 <div class="sectionHead"><h2>Rooms and seats</h2><span id="roomCount" class="muted"></span></div><section id="roomList" aria-label="Active room list"></section>
 <div class="sectionHead"><h2>Health and security</h2></div><section class="details"><div class="card"><strong>Process</strong><dl id="process"></dl></div><div class="card"><strong>Connection counters</strong><dl id="counters"></dl></div></section>
 <div class="sectionHead"><h2>Operator activity</h2></div><div class="card"><ul id="audit"></ul><p class="muted">Recent actions are kept in memory only. No access keys, tokens or network addresses are displayed.</p></div></main>`,
-    `const $=id=>document.getElementById(id),notice=$("notice");let paused=false,busy=false,last=null;function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}function button(text,cls,fn){const b=el("button",text,cls);b.type="button";b.addEventListener("click",fn);return b}function fmt(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0")}function dl(node,values){node.replaceChildren();for(const [k,v] of values){node.append(el("dt",k),el("dd",String(v)))}}async function call(url,body){const options={cache:"no-store"};if(body!==undefined){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body)}const response=await fetch(url,options);if(response.status===401){location.replace("/admin");throw Error("Session expired")}if(!response.ok)throw Error(response.status===409?"Room state changed. Refresh and retry.":"Request failed ("+response.status+")");return response.status===204?null:response.json()}async function perform(data,prompt){if(busy||!confirm(prompt))return;busy=true;$("admission").disabled=true;try{await call("/admin/api/action",data);notice.textContent="Action completed.";await refresh(true)}catch(e){notice.textContent=e.message}finally{busy=false;$("admission").disabled=false}}function render(data){const s=data.stats;paused=s.admissionPaused;$("rooms").textContent=s.rooms+" / "+s.limits.rooms;$("rounds").textContent=s.activeRounds;$("players").textContent=(s.seats-s.reservedSeats)+" / "+s.limits.seats;$("uptime").textContent=fmt(data.process.uptime);$("admissionStatus").textContent=paused?"New room creation paused \xB7 Existing rooms remain available":s.acceptingNewRooms?"Accepting new rooms":"Room or seat limit reached";$("admission").textContent=paused?"Resume new rooms":"Pause new rooms";$("admission").disabled=busy;$("roomCount").textContent=data.rooms.length+" rooms";const list=$("roomList");list.replaceChildren();if(!data.rooms.length)list.append(el("p","No rooms currently connected.","card"));for(const r of data.rooms){const card=el("article",null,"card room"),head=el("div",null,"roomHead"),identity=el("div"),actions=el("div",null,"actions");identity.append(el("span",r.code,"roomCode"),document.createTextNode(" "),el("span",r.state,"state"));head.append(identity,actions);if(r.state!=="Lobby"&&r.state!=="Ended"){actions.append(button(r.paused?"Resume round":"Pause round","",()=>perform({action:"pause",code:r.code,paused:!r.paused},r.paused?"Resume this round?":"Pause the match clock and player controls?")));actions.append(button("End round","danger",()=>perform({action:"end",code:r.code},"Interrupt this round? No winner will be awarded.")))}actions.append(button("Close room","danger",()=>perform({action:"close",code:r.code},"Close "+r.code+" and disconnect every seat?")));card.append(head,el("p",r.seats.length+" seats \xB7 "+r.records+"/3 records \xB7 Radio "+(r.sent?"sent":"not sent")+(r.time==null?"":" \xB7 "+fmt(r.time))+(r.result?" \xB7 "+r.result:""),"muted"));const seats=el("ul",null,"seats");for(const s of r.seats){const li=el("li",null,"seat");li.append(el("span",(s.role||"Seat "+s.id)+(s.host?" \xB7 Host":"")+(s.connected?" \xB7 Connected":" \xB7 Reserved")),button("Remove","danger",()=>perform({action:"kick",code:r.code,seat:s.id},"Remove this seat? An active round will be interrupted.")));seats.append(li)}card.append(seats);list.append(card)}dl($("process"),[["Version",data.process.version],["Resident memory",data.process.rssMiB+" MiB"],["Heap used",data.process.heapMiB+" MiB"],["Sockets",s.sockets],["Reserved seats",s.reservedSeats]]);dl($("counters"),Object.entries(s.counters));const log=$("audit");log.replaceChildren();if(!data.audit.length)log.append(el("li","No operator actions yet.","log"));for(const a of data.audit)log.append(el("li",new Date(a.at).toLocaleString()+" \xB7 "+a.action+(a.code?" \xB7 "+a.code:"")+(a.seat?" \xB7 seat "+a.seat:""),"log"));$("refreshInfo").textContent="Updated "+new Date().toLocaleTimeString()}async function refresh(force=false){if(!force&&(busy||document.activeElement?.closest("#roomList")))return;try{const data=await call("/admin/api/status");const key=JSON.stringify(data);if(key!==last){last=key;render(data)}}catch(e){notice.textContent=e.message}}$("admission").onclick=()=>perform({action:"admission",paused:!paused},paused?"Allow new rooms again?":"Pause creation of new rooms? Existing rooms are not disconnected.");$("refresh").onclick=()=>refresh(true);$("logout").onclick=async()=>{try{await call("/admin/logout",{});location.replace("/admin")}catch(e){notice.textContent=e.message}};refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);`
+    `const $=id=>document.getElementById(id),notice=$("notice");let paused=false,busy=false,last=null;function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}function button(text,cls,fn){const b=el("button",text,cls);b.type="button";b.addEventListener("click",fn);return b}function fmt(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0")}function dl(node,values){node.replaceChildren();for(const [k,v] of values){node.append(el("dt",k),el("dd",String(v)))}}async function call(url,body){const options={cache:"no-store"};if(body!==undefined){options.method="POST";options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(body)}const response=await fetch(url,options);if(response.status===401){location.replace("/admin");throw Error("Session expired")}if(!response.ok)throw Error(response.status===409?"Room state changed. Refresh and retry.":"Request failed ("+response.status+")");return response.status===204?null:response.json()}async function perform(data,prompt){if(busy||!confirm(prompt))return;busy=true;$("admission").disabled=true;try{await call("/admin/api/action",data);notice.textContent="Action completed.";await refresh(true)}catch(e){notice.textContent=e.message}finally{busy=false;$("admission").disabled=false}}function render(data){const s=data.stats;paused=s.admissionPaused;$("rooms").textContent=s.rooms+" / "+s.limits.rooms;$("rounds").textContent=s.activeRounds;$("players").textContent=(s.seats-s.reservedSeats)+" / "+s.limits.seats;$("uptime").textContent=fmt(data.process.uptime);$("admissionStatus").textContent=paused?"New room creation paused \xB7 Existing rooms remain available":s.acceptingNewRooms?"Accepting new rooms":"Room or seat limit reached";$("admission").textContent=paused?"Resume new rooms":"Pause new rooms";$("admission").disabled=busy;$("roomCount").textContent=data.rooms.length+" rooms";const list=$("roomList");list.replaceChildren();if(!data.rooms.length)list.append(el("p","No rooms currently connected.","card"));for(const r of data.rooms){const card=el("article",null,"card room"),head=el("div",null,"roomHead"),identity=el("div"),actions=el("div",null,"actions");identity.append(el("span",r.code,"roomCode"),document.createTextNode(" "),el("span",r.state,"state"));head.append(identity,actions);if(r.state!=="Lobby"&&r.state!=="Ended"){actions.append(button(r.paused?"Resume round":"Pause round","",()=>perform({action:"pause",code:r.code,paused:!r.paused},r.paused?"Resume this round?":"Pause the match clock and player controls?")));actions.append(button("End round","danger",()=>perform({action:"end",code:r.code},"Interrupt this round? No winner will be awarded.")))}actions.append(button("Close room","danger",()=>perform({action:"close",code:r.code},"Close "+r.code+" and disconnect every seat?")));card.append(head,el("p",r.seats.length+" seats"+(r.bots?" ("+r.bots+" AI)":"")+" \xB7 "+r.records+"/3 records \xB7 Radio "+(r.sent?"sent":"not sent")+(r.time==null?"":" \xB7 "+fmt(r.time))+(r.result?" \xB7 "+r.result:""),"muted"));const seats=el("ul",null,"seats");for(const s of r.seats){const li=el("li",null,"seat");li.append(el("span",(s.role||"Seat "+s.id)+(s.host?" \xB7 Host":"")+(s.bot?" \xB7 AI":s.connected?" \xB7 Connected":" \xB7 Reserved")));if(!s.bot)li.append(button("Remove","danger",()=>perform({action:"kick",code:r.code,seat:s.id},"Remove this seat? An active round will be interrupted.")));seats.append(li)}card.append(seats);list.append(card)}dl($("process"),[["Version",data.process.version],["Resident memory",data.process.rssMiB+" MiB"],["Heap used",data.process.heapMiB+" MiB"],["Sockets",s.sockets],["Active AI seats",s.bots+" / "+s.limits.bots],["Reserved seats",s.reservedSeats]]);dl($("counters"),Object.entries(s.counters));const log=$("audit");log.replaceChildren();if(!data.audit.length)log.append(el("li","No operator actions yet.","log"));for(const a of data.audit)log.append(el("li",new Date(a.at).toLocaleString()+" \xB7 "+a.action+(a.code?" \xB7 "+a.code:"")+(a.seat?" \xB7 seat "+a.seat:""),"log"));$("refreshInfo").textContent="Updated "+new Date().toLocaleTimeString()}async function refresh(force=false){if(!force&&(busy||document.activeElement?.closest("#roomList")))return;try{const data=await call("/admin/api/status");const key=JSON.stringify(data);if(key!==last){last=key;render(data)}}catch(e){notice.textContent=e.message}}$("admission").onclick=()=>perform({action:"admission",paused:!paused},paused?"Allow new rooms again?":"Pause creation of new rooms? Existing rooms are not disconnected.");$("refresh").onclick=()=>refresh(true);$("logout").onclick=async()=>{try{await call("/admin/logout",{});location.replace("/admin")}catch(e){notice.textContent=e.message}};refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);`
   );
 }
 
@@ -30857,7 +31249,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
   ttlMs = 4 * 60 * 60 * 1e3,
   maxSessions = 16,
   attempts = { rate: 0.2, burst: 5, globalRate: 1, globalBurst: 15 },
-  version = "0.16.37"
+  version = "0.16.38"
 } = {}) {
   const secure = !!config?.origin, name = secure ? "__Secure-noir-admin" : "noir-admin-local", cookieAttrs = "Path=/admin; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
   const sessions = /* @__PURE__ */ new Map(), audit = [], gate = upgradeGate(attempts), secret = config ? digest(config.password) : null;

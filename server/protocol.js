@@ -2,7 +2,7 @@
 // browser's keyboard controls and sequence-less local scripted test clients.
 const flags = ["run", "low", "light", "use", "vault"];
 const inputKeys = ["seq", "x", "z", "yaw", "pitch", "lean", ...flags];
-const keys = new Set(["start", "prepare", "ready", ...inputKeys]);
+const keys = new Set(["start", "prepare", "ready", "fillBots", "difficulty", ...inputKeys]);
 const axis = (v) => v === -1 || v === 0 || v === 1;
 const flag = (v) => v === true || v === false || v === 0 || v === 1;
 const present = (o, k) => Object.hasOwn(o, k);
@@ -17,6 +17,11 @@ export function decodePacket(raw, binary = false) {
   }
   if (!k || typeof k !== "object" || Array.isArray(k) ||
       !Object.keys(k).every((key) => keys.has(key))) return null;
+  if (present(k,"fillBots") || present(k,"difficulty")) {
+    if (Object.keys(k).length!==2 || typeof k.fillBots!=="boolean" ||
+        !["easy","normal","hard"].includes(k.difficulty)) return null;
+    return {kind:"bots",fillBots:k.fillBots,difficulty:k.difficulty};
+  }
   if (present(k, "seq") && (!Number.isSafeInteger(k.seq) || k.seq < 0)) return null;
   if (flags.some((key) => present(k, key) && !flag(k[key]))) return null;
   if (present(k, "x") && !axis(k.x) || present(k, "z") && !axis(k.z) ||

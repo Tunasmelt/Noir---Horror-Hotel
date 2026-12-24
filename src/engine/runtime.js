@@ -344,6 +344,7 @@ export function run(
             ? "Corridor CCTV"
             : place(p),
       role: p.role,
+      roomBots: online?s.players.filter(q=>q.bot).length:0,
       count: s.found.length,
       light: lit(view),
       injury: Math.ceil(p.injured || 0),

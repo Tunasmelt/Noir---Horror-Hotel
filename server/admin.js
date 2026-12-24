@@ -27,7 +27,7 @@ function validCommand(x){
 export function mountAdmin(app,config,rooms,jsonParser,{
   now=Date.now,ttlMs=4*60*60*1000,maxSessions=16,
   attempts={rate:.2,burst:5,globalRate:1,globalBurst:15},
-  version="0.16.37",
+  version="0.16.38",
 }={}){
   // Entire prefix is handled before the player gate and never falls through
   // to public static files. Disabled administration looks like a missing URL.

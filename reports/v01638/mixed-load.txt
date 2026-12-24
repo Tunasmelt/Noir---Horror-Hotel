@@ -1,0 +1,11 @@
+Room 1 | snapshots 439 | effective simulation Hz 21.95 | The Silencer wins
+Room 2 | snapshots 446 | effective simulation Hz 22.30 | The Silencer wins
+Room 3 | snapshots 487 | effective simulation Hz 24.35 | active
+Room 4 | snapshots 487 | effective simulation Hz 24.35 | active
+Room 5 | snapshots 487 | effective simulation Hz 24.35 | active
+Room 6 | snapshots 436 | effective simulation Hz 21.80 | The Silencer wins
+PASS | 6 rooms, 6 human sockets, 30 starting AI actors | 20.00 s | valid isolated rosters and motion
+The ordinary latency runner overlapped part of this probe. The effective
+simulation rate uses the whole 20-second window, so rooms that finished early
+have lower reported rates, not necessarily slower active ticks. This is a
+loopback scripted functional probe, not a production capacity certification.

@@ -1,0 +1,15 @@
+✔ bot configuration has one human, unique roles, bounded seats and a real match clock (82.162135ms)
+✔ investigator bots complete records, lifts, radio and majority escape with 1–5 bots (1991.487808ms)
+✔ bot Silencer captures a stationary lone investigator with the normal contact action (84.198224ms)
+✔ a teammate bot rescues the human with a real assist and injury state (44.425681ms)
+✔ navigation stays on a level, opens ordinary doors and avoids the desk (61.977343ms)
+✔ difficulty changes behavior rather than movement or objective rules (482.434236ms)
+✔ shared controller completes a six-seat mixed roster with server-style actor IDs (600.258959ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3592.161566

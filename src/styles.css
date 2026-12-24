@@ -969,3 +969,7 @@ footer strong,
 .botEnd { position:fixed; z-index:12; top:50%; left:50%; transform:translate(-50%,-50%); width:min(92vw,390px); max-height:86svh; overflow:auto; background:#151619; border:1px solid #93815c; padding:20px; box-shadow:0 20px 80px #000c; }
 .botEnd button { width:100%; min-height:44px; margin-top:8px; }
 .game .pad[hidden] { display:none; }
+
+.roomBots label:first-child { grid-template-columns:1fr auto; }
+.roomBots input[type="checkbox"] { width:20px; height:20px; margin:0; accent-color:#c9ae75; }
+.roomBots p { margin:0; font-size:13px; }

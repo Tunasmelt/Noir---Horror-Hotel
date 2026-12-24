@@ -1,4 +1,4 @@
-NOIR    /    THE HOLLOW HOTEL                                 0.16.37
+NOIR    /    THE HOLLOW HOTEL                                 0.16.38
 
 HOST ON A COMPUTER
 Extract the entire ZIP. Use Node.js 22.12 or newer and a WebGL 2 browser.
@@ -16,7 +16,9 @@ Choose Create private room. On the same Wi-Fi, other players open the
 host's local network address printed in the terminal, then enter the
 six-character code. If several addresses appear, use the computer's
 Wi-Fi IPv4 address. Localhost only works on the host. On a phone use Lite.
-Start with 2–6 players. For a full round try 5 or 6. This package does
+Start with 2–6 humans, or enable Fill empty seats with bots and choose
+AI difficulty to start a full six-actor round with as few as one human.
+Friends can join before the round starts. This package does
 not provide a public URL by itself. For online hosting, use the source
 repository deployment guide (docs/DEPLOY.md). Rooms last only while the
 server runs.

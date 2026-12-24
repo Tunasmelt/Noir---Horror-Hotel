@@ -94,12 +94,19 @@ try {
       assert.equal((await request("/access/logout",{method:"POST",headers:{origin,cookie:b}})).status,204);
       assert.equal((await revoked)[0],4012);
       await wait(()=>host.state.s.end,"interrupted");
+      host.send('{"fillBots":true,"difficulty":"hard"}');
+      await wait(()=>host.state.fillBots,"mixed configuration");
+      host.send('{"start":true}');
+      await wait(()=>host.state.s&&!host.state.s.end&&host.state.s.players.filter(p=>p.bot).length===1,"mixed round");
+      const mixed=JSON.parse((await request("/admin/api/status",{headers:{cookie:adminCookie}})).body);
+      assert.equal(mixed.stats.seats,5);assert.equal(mixed.stats.bots,1);
+      assert.equal(mixed.rooms[0].seats.filter(p=>p.bot).length,1);
       assert.equal((await request("/admin/logout",{method:"POST",headers:{origin,cookie:adminCookie}})).status,204);
       assert.equal((await request("/admin/api/status",{headers:{cookie:adminCookie}})).status,401);
       const drained=once(host,"close");child.kill("SIGTERM");
       assert.equal((await drained)[0],4013);
       assert.equal((await exited)[0],0);
-      console.log("PASS | "+entry+" | verified TLS certificate, invite gate, authenticated asset, six authenticated WSS players, ack, session-bound resume, group/admin separation, logout, graceful termination");
+      console.log("PASS | "+entry+" | verified TLS certificate, invite gate, authenticated asset, six authenticated WSS players, ack, session-bound resume, group/admin separation, five humans + one AI rematch, logout, graceful termination");
     } finally {
       for(const socket of sockets)socket.terminate();
       if(child.exitCode===null){child.kill("SIGKILL");await exited;}

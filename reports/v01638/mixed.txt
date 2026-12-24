@@ -1,0 +1,13 @@
+✔ bot configuration is an exact typed control packet; operators can disable bot capacity (2.989466ms)
+✔ one through six humans can start six-seat mixed rounds; human-only mode and host ownership are preserved (1769.19727ms)
+✔ mixed preparation waits only for humans; bots move authoritatively and pause for reconnect and operator (7761.868575ms)
+✔ bot capacity is global, released after end, and never consumes human transport seats (282.840155ms)
+✔ stable mixed rosters rotate every human through each role on rematch (571.515642ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10693.31774

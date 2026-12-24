@@ -26,7 +26,7 @@ export function RoundDebrief({ debrief }) {
   ];
   return (
     <div className="debrief" aria-label="Round debrief">
-      <small>{debrief.mode==="bots"?"Bot match debrief":"Round debrief"} · {players} players</small>
+      <small>{debrief.mode==="bots"?"Bot match debrief":debrief.mode==="mixed"?"Mixed match debrief":"Round debrief"} · {players} players{debrief.mode==="mixed"?" · "+debrief.bots+" AI":""}</small>
       <h3>{interrupted ? "Round interrupted" : round.result}</h3>
       {interrupted && <p>Not counted as a win for either side.</p>}
       <dl className="debriefFacts">

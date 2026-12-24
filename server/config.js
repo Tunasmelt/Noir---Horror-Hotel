@@ -19,6 +19,7 @@ export function serverOptions(env = process.env) {
   }
   return {
     maxRooms, maxSeats, origins,
+    maxBots: integer(env, "NOIR_MAX_BOTS", Math.min(30,maxRooms*5), 0, maxRooms*5),
     lobbyIdleMs: integer(env, "NOIR_LOBBY_IDLE_MS", 1800000, 1000, 86400000),
     detailedHealth: integer(env, "NOIR_HEALTH_DETAIL", 0, 0, 1) === 1,
   };

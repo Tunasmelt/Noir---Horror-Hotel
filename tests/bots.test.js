@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createBotMatch} from "../shared/bots.js";
+import {createBotMatch,createBotController} from "../shared/bots.js";
 import {botRoute} from "../shared/botNav.js";
 import {blocked,dist} from "../shared/world.js";
 import {captureState} from "../shared/partner.js";
+import {start,resolve} from "../shared/match.js";
 const idle=p=>({x:0,z:0,yaw:p.yaw,pitch:0,light:false});
 function run(match,seconds,check=()=>{}){
   for(let i=0;i<seconds*25&&!match.state.end;i++){
@@ -85,4 +86,19 @@ test("difficulty changes behavior rather than movement or objective rules",()=>{
     times.push(900-m.state.time);
   }
   assert.ok(times[0]>times[1]&&times[1]>times[2],times.join(","));
+});
+
+test("shared controller completes a six-seat mixed roster with server-style actor IDs",()=>{
+  // This exercises authoritative bot planning independently of socket scheduling.
+  const s=start([101,102,-1,-2,-3,-4]);
+  for(const p of s.players)if(p.id<0)p.bot=true;
+  const step=createBotController(s,"normal");
+  for(let i=0;i<3000&&!s.end;i++){
+    for(const p of s.players)if(p.bot)step(p,.04);
+    resolve(s,.04);
+  }
+  assert.equal(s.found.length,3);
+  assert.equal(s.sent,true);
+  assert.equal(s.end,"Investigators escaped");
+  assert.ok(s.players.filter(p=>p.bot&&p.out).length>=3);
 });

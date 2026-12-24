@@ -10,6 +10,7 @@ export function completedRound(state, seatId) {
     schema: "noir-round-v1",
     build: BUILD_VERSION,
     players: state.players.length,
+    ...(state.players.some(p=>p.bot)?{mode:"mixed",bots:state.players.filter(p=>p.bot).length}:{}),
     round: outcome(state),
   };
 }

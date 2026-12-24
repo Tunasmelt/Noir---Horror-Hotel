@@ -79,6 +79,10 @@ export function useRoom() {
           playing,
           host: next.host,
           count: next.count,
+          fillBots: next.fillBots===true,
+          difficulty: next.difficulty||"normal",
+          startError: next.startError,
+          bots: next.s?.players.filter(p=>p.bot).length||0,
           end: next.s?.end,
           debrief: completedRound(next.s, next.id),
           paused: next.paused,
@@ -135,5 +139,9 @@ export function useRoom() {
     if (s?.readyState === 1)
       s.send(JSON.stringify({ start: true, prepare: true }));
   }
-  return { room, error, join, leave, start, session: active.current };
+  function configureBots(fillBots,difficulty) {
+    const s=active.current?.socket;
+    if(s?.readyState===1)s.send(JSON.stringify({fillBots,difficulty}));
+  }
+  return { room, error, join, leave, start, configureBots, session: active.current };
 }

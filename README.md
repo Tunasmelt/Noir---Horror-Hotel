@@ -1,6 +1,6 @@
 # NOIR · The Hollow Hotel
 
-**0.16.37 · React 19, Vite, Three.js and Node.js**
+**0.16.38 · React 19, Vite, Three.js and Node.js**
 
 ![Held dossier in Room 102](reports/v01629/full-record.png)
 
@@ -8,9 +8,13 @@
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.38 · Multiplayer bot fill
+
+Create or join a private room. The host can enable **Fill empty seats with bots** and choose difficulty. At round start the server fills the six-seat roster with AI, while existing human-only rooms remain unchanged. Reconnect reservations are protected. [Bot mode](docs/BOTS.md) · [Release review](docs/REVIEW.md).
+
 ## Playtest 0.16.37 · Bots and administrator console
 
-Choose **Play with bots** for a complete local match as the Silencer or Detective, with one to five AI players and three difficulty levels. The private server optionally exposes a separate password-protected operator console at /admin. [Bot mode](docs/BOTS.md) · [Administrator setup](docs/ADMIN.md) · [Release review](docs/REVIEW.md).
+Choose **Play with bots** for a complete local match as the Silencer or Detective, with one to five AI players and three difficulty levels. The private server optionally exposes a separate password-protected operator console at /admin. [Bot mode](docs/BOTS.md) · [Administrator setup](docs/ADMIN.md) · [Release review](docs/REVIEW-v01637.md).
 
 ## Playtest 0.16.36 · Release qualification
 

@@ -18,7 +18,7 @@ const generate = () =>
     (x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32],
   ).join("");
 function App() {
-  const { room, error, join, leave, start, session } = useRoom();
+  const { room, error, join, leave, start, configureBots, session } = useRoom();
   const [record, setRecord] = useState(false),
     [report, setReport] = useState(null);
   const [screen, setScreen] = useState("home");
@@ -120,17 +120,27 @@ function App() {
               <>
                 <p role="status">
                   {room.count}/6 players ·{" "}
-                  {room.count < 2
+                  {room.count < 2 && !room.fillBots
                     ? "Waiting for a friend"
                     : room.host
                       ? "Ready to start"
                       : "Waiting for host"}
                 </p>
                 <RoundDebrief debrief={room.debrief} />
+                {(room.host || room.fillBots) && <section className="botSetup roomBots" aria-label="Multiplayer bot settings">
+                  {room.host ? <>
+                    <label><span>Fill empty seats with bots</span><input type="checkbox" checked={room.fillBots} onChange={e=>configureBots(e.target.checked,room.difficulty)}/></label>
+                    {room.fillBots && <label>AI difficulty<select aria-label="Multiplayer bot difficulty" value={room.difficulty} onChange={e=>configureBots(true,e.target.value)}>
+                      <option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option>
+                    </select></label>}
+                  </> : null}
+                  {room.fillBots && <p role="status">{room.count} human{room.count===1?"":"s"} + {6-room.count} AI · {room.difficulty} difficulty. Friends can join before the round starts.</p>}
+                </section>}
+                {room.startError && room.host && <p role="alert">{room.startError}</p>}
                 {room.host && (
                   <button
                     className="gold"
-                    disabled={room.count < 2}
+                    disabled={room.count < 2 && !room.fillBots}
                     onClick={start}
                   >
                     Start round

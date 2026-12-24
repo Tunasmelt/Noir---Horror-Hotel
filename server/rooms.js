@@ -2,6 +2,7 @@ import { assign } from "./rotation.js";
 import { assemble, assemblyTick } from "./assembly.js";
 import { WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
+import { createBotController } from "../shared/bots.js";
 import { move } from "../shared/movement.js";
 import { start, active, action, resolve } from "../shared/match.js";
 import { decodePacket } from "./protocol.js";
@@ -11,14 +12,34 @@ function remove(r, seat, now = Date.now()) {
   if (!r.clients.delete(seat.id)) return;
   if (r.game && !r.game.end) {r.game.end = "Player left — restart round";r.adminPaused=false;}
   r.lobbySince = now;
+  r.startError=null;
 }
 
-function message(r, seat, k, prepareMs, counters) {
+const botCount = r => r.game && !r.game.end ? r.game.players.filter(p=>p.bot).length : 0;
+function message(r, seat, k, prepareMs, counters, remainingBots) {
+  if (k.kind === "bots") {
+    if (r.clients.values().next().value!==seat || r.game && !r.game.end) return;
+    r.fillBots=k.fillBots;
+    r.difficulty=k.difficulty;
+    r.startError=null;
+    return;
+  }
   if (k.kind === "start") {
-    if (r.clients.size < 2 || r.game && !r.game.end ||
+    if ((!r.fillBots && r.clients.size < 2) || r.game && !r.game.end ||
         r.clients.values().next().value !== seat ||
         [...r.clients.values()].some(c => !c.ws)) return;
-    r.game = start(assign(r, [...r.clients.keys()]));
+    const count=r.fillBots?6-r.clients.size:0;
+    if(count>remainingBots()){
+      r.startError="Not enough AI capacity. Wait for another round to end or turn off bot fill.";
+      return;
+    }
+    r.startError=null;
+    // Negative IDs are internal actor IDs, never allocated to sockets.
+    const ids=[...r.clients.keys(),...Array.from({length:count},(_,i)=>-1-i)];
+    r.game = start(assign(r, ids));
+    for(const p of r.game.players)if(p.id<0)p.bot=true;
+    r.botStep=count?createBotController(r.game,r.difficulty):null;
+    if(count)r.game.botDifficulty=r.difficulty;
     r.lobbySince = null;
     r.adminPaused = false;
     delete r.preparing;
@@ -55,6 +76,7 @@ function message(r, seat, k, prepareMs, counters) {
 function simulate(r, now) {
   const s = r.game;
   for (const p of s.players) {
+    if(p.bot){r.botStep(p,.04);continue;}
     const seat = r.clients.get(p.id), k = seat.input;
     if (k) seat.ack = k.seq;
     if (!active(p) || !k || (!p.vault && now - seat.last > 400)) {
@@ -71,7 +93,7 @@ function simulate(r, now) {
 
 export function attachRooms(server, {
   grace = 15000, prepareMs = 90000,
-  maxRooms = 64, maxSeats = maxRooms * 6, transportReserve = 16,
+  maxRooms = 64, maxSeats = maxRooms * 6, maxBots = Math.min(30,maxRooms*5), transportReserve = 16,
   lobbyIdleMs = 1800000, inputRate = 80, inputBurst = 120,
   invalidLimit = 8, slowMs = 10000,
   upgradeOptions = {}, origins = new Set(), allowOtherUpgrades = false, access = null,
@@ -82,6 +104,7 @@ export function attachRooms(server, {
   let seq = 0, closing = false, admissionPaused = false;
   const wss = new WebSocketServer({ noServer: true, autoPong: false, maxPayload: 512, perMessageDeflate: false });
   const occupied = () => [...rooms.values()].reduce((sum, r) => sum + r.clients.size, 0);
+  const usedBots = () => [...rooms.values()].reduce((sum,r)=>sum+botCount(r),0);
   function reject(ws, code, reason) {
     counters.rejectedJoins++;
     ws.close(code, reason);
@@ -122,7 +145,7 @@ export function attachRooms(server, {
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
     if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
-    const r = existing || { clients: new Map(), lobbySince: Date.now() };
+    const r = existing || { clients: new Map(), lobbySince: Date.now(), fillBots:false, difficulty:"normal" };
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find(c => "resume." + c.token === ws.protocol);
@@ -138,6 +161,7 @@ export function attachRooms(server, {
       seat = { id: ++seq, ack: 0, lastSeq: 0, token: randomUUID(),
         limit: bucket(inputRate, inputBurst), badPackets: 0, session };
       r.clients.set(seat.id, seat);
+      r.startError=null;
       r.lobbySince = Date.now();
       rooms.set(code, r);
     }
@@ -170,7 +194,7 @@ export function attachRooms(server, {
       }
       seat.badPackets = 0;
       seat.pong = Date.now();
-      message(r, seat, packet, prepareMs, counters);
+      message(r, seat, packet, prepareMs, counters, ()=>maxBots-usedBots());
     });
     ws.on("close", (status) => {
       if (seat.ws !== ws || rooms.get(code) !== r) return;
@@ -230,7 +254,7 @@ export function attachRooms(server, {
       if (!loading && !paused && r.game && !r.game.end) simulate(r, now);
       // Serialize common state exactly once. Private acknowledgement and token
       // fields are appended independently for each admitted client.
-      const shared = JSON.stringify({ count: r.clients.size, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
+      const shared = JSON.stringify({ count: r.clients.size, fillBots:r.fillBots, difficulty:r.difficulty, startError:r.startError, s: r.game, paused, operatorPaused: !!r.adminPaused, loading });
       const prefix = shared.slice(0, -1) + ",";
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
@@ -282,10 +306,14 @@ export function attachRooms(server, {
           r.game ? ([...r.clients.values()].some(c=>!c.ws)?"Reconnecting":"Playing") : "Lobby",
         time: r.game&&!r.game.end ? Math.ceil(r.game.time) : null,
         result:r.game?.end||null, paused:!!r.adminPaused, records:r.game?.found.length??0, sent:!!r.game?.sent,
+        fillBots:r.fillBots,difficulty:r.difficulty,
+        bots:botCount(r),
         seats:[...r.clients.values()].map(c=>({
           id:c.id,connected:!!c.ws,host:r.clients.values().next().value===c,
           role:r.game?.players.find(p=>p.id===c.id)?.role||null
-        }))
+        })).concat(r.game&&!r.game.end?r.game.players.filter(p=>p.bot).map(p=>({
+          id:p.id,role:p.role,bot:true,connected:false,host:false
+        })):[])
       }));
     },
     adminAction(command) {
@@ -325,8 +353,8 @@ export function attachRooms(server, {
       const seats = groups.flatMap(r => [...r.clients.values()]);
       return { ok: true, rooms: groups.length,
         activeRounds: groups.filter(r => r.game && !r.game.end).length,
-        seats: seats.length, reservedSeats: seats.filter(c => !c.ws).length,
-        sockets: wss.clients.size, limits: { rooms: maxRooms, seats: maxSeats },
+        seats: seats.length, bots:usedBots(), reservedSeats: seats.filter(c => !c.ws).length,
+        sockets: wss.clients.size, limits: { rooms: maxRooms, seats: maxSeats, bots:maxBots },
         acceptingNewRooms: !closing && !admissionPaused && groups.length < maxRooms && seats.length < maxSeats,
         admissionPaused,
         counters: { ...counters } };

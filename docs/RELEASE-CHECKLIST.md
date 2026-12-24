@@ -10,6 +10,7 @@ The builds and room server are complete for the intended private two-to-six-play
 - [x] Hosted HTTPS/WSS access, shared group key, secure expiring sessions, logout and session-bound reconnect.
 - [x] Production build and portable server. Local LAN mode remains supported.
 - [x] Deployment configuration, operator documentation and privacy-conscious health metrics.
+- [x] Host-enabled private-room AI fill and server-side roster, preparation, reconnect and capacity checks.
 - [x] Local bot rounds with both human roles, selectable difficulty and one to five AI players; deterministic simulation coverage.
 - [x] Optional password-protected operator console with verified server-side authorization, room controls and separate player/admin sessions.
 - [ ] Browser and human playtests of bot matches and the administration dashboard.
