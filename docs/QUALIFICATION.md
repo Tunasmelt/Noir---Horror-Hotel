@@ -59,6 +59,18 @@ Each run verifies isolation, player state, pause/rejoin, valid room health count
 
 Use a series of increasing loads, with multiple ten-minute runs and actual full-length rounds, while also observing container CPU, memory and network limits. Select an admission ceiling below the highest sustained acceptable load; repeat under internet conditions and monitor errors. The provided 8-room/48-seat container configuration is a starting ceiling, not rated capacity.
 
+## Full match on the live deployment
+
+The [live match workflow](../.github/workflows/live-match.yml) starts only by hand. Save the group key as the `NOIR_ACCESS_KEY` repository secret, then choose Actions, NOIR live match, Run workflow. Update the secret when the key is rotated and the address in the workflow if the host changes.
+
+Six scripted players sign in and stay for a full 15-minute round. One drops five minutes in and must regain the same seat. The run then requires a timeout win for the Silencer, one identical debrief for all six, a rematch with a rotated role, no unexpected disconnects, and a match clock of at least 95% real time. It occupies one room and six seats; avoid running it during a real session.
+
+All six players connect from one runner. This does not test separate home networks, rendering, phones or balance. The same check runs from any machine with direct network access:
+
+```sh
+NOIR_URL=https://noir.example.com NOIR_ACCESS_KEY=... npm run test:live
+```
+
 ## Operator handoff and rollback
 
 1. Record the current deployed Git commit, image ID (docker compose images), domain, and date separately from any credentials. Keep the known-good image until the new release passes smoke checks.
