@@ -91,12 +91,12 @@ export function animateCast(name, { scene, animations }, lite = false) {
       .skeleton.bones.map((b) => [b.name, b]),
   );
   features(scene, bones, name, lite);
-  const breath = respiration(bones),
+  let breath = respiration(bones),
     step = gait(),
     effort = exertion();
   const follow = secondary(scene, name, lite);
   const bend = torsoLean(bones);
-  const plant = contacts(scene, bones);
+  let plant = contacts(scene, bones);
   const expression = face(scene, bones, name);
   scene.scale.setScalar(name === "Silencer" ? 1.15 : 1);
   let clock = 0,
@@ -295,7 +295,15 @@ export function animateCast(name, { scene, animations }, lite = false) {
       b.quaternion.copy(q.copy(bindQ));
       b.position.copy(v.copy(bindV));
     }
-    limp = crawlingWeight = prone = gaze = 0;
+    // A visibility/teleport cut is not a normal crossfade: discard all
+    // retained pose, camera-independent cloth, facial and foot-lock state.
+    clock = limp = crawlingWeight = prone = gaze = 0;
+    breath = respiration(bones);
+    step = gait();
+    effort = exertion();
+    plant = contacts(scene, bones);
+    follow.reset();
+    expression.reset();
   }
   return { scene, play, steer, resetPose, grip: shoulderGrip(bones) };
 }
@@ -359,4 +367,20 @@ function hidePose(scene, b, c, reduced) {
     );
     b["Foot" + side].rotation.x -= 0.33 * f;
   }
+}
+
+// A remote rig is cached by role even while it is on another floor or hidden.
+// Reset once on re-entry/cuts, but preserve continuous turns and gait blends.
+export function observedPose(actor, resetLamp = () => {}) {
+  let previous;
+  return p => {
+    if (!p) { previous = undefined; return false; }
+    const cut = !previous || previous.id !== p.id || previous.role !== p.role ||
+      Math.hypot(p.x - previous.x, p.z - previous.z) > 2.8 ||
+      (Number.isFinite(p.stride) && Number.isFinite(previous.stride) &&
+       p.stride < previous.stride - 0.75);
+    previous = { id: p.id, role: p.role, x: p.x, z: p.z, stride: p.stride };
+    if (cut) { actor.resetPose(); resetLamp(); }
+    return cut;
+  };
 }

@@ -126,8 +126,8 @@ export function face(scene, bones, name) {
       mesh.updateMorphTargets();
       parts.push(mesh);
     }
-  let t = 0,
-    seed = [...name].reduce((v, k) => v * 31 + k.charCodeAt(0), 1) >>> 0;
+  const initialSeed = [...name].reduce((v, k) => v * 31 + k.charCodeAt(0), 1) >>> 0;
+  let t = 0, seed = initialSeed;
   const rand = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   let next = 0.5 + rand() * 2,
@@ -139,7 +139,7 @@ export function face(scene, bones, name) {
     painLevel = 0,
     breathing = 0,
     look = 0;
-  return (mode, dt, focus, player) => {
+  function expression(mode, dt, focus, player) {
     t += dt;
     if (t > next + 0.22) next = t + 2 + rand() * 4;
     const phase = t - next;
@@ -226,5 +226,12 @@ export function face(scene, bones, name) {
       0.108,
       stress * 0.039 + 0.054 * alarm + 0.076 * exhale + 0.018 * painLevel,
     );
+  }
+  expression.reset = () => {
+    seed = initialSeed;
+    t = nextLook = yaw = pitch = stress = alarm = painLevel = breathing = look = 0;
+    next = 0.5 + rand() * 2;
+    for (const mesh of parts) mesh.morphTargetInfluences.fill(0);
   };
+  return expression;
 }

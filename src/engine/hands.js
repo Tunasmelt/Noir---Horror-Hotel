@@ -5,7 +5,7 @@ import { armEffort } from "./exertion.js";
 import { assistFrame } from "./firstAssist.js";
 import { braceHands } from "./firstVault.js";
 import { reachArc } from "./handling.js";
-import { foldArm } from "./interactionClearance.js";
+import { foldArm, clearReachArc } from "./interactionClearance.js";
 import { inspectionExchange, lowerLamp } from "./inspectionExchange.js";
 import { canHoldLamp } from "../../shared/battery.js";
 import { softContact, mountLamp } from "./pressure.js";
@@ -329,10 +329,7 @@ export function hands(renderer, fail = console.error, lite = false) {
       left.quaternion.slerp(frame.rotation, frame.contact);
       if (!pose.reduced) {
         const path = reachArc(frame.contact, frame.contact < previousReach);
-        left.position.x += path.x;
-        left.position.y += path.y;
-        left.position.z += path.z;
-        left.rotateZ(path.roll);
+        clearReachArc(left, path, frame.collect || frame.paired ? null : pose.clearance, freeProxies);
       }
       if (frame.show && pose.object) {
         if (source !== pose.object) {

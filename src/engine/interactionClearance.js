@@ -124,3 +124,26 @@ export function foldArm(arm,clearance,proxies,previous=0,dt=0,reduced=false) {
   arm.position.set(goal.x,Math.min(start.y,-.85),-.18);
   return 1;
 }
+
+// Only the decorative approach/return arc can shrink; never move the
+// calibrated contact or paired/collect pose to satisfy a collision proxy.
+export function clearReachArc(arm, path, clearance, proxies) {
+  const start=arm.position.clone(), rotation=arm.quaternion.clone();
+  const offset=new T.Vector3(path.x,path.y,path.z), at=new T.Vector3();
+  function apply(amount) {
+    arm.position.copy(start).addScaledVector(offset,amount);
+    arm.quaternion.copy(rotation);
+    arm.rotateZ(path.roll*amount);
+  }
+  if(!clearance){apply(1);return 1;}
+  const safe=()=>proxies.every(([point,r])=>clearance.viewClear(
+    at.copy(point).applyQuaternion(arm.quaternion).add(arm.position),r));
+  // If the base pose intentionally touches a prop, keep it unchanged.
+  if(!safe())return 0;
+  for(const amount of [1,.75,.5,.25,0]){
+    apply(amount);
+    if(safe())return amount;
+  }
+  apply(0);
+  return 0;
+}

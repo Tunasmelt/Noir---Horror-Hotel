@@ -2,6 +2,7 @@
 
 | Feature | Owner | Verification |
 | --- | --- | --- |
+| Animation continuity and clearance | snapshots.js, actors.js, ik.js, secondary.js, interactionClearance.js | animationPolish.test.js, contact-report.js |
 | Private hosted access and TLS | server/access.js, index.js, rooms.js, deploy/ | access.test.js, hosted.js, hosted.spec.js |
 | Room server hardening | server/rooms.js, protocol.js, limits.js, config.js | serverHardening.test.js, smoke.js, stress.js |
 | Controller, touch layout and frame pacing | gamepad.js, controls.js, quality.js | inputs.spec.js, tuning.test.js |

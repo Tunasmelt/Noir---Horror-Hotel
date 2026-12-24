@@ -18,7 +18,7 @@
 
 ## Round debrief
 
-useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates compatible v0.16.32–0.16.34 round reports before prefilling its manual form.
+useRoom.js creates a completed-round report from an ended authoritative snapshot only for an original seat. roundDebrief.js reuses engine/outcome.js to select anonymous totals. RoundDebrief.jsx displays them and offers a local download. The independent performance recording and the authoritative server rules are unchanged. docs/Session.html validates compatible v0.16.32–0.16.35 round reports before prefilling its manual form.
 
 ## Local inspection
 

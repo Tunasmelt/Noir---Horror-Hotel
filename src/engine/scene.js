@@ -32,7 +32,7 @@ import { lean } from "../../shared/lean.js";
 import { viewMotion } from "./viewMotion.js";
 import { gait } from "../../shared/gait.js";
 import { hands } from "./hands.js";
-import { actor } from "./actors.js";
+import { actor, observedPose } from "./actors.js";
 import * as T from "three";
 import { hotel } from "./hotel.js";
 export function createScene(
@@ -111,6 +111,7 @@ export function createScene(
         a.scene.visible = false;
         closeLight(a.scene);
         a.showLamp = fieldLamp(a.scene);
+        a.observe = observedPose(a, a.showLamp.reset);
         a.bounds = actorBounds(a.scene, lightVolumes);
         a.feet = footShadows(a.scene);
         a.shadow = a.feet.group;
@@ -279,6 +280,7 @@ export function createScene(
       : cast;
     for (const [role, a] of ordered) {
       const q = others.find((o) => o.role === role);
+      a.observe(q);
       a.scene.visible = !!q;
       a.shadow.visible = !!q && !q.vault;
       if (!q) {

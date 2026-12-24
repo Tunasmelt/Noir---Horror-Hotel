@@ -1,30 +1,27 @@
-# NOIR 0.16.34 · Authenticated private online hosting
+# NOIR 0.16.35 · Animation continuity and contact polish
 
-This release consolidates the remaining repository-side private-game hosting work. It preserves the hotel, match rules, role rotation, graphics and LAN mode. Players on different networks will be able to join the same private game once the operator provides a live host and a working HTTPS origin.
+This build retains the private multiplayer server and existing match rules from [0.16.34](REVIEW-v01634.md). Changes are presentation-side and do not change map collision, authoritative interaction timing, speed, stamina, role abilities or the network protocol.
 
-## Implementation
+## Changes
 
-- Optional shared-key access gate for hosted mode. It requires the exact public HTTPS origin and a strong operator-generated secret; the default LAN configuration does not require authentication.
-- Random, expiring, bounded server-side browser sessions with Secure/HttpOnly cookies, explicit logout, restricted origin/Host and bounded login attempts. Room upgrades require valid authenticated sessions in hosted mode; a leaked room resume token cannot attach to a different signed-in session. Logout and session expiry close live sockets and release their seats.
-- Native HTTPS/WSS option with PEM certificate and key files, or TLS termination at a reverse proxy. The Docker/Caddy configuration exposes only the proxy, uses a mounted secret, health check and non-root app process. The optional detailed room health endpoint remains private.
-- Clean server shutdown with a restart message. Rooms and access sessions remain temporary and cannot survive a server restart.
-- Anonymous round export is versioned 0.16.34; the offline log accepts compatible v0.16.32 and v0.16.33 exports too.
+- Observer gestures no longer rewind when the delayed sample window catches up with a newly started action. Fixture, telephone, radio, breaker, timer, bell, panel, paired and item-award gestures share their current authoritative event clock. Buffered cosmetic gestures remain interpolated with monotonic progress. Cover releases and role/teleport discontinuities bypass stale samples.
+- Cached remote character rigs clear blend state, foot locks, steering, gait, breathing, effort, facial and cloth state, and lamp tuck on re-entry, identity change or a discontinuous move. Ordinary continuous animation retains smoothing.
+- Walk/sprint share stance locks, with a wider bounded horizontal correction envelope. A tight-posture envelope reduces secondary cloth/accessory movement in confined actions, while decorative free-wrist arcs now respect the existing conservative furniture clearance proxies without changing calibrated pickup or paired contact.
 
-See [deployment guide](DEPLOY.md), [operator settings](SERVER.md), [previous review](REVIEW-v01633.md), and [release qualification checklist](RELEASE-CHECKLIST.md).
+## Measurements
+
+The deterministic contact report sums the travel of planted-foot intervals across six roles and three gait clips, not the slip of a single step. The raw 7,281 mm input total is unchanged; corrected travel falls from 1,701 mm in 0.16.34 to 976 mm (43% less residual travel). Representative corrected results: Medic Sprint 165 → 122 mm, Hacker Walk 367 → 279 mm, Journalist Sprint 114 → 70 mm, Detective Sneak 78 → 0 mm. This is not a claim of perfect foot locking.
+
+The focused regression compares a previously sprinting cached rig to a freshly initialized rig on re-entry, across all twelve role/quality combinations: both feet, head, both hands, lamp and garment state. The compared joint positions are within the 5 mm test tolerance. It also checks monotonic gesture timing, cover/role cuts and the new motion-envelope/arc bounds.
 
 ## Verification
 
-- Production Vite build and portable launcher generation passed; the existing large Three.js bundle warning remains.
-- All 364 Node tests passed, including five new hosted-access tests and the previous nine server hardening cases.
-- Direct HTTPS/WSS integration passed against both the source and bundled server, verifying a transient loopback CA/certificate rather than disabling TLS validation. It checked the login gate, protected game assets, six independently authenticated WSS players per server, authoritative acknowledgement, session-bound reconnect, logout revocation and graceful SIGTERM.
-- Six-client LAN smoke test passed against the portable launcher.
-- Six-client injected latency scenarios passed at 0, 80, 160 and 240 ms RTT; torch consensus at 240 ms was 279 ms. These are loopback simulations.
-- The extended LAN transport run passed: 44 clients across eight rooms for 61 seconds, 65,268 inputs and 65,883 snapshots, valid isolated state, a resumed seat, and all final acknowledgements. Input-to-ack median 23.1 ms, p95 41.6 ms, p99 48.7 ms and max 121 ms. Unaffected room frequency 24.56 Hz against nominal 25 Hz. This is not a measured internet capacity or full-match endurance test.
-- The new hosted browser scenario parses and is listed by Playwright. No Chromium executable was available for this release and the browser download was blocked by the network proxy. The browser scenario and historical browser suite were not executed; the six focused browser scenarios passed in v0.16.33 before the access UI changes.
-- Offline clean installation failed because the npm cache lacks yallist 3.1.1. The unchanged locked dependency versions from the previous release were reused. Docker and Caddy are unavailable in this environment; compose YAML and service port/secret structure were checked but not the actual container image or public reverse proxy.
+- All 370 Node tests passed, including six new animation polish regressions.
+- Production Vite build and portable launcher generation passed (existing large Three.js chunk warning). The launcher contains only the server and is byte-identical to 0.16.34; rebuilt client assets are generated in the ignored dist directory.
+- Six-player LAN smoke passed against the portable server, including sprint, vault and interactions across floors.
+- Injected-latency six-client scenarios passed at 0, 80, 160 and 240 ms RTT, with torch consensus at 287 ms in the 240 ms case.
+- Actual Full/Lite shoe placement passed 10,368 scans, with minimum reported floor clearance +1.57 mm across tested walk, sprint, crouch and limp.
 
-See [release reports](../reports/v01634).
+## Remaining qualification
 
-## Remaining release qualification
-
-No host, domain, public certificate, DNS record or public URL has been provisioned. The deployed internet route, real mobile and desktop devices, five- and six-person human playtests, full-match endurance and measured production resource limits remain to be verified. The access gate is a shared private-group credential, not individual identity or public matchmaking. It does not prevent sharing the group key. Simulation authority and authenticated resume reduce some cheating risks, but shared snapshots still contain player state and a visibility-aware anti-cheat protocol is not implemented. Persistent accounts, match history, voice chat, horizontal scaling and formal security/DDoS assurance are outside this private build. See the release checklist before declaring 1.0.
+The original baked animation assets are unchanged. Raw sprint clips still have the previously measured small floor dip (around 3 mm); the existing first-person runtime floor correction addresses the tested local cases. The expanded IK reach envelope and clearance proxies are not a skin-mesh collision solver; residual foot drift, extreme wrist/finger/garment intersections and the subjective visual feel of transitions still need live visual review. Chromium is unavailable in this environment, so no new browser screenshots, video or human-device checks were performed. Private HTTPS deployment, real internet sessions, full-match endurance and five/six-person human balance testing remain open (see [release checklist](RELEASE-CHECKLIST.md)).

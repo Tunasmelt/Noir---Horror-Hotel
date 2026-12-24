@@ -123,8 +123,11 @@ export function contacts(scene, bones) {
   return (mode, p, hand) => {
     scene.updateWorldMatrix(true, false);
     const orientation = world(scene);
-    if (last !== mode || p?.vault || !Number.isFinite(p?.stride)) locks = {};
-    last = mode;
+    // Walk and sprint share the same blended distance phase. Preserve the
+    // plant across that transition; other stance families clear their locks.
+    const family = mode === "Sprint" ? "Walk" : mode;
+    if (last !== family || p?.vault || !Number.isFinite(p?.stride)) locks = {};
+    last = family;
     for (const side of ["L", "R"]) {
       const ankle = bones["Foot" + side];
       if (
@@ -151,7 +154,7 @@ export function contacts(scene, bones) {
         }
         // Yield continuously at the edge of the reach envelope. Dropping
         // the lock here would snap the ankle forward in a single frame.
-        goal.sub(at).clampLength(0, 0.18 * scene.scale.y);
+        goal.sub(at).clampLength(0, 0.24 * scene.scale.y);
         goal.add(at);
         locks[side].copy(goal);
         const weight = 1 - MathUtils.smoothstep(height, 0.137, 0.165);

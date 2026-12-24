@@ -72,7 +72,7 @@ export function fieldLamp(root) {
     .applyQuaternion(toLamp);
   const parent = new T.Quaternion();
   let tuck = 0;
-  return (p, dt = 0, reduced = false, state, effort) => {
+  function update(p, dt = 0, reduced = false, state, effort) {
     torch.visible = canHoldLamp(p);
     if (!torch.visible) {
       glass.emissiveIntensity = 0;
@@ -153,5 +153,12 @@ export function fieldLamp(root) {
       ? 3.5 * (0.53 + 0.47 * Math.min(1, (p.battery ?? 100) / 15))
       : 0;
     return on ? torch : undefined;
+  }
+  update.reset = () => {
+    raised = false;
+    tuck = 0;
+    torch.visible = false;
+    glass.emissiveIntensity = 0;
   };
+  return update;
 }

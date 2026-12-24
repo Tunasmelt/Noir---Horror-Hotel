@@ -1,6 +1,6 @@
 # NOIR · The Hollow Hotel
 
-**0.16.34 · React 19, Vite, Three.js and Node.js**
+**0.16.35 · React 19, Vite, Three.js and Node.js**
 
 ![Held dossier in Room 102](reports/v01629/full-record.png)
 
@@ -8,9 +8,13 @@
 
 Extract the ZIP. From this folder run `node play.mjs` with Node 22.12+ or launch Start-NOIR.cmd on Windows. Open http://localhost:3000. See [START.txt](START.txt) for phone joins, controls and objectives. The bundled game runs without npm installation. The host must remain running for other devices to play.
 
+## Playtest 0.16.35 · Animation continuity and contact polish
+
+Remote action clocks no longer rewind when buffered packets catch up; cached character rigs reset on re-entry. Foot planting, tight-pose garment motion and decorative wrist arcs have been refined. [Release review](docs/REVIEW.md) · [Contact measurements](reports/v01635).
+
 ## Playtest 0.16.34 · Authenticated internet-ready hosting
 
-Deploy the single-process game behind Caddy HTTPS/WSS with a shared private access key and session-bound reconnects, or supply your own certificate. LAN mode remains available with no access key. [Deployment instructions](docs/DEPLOY.md) · [Release review](docs/REVIEW.md) · [Release checklist](docs/RELEASE-CHECKLIST.md)
+Deploy the single-process game behind Caddy HTTPS/WSS with a shared private access key and session-bound reconnects, or supply your own certificate. LAN mode remains available with no access key. [Deployment instructions](docs/DEPLOY.md) · [Release review](docs/REVIEW-v01634.md) · [Release checklist](docs/RELEASE-CHECKLIST.md)
 
 ## Playtest 0.16.33 · Private multiplayer server hardening
 

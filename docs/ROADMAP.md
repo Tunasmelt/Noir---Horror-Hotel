@@ -1,6 +1,6 @@
 # The Hollow Hotel · proposed path to a complete map
 
-The 0.16.34 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Physical devices and human multiplayer sessions remain to be verified. See [the test guide](PLAYTEST.md).
+The 0.16.35 playtest has seventeen named areas on three levels. The north wing gives players two routes between Room 101 and Security. Physical devices and human multiplayer sessions remain to be verified. See [the test guide](PLAYTEST.md).
 
 | Stage | Focus | Playable check before moving on |
 | --- | --- | --- |
@@ -45,6 +45,7 @@ The 0.16.34 playtest has seventeen named areas on three levels. The north wing g
 | 0.16.32 | Server-authoritative round debrief, anonymous report download and offline playtest log import. | Completed and interrupted rounds, original group size, privacy, phone layout and restart checks. |
 | 0.16.33 | Private server hardening: validation, admission, capacity, expiry and aggregate metrics. | Real-socket adversarial checks, reconnect, stress and browser compatibility. |
 | 0.16.34 | Authenticated private HTTPS/WSS hosting, deployment configuration and session-bound reconnects. | Local TLS-tested; external DNS, Caddy container run and live internet joins remain. |
+| 0.16.35 | Animation continuity, foot contact and tight-pose clearance. | Twelve Full/Lite rigs, buffered gestures and contact measurements; visual and human device checks remain. |
 | Release qualification | Live remote deployment and real-device human sessions. | Five/six-player balance, long network endurance, measured host capacity and optional visibility-aware protocol. |
 | 1.0 | Release candidate after device, network and human playtests. | Confirm every intended area is reachable, complete and consistent across clients. Document known limits and hosting requirements. |
 

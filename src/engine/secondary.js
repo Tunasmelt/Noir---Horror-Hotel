@@ -2,6 +2,14 @@ import { tailor } from "./tailoring.js";
 import * as T from "three";
 // Rest-space displacement fields are skinned along with the garment.
 // Only loose sections move. Straps and upper seams stay pinned.
+export function clothEnvelope(mode, player, reach = 0) {
+  const tight = player?.cover || player?.sheltering || player?.vault ||
+    player?.caught || player?.gesture?.partner != null ||
+    ["Prone", "Crawl", "Captured"].includes(mode);
+  const low = player?.low || ["Crouch", "Sneak"].includes(mode);
+  return Math.min(tight ? .22 : low ? .45 : 1,
+    1 - .65 * T.MathUtils.clamp(reach || 0, 0, 1));
+}
 export function secondary(scene, role, lite) {
   const targets = [];
   scene.traverse((mesh) => {
@@ -63,7 +71,7 @@ export function secondary(scene, role, lite) {
     tail = 0,
     v = 0,
     w = 0;
-  return (mode, dt, player, reduced, inhale, reach) => {
+  function follow(mode, dt, player, reduced, inhale, reach) {
     const angle = scene.rotation.y,
       delta = angle - (last ?? angle);
     last = angle;
@@ -88,15 +96,21 @@ export function secondary(scene, role, lite) {
         w += ((back - tail) * 156 - 16 * w) * h;
         tail += w * h;
       }
+    const envelope = clothEnvelope(mode, player, reach);
     for (const m of targets) {
       if (m.morphTargetDictionary.Inhale != null) {
         m.morphTargetInfluences[2] = inhale;
         m.morphTargetInfluences[3] = reduced
           ? 0
-          : Math.min(1, 0.23 + move * 0.56 + reach * 0.52);
+          : Math.min(1, 0.23 + move * 0.56 + reach * 0.52) * (.55 + .45 * envelope);
       }
-      m.morphTargetInfluences[0] = T.MathUtils.clamp(side, -1, 1);
-      m.morphTargetInfluences[1] = T.MathUtils.clamp(tail, -1, 1);
+      m.morphTargetInfluences[0] = T.MathUtils.clamp(side, -1, 1) * envelope;
+      m.morphTargetInfluences[1] = T.MathUtils.clamp(tail, -1, 1) * envelope;
     }
+  }
+  follow.reset = () => {
+    last = undefined; clock = side = tail = v = w = 0;
+    for (const m of targets) m.morphTargetInfluences.fill(0);
   };
+  return follow;
 }

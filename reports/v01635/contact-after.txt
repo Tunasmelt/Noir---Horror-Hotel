@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> noir-hollow-hotel@0.16.34 test:contacts
+> node tools/contact-report.js
+
+Role | clip | grounded intervals | raw travel mm | corrected travel mm | change
+Detective Walk 78 300 25 -92%
+Detective Sprint 26 79 14 -83%
+Detective Sneak 123 517 0 -100%
+Journalist Walk 81 365 36 -90%
+Journalist Sprint 68 308 70 -77%
+Journalist Sneak 119 472 0 -100%
+Medic Walk 114 670 192 -71%
+Medic Sprint 71 329 122 -63%
+Medic Sneak 129 580 14 -98%
+Hacker Walk 120 776 279 -64%
+Hacker Sprint 68 299 49 -84%
+Hacker Sneak 129 580 14 -98%
+Insider Walk 91 469 120 -74%
+Insider Sprint 65 279 34 -88%
+Insider Sneak 123 517 0 -100%
+Silencer Walk 53 193 1 -100%
+Silencer Sprint 31 94 6 -93%
+Silencer Sneak 113 454 0 -100%

@@ -1,9 +1,33 @@
 import { doors, panelHit } from "./props.js";
 // Interpolate only other players. Interactions always use the latest server state.
 export function snapshots(delay = 85) {
-  const samples = [];
+  const samples = [], shown = new Map();
+  // A newly observed action may start on the latest packet, before its
+  // earlier frames reach the interpolation window. Never rewind that action
+  // when the window catches up. A new action sequence starts a fresh clock.
+  function finish(state, local) {
+    const present = new Set();
+    let changed = false;
+    const players = state.players.map(p => {
+      const g = p.gesture;
+      if (p.id === local || !g?.seq || !Number.isFinite(g.remaining)) return p;
+      present.add(p.id);
+      const prior = shown.get(p.id);
+      const remaining = prior?.seq === g.seq && prior.role === p.role && prior.kind === g.kind
+        ? Math.min(prior.remaining, g.remaining) : g.remaining;
+      shown.set(p.id, {seq:g.seq, role:p.role, kind:g.kind, remaining});
+      if (remaining === g.remaining) return p;
+      changed = true;
+      return {...p, gesture:{...g, remaining}};
+    });
+    for (const id of shown.keys()) if (!present.has(id)) shown.delete(id);
+    return changed ? {...state, players} : state;
+  }
   function push(s, t) {
-    if (!s || s.end || s.time > samples.at(-1)?.s.time) samples.length = 0;
+    if (!s || s.end || s.time > samples.at(-1)?.s.time) {
+      samples.length = 0;
+      shown.clear();
+    }
     if (s && !s.end) samples.push({ s, t });
     if (samples.length > 12) samples.shift();
   }
@@ -11,7 +35,7 @@ export function snapshots(delay = 85) {
     const target = now - delay;
     while (samples.length > 2 && samples[1].t <= target) samples.shift();
     const [a, b] = samples;
-    if (!b || target >= b.t) return latest;
+    if (!b || target >= b.t) return finish(latest, local);
     const u = Math.min(1, Math.max(0, (target - a.t) / (b.t - a.t || 1)));
     const players = latest.players.map((p) => {
       if (p.id === local) return p;
@@ -19,15 +43,17 @@ export function snapshots(delay = 85) {
       const next = b.s.players.find((q) => q.id === p.id);
       // Doors, cover and the capture reaction must share one packet.
       // The collision origin stays fixed during a hiding transition.
-      if (p.cover) return p;
+      if (p.cover || old?.cover || next?.cover) return p;
       if (
         !old ||
         !next ||
-        p.hidden !== old.hidden ||
-        p.caught !== old.caught ||
+        p.hidden !== old.hidden || p.hidden !== next.hidden ||
+        p.caught !== old.caught || p.caught !== next.caught ||
+        p.camera !== old.camera || p.camera !== next.camera ||
         p.out ||
-        p.role !== old.role ||
+        p.role !== old.role || p.role !== next.role ||
         Math.hypot(p.x - old.x, p.z - old.z) > 3 ||
+        Math.hypot(p.x - next.x, p.z - next.z) > 3 ||
         b.t - a.t > 240
       )
         return p;
@@ -109,6 +135,12 @@ export function snapshots(delay = 85) {
           p.gesture?.partner == null &&
           p.gesture?.door == null &&
           p.gesture?.searchSpot == null &&
+          // World fixtures, panels, receiver and bell have authoritative
+          // contact times; render the reaching hand on that same packet.
+          !p.gesture?.station &&
+          !p.gesture?.fixture &&
+          !p.gesture?.timer &&
+          !p.gesture?.bell &&
           // Items leave the shelf on the award packet. Keep their grip in sync.
           p.gesture?.record == null &&
           !p.gesture?.cell &&
@@ -128,7 +160,7 @@ export function snapshots(delay = 85) {
         direction: angle("direction"),
       };
     });
-    return { ...latest, players };
+    return finish({ ...latest, players }, local);
   }
   return { push, read };
 }
