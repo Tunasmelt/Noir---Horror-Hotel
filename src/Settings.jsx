@@ -66,7 +66,7 @@ export function Settings({game,canvas}){
         </>}
         {name==="Performance" && <>
           <label>Frame limit<select value={data.cap} onChange={e=>change({cap:Number(e.target.value)})}>
-            {[0,30,45,60,90,120].map(n=><option key={n} value={n}>{n?n+" FPS":"Display rate"}</option>)}
+            {[30,45,60].map(n=><option key={n} value={n}>{n} FPS</option>)}
           </select></label>
           <label>Shadow filtering<select value={data.shadowMode} onChange={e=>change({shadowMode:e.target.value})}>
             <option value="auto">Auto</option><option value="hard">Sharp</option><option value="soft">Soft</option>
@@ -93,7 +93,7 @@ export function Settings({game,canvas}){
           </select>
         </label>)}
       </fieldset>
-      <p>Graphics quality is selected in the lobby. Adaptive scaling can lower the selected resolution when frames slow down. System reduced motion always takes priority.</p>
+      <p>Graphics quality is selected in the lobby. Adaptive resolution targets 45–60 FPS at the default 60 FPS limit. It can lower detail on distant players in Lite. System reduced motion always takes priority.</p>
       <button onClick={()=>{change({...defaults,quality:data.quality});}}>Reset these settings</button>
     </dialog>,document.body)}
   </>;

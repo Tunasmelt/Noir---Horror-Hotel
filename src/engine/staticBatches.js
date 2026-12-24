@@ -1,8 +1,9 @@
+import { screened } from "./occlusion.js";
 import * as T from "three";
 
 // A single long batch can span the hotel. Only compact immutable, non-casting
 // primitives. Preserve source transforms, instance colours and full bounds.
-export function staticBatches(groups, camera) {
+export function staticBatches(groups, camera, walls) {
   const matrix=new T.Matrix4(), previous=new T.Matrix4(), frustum=new T.Frustum();
   let first=true;
   const entries=[];
@@ -31,6 +32,7 @@ export function staticBatches(groups, camera) {
       if(frustum.intersectsBox(mesh.boundingBox)){
         for(let i=0;i<bounds.length;i++){
           if(!frustum.intersectsBox(bounds[i]))continue;
+          if(walls && screened(camera.position,bounds[i],walls))continue;
           if(order[count]!==i){
             order[count]=i;dirty=true;
             for(let k=0;k<16;k++)mesh.instanceMatrix.array[count*16+k]=matrices[i*16+k];

@@ -1,5 +1,7 @@
 # NOIR 0.16.39 · Hotel awareness, multiplayer integrity and presentation
 
+The current [frame pacing review](../reports/render-45-60.md) covers the 60 FPS ceiling, measured rendering costs and physical-device checks still needed.
+
 Building on [0.16.38](REVIEW-v01638.md), the shared controller adds directional and blackout-sensitive sight, sound investigation, short evasive routes, gate choice and shutter replanning. See [BOTS.md](BOTS.md).
 
 The server now applies rolling per-seat checks and restricts the information sent to the Silencer about fully hidden investigators. See [FAIR-PLAY.md](FAIR-PLAY.md) for limits and consequences.

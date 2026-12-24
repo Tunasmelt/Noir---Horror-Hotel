@@ -35,7 +35,7 @@ export function frameBudget(adaptive) {
     get stats() {
       return stats;
     },
-    sample(ms) {
+    sample(ms, cap = 60) {
       if (ms > 1500 && Number.isFinite(ms)) {
         // One suspension is noise. Repeated multi-second frames need relief.
         if (++stalls >= 3 && adaptive && tier < 5) {
@@ -61,20 +61,21 @@ export function frameBudget(adaptive) {
         fps: Math.round((frames.length * 1000) / elapsed),
         p90: Math.round(p90),
       };
-      const medianFrame=frames[Math.floor(frames.length/2)];
+      // Use the mean to handle uneven display cadence (45 FPS on a 60 Hz
+      // display alternates between one and two refreshes). Trim one stall.
+      const mean = (elapsed - frames.at(-1)) / (frames.length - 1);
       frames.length = elapsed = 0;
       if (!adaptive) return false;
-      // Severe sustained stalls need a quicker response than one tier
-      // per three seconds. Use the median so a shader compile cannot trigger it.
-      severe = medianFrame >= 100 ? severe+1 : 0;
-      slow = p90 > (tier >= 3 ? 65 : 37) ? slow + 1 : 0;
-      fast = p90 < (tier >= 4 ? 34 : 23) ? fast + 1 : 0;
-      // Reserve the lowest tier for persistent overload even at 60%.
+      const target = 1000 / Math.min(45, cap || 60);
+      const limit = cap < 60 ? target * 1.07 : target + .2;
+      const recover = cap < 60 ? target * 1.015 : 18.5;
+      severe = mean > limit * 2 ? severe + 1 : 0;
+      slow = mean > limit ? slow + 1 : 0;
+      fast = mean < recover ? fast + 1 : 0;
       let next = tier;
       if (fast >= 4) next = Math.max(0, tier - 1);
-      else if (tier === 4 && severe >= 2 && medianFrame >= 120) next = 5;
       else if (tier < 4 && severe >= 2) next = 4;
-      else if (tier < 4 && slow >= (tier === 3 ? 3 : 2)) next++;
+      else if (slow >= 2) next = Math.min(tiers.length - 1, tier + 1);
       if (next === tier) return false;
       tier = next;
       severe = slow = fast = 0;

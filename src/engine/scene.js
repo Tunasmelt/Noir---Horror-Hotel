@@ -34,6 +34,7 @@ import { gait } from "../../shared/gait.js";
 import { hands } from "./hands.js";
 import { actor, observedPose } from "./actors.js";
 import * as T from "three";
+import { distanceDetail } from "./distanceDetail.js";
 import { hotel } from "./hotel.js";
 export function createScene(
   canvas,
@@ -84,6 +85,7 @@ export function createScene(
   if (!fixed) window.addEventListener("resize", resetSize);
   document.addEventListener("visibilitychange", budget.reset);
   const unsubscribe=subscribe((v,old)=>{
+    if (v.cap !== old.cap) budget.reset();
     if(!fixed && (v.resolution!==old.resolution || v.adaptive!==old.adaptive)) resetSize();
   });
   const update = hotel(scene, camera, renderer, lite);
@@ -104,10 +106,20 @@ export function createScene(
   const carry = handoff();
   let spill;
   const pending = new Map();
+  let simplifier;
+  function detailTool() {
+    if (!lite || fixed) return;
+    return simplifier ??= import("three/addons/libs/meshopt_simplifier.module.js")
+      .then(async ({MeshoptSimplifier: tool}) => {
+        if (!tool.supported) return;
+        await tool.ready;
+        return tool;
+      }).catch(() => undefined);
+  }
   function requestActor(role) {
     if (pending.has(role)) return pending.get(role);
-    const task = actor(role)
-      .then((a) => {
+    const task = Promise.all([actor(role), detailTool()])
+      .then(([a, tool]) => {
         if (disposed) return disposeScene(a.scene);
         a.scene.visible = false;
         closeLight(a.scene);
@@ -115,6 +127,7 @@ export function createScene(
         a.observe = observedPose(a, a.showLamp.reset);
         a.bounds = actorBounds(a.scene, lightVolumes);
         a.feet = footShadows(a.scene);
+        if (tool) a.detail = distanceDetail(a.scene, tool);
         a.shadow = a.feet.group;
         a.shadow.visible = false;
         scene.add(a.scene, a.shadow);
@@ -156,7 +169,7 @@ export function createScene(
       !fixed &&
       (settings().adaptive || diagnostics || settings().stats) &&
       !document.hidden &&
-      budget.sample(t - last) && settings().adaptive
+      budget.sample(t - last, settings().cap) && settings().adaptive
     )
       resize();
     last = t;
@@ -300,6 +313,8 @@ export function createScene(
         1.29 * arc(q),
         sheltering?.z ?? q.z,
       );
+      a.detail?.(a.scene.position.distanceToSquared(camera.position),
+        settings().adaptive && !q.gesture && !q.vault && !sheltering);
       const leanOffset = lean(s, q, q.yaw, q.lean);
       a.scene.rotation.z = 0;
       const bodyTurn = a.steer(q, dt, reduced.matches);

@@ -247,12 +247,10 @@ export function hotel(scene, camera, renderer, lite = false) {
     m.castShadow = true;
     m.receiveShadow = true;
   });
-  screenHotel(
-    layers[0].objects,
-    camera.position,
-    walls.filter(([x, z]) => Math.abs(x) <= 25 && z <= 10 && z !== -6.5),
-  );
-  if(lite) for(const layer of layers)layer.compact=staticBatches(layer.objects,camera);
+  const opaqueWalls = walls.filter(([x, z]) => Math.abs(x) <= 25 && z <= 10 && z !== -6.5);
+  screenHotel(layers[0].objects, camera.position, opaqueWalls);
+  if (lite) for (const layer of layers)
+    layer.compact = staticBatches(layer.objects, camera, layer.name === "main" ? opaqueWalls : null);
   let currentLayer;
   const reduced = motionPreference();
   return (s, p, t, beam) => {

@@ -31,7 +31,7 @@ Start with Lite on a phone. Show frame rate adds the frame rate, 90th-percentile
 
 Render resolution sets a 60–100% ceiling relative to the current quality tier. Lite is the default and caps the long edge at 1,000 pixels. Full caps it at 1,920 pixels while adaptation is enabled. With adaptive resolution on, both graphics tiers can lower the pixel count during sustained slow frames. At 60% in each dimension the pixel count is approximately 36% of the base. For persistent severe stalls, adaptive mode can temporarily drop to 45%. The interface stays at normal resolution. The manual ceiling remains active when adaptation is off.
 
-Frame limit offers display rate or 30, 45, 60, 90 and 120 FPS. This caps drawing only. Exposure adjusts from 75 to 125%. Dust can be disabled in Full. Set Room lights to zero for automatic selection (four Lite or six Full), or select one to six nearby lights. Auto shadows use sharp edges in Lite and soft filtering in Full. Lights and shadow changes apply on the next hotel entry.
+Frame limit defaults to 60 FPS. Choose 45 or 30 FPS to reduce power use. Previously saved display-rate, 90 and 120 FPS preferences now use 60. Adaptive resolution aims for 45–60 FPS at the default limit and respects lower caps. The server continues at 25 Hz. Exposure adjusts from 75 to 125%. Dust can be disabled in Full. Set Room lights to zero for automatic selection (four Lite or six Full), or select one to six nearby lights. Auto shadows use sharp edges in Lite and soft filtering in Full. Lights and shadow changes apply on the next hotel entry.
 
 ## Touch and controllers
 

@@ -11,6 +11,8 @@ test("touch swap, graphics cap and controller operate in practice",async({page})
   await page.getByRole("button",{name:"Settings",exact:true}).tap();
   await page.getByLabel("Touch slot 1",{exact:true}).selectOption("KeyE");
   await expect(page.getByLabel("Touch slot 6")).toHaveValue("KeyA");
+  await expect(page.getByLabel("Frame limit")).toHaveValue("60");
+  await expect(page.getByLabel("Frame limit").locator("option")).toHaveText(["30 FPS","45 FPS","60 FPS"]);
   await page.getByLabel("Frame limit").selectOption("30");
   await page.getByLabel("Button height").fill("125");
   await page.reload();

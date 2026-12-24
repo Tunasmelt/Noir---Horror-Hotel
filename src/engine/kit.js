@@ -39,7 +39,10 @@ export function kit(scene, lite = false) {
     const windowFrame = c === "windowIron";
     const tint = lite && typeof c==="number";
     const m = windowFrame ? mat.iron : tint ? solid : rgb(c),
-      key = [windowFrame && lite ? "windows" : zone, m.id, g.id].join("/");
+      // Immutable opaque instances are culled individually in Lite. Keep
+      // transparent batches in their original zones for depth sorting.
+      bucket = windowFrame && lite ? "windows" : lite && !m.transparent ? "floor" : zone,
+      key = [bucket, m.id, g.id].join("/");
     if (!batches.has(key)) batches.set(key, { m, g, windowFrame, list: [], colors: [] });
     const matrix = new T.Matrix4().compose(
       new T.Vector3(x, y, z),

@@ -40,3 +40,31 @@ test("touch permutations preserve every action and discard corrupted layouts",()
   assert.equal(touch[5],"KeyA");
   touch[5]="KeyE";assert.deepEqual(normalize({touch}).touch,standardTouch);
 });
+test("60 FPS ceiling migrates uncapped and high-refresh preferences",()=>{
+  assert.equal(defaults.cap,60);
+  for(const cap of [0,30,45,60,90,120]){
+    const limit=normalize({cap}).cap;
+    assert.equal(limit,cap===30||cap===45?cap:60);
+    for(const hz of [60,90,120,144,165]){
+      const draw=drawClock();
+      let count=0;
+      for(let i=0;i<hz*4;i++)if(draw(i*1000/hz,limit))count++;
+      assert.equal(count,limit*4);
+    }
+  }
+});
+test("Lite floor batches keep visible instances and restore screened ones after walking past a wall",()=>{
+  const m=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),3);
+  m.userData.fixedBatch=true;
+  for(const [i,x] of [0,4,-4].entries())m.setMatrixAt(i,new T.Matrix4().makeTranslation(x,1,-8));
+  const camera=new T.PerspectiveCamera(75,1.6,.1,100);
+  camera.position.y=1;
+  const update=staticBatches([m],camera,[[0,-4,2,.2]]);
+  update();
+  assert.equal(m.count,2);
+  assert.equal(m.instanceMatrix.array[12],4);
+  camera.position.z=-5;
+  update();
+  assert.equal(m.count,3);
+  assert.equal(m.instanceMatrix.array[12],0);
+});

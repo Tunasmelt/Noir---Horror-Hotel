@@ -22,13 +22,28 @@ try{
  console.log({quality,chosen,firstHudMs:Date.now()-t});
  console.log(await p.evaluate(async()=>{
  const canvas=document.querySelector("canvas"),frames=[];
- let last=await new Promise(requestAnimationFrame);
- for(let i=0;i<40;i++){
- const t=await new Promise(requestAnimationFrame);
- if(i>=6)frames.push(t-last);last=t;
- }
+ // A high-refresh display can schedule several callbacks between game
+ // draws. Count only callbacks that submitted work to the game's canvas.
+ const gl=canvas.getContext("webgl2"), clear=gl.clear;
+ let submitted=false,last;
+ gl.clear=function(mask){
+   if(mask & this.COLOR_BUFFER_BIT)submitted=true;
+   return clear.call(this,mask);
+ };
+ try{
+   let warmup=6;
+   const start=performance.now();
+   while(frames.length<34){
+     const t=await new Promise(requestAnimationFrame);
+     if(t-start>120000)throw Error("Timed out waiting for game frames");
+     if(!submitted)continue;
+     submitted=false;
+     if(last!==undefined && warmup--<=0)frames.push(t-last);
+     last=t;
+   }
+ }finally{delete gl.clear;}
  frames.sort((a,b)=>a-b);
- return {width:canvas.width,height:canvas.height,median:Math.round(frames[16]),p90:Math.round(frames[30]),fps:+(34000/frames.reduce((a,b)=>a+b,0)).toFixed(2)};
+ return {width:canvas.width,height:canvas.height,median:Math.round((frames[16]+frames[17])/2),p90:Math.round(frames[30]),fps:+(34000/frames.reduce((a,b)=>a+b,0)).toFixed(2)};
  }));
  await p.close();
  }

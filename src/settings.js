@@ -24,7 +24,7 @@ export function swapTouch(order,i,code){
 export const defaults = {
   ...Object.fromEntries(Object.entries(ranges).map(([k,v])=>[k,v[2]])),
   touch:standardTouch,gamepad:true,forcePad:false,keys:standardKeys, muted:false, mono:false, night:false, invert:false, reduced:false,
-  cap:0, shadowMode:"auto",particles:true,stats:false, adaptive:true, quality:"auto"
+  cap:60, shadowMode:"auto",particles:true,stats:false, adaptive:true, quality:"auto"
 };
 export function normalize(data) {
   const result={...defaults};
@@ -39,7 +39,7 @@ export function normalize(data) {
     else if (ranges[k] && Number.isFinite(v))
       result[k]=Math.max(ranges[k][0], Math.min(ranges[k][1], Math.round(v)));
     else if (typeof result[k]==="boolean" && typeof v==="boolean") result[k]=v;
-    else if (k==="cap" && [0,30,45,60,90,120].includes(v))result.cap=v;
+    else if (k==="cap" && [30,45,60].includes(v))result.cap=v;
     else if (k==="shadowMode" && ["hard","soft","auto"].includes(v))result[k]=v;
     else if (k==="quality" && ["lite","full","auto"].includes(v)) result[k]=v;
   }
