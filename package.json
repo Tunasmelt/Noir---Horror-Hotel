@@ -17,6 +17,7 @@
     "test:victory": "node tests/victory-room.js",
     "test:latency": "node tests/latency.js",
     "test:stress": "node tests/stress.js",
+    "test:live": "node tests/live-match.js",
     "test:balance": "node tests/balance.js",
     "models": "node tools/build.js && npm run variants",
     "test:browser": "playwright test",
