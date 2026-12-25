@@ -36,7 +36,7 @@ import * as T from "three";
 import { kit } from "./kit.js";
 import { shell, reception } from "./lobby.js";
 import { doors, items, walls } from "../../shared/world.js";
-export function hotel(scene, camera, renderer, lite = false) {
+export function hotel(scene, camera, renderer, lite = false, lightVolumes = null) {
   const k = kit(scene, lite);
   const layers = [],
     catches = [];
@@ -248,8 +248,8 @@ export function hotel(scene, camera, renderer, lite = false) {
     m.receiveShadow = true;
   });
   const opaqueWalls = walls.filter(([x, z]) => Math.abs(x) <= 25 && z <= 10 && z !== -6.5);
-  screenHotel(layers[0].objects, camera.position, opaqueWalls);
-  if (lite) for (const layer of layers)
+  screenHotel(layers[0].objects, camera.position, opaqueWalls, lightVolumes);
+  for (const layer of layers)
     layer.compact = staticBatches(layer.objects, camera, layer.name === "main" ? opaqueWalls : null);
   let currentLayer;
   const reduced = motionPreference();

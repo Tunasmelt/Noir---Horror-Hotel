@@ -24,3 +24,27 @@ test("Lite distance detail preserves the near mesh, avoids thrashing and restore
   assert.deepEqual(g.drawRange,{start:0,count:original.length});
   assert.deepEqual(g.index.array.slice(0,original.length),original);
 });
+
+for(const full of [false,true]) test("shadow draw restores the camera range in "+(full?"Full":"Lite"),async()=>{
+  await MeshoptSimplifier.ready;
+  const g=new T.SphereGeometry(1,48,32), mesh=new T.SkinnedMesh(g);
+  const near=g.index.count;
+  const update=distanceDetail(mesh,MeshoptSimplifier,full);
+  update(1,true);
+  mesh.onBeforeShadow();
+  assert.equal(g.drawRange.start,near);
+  assert.ok(g.drawRange.count<near);
+  mesh.onAfterShadow();
+  assert.deepEqual(g.drawRange,{start:0,count:near});
+  update(21,true);
+  assert.equal(g.drawRange.start,full?0:near);
+  update(21,true,.6);
+  assert.equal(g.drawRange.start,near);
+  mesh.onBeforeShadow();
+  mesh.onAfterShadow();
+  assert.equal(g.drawRange.start,near);
+  update(21,false);
+  mesh.onBeforeShadow();
+  assert.deepEqual(g.drawRange,{start:0,count:near});
+  mesh.onAfterShadow();
+});

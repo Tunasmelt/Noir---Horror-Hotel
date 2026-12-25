@@ -31,11 +31,11 @@ export function screened(eye, box, walls) {
 }
 
 // Leave shadow casters in all light passes, even behind the camera.
-export function screenHotel(objects, eye, walls) {
+export function screenHotel(objects, eye, walls, lightVolumes = null) {
   const box = new T.Box3();
   function intersects(frustum) {
     if (!frustum.intersectsObject(this)) return false;
-    if (this.castShadow) return true;
+    if (this.castShadow && (!lightVolumes || lightVolumes.has(frustum))) return true;
     const source = this.isInstancedMesh ? this : this.geometry;
     if (!source.boundingBox) source.computeBoundingBox();
     box.copy(source.boundingBox).applyMatrix4(this.matrixWorld);
@@ -46,7 +46,7 @@ export function screenHotel(objects, eye, walls) {
       if (
         m.isMesh &&
         !m.isSkinnedMesh &&
-        !m.castShadow &&
+        (!m.castShadow || lightVolumes) &&
         !m.userData.keepFrame &&
         m.frustumCulled &&
         !m.morphTargetInfluences &&

@@ -23,7 +23,11 @@ try {
       const s = start([0, 1]),
         p = s.players[1];
       s.time = 890;
-      const update = hotel(scene, camera, renderer, lite);
+      const lights = new WeakSet();
+      const update = hotel(scene, camera, renderer, lite, lights);
+      scene.traverse(m => {
+        if (m.castShadow && m.shadow) lights.add(m.shadow.getFrustum());
+      });
       const custom = [];
       scene.traverse((m) => {
         if (m.isMesh && Object.hasOwn(m, "intersectsFrustum"))

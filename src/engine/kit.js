@@ -37,13 +37,15 @@ export function kit(scene, lite = false) {
     // Keep thin window bars together across the floor. Screening their
     // individual batches produced isolated edge pixels at grazing angles.
     const windowFrame = c === "windowIron";
-    const tint = lite && typeof c==="number";
+    const tint = typeof c==="number";
     const m = windowFrame ? mat.iron : tint ? solid : rgb(c),
-      // Immutable opaque instances are culled individually in Lite. Keep
-      // transparent batches in their original zones for depth sorting.
-      bucket = windowFrame && lite ? "windows" : lite && !m.transparent ? "floor" : zone,
+      // Keep shadow casters in their original zones. A light may see
+      // geometry outside the camera, including behind the player.
+      casts = !lite && g === cube && (m === mat.wood || m === mat.marble || m === mat.iron),
+      bucket = windowFrame && lite ? "windows" :
+        !windowFrame && !casts && !m.transparent && !m.userData.windowPane ? "floor" : zone,
       key = [bucket, m.id, g.id].join("/");
-    if (!batches.has(key)) batches.set(key, { m, g, windowFrame, list: [], colors: [] });
+    if (!batches.has(key)) batches.set(key, { m, g, windowFrame, casts, list: [], colors: [] });
     const matrix = new T.Matrix4().compose(
       new T.Vector3(x, y, z),
       new T.Quaternion().setFromEuler(new T.Euler(0, angle, roll, "YXZ")),
@@ -142,17 +144,14 @@ export function kit(scene, lite = false) {
     box("shadow", x, height, z, w, 0.002, d);
   }
   function finish() {
-    for (const { g, m, list, colors, windowFrame } of batches.values()) {
+    for (const { g, m, list, colors, windowFrame, casts } of batches.values()) {
       const group = new T.InstancedMesh(g, m, list.length);
       list.forEach((a, j) => group.setMatrixAt(j, a));
-      if(lite)group.userData.fixedBatch=true;
+      if(!casts)group.userData.fixedBatch=true;
       colors.forEach((color,i)=>group.setColorAt(i,color));
       if (windowFrame || m.userData.windowPane) group.userData.keepFrame = true;
       group.receiveShadow = true;
-      group.castShadow =
-        !lite &&
-        g === cube &&
-        (m === mat.wood || m === mat.marble || m === mat.iron);
+      group.castShadow = casts;
       scene.add(group);
     }
     batches.clear();

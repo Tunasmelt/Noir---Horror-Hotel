@@ -1,3 +1,4 @@
+import { nearFirst, skipUnlit } from "./renderWork.js";
 import { fastRender } from "./fastRender.js";
 import {settings,subscribe,motionPreference} from "../settings.js";
 import { exertion } from "./exertion.js";
@@ -90,12 +91,16 @@ export function createScene(
     if (v.cap !== old.cap) budget.reset();
     if(!fixed && (v.resolution!==old.resolution || v.adaptive!==old.adaptive)) resetSize();
   });
-  const update = hotel(scene, camera, renderer, lite);
+  const lightVolumes = new WeakSet();
+  const update = hotel(scene, camera, renderer, lite, fast ? null : lightVolumes);
+  if(!lite){
+    renderer.setOpaqueSort(nearFirst);
+    skipUnlit(scene);
+  }
   const drawHands = hands(renderer, fail, lite);
   const localRig = localBody(scene, lite, fail);
   const cast = new Map();
   // Only tighten shadow passes. Leave camera silhouettes unchanged.
-  const lightVolumes = new WeakSet();
   function trackShadow(light) {
     if (light.castShadow && light.shadow)
       lightVolumes.add(light.shadow.getFrustum());
@@ -110,7 +115,7 @@ export function createScene(
   const pending = new Map();
   let simplifier;
   function detailTool() {
-    if (!lite || (fixed && !fast)) return;
+    if (fixed && !fast) return;
     return simplifier ??= import("three/addons/libs/meshopt_simplifier.module.js")
       .then(async ({MeshoptSimplifier: tool}) => {
         if (!tool.supported) return;
@@ -127,9 +132,12 @@ export function createScene(
         closeLight(a.scene);
         a.showLamp = fieldLamp(a.scene);
         a.observe = observedPose(a, a.showLamp.reset);
-        if (!fast) a.bounds = actorBounds(a.scene, lightVolumes);
+        if (!fast) {
+          if(!lite)skipUnlit(a.scene);
+          a.bounds = actorBounds(a.scene, lightVolumes);
+        }
         a.feet = footShadows(a.scene);
-        if (tool && !fast) a.detail = distanceDetail(a.scene, tool);
+        if (tool && !fast) a.detail = distanceDetail(a.scene, tool, !lite);
         a.shadow = a.feet.group;
         a.shadow.visible = false;
         scene.add(a.scene, a.shadow);
@@ -317,7 +325,8 @@ export function createScene(
         sheltering?.z ?? q.z,
       );
       a.detail?.(a.scene.position.distanceToSquared(camera.position),
-        settings().adaptive && !q.gesture && !q.vault && !sheltering);
+        settings().adaptive && !q.gesture && !q.vault && !sheltering,
+        Math.min(budget.scale, settings().resolution / 100));
       const leanOffset = lean(s, q, q.yaw, q.lean);
       a.scene.rotation.z = 0;
       const bodyTurn = a.steer(q, dt, reduced.matches);
