@@ -1,8 +1,6 @@
 name: NOIR live match
 
 # Manual only. Plays one full 15-minute round on the deployed game.
-# The address is fixed here, not an input, so the access key can only be
-# sent to this host. Requires the NOIR_ACCESS_KEY repository secret.
 on:
   workflow_dispatch:
 
@@ -28,4 +26,3 @@ jobs:
         run: npm run test:live
         env:
           NOIR_URL: https://noir-hollow-hotel.onrender.com
-          NOIR_ACCESS_KEY: ${{ secrets.NOIR_ACCESS_KEY }}

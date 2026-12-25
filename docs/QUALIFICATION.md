@@ -61,22 +61,22 @@ Use a series of increasing loads, with multiple ten-minute runs and actual full-
 
 ## Full match on the live deployment
 
-The [live match workflow](../.github/workflows/live-match.yml) starts only by hand. Save the group key as the `NOIR_ACCESS_KEY` repository secret, then choose Actions, NOIR live match, Run workflow. Update the secret when the key is rotated and the address in the workflow if the host changes.
+Run the [live match workflow](../.github/workflows/live-match.yml) manually from Actions. Confirm the target address before running. No player secret is required.
 
-Six scripted players sign in and stay for a full 15-minute round. One drops five minutes in and must regain the same seat. The run then requires a timeout win for the Silencer, one identical debrief for all six, a rematch with a rotated role, no unexpected disconnects, and a match clock of at least 95% real time. It occupies one room and six seats; avoid running it during a real session.
+Six scripted players connect and stay for a full 15-minute round. One drops five minutes in and must regain the same seat. The run then requires a timeout win for the Silencer, one identical debrief for all six, a rematch with a rotated role, no unexpected disconnects, and a match clock of at least 95% real time. It occupies one room and six seats; avoid running it during a real session.
 
 All six players connect from one runner. This does not test separate home networks, rendering, phones or balance. The same check runs from any machine with direct network access:
 
 ```sh
-NOIR_URL=https://noir.example.com NOIR_ACCESS_KEY=... npm run test:live
+NOIR_URL=https://noir.example.com npm run test:live
 ```
 
 ## Operator handoff and rollback
 
 1. Record the current deployed Git commit, image ID (docker compose images), domain, and date separately from any credentials. Keep the known-good image until the new release passes smoke checks.
-2. Notify the group and wait until active rounds end. A server restart interrupts a round and revokes all access sessions. Back up the deployment configuration and secret file separately with restricted permissions; do not copy them into CI or Git.
-3. Deploy the new commit with the existing protected key file in place. Check health, authentication, a six-seat room join, reconnect, logout, and recovery from a failed join on two independent networks. Record status without cookies or invite codes.
+2. Notify the group and wait until active rounds end. A server restart interrupts a round and revokes admin sessions. Back up the deployment configuration and secret file separately with restricted permissions; do not copy them into CI or Git.
+3. Deploy the new commit with the configured HTTPS origin. Check health, public entry, a six-seat room join, reconnect, logout, and recovery from a failed join on two independent networks. Record status without cookies or invite codes.
 4. If the new build fails, return to the recorded commit and rebuild (or restore the known-good image through your service manager). Verify health and live WSS again. Keep certificate volumes; do not use compose down -v for routine rollback.
-5. For key rotation, notify players, generate a new strong key in a protected temporary file, set its owner and permissions as described in DEPLOY.md, replace the mounted file, then recreate the app service. Verify old key denial/new key admission. Existing active matches and sessions cannot survive this restart. Share the new key directly with trusted players.
+5. Verify that the operator dashboard is disabled or requires the administrator password.
 
 Human playtest and external deployment gates are tracked in [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) and [PLAYTEST.md](PLAYTEST.md).

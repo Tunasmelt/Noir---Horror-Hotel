@@ -25,8 +25,7 @@ const rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev 
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
 mountAdmin(app,adminConfig,rooms,express.json({limit:"2kb",strict:true}));
-if (access) access.mount(app, express.json({limit: "1kb", strict: true}), rooms);
-app.get("/access/status", (req,res) => res.set("Cache-Control","no-store").json({ enabled: !!access, guestCode:access?.lookup(req)?.code }));
+access?.mount(app);
 if (options.detailedHealth)
   app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {
@@ -38,7 +37,7 @@ if (dev) {
 } else {
   if (!existsSync("dist/index.html"))
     throw new Error("Build the client with npm run build before starting.");
-  app.use(transfers("dist", { privateAssets: !!access }));
+  app.use(transfers("dist"));
   app.use(express.static("dist"));
 }
 app.use((err, req, res, next) => {

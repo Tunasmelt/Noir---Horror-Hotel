@@ -157,9 +157,9 @@ var require_ms = __commonJS({
       }
       return ms + " ms";
     }
-    function plural(ms, msAbs, n, name) {
+    function plural(ms, msAbs, n, name2) {
       var isPlural = msAbs >= n * 1.5;
-      return Math.round(ms / n) + " " + name + (isPlural ? "s" : "");
+      return Math.round(ms / n) + " " + name2 + (isPlural ? "s" : "");
     }
   }
 });
@@ -312,14 +312,14 @@ var require_common = __commonJS({
         createDebug.enable("");
         return namespaces;
       }
-      function enabled(name) {
+      function enabled(name2) {
         for (const skip of createDebug.skips) {
-          if (matchesTemplate(name, skip)) {
+          if (matchesTemplate(name2, skip)) {
             return false;
           }
         }
         for (const ns of createDebug.names) {
-          if (matchesTemplate(name, ns)) {
+          if (matchesTemplate(name2, ns)) {
             return true;
           }
         }
@@ -635,15 +635,15 @@ var require_node = __commonJS({
       return "colors" in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(process.stderr.fd);
     }
     function formatArgs(args) {
-      const { namespace: name, useColors: useColors2 } = this;
+      const { namespace: name2, useColors: useColors2 } = this;
       if (useColors2) {
         const c = this.color;
         const colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c);
-        const prefix = `  ${colorCode};1m${name} \x1B[0m`;
+        const prefix = `  ${colorCode};1m${name2} \x1B[0m`;
         args[0] = prefix + args[0].split("\n").join("\n" + prefix);
         args.push(colorCode + "m+" + module.exports.humanize(this.diff) + "\x1B[0m");
       } else {
-        args[0] = getDate() + name + " " + args[0];
+        args[0] = getDate() + name2 + " " + args[0];
       }
     }
     function getDate() {
@@ -1289,8 +1289,8 @@ var require_http_errors = __commonJS({
       inherits(HttpError, Error);
       return HttpError;
     }
-    function createClientErrorConstructor(HttpError, name, code) {
-      var className = toClassName(name);
+    function createClientErrorConstructor(HttpError, name2, code) {
+      var className = toClassName(name2);
       function ClientError(message2) {
         var msg = message2 != null ? message2 : statuses.message[code];
         var err = new Error(msg);
@@ -1328,8 +1328,8 @@ var require_http_errors = __commonJS({
         return val instanceof Error && typeof val.expose === "boolean" && typeof val.statusCode === "number" && val.status === val.statusCode;
       };
     }
-    function createServerErrorConstructor(HttpError, name, code) {
-      var className = toClassName(name);
+    function createServerErrorConstructor(HttpError, name2, code) {
+      var className = toClassName(name2);
       function ServerError(message2) {
         var msg = message2 != null ? message2 : statuses.message[code];
         var err = new Error(msg);
@@ -1356,33 +1356,33 @@ var require_http_errors = __commonJS({
       ServerError.prototype.expose = false;
       return ServerError;
     }
-    function nameFunc(func, name) {
+    function nameFunc(func, name2) {
       var desc = Object.getOwnPropertyDescriptor(func, "name");
       if (desc && desc.configurable) {
-        desc.value = name;
+        desc.value = name2;
         Object.defineProperty(func, "name", desc);
       }
     }
     function populateConstructorExports(exports2, codes, HttpError) {
       codes.forEach(function forEachCode(code) {
         var CodeError;
-        var name = toIdentifier(statuses.message[code]);
+        var name2 = toIdentifier(statuses.message[code]);
         switch (codeClass(code)) {
           case 400:
-            CodeError = createClientErrorConstructor(HttpError, name, code);
+            CodeError = createClientErrorConstructor(HttpError, name2, code);
             break;
           case 500:
-            CodeError = createServerErrorConstructor(HttpError, name, code);
+            CodeError = createServerErrorConstructor(HttpError, name2, code);
             break;
         }
         if (CodeError) {
           exports2[code] = CodeError;
-          exports2[name] = CodeError;
+          exports2[name2] = CodeError;
         }
       });
     }
-    function toClassName(name) {
-      return name.slice(-5) === "Error" ? name : name + "Error";
+    function toClassName(name2) {
+      return name2.slice(-5) === "Error" ? name2 : name2 + "Error";
     }
   }
 });
@@ -16144,14 +16144,14 @@ var require_object_inspect = __commonJS({
         }
       }
       if (typeof obj === "function" && !isRegExp(obj)) {
-        var name = nameOf(obj);
+        var name2 = nameOf(obj);
         var fnDepth = enter();
         var keys2 = arrObjKeys(obj, inspect);
         leaveIfEmpty(keys2, fnDepth);
         if (layout && keys2.length > 0) {
-          return breakLines(keys2, bracesOf("{", "}", "[Function" + (name ? ": " + name : " (anonymous)") + "]", " "), layout);
+          return breakLines(keys2, bracesOf("{", "}", "[Function" + (name2 ? ": " + name2 : " (anonymous)") + "]", " "), layout);
         }
-        return "[Function" + (name ? ": " + name : " (anonymous)") + "]" + (keys2.length > 0 ? " { " + $join.call(keys2, ", ") + " }" : "");
+        return "[Function" + (name2 ? ": " + name2 : " (anonymous)") + "]" + (keys2.length > 0 ? " { " + $join.call(keys2, ", ") + " }" : "");
       }
       if (isSymbol(obj)) {
         var symString = hasShammedSymbols ? $replace.call(String(obj), /^(Symbol\(.*\))_[^)]*$/, "$1") : symToString.call(obj);
@@ -17433,26 +17433,26 @@ var require_get_intrinsic = __commonJS({
       }
     }
     var errorProto;
-    var doEval = function doEval2(name) {
+    var doEval = function doEval2(name2) {
       var value;
-      if (name === "%AsyncFunction%") {
+      if (name2 === "%AsyncFunction%") {
         value = getEvalledConstructor("async function () {}");
-      } else if (name === "%GeneratorFunction%") {
+      } else if (name2 === "%GeneratorFunction%") {
         value = getEvalledConstructor("function* () {}");
-      } else if (name === "%AsyncGeneratorFunction%") {
+      } else if (name2 === "%AsyncGeneratorFunction%") {
         value = getEvalledConstructor("async function* () {}");
-      } else if (name === "%AsyncGenerator%") {
+      } else if (name2 === "%AsyncGenerator%") {
         var fn = doEval2("%AsyncGeneratorFunction%");
         if (fn) {
           value = fn.prototype;
         }
-      } else if (name === "%AsyncIteratorPrototype%") {
+      } else if (name2 === "%AsyncIteratorPrototype%") {
         var gen = doEval2("%AsyncGenerator%");
         if (gen && getProto) {
           value = getProto(gen.prototype);
         }
       }
-      INTRINSICS[name] = value;
+      INTRINSICS[name2] = value;
       return value;
     };
     var LEGACY_ALIASES = {
@@ -17532,8 +17532,8 @@ var require_get_intrinsic = __commonJS({
       });
       return result;
     };
-    var getBaseIntrinsic = function getBaseIntrinsic2(name, allowMissing) {
-      var intrinsicName = name;
+    var getBaseIntrinsic = function getBaseIntrinsic2(name2, allowMissing) {
+      var intrinsicName = name2;
       var alias;
       if (hasOwn(LEGACY_ALIASES, intrinsicName)) {
         alias = LEGACY_ALIASES[intrinsicName];
@@ -17545,7 +17545,7 @@ var require_get_intrinsic = __commonJS({
           value = doEval(intrinsicName);
         }
         if (typeof value === "undefined" && !allowMissing) {
-          throw new $TypeError("intrinsic " + name + " exists, but is not available. Please file an issue!");
+          throw new $TypeError("intrinsic " + name2 + " exists, but is not available. Please file an issue!");
         }
         return {
           alias,
@@ -17553,19 +17553,19 @@ var require_get_intrinsic = __commonJS({
           value
         };
       }
-      throw new $SyntaxError("intrinsic " + name + " does not exist!");
+      throw new $SyntaxError("intrinsic " + name2 + " does not exist!");
     };
-    module.exports = function GetIntrinsic(name, allowMissing) {
-      if (typeof name !== "string" || name.length === 0) {
+    module.exports = function GetIntrinsic(name2, allowMissing) {
+      if (typeof name2 !== "string" || name2.length === 0) {
         throw new $TypeError("intrinsic name must be a non-empty string");
       }
       if (arguments.length > 1 && typeof allowMissing !== "boolean") {
         throw new $TypeError('"allowMissing" argument must be a boolean');
       }
-      if ($exec(/^%?[^%]*%?$/, name) === null) {
+      if ($exec(/^%?[^%]*%?$/, name2) === null) {
         throw new $SyntaxError("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
       }
-      var parts = stringToPath(name);
+      var parts = stringToPath(name2);
       var intrinsicBaseName = parts.length > 0 ? parts[0] : "";
       var intrinsic = getBaseIntrinsic("%" + intrinsicBaseName + "%", allowMissing);
       var intrinsicRealName = intrinsic.name;
@@ -17593,7 +17593,7 @@ var require_get_intrinsic = __commonJS({
         } else if (value != null) {
           if (!(part in value)) {
             if (!allowMissing) {
-              throw new $TypeError("base intrinsic for " + name + " exists, but the property is not available.");
+              throw new $TypeError("base intrinsic for " + name2 + " exists, but the property is not available.");
             }
             return void undefined2;
           }
@@ -17626,12 +17626,12 @@ var require_call_bound = __commonJS({
     var GetIntrinsic = require_get_intrinsic();
     var callBindBasic = require_call_bind_apply_helpers();
     var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
-    module.exports = function callBoundIntrinsic(name, allowMissing) {
+    module.exports = function callBoundIntrinsic(name2, allowMissing) {
       var intrinsic = (
         /** @type {(this: unknown, ...args: unknown[]) => unknown} */
-        GetIntrinsic(name, !!allowMissing)
+        GetIntrinsic(name2, !!allowMissing)
       );
-      if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) {
+      if (typeof intrinsic === "function" && $indexOf(name2, ".prototype.") > -1) {
         return callBindBasic(
           /** @type {const} */
           [intrinsic]
@@ -19312,12 +19312,12 @@ var require_merge_descriptors = __commonJS({
       if (!source) {
         throw new TypeError("The `source` argument is required.");
       }
-      for (const name of Object.getOwnPropertyNames(source)) {
-        if (!overwrite && Object.hasOwn(destination, name)) {
+      for (const name2 of Object.getOwnPropertyNames(source)) {
+        if (!overwrite && Object.hasOwn(destination, name2)) {
           continue;
         }
-        const descriptor = Object.getOwnPropertyDescriptor(source, name);
-        Object.defineProperty(destination, name, descriptor);
+        const descriptor = Object.getOwnPropertyDescriptor(source, name2);
+        Object.defineProperty(destination, name2, descriptor);
       }
       return destination;
     }
@@ -19492,7 +19492,7 @@ var require_finalhandler = __commonJS({
       var env = opts.env || "production";
       var onerror = opts.onerror;
       return function(err) {
-        var headers2;
+        var headers;
         var msg;
         var status;
         if (!err && res.headersSent) {
@@ -19504,7 +19504,7 @@ var require_finalhandler = __commonJS({
           if (status === void 0) {
             status = getResponseStatusCode(res);
           } else {
-            headers2 = getErrorHeaders(err);
+            headers = getErrorHeaders(err);
           }
           msg = getErrorMessage(err, status, env);
         } else {
@@ -19522,7 +19522,7 @@ var require_finalhandler = __commonJS({
           }
           return;
         }
-        send(req, res, status, headers2, msg);
+        send(req, res, status, headers, msg);
       };
     }
     function getErrorHeaders(err) {
@@ -19564,7 +19564,7 @@ var require_finalhandler = __commonJS({
       }
       return status;
     }
-    function send(req, res, status, headers2, message2) {
+    function send(req, res, status, headers, message2) {
       function write() {
         var body = createHtmlDocument(message2);
         res.statusCode = status;
@@ -19574,7 +19574,7 @@ var require_finalhandler = __commonJS({
         res.removeHeader("Content-Encoding");
         res.removeHeader("Content-Language");
         res.removeHeader("Content-Range");
-        for (const [key3, value] of Object.entries(headers2 ?? {})) {
+        for (const [key3, value] of Object.entries(headers ?? {})) {
           res.setHeader(key3, value);
         }
         res.setHeader("Content-Security-Policy", "default-src 'none'");
@@ -19611,16 +19611,16 @@ var require_view = __commonJS({
     var join2 = path.join;
     var resolve2 = path.resolve;
     module.exports = View;
-    function View(name, options2) {
+    function View(name2, options2) {
       var opts = options2 || {};
       this.defaultEngine = opts.defaultEngine;
-      this.ext = extname2(name);
-      this.name = name;
+      this.ext = extname2(name2);
+      this.name = name2;
       this.root = opts.root;
       if (!this.ext && !this.defaultEngine) {
         throw new Error("No default engine was specified and no extension was provided.");
       }
-      var fileName = name;
+      var fileName = name2;
       if (!this.ext) {
         this.ext = this.defaultEngine[0] !== "." ? "." + this.defaultEngine : this.defaultEngine;
         fileName += this.ext;
@@ -19637,13 +19637,13 @@ var require_view = __commonJS({
       this.engine = opts.engines[this.ext];
       this.path = this.lookup(fileName);
     }
-    View.prototype.lookup = function lookup(name) {
+    View.prototype.lookup = function lookup(name2) {
       var path2;
       var roots = [].concat(this.root);
-      debug('lookup "%s"', name);
+      debug('lookup "%s"', name2);
       for (var i = 0; i < roots.length && !path2; i++) {
         var root = roots[i];
-        var loc = resolve2(root, name);
+        var loc = resolve2(root, name2);
         var dir = dirname(loc);
         var file = basename(loc);
         path2 = this.resolve(dir, file);
@@ -20771,8 +20771,8 @@ var require_once = __commonJS({
         f.called = true;
         return f.value = fn.apply(this, arguments);
       };
-      var name = fn.name || "Function wrapped with `once`";
-      f.onceError = name + " shouldn't be called more than once";
+      var name2 = fn.name || "Function wrapped with `once`";
+      f.onceError = name2 + " shouldn't be called more than once";
       f.called = false;
       return f;
     }
@@ -20797,9 +20797,9 @@ var require_param = __commonJS({
     var isPromise = require_is_promise();
     var deprecate = require_depd()("router");
     module.exports = callParam;
-    function callParam(fn, req, res, next, value, name, onSettle) {
+    function callParam(fn, req, res, next, value, name2, onSettle) {
       try {
-        const ret = fn(req, res, next, value, name);
+        const ret = fn(req, res, next, value, name2);
         if (isPromise(ret)) {
           if (!(ret instanceof Promise)) {
             deprecate("parameters that are Promise-like are deprecated, use a native Promise instead");
@@ -20896,10 +20896,10 @@ var require_dist2 = __commonJS({
           }
           if (value === ":" || value === "*") {
             const type = value === ":" ? "param" : "wildcard";
-            let name = "";
+            let name2 = "";
             if (ID_START.test(chars[index])) {
               do {
-                name += chars[index++];
+                name2 += chars[index++];
               } while (ID_CONTINUE.test(chars[index]));
             } else if (chars[index] === '"') {
               let quoteStart = index;
@@ -20911,17 +20911,17 @@ var require_dist2 = __commonJS({
                 }
                 if (chars[index] === "\\")
                   index++;
-                name += chars[index];
+                name2 += chars[index];
               }
               if (quoteStart) {
                 throw new PathError(`Unterminated quote at index ${quoteStart}`, str);
               }
             }
-            if (!name) {
+            if (!name2) {
               throw new PathError(`Missing parameter name at index ${index}`, str);
             }
             writePath();
-            output.push({ type, name });
+            output.push({ type, name: name2 });
             continue;
           }
           if (value === "{") {
@@ -21183,13 +21183,13 @@ var require_dist2 = __commonJS({
     function stringify(data2) {
       return stringifyTokens(data2.tokens, 0);
     }
-    function stringifyName(name, next) {
-      if (!ID.test(name))
-        return JSON.stringify(name);
+    function stringifyName(name2, next) {
+      if (!ID.test(name2))
+        return JSON.stringify(name2);
       if ((next === null || next === void 0 ? void 0 : next.type) === "text" && ID_CONTINUE.test(next.value[0])) {
-        return JSON.stringify(name);
+        return JSON.stringify(name2);
       }
-      return name;
+      return name2;
     }
   }
 });
@@ -21271,7 +21271,7 @@ var require_tracing = __commonJS({
     function publishAsyncEnd(ctx) {
       requestChannel.asyncEnd.publish(ctx);
     }
-    function traceParam(fn, ctx, next, value, name) {
+    function traceParam(fn, ctx, next, value, name2) {
       const wrappedNext = wrapNext(ctx, next);
       let async = false;
       let ended = false;
@@ -21279,17 +21279,17 @@ var require_tracing = __commonJS({
       let early;
       requestChannel.start.runStores(ctx, function() {
         try {
-          callParam(invoke, ctx.req, ctx.res, wrappedNext, value, name, settle);
+          callParam(invoke, ctx.req, ctx.res, wrappedNext, value, name2, settle);
         } finally {
           publishEnd(ctx, async);
           ended = true;
           if (early) early();
         }
       });
-      function invoke(req, res, next2, value2, name2) {
+      function invoke(req, res, next2, value2, name3) {
         let ret;
         try {
-          ret = fn(req, res, next2, value2, name2);
+          ret = fn(req, res, next2, value2, name3);
         } catch (err) {
           recordThrown(ctx, err, true);
           throw err;
@@ -21344,11 +21344,11 @@ var require_layer = __commonJS({
       function matcher(_path) {
         if (_path instanceof RegExp) {
           const keys2 = [];
-          let name = 0;
+          let name2 = 0;
           let m;
           while (m = MATCHING_GROUP_REGEXP.exec(_path.source)) {
             keys2.push({
-              name: m[1] || name++,
+              name: m[1] || name2++,
               offset: m.index
             });
           }
@@ -21558,11 +21558,11 @@ var require_route = __commonJS({
       if (this.methods._all) {
         return true;
       }
-      let name = typeof method === "string" ? method.toLowerCase() : method;
-      if (name === "head" && !this.methods.head) {
-        name = "get";
+      let name2 = typeof method === "string" ? method.toLowerCase() : method;
+      if (name2 === "head" && !this.methods.head) {
+        name2 = "get";
       }
-      return Boolean(this.methods[name]);
+      return Boolean(this.methods[name2]);
     };
     Route.prototype._methods = function _methods(includeAll) {
       const methods2 = [];
@@ -21698,11 +21698,11 @@ var require_router = __commonJS({
     }
     Router.prototype = function() {
     };
-    Router.prototype.param = function param(name, fn) {
-      if (!name) {
+    Router.prototype.param = function param(name2, fn) {
+      if (!name2) {
         throw new TypeError("argument name is required");
       }
-      if (typeof name !== "string") {
+      if (typeof name2 !== "string") {
         throw new TypeError("argument name must be a string");
       }
       if (!fn) {
@@ -21711,9 +21711,9 @@ var require_router = __commonJS({
       if (typeof fn !== "function") {
         throw new TypeError("argument fn must be a function");
       }
-      let params = this.params[name];
+      let params = this.params[name2];
       if (!params) {
-        params = this.params[name] = [];
+        params = this.params[name2] = [];
       }
       params.push(fn);
       return this;
@@ -22216,14 +22216,14 @@ var require_application = __commonJS({
       this.engines[extension2] = fn;
       return this;
     };
-    app2.param = function param(name, fn) {
-      if (Array.isArray(name)) {
-        for (var i = 0; i < name.length; i++) {
-          this.param(name[i], fn);
+    app2.param = function param(name2, fn) {
+      if (Array.isArray(name2)) {
+        for (var i = 0; i < name2.length; i++) {
+          this.param(name2[i], fn);
         }
         return this;
       }
-      this.router.param(name, fn);
+      this.router.param(name2, fn);
       return this;
     };
     app2.set = function set(setting, val) {
@@ -22282,7 +22282,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.render = function render(name, options2, callback) {
+    app2.render = function render(name2, options2, callback) {
       var cache = this.cache;
       var done = callback;
       var engines = this.engines;
@@ -22297,23 +22297,23 @@ var require_application = __commonJS({
         renderOptions.cache = this.enabled("view cache");
       }
       if (renderOptions.cache) {
-        view = cache[name];
+        view = cache[name2];
       }
       if (!view) {
         var View2 = this.get("view");
-        view = new View2(name, {
+        view = new View2(name2, {
           defaultEngine: this.get("view engine"),
           root: this.get("views"),
           engines
         });
         if (!view.path) {
           var dirs = Array.isArray(view.root) && view.root.length > 1 ? 'directories "' + view.root.slice(0, -1).join('", "') + '" or "' + view.root[view.root.length - 1] + '"' : 'directory "' + view.root + '"';
-          var err = new Error('Failed to lookup view "' + name + '" in views ' + dirs);
+          var err = new Error('Failed to lookup view "' + name2 + '" in views ' + dirs);
           err.view = view;
           return done(err);
         }
         if (renderOptions.cache) {
-          cache[name] = view;
+          cache[name2] = view;
         }
       }
       tryRender(view, renderOptions, done);
@@ -23037,14 +23037,14 @@ var require_request = __commonJS({
     var proxyaddr = require_proxy_addr();
     var req = Object.create(http.IncomingMessage.prototype);
     module.exports = req;
-    req.get = req.header = function header(name) {
-      if (!name) {
+    req.get = req.header = function header(name2) {
+      if (!name2) {
         throw new TypeError("name argument is required to req.get");
       }
-      if (typeof name !== "string") {
+      if (typeof name2 !== "string") {
         throw new TypeError("name must be a string to req.get");
       }
-      var lc = name.toLowerCase();
+      var lc = name2.toLowerCase();
       switch (lc) {
         case "referer":
         case "referrer":
@@ -23161,8 +23161,8 @@ var require_request = __commonJS({
       var val = this.get("X-Requested-With") || "";
       return val.toLowerCase() === "xmlhttprequest";
     });
-    function defineGetter(obj, name, getter) {
-      Object.defineProperty(obj, name, {
+    function defineGetter(obj, name2, getter) {
+      Object.defineProperty(obj, name2, {
         configurable: true,
         enumerable: true,
         get: getter
@@ -23542,19 +23542,19 @@ var require_cookie = __commonJS({
       }
       return min;
     }
-    function serialize(name, val, opt) {
+    function serialize(name2, val, opt) {
       var enc = opt && opt.encode || encodeURIComponent;
       if (typeof enc !== "function") {
         throw new TypeError("option encode is invalid");
       }
-      if (!cookieNameRegExp.test(name)) {
+      if (!cookieNameRegExp.test(name2)) {
         throw new TypeError("argument name is invalid");
       }
       var value = enc(val);
       if (!cookieValueRegExp.test(value)) {
         throw new TypeError("argument val is invalid");
       }
-      var str = name + "=" + value;
+      var str = name2 + "=" + value;
       if (!opt) return str;
       if (null != opt.maxAge) {
         var maxAge = Math.floor(opt.maxAge);
@@ -24077,11 +24077,11 @@ var require_send = __commonJS({
       var count = typeof emitter.listenerCount !== "function" ? emitter.listeners(type).length : emitter.listenerCount(type);
       return count > 0;
     }
-    function normalizeList(val, name) {
+    function normalizeList(val, name2) {
       var list = [].concat(val || []);
       for (var i = 0; i < list.length; i++) {
         if (typeof list[i] !== "string") {
-          throw new TypeError(name + " must be array of strings or false");
+          throw new TypeError(name2 + " must be array of strings or false");
         }
       }
       return list;
@@ -24117,11 +24117,11 @@ var require_send = __commonJS({
       }
       return list;
     }
-    function setHeaders(res, headers2) {
-      var keys2 = Object.keys(headers2);
+    function setHeaders(res, headers) {
+      var keys2 = Object.keys(headers);
       for (var i = 0; i < keys2.length; i++) {
         var key3 = keys2[i];
-        res.setHeader(key3, headers2[key3]);
+        res.setHeader(key3, headers[key3]);
       }
     }
   }
@@ -24399,34 +24399,34 @@ var require_response = __commonJS({
     };
     res.download = function download(path2, filename, options2, callback) {
       var done = callback;
-      var name = filename;
+      var name2 = filename;
       var opts = options2 || null;
       if (typeof filename === "function") {
         done = filename;
-        name = null;
+        name2 = null;
         opts = null;
       } else if (typeof options2 === "function") {
         done = options2;
         opts = null;
       }
       if (typeof filename === "object" && (typeof options2 === "function" || options2 === void 0)) {
-        name = null;
+        name2 = null;
         opts = filename;
       }
-      var headers2 = {
-        "Content-Disposition": contentDisposition.create(basename(name || path2))
+      var headers = {
+        "Content-Disposition": contentDisposition.create(basename(name2 || path2))
       };
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
         for (var i = 0; i < keys2.length; i++) {
           var key3 = keys2[i];
           if (key3.toLowerCase() !== "content-disposition") {
-            headers2[key3] = opts.headers[key3];
+            headers[key3] = opts.headers[key3];
           }
         }
       }
       opts = Object.create(opts);
-      opts.headers = headers2;
+      opts.headers = headers;
       var fullPath = !opts.root ? resolve2(path2) : path2;
       return this.sendFile(fullPath, opts, done);
     };
@@ -24457,11 +24457,11 @@ var require_response = __commonJS({
       return this;
     };
     res.attachment = function attachment(filename) {
-      const name = filename !== void 0 ? basename(filename) : void 0;
-      if (name) {
-        this.type(extname2(name));
+      const name2 = filename !== void 0 ? basename(filename) : void 0;
+      if (name2) {
+        this.type(extname2(name2));
       }
-      this.set("Content-Disposition", contentDisposition.create(name));
+      this.set("Content-Disposition", contentDisposition.create(name2));
       return this;
     };
     res.append = function append(field, val) {
@@ -24492,12 +24492,12 @@ var require_response = __commonJS({
     res.get = function(field) {
       return this.getHeader(field);
     };
-    res.clearCookie = function clearCookie(name, options2) {
+    res.clearCookie = function clearCookie(name2, options2) {
       const opts = { path: "/", ...options2, expires: /* @__PURE__ */ new Date(1) };
       delete opts.maxAge;
-      return this.cookie(name, "", opts);
+      return this.cookie(name2, "", opts);
     };
-    res.cookie = function(name, value, options2) {
+    res.cookie = function(name2, value, options2) {
       var opts = { ...options2 };
       var secret = this.req.secret;
       var signed = opts.signed;
@@ -24518,7 +24518,7 @@ var require_response = __commonJS({
       if (opts.path == null) {
         opts.path = "/";
       }
-      this.append("Set-Cookie", cookie.serialize(name, String(val), opts));
+      this.append("Set-Cookie", cookie.serialize(name2, String(val), opts));
       return this;
     };
     res.location = function location(url) {
@@ -24637,7 +24637,7 @@ var require_response = __commonJS({
       file.on("stream", onstream);
       onFinished(res2, onfinish);
       if (options2.headers) {
-        file.on("headers", function headers2(res3) {
+        file.on("headers", function headers(res3) {
           var obj = options2.headers;
           var keys2 = Object.keys(obj);
           for (var i = 0; i < keys2.length; i++) {
@@ -26971,9 +26971,9 @@ var require_extension = __commonJS({
   "node_modules/ws/lib/extension.js"(exports, module) {
     "use strict";
     var { tokenChars } = require_validation();
-    function push2(dest, name, elem) {
-      if (dest[name] === void 0) dest[name] = [elem];
-      else dest[name].push(elem);
+    function push2(dest, name2, elem) {
+      if (dest[name2] === void 0) dest[name2] = [elem];
+      else dest[name2].push(elem);
     }
     function parse(header) {
       const offers = /* @__PURE__ */ Object.create(null);
@@ -26999,12 +26999,12 @@ var require_extension = __commonJS({
               throw new SyntaxError(`Unexpected character at index ${i}`);
             }
             if (end === -1) end = i;
-            const name = header.slice(start2, end);
+            const name2 = header.slice(start2, end);
             if (code === 44) {
-              push2(offers, name, params);
+              push2(offers, name2, params);
               params = /* @__PURE__ */ Object.create(null);
             } else {
-              extensionName = name;
+              extensionName = name2;
             }
             start2 = end = -1;
           } else {
@@ -27129,7 +27129,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
-    var { randomBytes: randomBytes4, createHash: createHash3 } = __require("crypto");
+    var { randomBytes: randomBytes3, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -27683,7 +27683,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key3 = randomBytes4(16).toString("base64");
+      const key3 = randomBytes3(16).toString("base64");
       const request2 = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -27749,10 +27749,10 @@ var require_websocket = __commonJS({
           websocket._originalIpc = isIpcUrl;
           websocket._originalSecure = isSecure;
           websocket._originalHostOrSocketPath = isIpcUrl ? opts.socketPath : parsedUrl.host;
-          const headers2 = options2 && options2.headers;
+          const headers = options2 && options2.headers;
           options2 = { ...options2, headers: {} };
-          if (headers2) {
-            for (const [key4, value] of Object.entries(headers2)) {
+          if (headers) {
+            for (const [key4, value] of Object.entries(headers)) {
               options2.headers[key4.toLowerCase()] = value;
             }
           }
@@ -27826,8 +27826,8 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest3 = createHash3("sha1").update(key3 + GUID).digest("base64");
-        if (res.headers["sec-websocket-accept"] !== digest3) {
+        const digest2 = createHash2("sha1").update(key3 + GUID).digest("base64");
+        if (res.headers["sec-websocket-accept"] !== digest2) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
         }
@@ -28211,7 +28211,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash: createHash3 } = __require("crypto");
+    var { createHash: createHash2 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -28480,9 +28480,9 @@ var require_websocket_server = __commonJS({
             req
           };
           if (this.options.verifyClient.length === 2) {
-            this.options.verifyClient(info, (verified, code, message2, headers2) => {
+            this.options.verifyClient(info, (verified, code, message2, headers) => {
               if (!verified) {
-                return abortHandshake(socket, code || 401, message2, headers2);
+                return abortHandshake(socket, code || 401, message2, headers);
               }
               this.completeUpgrade(
                 extensions,
@@ -28521,18 +28521,18 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest3 = createHash3("sha1").update(key3 + GUID).digest("base64");
-        const headers2 = [
+        const digest2 = createHash2("sha1").update(key3 + GUID).digest("base64");
+        const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${digest3}`
+          `Sec-WebSocket-Accept: ${digest2}`
         ];
         const ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
           const protocol = this.options.handleProtocols ? this.options.handleProtocols(protocols, req) : protocols.values().next().value;
           if (protocol) {
-            headers2.push(`Sec-WebSocket-Protocol: ${protocol}`);
+            headers.push(`Sec-WebSocket-Protocol: ${protocol}`);
             ws._protocol = protocol;
           }
         }
@@ -28541,11 +28541,11 @@ var require_websocket_server = __commonJS({
           const value = extension2.format({
             [PerMessageDeflate2.extensionName]: [params]
           });
-          headers2.push(`Sec-WebSocket-Extensions: ${value}`);
+          headers.push(`Sec-WebSocket-Extensions: ${value}`);
           ws._extensions = extensions;
         }
-        this.emit("headers", headers2, req);
-        socket.write(headers2.concat("\r\n").join("\r\n"));
+        this.emit("headers", headers, req);
+        socket.write(headers.concat("\r\n").join("\r\n"));
         socket.removeListener("error", socketOnError);
         ws.setSocket(socket, head, {
           allowSynchronousEvents: this.options.allowSynchronousEvents,
@@ -28582,27 +28582,27 @@ var require_websocket_server = __commonJS({
     function socketOnError() {
       this.destroy();
     }
-    function abortHandshake(socket, code, message2, headers2) {
+    function abortHandshake(socket, code, message2, headers) {
       message2 = message2 || http.STATUS_CODES[code];
-      headers2 = {
+      headers = {
         Connection: "close",
         "Content-Type": "text/html",
         "Content-Length": Buffer.byteLength(message2),
-        ...headers2
+        ...headers
       };
       socket.once("finish", socket.destroy);
       socket.end(
         `HTTP/1.1 ${code} ${http.STATUS_CODES[code]}\r
-` + Object.keys(headers2).map((h) => `${h}: ${headers2[h]}`).join("\r\n") + "\r\n\r\n" + message2
+` + Object.keys(headers).map((h) => `${h}: ${headers[h]}`).join("\r\n") + "\r\n\r\n" + message2
       );
     }
-    function abortHandshakeOrEmitwsClientError(server2, req, socket, code, message2, headers2) {
+    function abortHandshakeOrEmitwsClientError(server2, req, socket, code, message2, headers) {
       if (server2.listenerCount("wsClientError")) {
         const err = new Error(message2);
         Error.captureStackTrace(err, abortHandshakeOrEmitwsClientError);
         server2.emit("wsClientError", err, socket, req);
       } else {
-        abortHandshake(socket, code, message2, headers2);
+        abortHandshake(socket, code, message2, headers);
       }
     }
   }
@@ -28745,7 +28745,7 @@ var import_websocket = __toESM(require_websocket(), 1);
 var import_websocket_server = __toESM(require_websocket_server(), 1);
 
 // server/rooms.js
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 // shared/sky.js
 var banks = [32.1, 47.9];
@@ -28815,10 +28815,10 @@ var guests = [
     "EAST ROUTE",
     "Go east through the salon and laundry to reach Security"
   ]
-].map(([x, z, name, title, clue], i) => ({
+].map(([x, z, name2, title, clue], i) => ({
   x,
   z,
-  name,
+  name: name2,
   title,
   clue,
   number: 101 + i
@@ -30177,18 +30177,18 @@ function service(s, p) {
     );
   const j = hiding.findIndex(close);
   if (j >= 0) {
-    const name = hiding[j].name;
+    const name2 = hiding[j].name;
     const hidden = s.players.find((q) => q.hidden === j || q.cover?.spot === j);
     if (p.hunter)
       return [
-        "Search " + name,
+        "Search " + name2,
         null,
         wardrobe(j)?.point ?? { x: hiding[j].x, z: hiding[j].z, y: 0.48 },
         { ...wardrobe(j), searchSpot: j }
       ];
     if (!hidden)
       return [
-        "Hide " + (name === "bed" ? "under bed" : "in " + name),
+        "Hide " + (name2 === "bed" ? "under bed" : "in " + name2),
         () => changeCover(p, j, true),
         wardrobe(j)?.point,
         { ...wardrobe(j), hideSpot: j }
@@ -31022,14 +31022,12 @@ function attachRooms(server2, {
     if (!path) return reject(ws, 4e3, "Invalid code or request");
     const [, code, query] = path, create = !!query;
     const existing = rooms2.get(code);
-    if (session?.guestRoom && (create || existing?.roomId !== session.guestRoom))
-      return reject(ws, 4003, "This guest pass only opens the original room.");
     if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
     if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
     if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms2.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
-    const r = existing || { roomId: randomUUID(), clients: /* @__PURE__ */ new Map(), lobbySince: Date.now(), fillBots: false, difficulty: "normal" };
+    const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now(), fillBots: false, difficulty: "normal" };
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find((c) => "resume." + c.token === ws.protocol);
@@ -31059,10 +31057,6 @@ function attachRooms(server2, {
     Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now(), slowSince: null });
     function consume() {
       if (seat.ws !== ws) return false;
-      if (access2 && !access2.valid(seat.session)) {
-        kick(r, seat, ws, 4012, "Access expired. Reload to sign in.");
-        return false;
-      }
       if (!seat.limit.take(performance.now())) {
         counters.rateKicks++;
         kick(r, seat, ws, 4008, "Input rate exceeded. Rejoin the room.");
@@ -31106,10 +31100,6 @@ function attachRooms(server2, {
     for (const r of rooms2.values())
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
-        if (access2 && !access2.valid(c.session)) {
-          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
-          continue;
-        }
         if (now - c.pong > (now < r.loadingUntil ? 3e4 : 9e3))
           c.ws.terminate();
         else c.ws.ping();
@@ -31151,10 +31141,6 @@ function attachRooms(server2, {
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
-        if (access2 && !access2.valid(c.session)) {
-          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
-          continue;
-        }
         if (c.ws.bufferedAmount >= 32768) {
           c.slowSince ??= now;
           if (now - c.slowSince >= slowMs) {
@@ -31176,31 +31162,7 @@ function attachRooms(server2, {
     wss.close();
     rooms2.clear();
   });
-  function available(r) {
-    return r && !closing && r.clients.size < 6 && (!r.game || r.game.end);
-  }
   return {
-    hasRoom(code, id) {
-      return rooms2.get(code)?.roomId === id;
-    },
-    issuePass(code, session, now) {
-      const r = rooms2.get(code);
-      if (!available(r) || !session || session.guestRoom || r.clients.values().next().value?.session !== session) return null;
-      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const pass = Array.from(randomBytes(12), (b) => alphabet[b % 32]).join("");
-      r.invite = { pass, issuer: session, expires: now + 6e5, remaining: 5 };
-      return pass;
-    },
-    redeemPass(pass, now) {
-      if (!/^[A-Z2-9]{12}$/.test(pass)) return null;
-      for (const [code, r] of rooms2) {
-        const invite = r.invite;
-        if (invite?.pass !== pass || !available(r) || invite.expires <= now || !invite.remaining || !access2.valid(invite.issuer) || r.clients.values().next().value?.session !== invite.issuer) continue;
-        invite.remaining--;
-        return { guestRoom: r.roomId, code };
-      }
-      return null;
-    },
     drain() {
       closing = true;
       clearInterval(tick);
@@ -31343,7 +31305,7 @@ function serverOptions(env = process.env) {
 }
 
 // server/admin.js
-import { createHash, randomBytes as randomBytes2, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 // server/adminPage.js
@@ -31384,7 +31346,7 @@ function adminOptions(env = process.env, access2 = null) {
   if (direct !== void 0 && file !== void 0) throw Error("Set exactly one admin password or password file");
   const password = direct ?? readFileSync(file, "utf8").replace(/\r?\n$/, "");
   if (password.length < 24 || password.length > 512) throw Error("Admin password must be 24\u2013512 characters; generate a random secret");
-  if (access2 && password === access2.key) throw Error("Admin password must differ from the player access key");
+  if (password === env.NOIR_ACCESS_KEY || access2 && password === access2.key) throw Error("Admin password must differ from the player access key");
   return { password, origin: access2?.origin || null };
 }
 function validCommand(x) {
@@ -31403,7 +31365,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
   attempts = { rate: 0.2, burst: 5, globalRate: 1, globalBurst: 15 },
   version = "0.16.39"
 } = {}) {
-  const secure = !!config?.origin, name = secure ? "__Secure-noir-admin" : "noir-admin-local", cookieAttrs = "Path=/admin; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
+  const secure = !!config?.origin, name2 = secure ? "__Secure-noir-admin" : "noir-admin-local", cookieAttrs = "Path=/admin; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
   const sessions = /* @__PURE__ */ new Map(), audit = [], gate = upgradeGate(attempts), secret = config ? digest(config.password) : null;
   function origin(req) {
     if (!config) return null;
@@ -31420,9 +31382,9 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
     for (const [token, s] of sessions) if (s.expires <= now()) sessions.delete(token);
   }
   function lookup(req) {
-    const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(name + "="));
+    const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(name2 + "="));
     if (matches.length !== 1) return null;
-    const token = matches[0].slice(name.length + 1);
+    const token = matches[0].slice(name2.length + 1);
     if (!/^[a-f0-9]{64}$/.test(token)) return null;
     sweep();
     return sessions.get(token) || null;
@@ -31440,7 +31402,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
   const json = (req, res, next) => req.is("application/json") ? next() : res.sendStatus(415);
   app2.use("/admin", secured);
   app2.get("/admin", (req, res) => {
-    const nonce = randomBytes2(18).toString("base64");
+    const nonce = randomBytes(18).toString("base64");
     res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
     res.type("html").send(lookup(req) ? adminDashboard(nonce) : adminLogin(nonce));
   });
@@ -31455,13 +31417,13 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
     const previous = lookup(req);
     if (previous) sessions.delete(previous.token);
     if (sessions.size >= maxSessions) return res.sendStatus(503);
-    const token = randomBytes2(32).toString("hex");
+    const token = randomBytes(32).toString("hex");
     sessions.set(token, { token, expires: now() + ttlMs });
-    res.set("Set-Cookie", `${name}=${token}; ${cookieAttrs}; Max-Age=${Math.ceil(ttlMs / 1e3)}`).sendStatus(204);
+    res.set("Set-Cookie", `${name2}=${token}; ${cookieAttrs}; Max-Age=${Math.ceil(ttlMs / 1e3)}`).sendStatus(204);
   });
   app2.post("/admin/logout", sameOrigin, authorized, (req, res) => {
     sessions.delete(lookup(req).token);
-    res.set("Set-Cookie", `${name}=; ${cookieAttrs}; Max-Age=0`).sendStatus(204);
+    res.set("Set-Cookie", `${name2}=; ${cookieAttrs}; Max-Age=0`).sendStatus(204);
   });
   app2.get("/admin/api/status", authorized, (req, res) => {
     const memory = process.memoryUsage();
@@ -31489,20 +31451,10 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
 }
 
 // server/access.js
-import { createHash as createHash2, randomBytes as randomBytes3, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
-import { readFileSync as readFileSync2 } from "node:fs";
-var cookieName = "__Host-noir";
-var digest2 = (value) => createHash2("sha256").update(value).digest();
-var headers = "Path=/; Secure; HttpOnly; SameSite=Lax";
-var tokenFrom = (req) => {
-  const matches = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(cookieName + "="));
-  if (matches.length !== 1) return null;
-  const token = matches[0].slice(cookieName.length + 1);
-  return /^[a-f0-9]{64}$/.test(token) ? token : null;
-};
+import { randomBytes as randomBytes2 } from "node:crypto";
 function accessOptions(env = process.env) {
-  const origin = env.NOIR_PUBLIC_ORIGIN, direct = env.NOIR_ACCESS_KEY, file = env.NOIR_ACCESS_KEY_FILE;
-  if (origin === void 0 && direct === void 0 && file === void 0) return null;
+  const origin = env.NOIR_PUBLIC_ORIGIN;
+  if (origin === void 0) return null;
   let url;
   try {
     url = new URL(origin);
@@ -31510,128 +31462,43 @@ function accessOptions(env = process.env) {
   }
   if (!url || url.protocol !== "https:" || url.origin !== origin)
     throw Error("NOIR_PUBLIC_ORIGIN must be an exact HTTPS origin");
-  if (direct === void 0 === (file === void 0))
-    throw Error("Set exactly one of NOIR_ACCESS_KEY or NOIR_ACCESS_KEY_FILE");
-  const key3 = direct ?? readFileSync2(file, "utf8").replace(/\r?\n$/, "");
-  if (key3.length < 32 || key3.length > 512)
-    throw Error("NOIR access key must be 32\u2013512 characters; generate a random secret");
-  return { origin, key: key3 };
+  return { origin };
 }
-function loginPage(nonce) {
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOIR \xB7 Private access</title>
-<style nonce="${nonce}">*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101113;color:#e9e1cf;font:16px system-ui;padding:24px}main{width:min(100%,390px);padding:32px;border:1px solid #584b31;background:#17191b}h1{font:44px Georgia,serif;letter-spacing:8px;margin:0 0 16px}p{color:#bab6ad;line-height:1.55}label{display:block;margin:24px 0 8px}input,button{font:inherit;width:100%;padding:13px;border:1px solid #827453;border-radius:4px}input{background:#101113;color:#fff}button{margin-top:14px;background:#d2bb83;color:#17191b;cursor:pointer;font-weight:600}button:disabled{opacity:.5}#status{min-height:2em;color:#ead29d}</style>
-<main><h1>NOIR</h1><p>Ask the host for a guest link or a 12-character guest pass. Hosts can use their private access key.</p>
-<form id="login"><label for="key">Access key or guest pass</label><input id="key" type="password" maxlength="512" autocomplete="current-password" required autofocus><button>Enter the hotel</button><p id="status" role="status" aria-live="polite"></p></form></main>
-<script nonce="${nonce}">const form=document.getElementById("login"),key=document.getElementById("key"),notice=document.getElementById("status"),button=form.querySelector("button");const invite=/^#[A-Z0-9]{6}[.]([A-Z2-9]{12})$/.exec(location.hash);
-if(invite){
-  key.value=invite[1];
-  history.replaceState(null,"","/");
-  button.textContent="Join room "+invite[0].slice(1,7);
-  button.focus();
+var name = "__Host-noir-play";
+function browserId(req) {
+  const cookies = String(req.headers.cookie || "").split(";").map((s) => s.trim()).filter((s) => s.startsWith(name + "="));
+  if (cookies.length !== 1) return null;
+  const id = cookies[0].slice(name.length + 1);
+  return /^[a-f0-9]{64}$/.test(id) ? id : null;
 }
-form.addEventListener("submit",async event=>{
-  event.preventDefault();
-  button.disabled=true;
-  notice.textContent="Checking access\u2026";
-  try{
-    const response=await fetch("/access/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key.value})});
-    if(response.ok){
-      key.value="";
-      const code=response.headers.get("X-Noir-Room");
-      if(code) history.replaceState(null,"","/#"+code+"!");
-      location.reload();
-      return;
-    }
-    notice.textContent=response.status===429?"Too many attempts. Wait a moment and try again.":response.status===503?"The hotel is at capacity. Try again later.":"Access denied. Check the key or ask for a fresh pass to an open room.";
-  }catch{notice.textContent="Connection failed. Try again."}
-  finally{button.disabled=false}
-});</script></html>`;
-}
-function createAccess({
-  origin,
-  key: key3,
-  ttlMs = 12 * 60 * 60 * 1e3,
-  maxSessions = 2048,
-  now = Date.now,
-  attempts = { rate: 1, burst: 20, globalRate: 2, globalBurst: 40 }
-}) {
-  const host = new URL(origin).host, secret = digest2(key3), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
+function createAccess({ origin }) {
+  const host = new URL(origin).host;
   const correctHost = (req) => String(req.headers.host || "").toLowerCase() === host;
-  const correctOrigin = (req) => correctHost(req) && req.headers.origin === origin;
-  let roomService;
-  const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session && (!session.guestRoom || roomService?.hasRoom(session.code, session.guestRoom));
-  function lookup(req) {
-    if (!correctHost(req)) return null;
-    const session = sessions.get(tokenFrom(req));
-    return valid(session) ? session : null;
-  }
-  function sweep() {
-    for (const [token, session] of sessions) if (!valid(session)) sessions.delete(token);
-  }
   return {
-    valid,
-    lookup,
     upgrade(req) {
-      return correctOrigin(req) ? lookup(req) : null;
+      return correctHost(req) && req.headers.origin === origin ? browserId(req) : null;
     },
-    mount(app2, jsonParser, rooms2) {
-      roomService = rooms2;
+    mount(app2) {
       app2.use((req, res, next) => {
-        res.set("Cache-Control", "no-store");
         res.set("X-Content-Type-Options", "nosniff");
         res.set("Referrer-Policy", "no-referrer");
         if (!correctHost(req)) return res.sendStatus(421);
         next();
       });
-      app2.post(["/access/login", "/access/invite"], (req, res, next) => {
-        if (!correctOrigin(req)) return res.sendStatus(403);
-        if (!gate.allow(req.socket.remoteAddress || "unknown")) return res.sendStatus(429);
-        if (!req.is("application/json")) return res.sendStatus(415);
+      app2.get(["/", "/index.html"], (req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        if (!browserId(req)) {
+          const id = randomBytes2(32).toString("hex");
+          res.set("Set-Cookie", `${name}=${id}; Path=/; Secure; HttpOnly; SameSite=Lax`);
+        }
         next();
-      }, jsonParser, (req, res) => {
-        let session = lookup(req);
-        if (req.path === "/access/invite") {
-          const pass = rooms2?.issuePass(req.body?.code, session, now());
-          return pass ? res.json({ pass }) : res.sendStatus(403);
-        }
-        const input2 = req.body?.key;
-        if (typeof input2 !== "string" || input2.length > 512) return res.sendStatus(401);
-        sweep();
-        const member = timingSafeEqual2(digest2(input2), secret);
-        if (!session || session.guestRoom) {
-          if (!session && sessions.size >= maxSessions) return res.sendStatus(503);
-          const guest = member ? null : rooms2?.redeemPass(input2.trim().toUpperCase(), now());
-          if (!member && !guest) return res.sendStatus(401);
-          if (session) sessions.delete(session.token);
-          if (guest) res.set("X-Noir-Room", guest.code);
-          const token = randomBytes3(32).toString("hex");
-          session = { token, expires: now() + ttlMs, ...guest };
-          sessions.set(token, session);
-        } else if (!member) return res.sendStatus(401);
-        res.set("Set-Cookie", `${cookieName}=${session.token}; ${headers}; Max-Age=${Math.max(1, Math.ceil((session.expires - now()) / 1e3))}`);
-        res.sendStatus(204);
-      });
-      app2.post("/access/logout", (req, res) => {
-        if (!correctOrigin(req)) return res.sendStatus(403);
-        const session = lookup(req);
-        if (session) sessions.delete(session.token);
-        res.set("Set-Cookie", `${cookieName}=; ${headers}; Max-Age=0`).sendStatus(204);
-      });
-      app2.use((req, res, next) => {
-        if (lookup(req)) return next();
-        if (req.method === "GET" && req.path === "/") {
-          const nonce = randomBytes3(18).toString("base64");
-          res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
-          return res.type("html").send(loginPage(nonce));
-        }
-        res.sendStatus(401);
       });
     }
   };
 }
 
 // server/index.js
-import { existsSync, readFileSync as readFileSync3 } from "node:fs";
+import { existsSync, readFileSync as readFileSync2 } from "node:fs";
 var app = (0, import_express.default)();
 var dev = process.argv.includes("--dev");
 var options = serverOptions();
@@ -31641,7 +31508,7 @@ var cert = process.env.NOIR_TLS_CERT_FILE;
 var key2 = process.env.NOIR_TLS_KEY_FILE;
 if (Boolean(cert) !== Boolean(key2) || cert && !accessConfig)
   throw Error("Direct TLS requires both certificate and key files and hosted access");
-var server = cert ? createSecureServer({ cert: readFileSync3(cert), key: readFileSync3(key2), minVersion: "TLSv1.2" }, app) : createServer(app);
+var server = cert ? createSecureServer({ cert: readFileSync2(cert), key: readFileSync2(key2), minVersion: "TLSv1.2" }, app) : createServer(app);
 server.headersTimeout = 1e4;
 server.requestTimeout = 3e4;
 server.keepAliveTimeout = 5e3;
@@ -31652,8 +31519,7 @@ var rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev })
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
 mountAdmin(app, adminConfig, rooms, import_express.default.json({ limit: "2kb", strict: true }));
-if (access) access.mount(app, import_express.default.json({ limit: "1kb", strict: true }), rooms);
-app.get("/access/status", (req, res) => res.set("Cache-Control", "no-store").json({ enabled: !!access, guestCode: access?.lookup(req)?.code }));
+access?.mount(app);
 if (options.detailedHealth)
   app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {
@@ -31665,7 +31531,7 @@ if (dev) {
 } else {
   if (!existsSync("dist/index.html"))
     throw new Error("Build the client with npm run build before starting.");
-  app.use(transfers("dist", { privateAssets: !!access }));
+  app.use(transfers("dist"));
   app.use(import_express.default.static("dist"));
 }
 app.use((err, req, res, next) => {

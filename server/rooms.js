@@ -2,7 +2,7 @@ import { integrityGuard, hunterView } from "./antiCheat.js";
 import { assign } from "./rotation.js";
 import { assemble, assemblyTick } from "./assembly.js";
 import { WebSocketServer } from "ws";
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { createBotController } from "../shared/bots.js";
 import { move } from "../shared/movement.js";
 import { start, active, action, resolve } from "../shared/match.js";
@@ -141,14 +141,12 @@ export function attachRooms(server, {
     if (!path) return reject(ws, 4000, "Invalid code or request");
     const [, code, query] = path, create = !!query;
     const existing = rooms.get(code);
-    if (session?.guestRoom && (create || existing?.roomId !== session.guestRoom))
-      return reject(ws, 4003, "This guest pass only opens the original room.");
     if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
     if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
     if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
-    const r = existing || { roomId: randomUUID(), clients: new Map(), lobbySince: Date.now(), fillBots:false, difficulty:"normal" };
+    const r = existing || { clients: new Map(), lobbySince: Date.now(), fillBots:false, difficulty:"normal" };
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find(c => "resume." + c.token === ws.protocol);
@@ -171,10 +169,6 @@ export function attachRooms(server, {
     Object.assign(seat, { ws, input: null, until: Infinity, pong: Date.now(), slowSince: null });
     function consume() {
       if (seat.ws !== ws) return false;
-      if (access && !access.valid(seat.session)) {
-        kick(r, seat, ws, 4012, "Access expired. Reload to sign in.");
-        return false;
-      }
       if (!seat.limit.take(performance.now())) {
         counters.rateKicks++;
         kick(r, seat, ws, 4008, "Input rate exceeded. Rejoin the room.");
@@ -215,10 +209,6 @@ export function attachRooms(server, {
     for (const r of rooms.values())
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
-        if (access && !access.valid(c.session)) {
-          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
-          continue;
-        }
         if (now - c.pong > (now < r.loadingUntil ? 30000 : 9000))
           c.ws.terminate();
         else c.ws.ping();
@@ -263,10 +253,6 @@ export function attachRooms(server, {
       const host = r.clients.values().next().value;
       for (const c of r.clients.values()) {
         if (c.ws?.readyState !== 1) continue;
-        if (access && !access.valid(c.session)) {
-          kick(r, c, c.ws, 4012, "Access expired. Reload to sign in.");
-          continue;
-        }
         if (c.ws.bufferedAmount >= 32768) {
           c.slowSince ??= now;
           if (now - c.slowSince >= slowMs) {
@@ -289,33 +275,7 @@ export function attachRooms(server, {
     wss.close();
     rooms.clear();
   });
-  // Passes belong to this lobby instance, even if its code is later reused.
-  function available(r) {
-    return r && !closing && r.clients.size < 6 && (!r.game || r.game.end);
-  }
   return {
-    hasRoom(code,id) { return rooms.get(code)?.roomId === id; },
-    issuePass(code, session, now) {
-      const r = rooms.get(code);
-      if (!available(r) || !session || session.guestRoom ||
-          r.clients.values().next().value?.session !== session) return null;
-      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const pass = Array.from(randomBytes(12), b => alphabet[b % 32]).join("");
-      r.invite = {pass, issuer:session, expires:now+600000, remaining:5};
-      return pass;
-    },
-    redeemPass(pass, now) {
-      if (!/^[A-Z2-9]{12}$/.test(pass)) return null;
-      for (const [code,r] of rooms) {
-        const invite = r.invite;
-        if (invite?.pass !== pass || !available(r) || invite.expires <= now ||
-            !invite.remaining || !access.valid(invite.issuer) ||
-            r.clients.values().next().value?.session !== invite.issuer) continue;
-        invite.remaining--;
-        return {guestRoom:r.roomId, code};
-      }
-      return null;
-    },
     drain() {
       closing = true;
       clearInterval(tick);

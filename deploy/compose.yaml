@@ -5,11 +5,8 @@ services:
       dockerfile: Dockerfile
     environment:
       NOIR_PUBLIC_ORIGIN: "https://${NOIR_DOMAIN:?Set NOIR_DOMAIN}"
-      NOIR_ACCESS_KEY_FILE: /run/secrets/noir_access_key
       NOIR_MAX_ROOMS: "${NOIR_MAX_ROOMS:-8}"
       NOIR_MAX_SEATS: "${NOIR_MAX_SEATS:-48}"
-    secrets:
-      - noir_access_key
     restart: unless-stopped
     init: true
     stop_grace_period: 10s
@@ -37,9 +34,6 @@ services:
     restart: unless-stopped
     networks:
       - private
-secrets:
-  noir_access_key:
-    file: ./access-key.txt
 volumes:
   caddy_data:
   caddy_config:

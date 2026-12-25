@@ -4,7 +4,7 @@ import { Report } from "./Report.jsx";
 import { RoundDebrief } from "./RoundDebrief.jsx";
 import { Plan } from "./Plan.jsx";
 import { graphicsMode, setGraphics } from "./engine/quality.js";
-import { useCallback, lazy, Suspense, useState, useEffect } from "react";
+import { useCallback, lazy, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useRoom } from "./useRoom.js";
 import "./styles.css";
@@ -32,41 +32,8 @@ function App() {
       .replace(/[^A-Z0-9]/g, "")
       .slice(0, 6),
   );
-  const [copy, setCopy] = useState("");
-  const [hosted, setHosted] = useState(null);
-  const [guestCode,setGuestCode] = useState("");
-  const [signingOut, setSigningOut] = useState(false);
-  useEffect(() => {
-    const direct = /^#([A-Z0-9]{6})!$/.exec(location.hash);
-    if (direct) {
-      history.replaceState(null,"","#"+direct[1]);
-      join(direct[1]);
-    }
-    fetch("/access/status", {cache:"no-store"}).then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data) throw Error();
-        setHosted(data.enabled === true);
-        if (data.guestCode) {
-          setGuestCode(data.guestCode);
-          setCode(data.guestCode);
-        }
-        const link = /^#([A-Z0-9]{6})[.][A-Z2-9]{12}$/.exec(location.hash);
-        if (link && (!data.guestCode || data.guestCode === link[1]))
-          history.replaceState(null,"","#"+link[1]);
-      }).catch(() => setCopy("Couldn’t check access. Reload to retry."));
-  }, []);
-  async function signOut() {
-    setSigningOut(true);
-    try {
-      const res = await fetch("/access/logout", {method:"POST"});
-      if (res.ok) { location.reload(); return; }
-      setCopy("Sign-out failed. Try again.");
-    } catch { setCopy("Sign-out failed. Try again."); }
-    finally { setSigningOut(false); }
-  }
   function back() {
     if (room) leave();
-    setCopy("");
     setScreen("home");
   }
   const finishTest = useCallback((result) => {
@@ -155,9 +122,7 @@ function App() {
                     Start round
                   </button>
                 )}
-                {room.count < 6 && hosted !== null && <RoomInvite key={room.code} code={room.code}
-                  hosted={hosted} canInvite={room.host && !guestCode} />}
-                {copy && <p role="status">{copy}</p>}
+                {room.count < 6 && <RoomInvite code={room.code} />}
               </>
             )}
             <button className="text" onClick={back}>
@@ -171,10 +136,9 @@ function App() {
               <br />
               Get the evidence out before time runs out.
             </p>
-            {guestCode ? <p>Guest access · Room {guestCode}. Sign out to use another pass or host a room.</p> :
             <button className="gold createRoom" onClick={() => join(generate(), true)}>
               Create private room <span>Up to 6 players</span>
-            </button>}
+            </button>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -186,7 +150,6 @@ function App() {
                 autoCapitalize="characters"
                 autoComplete="off"
                 spellCheck="false"
-                readOnly={!!guestCode}
                 value={code}
                 onChange={(e) =>
                   setCode(
@@ -201,8 +164,6 @@ function App() {
               <button disabled={code.length !== 6}>Join room</button>
             </form>
             {error && <p role="alert">{error}</p>}
-            {hosted && <button className="text" disabled={signingOut} onClick={signOut}>Sign out</button>}
-            {!room && copy && <p role="status">{copy}</p>}
             <button className="botEntry" onClick={()=>setBotSetup(v=>!v)} aria-expanded={botSetup}>
               Play with bots <span>Solo match</span>
             </button>

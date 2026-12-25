@@ -1,6 +1,6 @@
 # NOIR · Private administrator console
 
-The operator dashboard is **optional and disabled by default**. There is no preset password and no admin button in the public lobby. Open `/admin` directly on the running server only after configuring an administrator password. The password is separate from the private-group player access key.
+The operator dashboard is **optional and disabled by default**. There is no preset password and no admin button in the public lobby. Open `/admin` directly on the running server only after configuring an administrator password. Players do not need a password.
 
 ## Enable on the host computer
 
@@ -32,7 +32,7 @@ $env:NOIR_ADMIN_PASSWORD_FILE = $file
 node play.mjs
 ```
 
-Use the same environment settings with `npm start` after `npm run build`. The password file must be readable by the server process and protected from other users. Alternatively set `NOIR_ADMIN_PASSWORD` in a trusted service manager; exactly one of the two settings is allowed. Secrets must have 24–512 characters and must not equal the game access key. Never put passwords in source code, invite URLs, client storage, screenshots, or Git.
+Use the same environment settings with `npm start` after `npm run build`. The password file must be readable by the server process and protected from other users. Alternatively set `NOIR_ADMIN_PASSWORD` in a trusted service manager; exactly one of the two settings is allowed. Secrets must have 24–512 characters and should be unique to the dashboard. Never put passwords in source code, invite URLs, client storage, screenshots, or Git.
 
 ## Hosted HTTPS deployment
 

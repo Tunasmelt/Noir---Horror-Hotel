@@ -1,5 +1,5 @@
 // Plays one full round with six scripted seats against a running deployment.
-// NOIR_URL=https://... NOIR_ACCESS_KEY=... npm run test:live
+// NOIR_URL=https://... npm run test:live
 // This checks transport and match lifecycle. It is not a human playtest.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
@@ -11,7 +11,7 @@ import { completedRound } from "../src/roundDebrief.js";
 const url = new URL(process.env.NOIR_URL || "http://127.0.0.1:3000");
 const loopback = ["127.0.0.1", "localhost"].includes(url.hostname);
 assert.ok(url.protocol === "https:" || loopback, "NOIR_URL must use HTTPS");
-const origin = url.origin, key = process.env.NOIR_ACCESS_KEY;
+const origin = url.origin;
 // Seconds into the round at which one seat drops and rejoins.
 const dropAt = Number(process.env.LIVE_DROP_AT || 300);
 assert.ok(Number.isFinite(dropAt) && dropAt > 0, "LIVE_DROP_AT must be positive seconds");
@@ -42,14 +42,10 @@ async function health() {
     await sleep(3000);
   }
 }
-async function login() {
-  const response = await fetch(origin + "/access/login", {
-    method: "POST",
-    headers: { origin, "content-type": "application/json" },
-    body: JSON.stringify({ key }),
-  });
-  assert.equal(response.status, 204, "Sign-in was refused");
-  return response.headers.get("set-cookie").split(";")[0];
+async function openGame() {
+  const response = await fetch(origin + "/", {redirect:"error"});
+  assert.equal(response.status, 200);
+  return response.headers.getSetCookie().find(c=>c.startsWith("__Host-noir-play="))?.split(";")[0];
 }
 
 const room = [...randomBytes(6)].map((b) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[b % 32]).join("");
@@ -80,10 +76,8 @@ async function connect(index, cookie, query = "", token) {
 
 try {
   await health();
-  const access = await (await fetch(origin + "/access/status")).json().catch(() => ({ enabled: true }));
-  if (access.enabled) assert.ok(key, "Set NOIR_ACCESS_KEY for this deployment");
   for (let i = 0; i < 6; i++)
-    seats.push(await connect(i, access.enabled ? await login() : null, i ? "" : "?create=1"));
+    seats.push(await connect(i, await openGame(), i ? "" : "?create=1"));
   await wait(() => seats.every((s) => s.state?.count === 6), "six seats");
   seats[0].send('{"start":true}');
   await wait(() => seats.every((s) => s.state?.s?.players.length === 6 && !s.state.s.end), "round start");

@@ -46,7 +46,7 @@ Remote action clocks no longer rewind when buffered packets catch up; cached cha
 
 ## Playtest 0.16.34 · Authenticated internet-ready hosting
 
-Deploy the single-process game behind Caddy HTTPS/WSS with a shared private access key and session-bound reconnects, or supply your own certificate. LAN mode remains available with no access key. [Deployment instructions](docs/DEPLOY.md) · [Release review](docs/REVIEW-v01634.md) · [Release checklist](docs/RELEASE-CHECKLIST.md)
+Deploy the single-process game behind Caddy HTTPS/WSS with anonymous session-bound reconnects, or supply your own certificate. LAN mode remains available with no access key. [Deployment instructions](docs/DEPLOY.md) · [Release review](docs/REVIEW-v01634.md) · [Release checklist](docs/RELEASE-CHECKLIST.md)
 
 ## Playtest 0.16.33 · Private multiplayer server hardening
 
@@ -203,8 +203,8 @@ Open [localhost on port 3000](http://localhost:3000). One command starts the Vit
 - **Solo practice** loads the hotel immediately. Try Door practice, then press E. Use F for the flashlight.
 - **View cast** loads all six characters. Select a character and motion, then drag to rotate.
 - **Create private room** opens a lobby. Copy the invitation into a second browser window, click **Join room**, then click **Start round** in the original window. A room supports two to six players.
-- **Invite friends online** — Sign in with the private host key configured as `NOIR_ACCESS_KEY` or through its key file. Choose **Create private room → Create guest link → Copy invite link**. Send the link privately and wait for friends to press **Join room** before starting. Alternatively, send the game address and the 12-character guest pass. Friends enter the pass on the access screen. The six-character room code alone works for players who already have access.
-- **Guest limits** — Each pass lasts ten minutes or five admissions. Replacing a pass keeps already admitted players connected. Guests can play in that room and use solo modes. They can sign out to switch rooms.
+- **Invite friends online** — Anyone can open the game and play with bots or create a private room. Use **Copy invite link** or **Share** in the lobby. Friends open the link and choose **Join room**, or enter the six-character room code manually at the game address. Share it privately. Anyone with the code can join while the lobby has a free seat.
+- **Administration** — Only the optional [operator dashboard](docs/ADMIN.md) requires a password. There is no player sign-in.
 - **Play over Wi-Fi** by opening the host computer’s LAN address on port 3000 from both devices. Links created on localhost only work on that computer. You can also share the six-character room code.
 
 ## Build and run
@@ -216,7 +216,7 @@ npm start
 
 The archive includes a compiled dist folder. To use it as supplied, run npm ci and npm start. The production server reads PORT, defaults to 3000 and serves the client, /health and WebSocket upgrades on /room/CODE from one origin. Use a single Node process with HTTPS and WebSocket forwarding for remote play. Static hosting alone cannot run a room.
 
-Rooms are temporary and use a shareable code. If a connection drops during a round the server pauses the clock and reserves the seat for 15 seconds after detecting the loss. During the first 90 seconds of a round, the connection checks allow up to 30 seconds of silence before declaring a timeout to accommodate initial graphics loading. A closed connection triggers the normal pause immediately. Keep the tab open. It retries automatically using a temporary credential held in memory. Reloading the page discards that credential. Selecting Leave ends the round immediately. If the grace period expires the host can start a fresh round. The game targets trusted playtests and has no individual accounts, persistent rooms or voice chat. Hosted mode requires a private access key and HTTPS, but DNS, a public host and real internet playtests must still be arranged. See [deployment](docs/DEPLOY.md) and [server operation](docs/SERVER.md).
+Rooms are temporary and use a shareable code. If a connection drops during a round the server pauses the clock and reserves the seat for 15 seconds after detecting the loss. During the first 90 seconds of a round, the connection checks allow up to 30 seconds of silence before declaring a timeout to accommodate initial graphics loading. A closed connection triggers the normal pause immediately. Keep the tab open. It retries automatically using a temporary credential held in memory. Reloading the page discards that credential. Selecting Leave ends the round immediately. If the grace period expires the host can start a fresh round. The game targets trusted playtests and has no individual accounts, persistent rooms or voice chat. Hosted mode requires HTTPS, but DNS, a public host and real internet playtests must still be arranged. See [deployment](docs/DEPLOY.md) and [server operation](docs/SERVER.md).
 
 ## Other movement and multiplayer checks
 

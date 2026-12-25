@@ -69,14 +69,14 @@ test("disabled and unauthorized routes reveal no protected dashboard or data",as
 test("hosted administrator and player sessions are separate; expiry, throttling and CSRF are enforced",async t=>{
  let now=100;
  const h=await setup(t,{secure:true,ttlMs:1000,now:()=>now,attempts:{rate:.01,burst:3,globalRate:.01,globalBurst:3}});
- const guest=await h.req("/access/login",{method:"POST",body:{key:group}});
- assert.equal(guest.status,204);
+ const guest=await h.req("/");
+ assert.equal(guest.status,200);
  assert.equal((await h.req("/admin/api/status",{cookie:h.cookie(guest)})).status,401);
  assert.equal((await h.login({password:group})).status,401);
  const a=await h.login(), c=h.cookie(a);
  assert.equal(a.status,204);assert.match(a.headers["set-cookie"][0],/__Secure-noir-admin=.*; Path=\/admin; HttpOnly; SameSite=Strict; Secure/);
  assert.equal((await h.req("/",{cookie:c})).status,200);
- assert.match((await h.req("/",{cookie:c})).text,/Enter the hotel/);
+ assert.match((await h.req("/",{cookie:c})).text,/^game$/);
  assert.equal((await h.command(c,{action:"admission",paused:true},{origin:"https://else.invalid"})).status,403);
  assert.equal((await h.command(c,{action:"admission",paused:"true"})).status,400);
  assert.equal((await h.command(c,{action:"close",code:"NOPE01",extra:1})).status,400);

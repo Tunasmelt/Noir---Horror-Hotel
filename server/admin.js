@@ -12,7 +12,7 @@ export function adminOptions(env=process.env,access=null){
   if(direct!==undefined&&file!==undefined)throw Error("Set exactly one admin password or password file");
   const password=direct??readFileSync(file,"utf8").replace(/\r?\n$/,"");
   if(password.length<24||password.length>512)throw Error("Admin password must be 24–512 characters; generate a random secret");
-  if(access&&password===access.key)throw Error("Admin password must differ from the player access key");
+  if(password===env.NOIR_ACCESS_KEY || (access && password===access.key))throw Error("Admin password must differ from the player access key");
   return {password,origin:access?.origin||null};
 }
 function validCommand(x){

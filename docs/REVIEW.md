@@ -1,6 +1,6 @@
 # NOIR 0.16.39 · Hotel awareness, multiplayer integrity and presentation
 
-The [guest invitation checks](../reports/guest-links.md) cover temporary room access by link or pass.
+The [public lobby checks](../reports/public-lobby.md) cover keyless play, room invitations and operator protection.
 
 The [Lite and Full review](../reports/lite-full/README.md) compares six-seat rendering costs and movement across both graphics modes. The [Fast renderer review](../reports/fast/README.md) includes a one-minute six-seat benchmark and moving samples from bot and private matches. The earlier [frame pacing review](../reports/render-45-60.md) covers the 60 FPS ceiling, measured rendering costs and physical-device checks still needed.
 

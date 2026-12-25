@@ -1,5 +1,5 @@
-# Render Blueprint for one private NOIR server. See docs/DEPLOY.md.
-# Rooms, matches and sign-in sessions live in memory: keep exactly one
+# Render Blueprint for one NOIR server. See docs/DEPLOY.md.
+# Rooms and matches live in memory: keep exactly one
 # instance, and deploy manually because every restart ends active rounds.
 services:
   - type: web
@@ -15,9 +15,6 @@ services:
     envVars:
       # Exact public origin, for example https://noir-hollow-hotel.onrender.com
       - key: NOIR_PUBLIC_ORIGIN
-        sync: false
-      # Shared group key, 32-512 characters. Generate with: openssl rand -hex 32
-      - key: NOIR_ACCESS_KEY
         sync: false
       # Starting ceilings, not a measured capacity for this plan.
       - key: NOIR_MAX_ROOMS
