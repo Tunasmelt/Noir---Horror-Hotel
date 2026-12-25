@@ -3,7 +3,7 @@ import { BUILD_VERSION } from "../buildVersion.js";
 import {settings,motionPreference} from "../settings.js";
 import { outcome } from "./outcome.js";
 import { profile } from "./profile.js";
-import { liteMode,drawClock } from "./quality.js";
+import { qualityLabel,drawClock } from "./quality.js";
 import { objective } from "../objective.js";
 import { machines, equipment } from "../../shared/serviceWing.js";
 import { opening } from "../../shared/foyer.js";
@@ -38,7 +38,7 @@ export function run(
   const match = online || botMode;
   const bot = botMode ? createBotMatch(botConfig) : null;
   let pendingBotUse=false,pendingBotVault=false,botTime=0;
-  const quality = liteMode() ? "Lite" : "Full";
+  const quality = qualityLabel();
   const meter = saveReport ? profile() : null;
   const world = createScene(canvas, match, fail, undefined, !!meter);
   const audio = sound();

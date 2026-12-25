@@ -2,17 +2,17 @@
 
 ## Start a local test
 
-Install Node 22.12 or newer on the host. From the extracted NOIR-React directory run `npm ci` and `npm start`. On a phone connected to the same trusted network, open `http://HOST:3000/?quality=lite&stats=1` using the host's LAN address. Select Solo practice. To join a match, enter the private code in the lobby. The stats flag belongs before a room hash. No telemetry is uploaded.
+Install Node 22.12 or newer on the host. From the extracted NOIR-React directory run `npm ci` and `npm start`. On a phone connected to the same trusted network, open `http://HOST:3000/?quality=fast&stats=1` using the host's LAN address. Select Solo practice. To join a match, enter the private code in the lobby. The stats flag belongs before a room hash. No telemetry is uploaded.
 
 ## Read the display
 
 The optional line under Stamina shows the recent frame rate, the 90th percentile of the time between rendered frames in milliseconds and the drawing buffer dimensions in pixels. It includes delays in browser scheduling. It measures neither server ping nor touch latency. A 33 ms frame interval is approximately 30 fps.
 
-New players start in Lite with a 60 FPS ceiling. At 45–60 FPS, frames take about 16.7–22.2 ms. Lite starts at up to 1,000 pixels along the long edge. Adaptive Full caps that edge at 1,920 pixels. In adaptive Lite, distant characters can use a simpler mesh beyond four metres, measured from the camera to the character origin. The regular mesh returns within three metres or during interactions, vaults and cover poses.
+New players start in Fast with a 60 FPS ceiling and a drawing buffer up to 400 pixels on the long edge. At 45–60 FPS, frames take about 16.7–22.2 ms. Lite starts at up to 1,000 pixels along the long edge. Adaptive Full caps that edge at 1,920 pixels. In adaptive Lite, distant characters can use a simpler mesh beyond four metres, measured from the camera to the character origin. The regular mesh returns within three metres or during interactions, vaults and cover poses.
 
 Each sampling window needs at least 1.5 seconds and four frames. The controller drops the longest interval before averaging, while the displayed statistics include all samples. Two slow windows lower the scale through 100%, 90%, 80%, 72%, 60% and 45%. Severe load can skip directly to 60%. Three consecutive frames longer than 1.5 seconds trigger 45%. Four fast windows restore one step. Changing the cap, rotating or switching tabs clears the sampling window. HUD text, collision geometry and server timing retain their original scale.
 
-After `npm run build`, run `node tools/frame-check.mjs auto lite` with Playwright Chromium installed or set `CHROMIUM_PATH` to its executable. The probe uses port 3526 on loopback. Compare the same browser and viewport on an idle machine. It measures 34 rendered frame intervals after six warm-up frames. Run `node tools/bot-cost.mjs` separately for one cold and three warm five-bot rounds.
+After `npm run build`, run `node tools/frame-check.mjs auto lite` with Playwright Chromium installed or set `CHROMIUM_PATH` to its executable. The probe uses port 3526 on loopback. Compare the same browser and viewport on an idle machine. It measures 34 rendered frame intervals after six warm-up frames. Set `MOVING=1` for 12 seconds of walking, turning, flashlight use and crouching. Add `ROOM=1` to create a private room on the local server with five bot seats. Run `node tools/bot-cost.mjs` separately for one cold and three warm five-bot rounds.
 
 
 ## Repeatable route

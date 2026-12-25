@@ -1,7 +1,7 @@
 import { BUILD_VERSION } from "./buildVersion.js";
 import { useEffect, useRef, useState } from "react";
 import { createScene } from "./engine/scene.js";
-import { liteMode } from "./engine/quality.js";
+import { qualityLabel } from "./engine/quality.js";
 import { galleryTest } from "./engine/benchmark.js";
 
 export default function Benchmark({ leave, finish }) {
@@ -13,7 +13,7 @@ export default function Benchmark({ leave, finish }) {
       closed = false,
       failed = false;
     const run = galleryTest();
-    const quality = liteMode() ? "Lite" : "Full";
+    const quality = qualityLabel();
     const started = performance.now();
     let preparedMs;
     function fail(error) {

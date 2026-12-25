@@ -1,3 +1,4 @@
+import { fastRender } from "./fastRender.js";
 import {settings,subscribe,motionPreference} from "../settings.js";
 import { exertion } from "./exertion.js";
 import { crawlView } from "./crawl.js";
@@ -19,7 +20,7 @@ import { interactionClearance } from "./interactionClearance.js";
 import { pickupPresentation } from "./pickupPresentation.js";
 import { rehearsal } from "./rehearsal.js";
 import { aimPoint } from "../../shared/props.js";
-import { liteMode, frameBudget } from "./quality.js";
+import { liteMode, graphicsMode, frameBudget } from "./quality.js";
 import { attention } from "./face.js";
 import { footShadows } from "./shadow.js";
 import { flashlight } from "./flashlight.js";
@@ -61,6 +62,7 @@ export function createScene(
     camera = new T.PerspectiveCamera(75, 1, 0.05, 55),
     renderer = new T.WebGLRenderer({ canvas, antialias: !lite });
 
+  const fast = graphicsMode()==="fast" ? fastRender(renderer) : null;
   // Count shadow, hotel and view-model passes as one submitted frame.
   if (record) renderer.info.autoReset = false;
   let gpu = record ? gpuTimer(renderer.getContext()) : null;
@@ -68,7 +70,7 @@ export function createScene(
   const diagnostics =
     record || new URLSearchParams(location.search).get("stats") === "1";
   function resize() {
-    const limit = lite ? 1000 : !fixed && settings().adaptive ? 1920 : Infinity;
+    const limit = fast ? 400 : lite ? 1000 : !fixed && settings().adaptive ? 1920 : Infinity;
     const base = Math.min(1, limit / Math.max(innerWidth, innerHeight));
     const scale = fixed ? 1 : Math.min(settings().resolution / 100,
       settings().adaptive ? budget.scale : 1);
@@ -101,14 +103,14 @@ export function createScene(
   scene.traverse(trackShadow);
 
   scene.onBeforeRender = () => {
-    for (const a of cast.values()) if (a.scene.visible) a.bounds();
+    for (const a of cast.values()) if (a.scene.visible) a.bounds?.();
   };
   const carry = handoff();
   let spill;
   const pending = new Map();
   let simplifier;
   function detailTool() {
-    if (!lite || fixed) return;
+    if (!lite || (fixed && !fast)) return;
     return simplifier ??= import("three/addons/libs/meshopt_simplifier.module.js")
       .then(async ({MeshoptSimplifier: tool}) => {
         if (!tool.supported) return;
@@ -125,9 +127,9 @@ export function createScene(
         closeLight(a.scene);
         a.showLamp = fieldLamp(a.scene);
         a.observe = observedPose(a, a.showLamp.reset);
-        a.bounds = actorBounds(a.scene, lightVolumes);
+        if (!fast) a.bounds = actorBounds(a.scene, lightVolumes);
         a.feet = footShadows(a.scene);
-        if (tool) a.detail = distanceDetail(a.scene, tool);
+        if (tool && !fast) a.detail = distanceDetail(a.scene, tool);
         a.shadow = a.feet.group;
         a.shadow.visible = false;
         scene.add(a.scene, a.shadow);
@@ -145,6 +147,7 @@ export function createScene(
     if (online)
       for (const other of s.players)
         if (other.id !== p.id) jobs.push(requestActor(other.role));
+    if(fast)fast.setup(await detailTool());
     const ready = await Promise.all(jobs);
     if (disposed || !ready.every(Boolean)) return false;
     budget.reset();
@@ -268,7 +271,7 @@ export function createScene(
         ? "brightness(" + (1 - dim) + ")"
         : "";
     const local = pickupView.player;
-    const { object, clues, pickups } = update(s, local, t / 1000, pose.light);
+    const { object, clues, pickups, power } = update(s, local, t / 1000, pose.light);
     const others =
       s?.players.filter(
         (q) =>
@@ -368,6 +371,7 @@ export function createScene(
     if (record) renderer.info.reset();
     const sample = measure && gpu?.begin?.();
     try {
+      fast?.power(power);
       renderer.render(scene, camera);
     } finally {
       if (sample) gpu.endWorld();
@@ -442,6 +446,7 @@ export function createScene(
       disposeScene(scene);
       drawHands.dispose();
       gpu?.dispose?.();
+      fast?.dispose();
       renderer.dispose();
     },
   };

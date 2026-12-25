@@ -41,7 +41,7 @@ export function normalize(data) {
     else if (typeof result[k]==="boolean" && typeof v==="boolean") result[k]=v;
     else if (k==="cap" && [30,45,60].includes(v))result.cap=v;
     else if (k==="shadowMode" && ["hard","soft","auto"].includes(v))result[k]=v;
-    else if (k==="quality" && ["lite","full","auto"].includes(v)) result[k]=v;
+    else if (k==="quality" && ["fast","lite","full","auto"].includes(v)) result[k]=v;
   }
   return result;
 }

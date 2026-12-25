@@ -181,7 +181,7 @@ Open **View cast** to select a character, switch clips, drag to rotate, inspect 
 
 Six first-person hand models
 
-1. In the lobby choose **Full** or **Lite** under Graphics. New players start in Lite. The browser remembers an explicit choice, including Full. Keep adaptive resolution enabled for slower devices. For comparison, start at `/?quality=full` or `/?quality=lite`.
+1. In the lobby choose **Fast**, **Lite** or **Full** under Graphics. New players start in Fast. The browser remembers an explicit choice. Use `/?quality=fast&stats=1` for a session with the FPS counter enabled. Fast trades fine detail and dynamic shadows for smoother play. See the [measured results](reports/fast/README.md).
 2. Open **View cast**, select a character and use **Close-up**. Watch Idle for several seconds. Drag to rotate and try Sprint or Limp. The five exposed faces blink, shift gaze, furrow their brows and open their jaws with exertion. The Silencer's expression stays behind the mask.
 3. Use **Reach** with **Skeleton** on to inspect the arm solver. Turn off the overlay and switch between Sprint and Idle to see loose cloth, hair and accessories settle. Reduced motion suppresses the spring motion.
 4. In **Solo practice**, use the second selector for the first-person hands. Try Door practice and press E, then toggle the lamp with F. Changing hands in practice changes appearance only. Multiplayer uses your assigned role.

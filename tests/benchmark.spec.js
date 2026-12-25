@@ -6,7 +6,8 @@ test("gallery comparison cancels cleanly and exports three lighting phases", asy
   test.setTimeout(180000);
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
-  await page.goto("/?quality=lite");
+  const quality=process.env.TEST_GRAPHICS==="fast"?"fast":"lite";
+  await page.goto("/?quality="+quality);
   const button = page.getByText("Run 60-second gallery test");
   await expect(button).toHaveCount(0);
   await page.getByLabel("Record local performance").check();
@@ -39,6 +40,7 @@ test("gallery comparison cancels cleanly and exports three lighting phases", asy
   const file = await pending;
   if (dir) await file.saveAs(dir + "/result.json");
   const r = JSON.parse(await readFile(await file.path(), "utf8"));
+  expect(r.quality).toBe(quality==="fast"?"Fast":"Lite");
   expect(Object.keys(r.areas)).toEqual([
     "Team lights",
     "Your light",

@@ -93,7 +93,7 @@ export function Settings({game,canvas}){
           </select>
         </label>)}
       </fieldset>
-      <p>Graphics quality is selected in the lobby. Adaptive resolution targets 45–60 FPS at the default 60 FPS limit. It can lower detail on distant players in Lite. System reduced motion always takes priority.</p>
+      <p>Graphics quality is selected in the lobby. Adaptive resolution targets 45–60 FPS at the default 60 FPS limit. Fast uses simpler lighting and up to 400 pixels on the long edge. Select Lite or Full for more detail and dynamic shadows. System reduced motion always takes priority.</p>
       <button onClick={()=>{change({...defaults,quality:data.quality});}}>Reset these settings</button>
     </dialog>,document.body)}
   </>;

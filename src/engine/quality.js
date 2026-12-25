@@ -1,19 +1,17 @@
 import {settings,change} from "../settings.js";
 let override;
-export function liteMode() {
-  if (override !== undefined) return override;
-  const preference = new URLSearchParams(location.search).get("quality");
-  if (["lite", "full"].includes(preference)) return preference === "lite";
-  if(settings().quality!=="auto")return settings().quality==="lite";
-  // Memory and pointer type are poor predictors of fragment throughput.
-  // Start with one remote shadow and allow players to opt into Full.
-  return true;
+export function graphicsMode(){
+  if(override)return override;
+  const q=new URLSearchParams(location.search).get("quality");
+  if(["fast","lite","full"].includes(q))return q;
+  return settings().quality==="auto"?"fast":settings().quality;
 }
-export function setLite(value) {
-  override = value;
-  change({quality:value?"lite":"full"});
+export const qualityLabel=()=>({fast:"Fast", lite:"Lite", full:"Full"})[graphicsMode()];
+export const liteMode=()=>graphicsMode()!=="full";
+export function setGraphics(quality){
+  override=quality;
+  change({quality});
 }
-
 // Presentation only. Never feed timing adjustments back into simulation.
 export function frameBudget(adaptive) {
   const tiers = [1, 0.9, 0.8, 0.72, 0.6, 0.45];

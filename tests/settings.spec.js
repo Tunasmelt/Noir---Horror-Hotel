@@ -49,15 +49,18 @@ test("live mixer and resolution update, audio loads locally and close restores p
   expect(errors).toEqual([]);
 });
 
-test("desktop starts in Lite and remembers a deliberate Full choice",async({browser})=>{
+test("desktop starts in Fast and remembers a deliberate Full choice",async({browser})=>{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   try {
     await page.goto("/");
     const graphics=page.getByLabel("Graphics",{exact:true});
-    await expect(graphics).toHaveValue("lite");
+    await expect(graphics).toHaveValue("fast");
     await graphics.selectOption("full");
     await page.reload();
     await expect(graphics).toHaveValue("full");
+    await graphics.selectOption("fast");
+    await page.reload();
+    await expect(graphics).toHaveValue("fast");
     await page.goto("/?quality=lite");
     await expect(graphics).toHaveValue("lite");
   } finally { await page.close(); }

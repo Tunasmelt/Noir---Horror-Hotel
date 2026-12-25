@@ -2,7 +2,7 @@ import {Settings} from "./Settings.jsx";
 import { Report } from "./Report.jsx";
 import { RoundDebrief } from "./RoundDebrief.jsx";
 import { Plan } from "./Plan.jsx";
-import { liteMode, setLite } from "./engine/quality.js";
+import { graphicsMode, setGraphics } from "./engine/quality.js";
 import { useCallback, lazy, Suspense, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useRoom } from "./useRoom.js";
@@ -222,9 +222,10 @@ function App() {
                 Graphics{" "}
                 <select
                   aria-label="Graphics"
-                  defaultValue={liteMode() ? "lite" : "full"}
-                  onChange={(e) => setLite(e.target.value === "lite")}
+                  defaultValue={graphicsMode()}
+                  onChange={(e) => setGraphics(e.target.value)}
                 >
+                  <option value="fast">Fast</option>
                   <option value="lite">Lite</option>
                   <option value="full">Full</option>
                 </select>

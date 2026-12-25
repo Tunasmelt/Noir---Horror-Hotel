@@ -1,6 +1,6 @@
 # NOIR 0.16.39 · Hotel awareness, multiplayer integrity and presentation
 
-The current [frame pacing review](../reports/render-45-60.md) covers the 60 FPS ceiling, measured rendering costs and physical-device checks still needed.
+The [Fast renderer review](../reports/fast/README.md) includes a one-minute six-seat benchmark and moving samples from bot and private matches. The earlier [frame pacing review](../reports/render-45-60.md) covers the 60 FPS ceiling, measured rendering costs and physical-device checks still needed.
 
 Building on [0.16.38](REVIEW-v01638.md), the shared controller adds directional and blackout-sensitive sight, sound investigation, short evasive routes, gate choice and shutter replanning. See [BOTS.md](BOTS.md).
 
