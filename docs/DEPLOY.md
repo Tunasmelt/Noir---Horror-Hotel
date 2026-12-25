@@ -6,7 +6,7 @@ NOIR is a stateful Node WebSocket game, not a static site. Use one always-on pro
 
 - A Linux host with Docker Engine and Docker Compose v2, adequate CPU/RAM and an assigned public IP.
 - A domain or subdomain you control; point its DNS A/AAAA records at the host. Open TCP 80 and 443 in your firewall (UDP 443 is optional for HTTP/3).
-- A random key for your trusted group. Invite links include only the room code; share the key separately. Never commit keys or TLS private material.
+- A random host key. Keep it private and generate guest links in the lobby. Never commit keys or TLS private material.
 
 ## 2. Setup
 
@@ -36,7 +36,7 @@ curl --fail https://noir.example.com/health
 docker compose -f deploy/compose.yaml logs --tail=100
 ```
 
-The response should be `{"ok":true}`. On two devices using separate networks, open the HTTPS address; an unauthenticated visitor should see the access-key form. Sign in on each, create a room, copy its invitation, join, start, test movement and a short disconnect, and verify the seat resumes. Test a wrong key and an unexpected origin. Then check a six-person human round and phone/desktop performance using [PLAYTEST.md](PLAYTEST.md). Never share session cookies, logs with tokens, or access keys in a public issue.
+The response should be `{"ok":true}`. On two devices using separate networks, open the HTTPS address; an unauthenticated visitor should see the access-key form. Sign in on one, create a room, select **Create guest link** and **Copy invite link**. Open that link on the other device, select **Join room**, start the round, test movement and a short disconnect, and verify the seat resumes. Test a wrong key and an unexpected origin. Then check a six-person human round and phone/desktop performance using [PLAYTEST.md](PLAYTEST.md). Never share session cookies, logs with tokens, or access keys in a public issue.
 
 ## 4. Updates and recovery
 

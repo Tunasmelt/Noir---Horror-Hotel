@@ -25,8 +25,8 @@ const rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev 
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
 mountAdmin(app,adminConfig,rooms,express.json({limit:"2kb",strict:true}));
-if (access) access.mount(app, express.json({limit: "1kb", strict: true}));
-app.get("/access/status", (_,res) => res.set("Cache-Control","no-store").json({ enabled: !!access }));
+if (access) access.mount(app, express.json({limit: "1kb", strict: true}), rooms);
+app.get("/access/status", (req,res) => res.set("Cache-Control","no-store").json({ enabled: !!access, guestCode:access?.lookup(req)?.code }));
 if (options.detailedHealth)
   app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {

@@ -1,3 +1,4 @@
+import { RoomInvite } from "./RoomInvite.jsx";
 import {Settings} from "./Settings.jsx";
 import { Report } from "./Report.jsx";
 import { RoundDebrief } from "./RoundDebrief.jsx";
@@ -32,11 +33,27 @@ function App() {
       .slice(0, 6),
   );
   const [copy, setCopy] = useState("");
-  const [hosted, setHosted] = useState(false);
+  const [hosted, setHosted] = useState(null);
+  const [guestCode,setGuestCode] = useState("");
   const [signingOut, setSigningOut] = useState(false);
   useEffect(() => {
+    const direct = /^#([A-Z0-9]{6})!$/.exec(location.hash);
+    if (direct) {
+      history.replaceState(null,"","#"+direct[1]);
+      join(direct[1]);
+    }
     fetch("/access/status", {cache:"no-store"}).then(r => r.ok ? r.json() : null)
-      .then(data => setHosted(data?.enabled === true)).catch(() => {});
+      .then(data => {
+        if (!data) throw Error();
+        setHosted(data.enabled === true);
+        if (data.guestCode) {
+          setGuestCode(data.guestCode);
+          setCode(data.guestCode);
+        }
+        const link = /^#([A-Z0-9]{6})[.][A-Z2-9]{12}$/.exec(location.hash);
+        if (link && (!data.guestCode || data.guestCode === link[1]))
+          history.replaceState(null,"","#"+link[1]);
+      }).catch(() => setCopy("Couldn’t check access. Reload to retry."));
   }, []);
   async function signOut() {
     setSigningOut(true);
@@ -91,18 +108,6 @@ function App() {
         )}
       </Suspense>
     );
-  async function invite() {
-    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-      setCopy("For another device, share the host’s Wi-Fi address and the room code above. This address only works on this computer.");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(location.href);
-      setCopy("Invite link copied");
-    } catch {
-      setCopy("Share this address or the room code above.");
-    }
-  }
   return (
     <main className="lobby">
       <header>
@@ -115,6 +120,7 @@ function App() {
             <small>
               {room.connecting ? "Connecting…" : room.end || "Private room"}
             </small>
+            <small>Room code</small>
             <h2>{room.code}</h2>
             {!room.connecting && <div className="seatStrip" aria-hidden="true">
               {Array.from({length:6},(_,i)=><i key={i} className={i<room.count?"human":room.fillBots?"ai":""}/>)}
@@ -149,7 +155,8 @@ function App() {
                     Start round
                   </button>
                 )}
-                <button onClick={invite}>Copy invite link</button>
+                {room.count < 6 && hosted !== null && <RoomInvite key={room.code} code={room.code}
+                  hosted={hosted} canInvite={room.host && !guestCode} />}
                 {copy && <p role="status">{copy}</p>}
               </>
             )}
@@ -164,9 +171,10 @@ function App() {
               <br />
               Get the evidence out before time runs out.
             </p>
+            {guestCode ? <p>Guest access · Room {guestCode}. Sign out to use another pass or host a room.</p> :
             <button className="gold createRoom" onClick={() => join(generate(), true)}>
               Create private room <span>Up to 6 players</span>
-            </button>
+            </button>}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -178,6 +186,7 @@ function App() {
                 autoCapitalize="characters"
                 autoComplete="off"
                 spellCheck="false"
+                readOnly={!!guestCode}
                 value={code}
                 onChange={(e) =>
                   setCode(

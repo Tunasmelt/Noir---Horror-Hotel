@@ -12,11 +12,11 @@ const origin="https://hotel.invalid", host="hotel.invalid", key="test-only-long-
 const wait=async fn=>{const end=Date.now()+3000;while(!fn()){assert.ok(Date.now()<end,"wait timed out");await sleep(15);}};
 async function setup(t, options={}) {
   const app=express(), server=createServer(app), access=createAccess({origin,key,...options});
-  access.mount(app,express.json({limit:"1kb"}));
+  const rooms=attachRooms(server,{access});
+  access.mount(app,express.json({limit:"1kb"}),rooms);
   app.get("/",(_,res)=>res.send("game"));
   app.get("/asset",(_,res)=>res.send("asset"));
   app.use((error,req,res,next)=>res.sendStatus(error.status||500));
-  const rooms=attachRooms(server,{access});
   server.listen(0,"127.0.0.1");await once(server,"listening");
   const url="http://127.0.0.1:"+server.address().port;
   const sockets=[];
@@ -139,4 +139,43 @@ test("login attempts and body size are bounded; graceful drain blocks new rooms"
   assert.equal((await closed)[0],4013);
   assert.equal(await h.status("/room/DRAIN2?create=1",a),503);
   assert.equal(h.rooms.stats().acceptingNewRooms,false);
+});
+
+test("only a host can issue passes, bounded by time, admissions and room instance",async t=>{
+  let now=100;
+  const h=await setup(t,{now:()=>now,attempts:{rate:20,burst:60,globalRate:30,globalBurst:80}});
+  const hostCookie=h.cookie(await h.login()), other=h.cookie(await h.login());
+  const hostSocket=h.connect("/room/INV123?create=1",null,hostCookie);
+  const second=h.connect("/room/SECOND?create=1",null,other);
+  await wait(()=>hostSocket.state && second.state);
+  const issue=(cookie=hostCookie,site=origin)=>h.request("/access/invite",{
+    method:"POST",headers:{origin:site,cookie,"content-type":"application/json"},body:JSON.stringify({code:"INV123"})
+  });
+  assert.equal((await issue(other)).status,403);
+  assert.equal((await issue(hostCookie,"https://else.invalid")).status,403);
+  const first=await (await issue()).json();
+  const next=await (await issue()).json();
+  assert.match(next.pass,/^[A-Z2-9]{12}$/);
+  assert.equal((await h.login({key:first.pass})).status,401);
+  now+=600000;
+  assert.equal((await h.login({key:next.pass})).status,401);
+  const {pass}=await (await issue()).json();
+  const login=await h.login({key:pass.toLowerCase()});
+  assert.equal(login.headers.get("X-Noir-Room"),"INV123");
+  const guest=h.cookie(login);
+  assert.equal((await issue(guest)).status,403);
+  for(let i=1;i<5;i++) assert.equal((await h.login({key:pass})).status,204);
+  assert.equal((await h.login({key:pass})).status,401);
+  for(const path of ["/room/SECOND","/room/CREATE?create=1"]){
+    const [code]=await once(h.connect(path,null,guest),"close");
+    assert.equal(code,4003);
+  }
+  const player=h.connect("/room/INV123",null,guest);
+  await wait(()=>player.state);
+  player.close();await once(player,"close");
+  hostSocket.close();await once(hostSocket,"close");
+  const recreated=h.connect("/room/INV123?create=1",null,hostCookie);
+  await wait(()=>recreated.state);
+  assert.equal(await h.status("/room/INV123",guest),403);
+  assert.equal((await h.request("/asset",{headers:{cookie:guest}})).status,401);
 });

@@ -51,3 +51,33 @@ test("operator login stays separate from the game and controls real rooms",async
     await expect(page.getByLabel("Administrator password")).toBeVisible();
   }finally{await guest.close();}
 });
+
+test("friends enter from a guest link or pass without the host key",async({page,browser})=>{
+  await page.goto("/");
+  await login(page);
+  await page.getByText("Create private room").click();
+  await page.getByRole("button",{name:"Create guest link"}).click();
+  const link=await page.getByLabel("Invite link").inputValue();
+  expect(link).not.toContain(key);
+  const [code,pass]=new URL(link).hash.slice(1).split(".");
+  expect(pass).toMatch(/^[A-Z2-9]{12}$/);
+  const friends=[];
+  try {
+    for(const manual of [false,true]){
+      const p=await browser.newPage({ignoreHTTPSErrors:true,viewport:{width:393,height:820}});
+      friends.push(p);
+      await p.goto(manual ? new URL("/",link).href : link);
+      expect(p.url()).not.toContain(pass);
+      if(manual) await login(p,pass);
+      else await p.getByRole("button",{name:"Join room "+code}).click();
+      await expect(p.getByText(/Waiting for host/)).toBeVisible();
+      await expect(p.getByRole("heading",{name:code})).toBeVisible();
+      await expect(p.getByText("Create guest link")).toHaveCount(0);
+      expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    }
+    await expect(page.getByText(/3\/6 players/)).toBeVisible();
+    await page.getByText("Replace link and invalidate old pass").click();
+    await expect(page.getByLabel("Invite link")).not.toHaveValue(link);
+    await expect(page.getByText(/3\/6 players/)).toBeVisible();
+  } finally {for(const p of friends) await p.close();}
+});

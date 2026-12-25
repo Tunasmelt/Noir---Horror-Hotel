@@ -27129,7 +27129,7 @@ var require_websocket = __commonJS({
     var net = __require("net");
     var querystring = __require("querystring");
     var tls = __require("tls");
-    var { randomBytes: randomBytes3, createHash: createHash3 } = __require("crypto");
+    var { randomBytes: randomBytes4, createHash: createHash3 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -27683,7 +27683,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key3 = randomBytes3(16).toString("base64");
+      const key3 = randomBytes4(16).toString("base64");
       const request2 = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -28745,7 +28745,7 @@ var import_websocket = __toESM(require_websocket(), 1);
 var import_websocket_server = __toESM(require_websocket_server(), 1);
 
 // server/rooms.js
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 
 // shared/sky.js
 var banks = [32.1, 47.9];
@@ -31022,12 +31022,14 @@ function attachRooms(server2, {
     if (!path) return reject(ws, 4e3, "Invalid code or request");
     const [, code, query] = path, create = !!query;
     const existing = rooms2.get(code);
+    if (session?.guestRoom && (create || existing?.roomId !== session.guestRoom))
+      return reject(ws, 4003, "This guest pass only opens the original room.");
     if (create && existing) return reject(ws, 4002, "Room code in use. Create a new room.");
     if (!create && !existing) return reject(ws, 4003, "Room not found. Check the invite code.");
     if (create && ws.protocol) return reject(ws, 4005, "Invalid reconnect request");
     if (create && admissionPaused) return reject(ws, 4015, "New rooms temporarily paused.");
     if (create && rooms2.size >= maxRooms) return reject(ws, 4007, "Host room limit reached. Try again later.");
-    const r = existing || { clients: /* @__PURE__ */ new Map(), lobbySince: Date.now(), fillBots: false, difficulty: "normal" };
+    const r = existing || { roomId: randomUUID(), clients: /* @__PURE__ */ new Map(), lobbySince: Date.now(), fillBots: false, difficulty: "normal" };
     let seat;
     if (ws.protocol) {
       seat = [...r.clients.values()].find((c) => "resume." + c.token === ws.protocol);
@@ -31174,7 +31176,31 @@ function attachRooms(server2, {
     wss.close();
     rooms2.clear();
   });
+  function available(r) {
+    return r && !closing && r.clients.size < 6 && (!r.game || r.game.end);
+  }
   return {
+    hasRoom(code, id) {
+      return rooms2.get(code)?.roomId === id;
+    },
+    issuePass(code, session, now) {
+      const r = rooms2.get(code);
+      if (!available(r) || !session || session.guestRoom || r.clients.values().next().value?.session !== session) return null;
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const pass = Array.from(randomBytes(12), (b) => alphabet[b % 32]).join("");
+      r.invite = { pass, issuer: session, expires: now + 6e5, remaining: 5 };
+      return pass;
+    },
+    redeemPass(pass, now) {
+      if (!/^[A-Z2-9]{12}$/.test(pass)) return null;
+      for (const [code, r] of rooms2) {
+        const invite = r.invite;
+        if (invite?.pass !== pass || !available(r) || invite.expires <= now || !invite.remaining || !access2.valid(invite.issuer) || r.clients.values().next().value?.session !== invite.issuer) continue;
+        invite.remaining--;
+        return { guestRoom: r.roomId, code };
+      }
+      return null;
+    },
     drain() {
       closing = true;
       clearInterval(tick);
@@ -31317,7 +31343,7 @@ function serverOptions(env = process.env) {
 }
 
 // server/admin.js
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes as randomBytes2, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 // server/adminPage.js
@@ -31414,7 +31440,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
   const json = (req, res, next) => req.is("application/json") ? next() : res.sendStatus(415);
   app2.use("/admin", secured);
   app2.get("/admin", (req, res) => {
-    const nonce = randomBytes(18).toString("base64");
+    const nonce = randomBytes2(18).toString("base64");
     res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
     res.type("html").send(lookup(req) ? adminDashboard(nonce) : adminLogin(nonce));
   });
@@ -31429,7 +31455,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
     const previous = lookup(req);
     if (previous) sessions.delete(previous.token);
     if (sessions.size >= maxSessions) return res.sendStatus(503);
-    const token = randomBytes(32).toString("hex");
+    const token = randomBytes2(32).toString("hex");
     sessions.set(token, { token, expires: now() + ttlMs });
     res.set("Set-Cookie", `${name}=${token}; ${cookieAttrs}; Max-Age=${Math.ceil(ttlMs / 1e3)}`).sendStatus(204);
   });
@@ -31463,7 +31489,7 @@ function mountAdmin(app2, config, rooms2, jsonParser, {
 }
 
 // server/access.js
-import { createHash as createHash2, randomBytes as randomBytes2, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+import { createHash as createHash2, randomBytes as randomBytes3, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
 import { readFileSync as readFileSync2 } from "node:fs";
 var cookieName = "__Host-noir";
 var digest2 = (value) => createHash2("sha256").update(value).digest();
@@ -31494,9 +31520,32 @@ function accessOptions(env = process.env) {
 function loginPage(nonce) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOIR \xB7 Private access</title>
 <style nonce="${nonce}">*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101113;color:#e9e1cf;font:16px system-ui;padding:24px}main{width:min(100%,390px);padding:32px;border:1px solid #584b31;background:#17191b}h1{font:44px Georgia,serif;letter-spacing:8px;margin:0 0 16px}p{color:#bab6ad;line-height:1.55}label{display:block;margin:24px 0 8px}input,button{font:inherit;width:100%;padding:13px;border:1px solid #827453;border-radius:4px}input{background:#101113;color:#fff}button{margin-top:14px;background:#d2bb83;color:#17191b;cursor:pointer;font-weight:600}button:disabled{opacity:.5}#status{min-height:2em;color:#ead29d}</style>
-<main><h1>NOIR</h1><p>The Hollow Hotel is open to invited guests. Enter the access key from your host to continue.</p>
-<form id="login"><label for="key">Access key</label><input id="key" type="password" maxlength="512" autocomplete="current-password" required autofocus><button>Enter the hotel</button><p id="status" role="status" aria-live="polite"></p></form></main>
-<script nonce="${nonce}">const form=document.getElementById("login"),key=document.getElementById("key"),notice=document.getElementById("status"),button=form.querySelector("button");form.addEventListener("submit",async event=>{event.preventDefault();button.disabled=true;notice.textContent="Checking access\u2026";try{const response=await fetch("/access/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key.value})});if(response.ok){key.value="";location.reload();return}notice.textContent=response.status===429?"Too many attempts. Wait a moment and try again.":response.status===503?"The hotel is at capacity. Try again later.":"Access denied. Check the key with your host."}catch{notice.textContent="Connection failed. Try again."}finally{button.disabled=false}});</script></html>`;
+<main><h1>NOIR</h1><p>Ask the host for a guest link or a 12-character guest pass. Hosts can use their private access key.</p>
+<form id="login"><label for="key">Access key or guest pass</label><input id="key" type="password" maxlength="512" autocomplete="current-password" required autofocus><button>Enter the hotel</button><p id="status" role="status" aria-live="polite"></p></form></main>
+<script nonce="${nonce}">const form=document.getElementById("login"),key=document.getElementById("key"),notice=document.getElementById("status"),button=form.querySelector("button");const invite=/^#[A-Z0-9]{6}[.]([A-Z2-9]{12})$/.exec(location.hash);
+if(invite){
+  key.value=invite[1];
+  history.replaceState(null,"","/");
+  button.textContent="Join room "+invite[0].slice(1,7);
+  button.focus();
+}
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  button.disabled=true;
+  notice.textContent="Checking access\u2026";
+  try{
+    const response=await fetch("/access/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key.value})});
+    if(response.ok){
+      key.value="";
+      const code=response.headers.get("X-Noir-Room");
+      if(code) history.replaceState(null,"","/#"+code+"!");
+      location.reload();
+      return;
+    }
+    notice.textContent=response.status===429?"Too many attempts. Wait a moment and try again.":response.status===503?"The hotel is at capacity. Try again later.":"Access denied. Check the key or ask for a fresh pass to an open room.";
+  }catch{notice.textContent="Connection failed. Try again."}
+  finally{button.disabled=false}
+});</script></html>`;
 }
 function createAccess({
   origin,
@@ -31509,7 +31558,8 @@ function createAccess({
   const host = new URL(origin).host, secret = digest2(key3), sessions = /* @__PURE__ */ new Map(), gate = upgradeGate(attempts);
   const correctHost = (req) => String(req.headers.host || "").toLowerCase() === host;
   const correctOrigin = (req) => correctHost(req) && req.headers.origin === origin;
-  const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session;
+  let roomService;
+  const valid = (session) => !!session && session.expires > now() && sessions.get(session.token) === session && (!session.guestRoom || roomService?.hasRoom(session.code, session.guestRoom));
   function lookup(req) {
     if (!correctHost(req)) return null;
     const session = sessions.get(tokenFrom(req));
@@ -31524,7 +31574,8 @@ function createAccess({
     upgrade(req) {
       return correctOrigin(req) ? lookup(req) : null;
     },
-    mount(app2, jsonParser) {
+    mount(app2, jsonParser, rooms2) {
+      roomService = rooms2;
       app2.use((req, res, next) => {
         res.set("Cache-Control", "no-store");
         res.set("X-Content-Type-Options", "nosniff");
@@ -31532,21 +31583,31 @@ function createAccess({
         if (!correctHost(req)) return res.sendStatus(421);
         next();
       });
-      app2.post("/access/login", (req, res, next) => {
+      app2.post(["/access/login", "/access/invite"], (req, res, next) => {
         if (!correctOrigin(req)) return res.sendStatus(403);
         if (!gate.allow(req.socket.remoteAddress || "unknown")) return res.sendStatus(429);
         if (!req.is("application/json")) return res.sendStatus(415);
         next();
       }, jsonParser, (req, res) => {
-        if (typeof req.body?.key !== "string" || req.body.key.length > 512 || !timingSafeEqual2(digest2(req.body.key), secret)) return res.sendStatus(401);
-        sweep();
         let session = lookup(req);
-        if (!session) {
-          if (sessions.size >= maxSessions) return res.sendStatus(503);
-          const token = randomBytes2(32).toString("hex");
-          session = { token, expires: now() + ttlMs };
-          sessions.set(token, session);
+        if (req.path === "/access/invite") {
+          const pass = rooms2?.issuePass(req.body?.code, session, now());
+          return pass ? res.json({ pass }) : res.sendStatus(403);
         }
+        const input2 = req.body?.key;
+        if (typeof input2 !== "string" || input2.length > 512) return res.sendStatus(401);
+        sweep();
+        const member = timingSafeEqual2(digest2(input2), secret);
+        if (!session || session.guestRoom) {
+          if (!session && sessions.size >= maxSessions) return res.sendStatus(503);
+          const guest = member ? null : rooms2?.redeemPass(input2.trim().toUpperCase(), now());
+          if (!member && !guest) return res.sendStatus(401);
+          if (session) sessions.delete(session.token);
+          if (guest) res.set("X-Noir-Room", guest.code);
+          const token = randomBytes3(32).toString("hex");
+          session = { token, expires: now() + ttlMs, ...guest };
+          sessions.set(token, session);
+        } else if (!member) return res.sendStatus(401);
         res.set("Set-Cookie", `${cookieName}=${session.token}; ${headers}; Max-Age=${Math.max(1, Math.ceil((session.expires - now()) / 1e3))}`);
         res.sendStatus(204);
       });
@@ -31559,7 +31620,7 @@ function createAccess({
       app2.use((req, res, next) => {
         if (lookup(req)) return next();
         if (req.method === "GET" && req.path === "/") {
-          const nonce = randomBytes2(18).toString("base64");
+          const nonce = randomBytes3(18).toString("base64");
           res.set("Content-Security-Policy", `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`);
           return res.type("html").send(loginPage(nonce));
         }
@@ -31591,8 +31652,8 @@ var rooms = attachRooms(server, { ...options, access, allowOtherUpgrades: dev })
 app.disable("x-powered-by");
 app.get("/health", (_, res) => res.set("Cache-Control", "no-store").json({ ok: true }));
 mountAdmin(app, adminConfig, rooms, import_express.default.json({ limit: "2kb", strict: true }));
-if (access) access.mount(app, import_express.default.json({ limit: "1kb", strict: true }));
-app.get("/access/status", (_, res) => res.set("Cache-Control", "no-store").json({ enabled: !!access }));
+if (access) access.mount(app, import_express.default.json({ limit: "1kb", strict: true }), rooms);
+app.get("/access/status", (req, res) => res.set("Cache-Control", "no-store").json({ enabled: !!access, guestCode: access?.lookup(req)?.code }));
 if (options.detailedHealth)
   app.get("/health/rooms", (_, res) => res.set("Cache-Control", "no-store").json(rooms.stats()));
 if (dev) {

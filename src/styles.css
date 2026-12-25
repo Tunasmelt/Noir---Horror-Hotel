@@ -1018,3 +1018,11 @@ footer strong,
  .frontDesk .tag {font-size:14px;}
 }
 @media(max-height:540px){.frontDesk .tag{margin-block:8px 14px}.lobby{gap:14px}}
+
+.lobby .roomInvite {display:grid;gap:8px;min-width:0;width:100%;padding:14px;border:1px solid #ac936455;background:#120f0dcc}
+.roomInvite strong {font:600 20px monospace;letter-spacing:.13em;color:var(--gold);user-select:all}
+.lobby .roomInvite p {font-size:14px;margin:0;line-height:1.45}
+.lobby .roomInvite input {width:100%;min-width:0;letter-spacing:0;font:14px monospace;text-transform:none}
+.roomInvite div {display:flex;gap:6px}
+.roomInvite button {flex:1;width:100%;padding-inline:8px}
+.roomInvite .text {font-size:13px}

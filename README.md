@@ -203,6 +203,8 @@ Open [localhost on port 3000](http://localhost:3000). One command starts the Vit
 - **Solo practice** loads the hotel immediately. Try Door practice, then press E. Use F for the flashlight.
 - **View cast** loads all six characters. Select a character and motion, then drag to rotate.
 - **Create private room** opens a lobby. Copy the invitation into a second browser window, click **Join room**, then click **Start round** in the original window. A room supports two to six players.
+- **Invite friends online** — Sign in with the private host key configured as `NOIR_ACCESS_KEY` or through its key file. Choose **Create private room → Create guest link → Copy invite link**. Send the link privately and wait for friends to press **Join room** before starting. Alternatively, send the game address and the 12-character guest pass. Friends enter the pass on the access screen. The six-character room code alone works for players who already have access.
+- **Guest limits** — Each pass lasts ten minutes or five admissions. Replacing a pass keeps already admitted players connected. Guests can play in that room and use solo modes. They can sign out to switch rooms.
 - **Play over Wi-Fi** by opening the host computer’s LAN address on port 3000 from both devices. Links created on localhost only work on that computer. You can also share the six-character room code.
 
 ## Build and run
